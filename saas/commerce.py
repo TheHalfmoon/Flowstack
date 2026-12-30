@@ -1,4 +1,6 @@
 """Small billing ledger. Imported by saas.models for Django discovery."""
+import uuid
+
 from django.db import models
 
 
@@ -47,4 +49,40 @@ class Invoice(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["provider", "external_id"], name="fs_bill_invoice")
+        ]
+
+    def _total(self, statuses):
+        return sum(r.amount_minor for r in self.refunds.all() if r.status in statuses)
+
+    @property
+    def refunded_minor(self):
+        return self._total(("succeeded",))
+
+    @property
+    def net_minor(self):
+        return self.amount_minor - self.refunded_minor if self.status == "paid" else 0
+
+    @property
+    def available_minor(self):
+        if self.status != "paid":
+            return 0
+        return self.amount_minor - self._total((*Refund.RESERVED, "succeeded"))
+
+
+class Refund(models.Model):
+    RESERVED = ("requested", "submitting", "uncertain", "pending")
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    invoice = models.ForeignKey(Invoice, related_name="refunds", on_delete=models.CASCADE)
+    requested_by = models.ForeignKey("auth.User", null=True, on_delete=models.SET_NULL)
+    provider = models.CharField(max_length=12)
+    external_id = models.CharField(max_length=200, null=True)
+    amount_minor = models.PositiveBigIntegerField()
+    status = models.CharField(max_length=16, default="requested")
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["provider", "external_id"], name="fs_refund_remote"),
+            models.CheckConstraint(condition=models.Q(amount_minor__gt=0), name="fs_refund_positive"),
         ]

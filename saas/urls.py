@@ -1,8 +1,10 @@
 from django.urls import include, path
-from . import remote, billing, public, views, console
+from . import remote, billing, public, views, console, refunds
 
 urlpatterns = [
     path("operations/", console.console),
+    path("app/<uuid:workspace_id>/refund/", refunds.request_refund),
+    path("operations/refunds/<uuid:refund_id>/", refunds.review),
     path("app/", views.home),
     path("app/<uuid:wid>/", views.workspace),
     path("app/<uuid:wid>/delete/", views.destructive),
