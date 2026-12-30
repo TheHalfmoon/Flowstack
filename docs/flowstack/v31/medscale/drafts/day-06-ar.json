@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "ما الذي يقيسه اختبار الكلام العربي؟ يعرض ميدسكيل نتائج ١٠٠ مقطع من كلام مقروء بالعربية المصرية. لا تثبت هذه النتيجة الأداء في محادثة سريرية.",
+    "id": "08aed169-40bc-5497-a70d-4184f03b2350"
+  },
+  "sources": [
+    {
+      "id": "S14",
+      "url": "https://medscale.si/benchmarks/",
+      "source": "https://medscale.si/benchmarks/"
+    }
+  ]
+}

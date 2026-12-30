@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "أي الأدوات تحتاج إلى موافقة؟ تتبّع مهمة بحثية افتراضية في دليل MCP لميدسكيل وحدّد الفرق بين الفحص وإجراء يتطلب إذنًا.",
+    "id": "c78e3a70-d8b8-5b1c-ae4d-a26a3c46524f"
+  },
+  "sources": [
+    {
+      "id": "S12",
+      "url": "https://medscale.si/developers/api-mcp/",
+      "source": "https://medscale.si/developers/api-mcp/"
+    }
+  ]
+}

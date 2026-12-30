@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "What stays on your device? Explore MedScale’s synthetic privacy preview. Compare the input with the masked result before you try a research workflow.",
+    "id": "1f9d19ea-a17e-5042-9f27-d6754fb604e7"
+  },
+  "sources": [
+    {
+      "id": "S10",
+      "url": "https://medscale.si/privacy/",
+      "source": "https://medscale.si/privacy/"
+    }
+  ]
+}

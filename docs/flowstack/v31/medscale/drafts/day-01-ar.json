@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "سجل FHIR مصطنع واحد. أي معرّف أُخفي؟ جرّب مثال ميدسكيل وتتبّع التغيير بنفسك. استخدم بيانات مصطنعة فقط.",
+    "id": "b654aa83-763e-5f36-bc73-63edc7ee4b0c"
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "url": "https://medscale.si/community/",
+      "source": "https://medscale.si/community/"
+    }
+  ]
+}

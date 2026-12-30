@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "أي خطوة في مثال FHIR المصطنع تحتاج إلى شرح أوضح؟ اذكر الخطوة وما كنت تتوقعه فقط. لا تشارك بيانات مرضى أو سجلات خاصة أو بيانات دخول.",
+    "id": "f27ec888-edc4-56de-9c7e-9f80dcbdb50e"
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "url": "https://medscale.si/community/",
+      "source": "https://medscale.si/community/"
+    }
+  ]
+}

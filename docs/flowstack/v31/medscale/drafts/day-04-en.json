@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "A catalogue entry, a recorded run and clinical validation answer different questions. Inspect the evidence on a MedScale model card. Research use only.",
+    "id": "df34a436-66cb-5bcc-929f-d686c0de29f1"
+  },
+  "sources": [
+    {
+      "id": "S11",
+      "url": "https://medscale.si/models/",
+      "source": "https://medscale.si/models/"
+    }
+  ]
+}
