@@ -1,0 +1,1558 @@
+{
+  "schema": "flowstack/medscale/1",
+  "as_of": "2026-12-30T23:34:08Z",
+  "sources": [
+    {
+      "id": "S01",
+      "kind": "owned",
+      "url": "https://medscale.si/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:32:13Z",
+      "label": {
+        "en": "MedScale · research workspace",
+        "ar": "ميدسكيل · مساحة البحث"
+      }
+    },
+    {
+      "id": "S02",
+      "kind": "owned",
+      "url": "https://medscale.si/ar/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:32:45Z",
+      "label": {
+        "en": "MedScale · Arabic entry page",
+        "ar": "ميدسكيل · الصفحة العربية"
+      }
+    },
+    {
+      "id": "S03",
+      "kind": "owned",
+      "url": "https://medscale.si/faq/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:33:21Z",
+      "label": {
+        "en": "MedScale · questions and limitations",
+        "ar": "ميدسكيل · الأسئلة والقيود"
+      }
+    },
+    {
+      "id": "S04",
+      "kind": "owned",
+      "url": "https://medscale.si/community/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:32:45Z",
+      "label": {
+        "en": "MedScale · first synthetic experiment",
+        "ar": "ميدسكيل · التجربة الأولى ببيانات مصطنعة"
+      }
+    },
+    {
+      "id": "S05",
+      "kind": "owned",
+      "url": "https://medscale.si/product/interoperability/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:32:45Z",
+      "label": {
+        "en": "MedScale · FHIR and export boundaries",
+        "ar": "ميدسكيل · حدود التبادل والتصدير"
+      }
+    },
+    {
+      "id": "S06",
+      "kind": "owned",
+      "url": "https://api.github.com/repositories/1334230426/releases/471725312",
+      "published_at": "2026-12-17T15:01:56Z",
+      "accessed_at": "2026-12-30T23:33:20Z",
+      "label": {
+        "en": "GitHub · MedScale v0.1.0 release",
+        "ar": "غيت هب · إصدار ميدسكيل 0.1.0"
+      }
+    },
+    {
+      "id": "S07",
+      "kind": "owned",
+      "url": "https://api.github.com/repositories/1334230426/discussions/432",
+      "published_at": "2026-11-05T00:30:50Z",
+      "accessed_at": "2026-12-30T23:33:49Z",
+      "label": {
+        "en": "MedScale Discussions · engineering beta",
+        "ar": "نقاشات ميدسكيل · النسخة التجريبية"
+      }
+    },
+    {
+      "id": "S08",
+      "kind": "owned",
+      "url": "https://api.github.com/repositories/1334230426/discussions/582",
+      "published_at": "2026-12-17T15:55:20Z",
+      "accessed_at": "2026-12-30T23:33:48Z",
+      "label": {
+        "en": "MedScale Discussions · release announcement",
+        "ar": "نقاشات ميدسكيل · إعلان الإصدار"
+      }
+    },
+    {
+      "id": "S09",
+      "kind": "owned",
+      "url": "https://medscale.si/download/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:33:37Z",
+      "label": {
+        "en": "MedScale · installer disclosures",
+        "ar": "ميدسكيل · تنبيهات التثبيت"
+      }
+    },
+    {
+      "id": "S10",
+      "kind": "owned",
+      "url": "https://medscale.si/privacy/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:34:00Z",
+      "label": {
+        "en": "MedScale · synthetic masking preview",
+        "ar": "ميدسكيل · معاينة إخفاء المعرّفات المصطنعة"
+      }
+    },
+    {
+      "id": "S11",
+      "kind": "owned",
+      "url": "https://medscale.si/models/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:34:00Z",
+      "label": {
+        "en": "MedScale · model catalogue",
+        "ar": "ميدسكيل · فهرس النماذج"
+      }
+    },
+    {
+      "id": "S12",
+      "kind": "owned",
+      "url": "https://medscale.si/developers/api-mcp/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:33:49Z",
+      "label": {
+        "en": "MedScale · MCP permission boundary",
+        "ar": "ميدسكيل · حدود صلاحيات MCP"
+      }
+    },
+    {
+      "id": "S13",
+      "kind": "owned",
+      "url": "https://medscale.si/product/medagent/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:33:49Z",
+      "label": {
+        "en": "MedAgent · proposal review",
+        "ar": "ميد إيجنت · مراجعة المقترحات"
+      }
+    },
+    {
+      "id": "S14",
+      "kind": "owned",
+      "url": "https://medscale.si/benchmarks/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:33:21Z",
+      "label": {
+        "en": "MedScale · Arabic speech evaluation",
+        "ar": "ميدسكيل · تقييم تحويل الكلام العربي إلى نص"
+      }
+    },
+    {
+      "id": "S15",
+      "kind": "competitor",
+      "url": "https://www.medplum.com/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:33:59Z",
+      "label": {
+        "en": "Medplum · FHIR platform",
+        "ar": "ميدبلَم · منصة FHIR"
+      }
+    },
+    {
+      "id": "S16",
+      "kind": "competitor",
+      "url": "https://www.medplum.com/docs/tutorials/importing-sample-data",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:34:08Z",
+      "label": {
+        "en": "Medplum · sample import tutorial",
+        "ar": "ميدبلَم · دليل استيراد بيانات تجريبية"
+      }
+    },
+    {
+      "id": "S17",
+      "kind": "competitor",
+      "url": "https://www.medplum.com/blog/an-ehr-that-teaches",
+      "published_at": "2026-10-08",
+      "accessed_at": "2026-12-30T23:33:37Z",
+      "label": {
+        "en": "Medplum · teaching prototype",
+        "ar": "ميدبلَم · نموذج للتعليم"
+      }
+    },
+    {
+      "id": "S18",
+      "kind": "competitor",
+      "url": "https://www.medplum.com/blog/ai-coding-agents-on-medplum",
+      "published_at": "2026-11-09",
+      "accessed_at": "2026-12-30T23:33:37Z",
+      "label": {
+        "en": "Medplum · coding agent walkthrough",
+        "ar": "ميدبلَم · شرح عملي لوكيل البرمجة"
+      }
+    },
+    {
+      "id": "S19",
+      "kind": "competitor",
+      "url": "https://lmstudio.ai/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:33:06Z",
+      "label": {
+        "en": "LM Studio · desktop product and accounts",
+        "ar": "إل إم ستوديو · التطبيق والحسابات"
+      }
+    },
+    {
+      "id": "S20",
+      "kind": "competitor",
+      "url": "https://lmstudio.ai/blog/agent-remote-control",
+      "published_at": "2026-11-16",
+      "accessed_at": "2026-12-30T23:33:37Z",
+      "label": {
+        "en": "LM Studio · remote control announcement",
+        "ar": "إل إم ستوديو · إعلان التحكم عن بُعد"
+      }
+    },
+    {
+      "id": "S21",
+      "kind": "competitor",
+      "url": "https://lmstudio.ai/blog/bionic-ios",
+      "published_at": "2026-12-22",
+      "accessed_at": "2026-12-30T23:33:37Z",
+      "label": {
+        "en": "LM Studio · Bionic for iOS",
+        "ar": "إل إم ستوديو · بيونيك لأجهزة آبل"
+      }
+    },
+    {
+      "id": "S22",
+      "kind": "competitor",
+      "url": "https://slicer.org/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:32:59Z",
+      "label": {
+        "en": "3D Slicer · imaging demonstrations",
+        "ar": "ثري دي سلايسر · عروض معالجة الصور"
+      }
+    },
+    {
+      "id": "S23",
+      "kind": "competitor",
+      "url": "https://synthetichealth.github.io/synthea/",
+      "published_at": null,
+      "accessed_at": "2026-12-30T23:32:59Z",
+      "label": {
+        "en": "Synthea · synthetic health data",
+        "ar": "سينثيا · بيانات صحية مصطنعة"
+      }
+    },
+    {
+      "id": "S24",
+      "kind": "community",
+      "url": "https://discourse.slicer.org/t/batch-processing-a-folder-of-dicom-series-with-a-python-scripted-module-without-blocking-the-slicer-gui/49560",
+      "published_at": "2026-12-30T17:09:36.471Z",
+      "accessed_at": "2026-12-30T23:33:49Z",
+      "label": {
+        "en": "3D Slicer forum · batch responsiveness",
+        "ar": "منتدى سلايسر · استجابة التطبيق أثناء المعالجة"
+      }
+    },
+    {
+      "id": "S25",
+      "kind": "community",
+      "url": "https://discourse.slicer.org/t/commercial-usage-and-redistribution-of-ctabrainbaseline-nrrd/49390",
+      "published_at": "2026-12-17T20:12:24Z",
+      "accessed_at": "2026-12-30T23:33:49Z",
+      "label": {
+        "en": "3D Slicer forum · rights for a demo dataset",
+        "ar": "منتدى سلايسر · حقوق استخدام بيانات العرض"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "product",
+      "title": {
+        "en": "One synthetic record, one visible result",
+        "ar": "سجل مصطنع واحد ونتيجة يراها الباحث"
+      },
+      "summary": {
+        "en": "Lead the next MedScale demonstration with a researcher tracing a field through a synthetic FHIR record. Show the result before asking for a download.",
+        "ar": "ابدأ العرض المقبل بتتبّع حقل في سجل FHIR مصطنع. دع الباحث يرى النتيجة قبل دعوته إلى التنزيل."
+      },
+      "items": [
+        {
+          "id": "product-1",
+          "title": {
+            "en": "What shipped",
+            "ar": "ما الذي صدر؟"
+          },
+          "body": {
+            "en": "MedScale v0.1.0 was published on 17 December. The free, open-source workspace presents local data inspection, model evaluation and source tracing in English and Arabic across Windows, macOS and Linux.",
+            "ar": "صدر ميدسكيل 0.1.0 في 17 ديسمبر. تتيح مساحة البحث المجانية مفتوحة المصدر فحص البيانات وتقييم النماذج وتتبّع المصادر محليًا، بالعربية والإنجليزية على ويندوز وماك ولينكس."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S01",
+            "S02",
+            "S06"
+          ]
+        },
+        {
+          "id": "product-2",
+          "title": {
+            "en": "Who can use it",
+            "ar": "لمن صُمّم؟"
+          },
+          "body": {
+            "en": "The release allows research and development with synthetic workspaces and appropriately licensed nonpatient audio. Real patient records, clinical decisions and production use are outside the stated scope.",
+            "ar": "يقتصر الإصدار على البحث والتطوير في مساحات ببيانات مصطنعة ومقاطع صوتية مرخّصة لغير المرضى. لا يشمل نطاقه بيانات المرضى الفعلية أو القرارات السريرية أو التشغيل الإنتاجي."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S03",
+            "S08",
+            "S09"
+          ]
+        },
+        {
+          "id": "product-3",
+          "title": {
+            "en": "First audience",
+            "ar": "الجمهور الأول"
+          },
+          "body": {
+            "en": "Start with health software developers and research educators. Give them a specific task they can check themselves, such as locating a masked identifier or an omitted export field.",
+            "ar": "ابدأ بمطوري البرمجيات الصحية ومدرّسي البحث. أعطهم مهمة يمكنهم التحقق منها بأنفسهم، مثل تحديد معرّف أُخفي أو حقل لم ينتقل عند التصدير."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S04",
+            "S05",
+            "S10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "competitors",
+      "title": {
+        "en": "Four alternatives at the point of choice",
+        "ar": "أربعة بدائل عند اختيار أداة"
+      },
+      "summary": {
+        "en": "These products overlap with a task or a budget decision. None of the reviewed pages establishes a feature-for-feature substitute.",
+        "ar": "تتقاطع هذه المنتجات مع مهمة أو قرار شراء. لم تثبت الصفحات التي راجعناها وجود بديل مطابق في كل الوظائف."
+      },
+      "items": [
+        {
+          "id": "competitors-1",
+          "title": {
+            "en": "Medplum · FHIR infrastructure",
+            "ar": "ميدبلَم · بنية FHIR"
+          },
+          "body": {
+            "en": "Medplum presents an API-first platform for building health applications. Its introductory tutorial walks a developer through a sample upload and checking the result.",
+            "ar": "تقدّم ميدبلَم منصة لبناء التطبيقات الصحية عبر واجهات برمجية. يشرح دليل البداية رفع بيانات تجريبية والتحقق من نتيجة الاستيراد."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S15",
+            "S16"
+          ]
+        },
+        {
+          "id": "competitors-2",
+          "title": {
+            "en": "LM Studio · local AI",
+            "ar": "إل إم ستوديو · الذكاء الاصطناعي المحلي"
+          },
+          "body": {
+            "en": "Bionic promotes open models, local document work and optional control across machines. The entry point is a general desktop agent.",
+            "ar": "يركز بيونيك على النماذج المفتوحة والعمل المحلي على المستندات والتحكم الاختياري عبر أجهزة متعددة. نقطة البداية وكيل عام على الحاسوب."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S19",
+            "S20"
+          ]
+        },
+        {
+          "id": "competitors-3",
+          "title": {
+            "en": "3D Slicer · imaging research",
+            "ar": "ثري دي سلايسر · أبحاث التصوير"
+          },
+          "body": {
+            "en": "The open-source desktop application demonstrates image processing, segmentation and registration with task-specific examples and training links.",
+            "ar": "يعرض التطبيق المكتبي مفتوح المصدر معالجة الصور وتقسيمها ومواءمتها من خلال أمثلة عملية وروابط تدريبية."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S22"
+          ]
+        },
+        {
+          "id": "competitors-4",
+          "title": {
+            "en": "Synthea · synthetic data",
+            "ar": "سينثيا · البيانات المصطنعة"
+          },
+          "body": {
+            "en": "Synthea generates simulated patient histories. Medplum explicitly presents it as an option when its two example records no longer suffice.",
+            "ar": "تولّد سينثيا سجلات مرضى افتراضيين. يقترحها دليل ميدبلَم عندما يحتاج المستخدم إلى بيانات أوسع من السجلين التجريبيين."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S23",
+            "S16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relevance",
+      "title": {
+        "en": "Where MedScale can earn attention",
+        "ar": "أين يمكن لميدسكيل جذب الاهتمام؟"
+      },
+      "summary": {
+        "en": "Choose a comparison by the evaluator’s immediate job. Avoid unsupported superiority claims.",
+        "ar": "اختر المقارنة وفق المهمة التي يريد المقيّم إنجازها. تجنّب ادعاءات التفوق التي لا يدعمها دليل."
+      },
+      "items": [
+        {
+          "id": "relevance-1",
+          "title": {
+            "en": "Closest overlap · Medplum",
+            "ar": "التقاطع الأقرب · ميدبلَم"
+          },
+          "body": {
+            "en": "Both can start a FHIR lesson. For someone evaluating a local record before building an application, show how to inspect an export omission and explain its consequence.",
+            "ar": "يمكن بدء درس عن FHIR بالأداتين. لمن يريد فحص سجل محلي قبل بناء تطبيق، اعرض كيف يكتشف حقلاً غاب عند التصدير وماذا يعني غيابه."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S16",
+            "S04",
+            "S05"
+          ]
+        },
+        {
+          "id": "relevance-2",
+          "title": {
+            "en": "Desktop choice · LM Studio",
+            "ar": "اختيار تطبيق مكتبي · إل إم ستوديو"
+          },
+          "body": {
+            "en": "A developer can already try a local model elsewhere. Give them a reason to inspect MedScale’s catalogue by tracing a model entry to its execution receipt and permission requirements.",
+            "ar": "يستطيع المطور تجربة نموذج محلي بأدوات أخرى. شجعه على استكشاف فهرس ميدسكيل بتتبّع نموذج حتى سجل تشغيله والصلاحيات المطلوبة."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S19",
+            "S11",
+            "S12"
+          ]
+        },
+        {
+          "id": "relevance-3",
+          "title": {
+            "en": "DICOM handoff · 3D Slicer",
+            "ar": "تبادل ملفات DICOM · ثري دي سلايسر"
+          },
+          "body": {
+            "en": "Distinguish checking synthetic DICOM metadata from analysing an image. Use a field checklist for the former and avoid promising segmentation or diagnostic interpretation.",
+            "ar": "ميّز بين فحص البيانات الوصفية لملف DICOM مصطنع وتحليل الصورة. استخدم قائمة حقول للفحص ولا تعد بتقسيم الصورة أو تفسيرها تشخيصيًا."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S22",
+            "S05"
+          ]
+        },
+        {
+          "id": "relevance-4",
+          "title": {
+            "en": "Upstream complement · Synthea",
+            "ar": "أداة مكمّلة · سينثيا"
+          },
+          "body": {
+            "en": "The choice is whether to start by generating a population or inspecting one supplied record. Start with MedScale’s own example. Verify any cross-tool import separately.",
+            "ar": "الخيار هو توليد مجموعة سجلات أو فحص سجل جاهز. ابدأ بمثال ميدسكيل نفسه، واختبر توافق الاستيراد من الأدوات الأخرى على حدة."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S23",
+            "S04",
+            "S16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": {
+        "en": "Where the projects invite conversation",
+        "ar": "أين تدعو المشاريع إلى الحوار؟"
+      },
+      "summary": {
+        "en": "Links below were observed on official project pages. Account ownership, recent posting and platform performance were not independently verified.",
+        "ar": "ظهرت الروابط التالية في صفحات المشاريع الرسمية. لم نتحقق بصورة مستقلة من ملكية الحسابات أو حداثة النشر أو أداء المنصات."
+      },
+      "items": [
+        {
+          "id": "accounts-1",
+          "title": {
+            "en": "MedScale · GitHub Discussions",
+            "ar": "ميدسكيل · نقاشات غيت هب"
+          },
+          "body": {
+            "en": "The community page links to project discussions. Two dated project announcements give a public record of the move from engineering beta to release.",
+            "ar": "تقود صفحة المجتمع إلى نقاشات المشروع. يوثّق إعلانان مؤرخان انتقاله من النسخة التجريبية إلى الإصدار العام."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S04",
+            "S07",
+            "S08"
+          ],
+          "url": "https://medscale.si/community/"
+        },
+        {
+          "id": "accounts-2",
+          "title": {
+            "en": "MedScale · social profiles",
+            "ar": "ميدسكيل · حسابات التواصل"
+          },
+          "body": {
+            "en": "The reviewed home and community pages did not establish an official X, LinkedIn, Instagram, TikTok, Facebook or YouTube profile. Treat distribution there as unconfirmed.",
+            "ar": "لم تثبت صفحات البداية والمجتمع التي راجعناها وجود حساب رسمي على إكس أو لينكدإن أو إنستغرام أو تيك توك أو فيسبوك أو يوتيوب. يبقى النشر عبرها غير مؤكد."
+          },
+          "quality": "gap",
+          "evidence": [
+            "S01",
+            "S02",
+            "S04"
+          ]
+        },
+        {
+          "id": "accounts-3",
+          "title": {
+            "en": "LM Studio · X",
+            "ar": "إل إم ستوديو · إكس"
+          },
+          "body": {
+            "en": "The product footer links to the lmstudio handle.",
+            "ar": "يربط تذييل الموقع بحساب lmstudio."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S19"
+          ],
+          "url": "https://x.com/lmstudio"
+        },
+        {
+          "id": "accounts-4",
+          "title": {
+            "en": "LM Studio · LinkedIn",
+            "ar": "إل إم ستوديو · لينكدإن"
+          },
+          "body": {
+            "en": "The same footer links to the company page.",
+            "ar": "يتضمن التذييل نفسه رابط صفحة الشركة."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S19"
+          ],
+          "url": "https://www.linkedin.com/company/lmstudio-ai"
+        },
+        {
+          "id": "accounts-5",
+          "title": {
+            "en": "3D Slicer · YouTube",
+            "ar": "ثري دي سلايسر · يوتيوب"
+          },
+          "body": {
+            "en": "The project links to 3DSlicerChannel. Its LinkedIn link is a hashtag feed, so it is excluded from the account list.",
+            "ar": "يربط المشروع بقناة 3DSlicerChannel. يقود رابط لينكدإن إلى وسم، لذا لم ندرجه كحساب."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S22"
+          ],
+          "url": "https://www.youtube.com/c/3DSlicerChannel"
+        },
+        {
+          "id": "accounts-6",
+          "title": {
+            "en": "Medplum · Discord",
+            "ar": "ميدبلَم · ديسكورد"
+          },
+          "body": {
+            "en": "The site advertises a community invite. No private conversations were accessed.",
+            "ar": "يعرض الموقع دعوة إلى مجتمعه. لم نطّلع على أي محادثات خاصة."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S15"
+          ],
+          "url": "https://discord.gg/medplum"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "title": {
+        "en": "Six dated messages, three different promises",
+        "ar": "ست رسائل مؤرخة وثلاثة وعود مختلفة"
+      },
+      "summary": {
+        "en": "Two MedScale announcements and four competitor articles show how the offer was framed. The sample cannot rank reach, conversions or paid ad longevity.",
+        "ar": "يوضح إعلانان لميدسكيل وأربع مقالات للمنافسين كيف عُرضت المنتجات. لا تسمح العينة بترتيب الوصول أو التحويلات أو مدة عرض الإعلانات المدفوعة."
+      },
+      "items": [
+        {
+          "id": "marketing-1",
+          "title": {
+            "en": "MedScale · 5 November to 17 December",
+            "ar": "ميدسكيل · من 5 نوفمبر إلى 17 ديسمبر"
+          },
+          "body": {
+            "en": "The beta post invited technical feedback on a Windows and macOS preview. The December post added Linux to the desktop story and led readers to release files, verification material and bilingual features. The synthetic-use boundary remained.",
+            "ar": "طلب إعلان نوفمبر ملاحظات تقنية على نسخة ويندوز وماك. أضاف إعلان ديسمبر لينكس ووجّه القرّاء إلى ملفات الإصدار ومواد التحقق ودعم اللغتين. ظلّ شرط البيانات المصطنعة واضحًا."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S07",
+            "S08",
+            "S06"
+          ]
+        },
+        {
+          "id": "marketing-2",
+          "title": {
+            "en": "Medplum · 8 October and 9 November",
+            "ar": "ميدبلَم · 8 أكتوبر و9 نوفمبر"
+          },
+          "body": {
+            "en": "The teaching article poses a classroom design problem, then offers a prototype walkthrough. The coding article follows one form through a requirements change. Each turns an abstract platform into a task a developer can inspect.",
+            "ar": "تطرح المقالة التعليمية مسألة تصميم داخل الصف ثم تعرض نموذجًا أوليًا. وتتتبّع مقالة البرمجة تغيير متطلبات نموذج إدخال واحد. تعرض كلتاهما المنصة من خلال مهمة يمكن للمطور فحصها."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S17",
+            "S18"
+          ]
+        },
+        {
+          "id": "marketing-3",
+          "title": {
+            "en": "LM Studio · 16 November and 22 December",
+            "ar": "إل إم ستوديو · 16 نوفمبر و22 ديسمبر"
+          },
+          "body": {
+            "en": "November introduced desktop-to-desktop control. December extended the same story to iPhone and iPad. Both lead with the device pairing and the task a user can continue.",
+            "ar": "قدّم إعلان نوفمبر التحكم بين حاسوبين. وسّع إعلان ديسمبر الفكرة إلى آيفون وآيباد. يبدأ كلاهما بربط الأجهزة والمهمة التي يمكن للمستخدم متابعتها."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S20",
+            "S21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": {
+        "en": "What repeats across the sample",
+        "ar": "ما الذي يتكرر في العينة؟"
+      },
+      "summary": {
+        "en": "Each pattern has at least two source examples. These are editorial observations. A performance claim would require exposure and outcome data.",
+        "ar": "لكل نمط مثالان موثّقان على الأقل. هذه ملاحظات تحريرية، ويحتاج أي حكم على الأداء إلى بيانات التعرّض والنتائج."
+      },
+      "items": [
+        {
+          "id": "patterns-1",
+          "title": {
+            "en": "Open with a job someone can finish",
+            "ar": "ابدأ بمهمة يمكن إتمامها"
+          },
+          "body": {
+            "en": "Both Medplum posts make a feature concrete through one learning task. MedScale already asks visitors to inspect masked identifiers. Turn that prompt into the opening frame.",
+            "ar": "تحوّل مقالتا ميدبلَم الميزة إلى مهمة تعليمية واضحة. تطلب ميدسكيل بالفعل فحص المعرّفات المخفية. اجعل هذا السؤال أول لقطة."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S17",
+            "S18",
+            "S04"
+          ]
+        },
+        {
+          "id": "patterns-2",
+          "title": {
+            "en": "Make the next release a sequel",
+            "ar": "اربط كل إصدار بما سبقه"
+          },
+          "body": {
+            "en": "Both pairs of releases give the reader a change to follow across devices. For MedScale, show the same synthetic example on two supported systems and label what changed.",
+            "ar": "تمنح كل ثنائية من الإعلانات القارئ تغييرًا يتابعه عبر الأجهزة. اعرض المثال المصطنع نفسه على نظامين يدعمهما ميدسكيل ووضّح ما تغير."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S07",
+            "S08",
+            "S20",
+            "S21"
+          ]
+        },
+        {
+          "id": "patterns-3",
+          "title": {
+            "en": "Pair a capability with its limit",
+            "ar": "اذكر حدود كل قدرة"
+          },
+          "body": {
+            "en": "MedScale separates indexed models from recorded runs, and supported exports from fields left out. Both distinctions make useful side-by-side teaching material.",
+            "ar": "تفرّق ميدسكيل بين النماذج المفهرسة وتلك التي لها سجل تشغيل، وبين ما يُصدّر وما يُستبعد من الحقول. يصلح الفرقان لشرح بصري متجاور."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S03",
+            "S05",
+            "S11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": {
+        "en": "Questions an evaluator may ask",
+        "ar": "أسئلة قد يطرحها المقيّم"
+      },
+      "summary": {
+        "en": "The first three come from MedScale’s own FAQ. The last two paraphrase public 3D Slicer questions. None establishes a complaint by a paying MedScale customer.",
+        "ar": "الأسئلة الثلاثة الأولى مستندة إلى صفحة ميدسكيل، والأخيران يعيدان صياغة سؤالين علنيين في مجتمع سلايسر. لا يثبت أي منها شكوى من عميل يدفع لميدسكيل."
+      },
+      "items": [
+        {
+          "id": "questions-1",
+          "title": {
+            "en": "What leaves my device?",
+            "ar": "ما الذي يغادر جهازي؟"
+          },
+          "body": {
+            "en": "The FAQ describes outbound connections as denied by default, with explicit choices for external hosts and model downloads. Demonstrate the choice using synthetic material.",
+            "ar": "تذكر صفحة الأسئلة أن الاتصالات الصادرة محظورة افتراضيًا، مع خيارات صريحة للسماح بوجهات خارجية أو تنزيل نماذج. اشرح الاختيار باستخدام بيانات مصطنعة."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S03",
+            "S10"
+          ]
+        },
+        {
+          "id": "questions-2",
+          "title": {
+            "en": "Why does the installer show a warning?",
+            "ar": "لماذا يظهر تحذير عند التثبيت؟"
+          },
+          "body": {
+            "en": "The Windows installer is unsigned and the macOS disk images lack notarization. Link to release details and stop at the warning if local policy requires it.",
+            "ar": "مثبّت ويندوز غير موقّع وصور أقراص ماك لم تحصل على توثيق آبل. أحِل القارئ إلى تفاصيل الإصدار، وتوقّف عند التحذير إذا كانت سياسة الجهاز تستلزم ذلك."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S03",
+            "S09"
+          ]
+        },
+        {
+          "id": "questions-3",
+          "title": {
+            "en": "Can I run every listed model?",
+            "ar": "هل أستطيع تشغيل كل نموذج مدرج؟"
+          },
+          "body": {
+            "en": "The publisher distinguishes 2,266 catalogue entries from 1,473 catalogue entries with execution evidence. Four additional external checkpoints explain the reported 1,477 total. These counts do not establish suitability for clinical use.",
+            "ar": "يميّز الناشر بين ٢٬٢٦٦ مدخلًا في الفهرس و١٬٤٧٣ مدخلًا لها دليل تشغيل. تفسّر أربع نقاط تحقق خارجية إضافية إجمالي ١٬٤٧٧. لا تثبت هذه الأعداد ملاءمة سريرية."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S03",
+            "S11"
+          ]
+        },
+        {
+          "id": "questions-4",
+          "title": {
+            "en": "Can a batch run without freezing the interface?",
+            "ar": "هل تستمر الواجهة في الاستجابة خلال معالجة دفعة؟"
+          },
+          "body": {
+            "en": "A 30 December Slicer thread asks about long DICOM jobs and memory use. Test a synthetic workload before promising responsiveness in any MedScale demonstration.",
+            "ar": "يسأل نقاش سلايسر في 30 ديسمبر عن مهام DICOM الطويلة واستهلاك الذاكرة. اختبر حملاً مصطنعًا قبل تقديم أي وعد باستجابة ميدسكيل."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S24",
+            "S05"
+          ]
+        },
+        {
+          "id": "questions-5",
+          "title": {
+            "en": "Can a sample file be reused in a commercial demo?",
+            "ar": "هل يجوز إعادة استخدام ملف تجريبي في عرض تجاري؟"
+          },
+          "body": {
+            "en": "A 17 December Slicer thread asks who licenses a dataset and derived visual material. Record file-specific permissions separately from the software licence.",
+            "ar": "يسأل نقاش سلايسر في 17 ديسمبر عن ترخيص مجموعة بيانات والمواد البصرية المشتقة منها. وثّق أذونات كل ملف بمعزل عن رخصة البرنامج."
+          },
+          "quality": "observed",
+          "evidence": [
+            "S25",
+            "S03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opportunities",
+      "title": {
+        "en": "Five ideas to test in priority order",
+        "ar": "خمس فرص للاختبار حسب الأولوية"
+      },
+      "summary": {
+        "en": "Start with the lowest-friction task. Each idea has a proposed success measure, with no assumed baseline.",
+        "ar": "ابدأ بأسهل مهمة. لكل فكرة مقياس نجاح مقترح من دون افتراض نتائج سابقة."
+      },
+      "items": [
+        {
+          "id": "opportunities-1",
+          "title": {
+            "en": "01 · Spot the masked field",
+            "ar": "١ · اعثر على الحقل المخفي"
+          },
+          "body": {
+            "en": "Make a three-frame walkthrough. Point to a synthetic identifier, show the masked result and ask what changed. Measure correct answers per completed walkthrough.",
+            "ar": "أنشئ شرحًا من ثلاث لقطات. أشِر إلى معرّف مصطنع، اعرض نتيجة الإخفاء، ثم اسأل عمّا تغيّر. قِس نسبة الإجابات الصحيحة بين من أتمّوا الشرح."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S04",
+            "S10",
+            "S16"
+          ]
+        },
+        {
+          "id": "opportunities-2",
+          "title": {
+            "en": "02 · Follow a field across export",
+            "ar": "٢ · تتبّع حقلًا عند التصدير"
+          },
+          "body": {
+            "en": "Show one supported FHIR field and one omission documented in a verified synthetic export. Ask readers to locate the disclosure. Measure successful finds per attempt.",
+            "ar": "اعرض حقل FHIR مدعومًا وحقلًا مستبعدًا من تصدير مصطنع تحققت منه. اطلب تحديد موضع الإفصاح وقِس نسبة المحاولات الناجحة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S05",
+            "S18"
+          ]
+        },
+        {
+          "id": "opportunities-3",
+          "title": {
+            "en": "03 · Read a model card",
+            "ar": "٣ · اقرأ بطاقة نموذج"
+          },
+          "body": {
+            "en": "Annotate one public catalogue entry. Separate discovery, recorded execution and clinical validation. Measure how often readers classify the evidence correctly.",
+            "ar": "اشرح مدخلًا عامًا من الفهرس. افصل بين الفهرسة والتشغيل المسجّل والتحقق السريري. قِس نسبة التصنيف الصحيح للدليل."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S03",
+            "S11"
+          ]
+        },
+        {
+          "id": "opportunities-4",
+          "title": {
+            "en": "04 · Pause at the consent step",
+            "ar": "٤ · توقّف عند طلب الموافقة"
+          },
+          "body": {
+            "en": "Use a storyboard to contrast inspection with a governed action. Invite viewers to predict where approval is required. Measure correct predictions before revealing the answer.",
+            "ar": "استخدم تسلسلًا بصريًا للمقارنة بين الفحص وإجراء يحتاج إلى موافقة. اطلب توقع موضع طلب الإذن وقِس الإجابات الصحيحة قبل كشف النتيجة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S12",
+            "S13",
+            "S20"
+          ]
+        },
+        {
+          "id": "opportunities-5",
+          "title": {
+            "en": "05 · Explain the Arabic benchmark",
+            "ar": "٥ · فسّر نتيجة الاختبار العربي"
+          },
+          "body": {
+            "en": "Make an Arabic-first explainer on why a read-speech test differs from real conversation. Measure whether readers can identify the evaluated recording type.",
+            "ar": "اصنع شرحًا يبدأ بالعربية يوضح اختلاف الكلام المقروء عن المحادثة الطبيعية. قِس قدرة القراء على تحديد نوع التسجيل الذي شمله الاختبار."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S02",
+            "S14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "title": {
+        "en": "Three advertising concepts for review",
+        "ar": "ثلاثة تصورات إعلانية للمراجعة"
+      },
+      "summary": {
+        "en": "Each concept is a proposed test for a research audience. Nothing has been placed, budgeted or measured. Keep the synthetic-use boundary on the opening frame.",
+        "ar": "كل تصور اختبار مقترح لجمهور البحث. لم تُحجز إعلانات أو ميزانيات ولم يُقَس أي أداء. أظهر قيد استخدام البيانات المصطنعة على اللقطة الأولى."
+      },
+      "items": [
+        {
+          "id": "ads-1",
+          "title": {
+            "en": "A · What changed in this record?",
+            "ar": "أ · ما الذي تغيّر في هذا السجل؟"
+          },
+          "body": {
+            "en": "For FHIR educators, make a 15-second screen recording. Show a fabricated record for five seconds, reveal the masked field for five, then invite the viewer to try the synthetic example. Compare example starts per landing-page visit with a static card.",
+            "ar": "للمدرّسين، سجّل الشاشة 15 ثانية. اعرض سجلًا مصطنعًا لخمس ثوانٍ، اكشف موضع الإخفاء لخمس أخرى، ثم ادعُ المشاهد إلى تجربة المثال. قارن نسبة بدء التجربة من زيارات الصفحة بنسخة ثابتة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S10",
+            "S04"
+          ]
+        },
+        {
+          "id": "ads-2",
+          "title": {
+            "en": "B · Listed or actually run?",
+            "ar": "ب · هل أُدرج النموذج أم شُغّل فعلًا؟"
+          },
+          "body": {
+            "en": "For ML developers, build a three-panel carousel. Start with a catalogue entry, zoom in on its execution status and end with the clinical-use restriction. Invite a model-card review. Test question-led versus number-led headlines on qualified card opens.",
+            "ar": "لمطوري التعلم الآلي، صمّم ثلاث بطاقات. ابدأ بمدخل في الفهرس ثم أبرز حالة تشغيله واختم بقيد الاستخدام السريري. اطلب مراجعة البطاقة وقارن فتح تفاصيل الدليل بين عنوان يبدأ بسؤال وآخر يبدأ برقم."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S11",
+            "S03"
+          ]
+        },
+        {
+          "id": "ads-3",
+          "title": {
+            "en": "C · Where must the agent stop?",
+            "ar": "ج · أين يجب أن يتوقف الوكيل؟"
+          },
+          "body": {
+            "en": "For tool builders, show a synthetic task moving from proposal to approval. Freeze before execution and ask viewers to select the next required step. Test the interactive prompt against a narrated explanation using answer accuracy.",
+            "ar": "لمطوري الأدوات، اعرض انتقال مهمة مصطنعة من الاقتراح إلى الموافقة. جمّد العرض قبل التنفيذ واطلب اختيار الخطوة المطلوبة. قارن دقة الإجابات بين السؤال التفاعلي والشرح الصوتي."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S12",
+            "S13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "title": {
+        "en": "Seven days of content, ready for review",
+        "ar": "أسبوع محتوى جاهز للمراجعة"
+      },
+      "summary": {
+        "en": "Start on any approved date. Prepare both language versions separately. All production, review and scheduling remain pending.",
+        "ar": "ابدأ في تاريخ يحظى بالموافقة. جهّز كل نسخة لغوية على حدة. لا تزال مراحل الإنتاج والمراجعة والجدولة معلّقة."
+      },
+      "items": [
+        {
+          "id": "calendar-1",
+          "title": {
+            "en": "Day 1 · Synthetic FHIR walkthrough",
+            "ar": "اليوم ١ · تجربة سجل FHIR مصطنع"
+          },
+          "body": {
+            "en": "Open with a masked identifier in a three-frame tutorial. Invite the viewer to find it in the example. Count voluntary starts.",
+            "ar": "ابدأ بمعرّف مخفي في شرح من ثلاث لقطات. ادعُ المشاهد للعثور عليه في المثال واحسب مرات البدء الطوعية."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S04",
+            "S10"
+          ]
+        },
+        {
+          "id": "calendar-2",
+          "title": {
+            "en": "Day 2 · Privacy diagram",
+            "ar": "اليوم ٢ · رسم للخصوصية"
+          },
+          "body": {
+            "en": "Map local processing and the separate decision to allow external access. Ask readers which step needs permission. Record correct answers.",
+            "ar": "ارسم مسار المعالجة المحلية ثم قرار السماح بالاتصال الخارجي. اسأل عن الخطوة التي تحتاج إلى إذن وسجّل الإجابات الصحيحة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S10",
+            "S03"
+          ]
+        },
+        {
+          "id": "calendar-3",
+          "title": {
+            "en": "Day 3 · Export checklist",
+            "ar": "اليوم ٣ · قائمة تحقق للتصدير"
+          },
+          "body": {
+            "en": "Demonstrate how to compare two synthetic fields with the disclosure table. Invite readers to locate an omission. Record successful checks.",
+            "ar": "اشرح مقارنة حقلين مصطنعين بجدول الإفصاح. اطلب العثور على حقل مستبعد وسجّل عمليات التحقق الناجحة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S05",
+            "S16"
+          ]
+        },
+        {
+          "id": "calendar-4",
+          "title": {
+            "en": "Day 4 · Model-card carousel",
+            "ar": "اليوم ٤ · سلسلة بطاقات النماذج"
+          },
+          "body": {
+            "en": "Present the three evidence levels in concept B. Ask which one a catalogue listing proves. Record correct answers.",
+            "ar": "اعرض مستويات الدليل الثلاثة في التصور ب. اسأل أي مستوى يثبته الإدراج في الفهرس وسجّل الإجابات الصحيحة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S11",
+            "S03"
+          ]
+        },
+        {
+          "id": "calendar-5",
+          "title": {
+            "en": "Day 5 · Consent storyboard",
+            "ar": "اليوم ٥ · مشاهد طلب الإذن"
+          },
+          "body": {
+            "en": "Use concept C with a fictional task. Pause for a prediction and reveal the documented permission step. Count completed responses.",
+            "ar": "طبّق التصور ج بمهمة افتراضية. توقّف لتلقي التوقعات ثم اكشف خطوة الموافقة الموثّقة. احسب الإجابات المكتملة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S12",
+            "S13"
+          ]
+        },
+        {
+          "id": "calendar-6",
+          "title": {
+            "en": "Day 6 · Arabic benchmark note",
+            "ar": "اليوم ٦ · شرح عربي لاختبار الأداء"
+          },
+          "body": {
+            "en": "Explain the Arabic read-speech sample and its limits with a captioned graphic. Invite readers to identify the test population. Count correct answers by language.",
+            "ar": "اشرح عينة الكلام العربي المقروء وحدودها برسم مشروح. اطلب تحديد العينة التي شملها الاختبار واحسب دقة الإجابات لكل لغة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S14",
+            "S02"
+          ]
+        },
+        {
+          "id": "calendar-7",
+          "title": {
+            "en": "Day 7 · Community prompt",
+            "ar": "اليوم ٧ · سؤال للمجتمع"
+          },
+          "body": {
+            "en": "Ask which synthetic walkthrough step needs clarification. Review only non-sensitive feedback. Count distinct reproducible points of friction.",
+            "ar": "اسأل أي خطوة في التجربة المصطنعة تحتاج إلى توضيح. راجع الملاحظات غير الحساسة فقط واحسب العقبات المختلفة التي يمكن تكرارها."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S04",
+            "S07",
+            "S08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "title": {
+        "en": "Decision for the next review",
+        "ar": "قرار المراجعة المقبلة"
+      },
+      "summary": {
+        "en": "Prioritize a small, verifiable learning outcome. Reserve broader claims and paid distribution until the evidence supports them.",
+        "ar": "أعطِ الأولوية لنتيجة تعليمية صغيرة يمكن التحقق منها. أجّل التعميمات والتوزيع المدفوع حتى تتوافر الأدلة اللازمة."
+      },
+      "items": [
+        {
+          "id": "report-1",
+          "title": {
+            "en": "Start with a visible task",
+            "ar": "ابدأ بمهمة مرئية"
+          },
+          "body": {
+            "en": "MedScale already offers a synthetic example. A visitor can check a specific result before deciding whether a technical download is worth their time. A walkthrough is the strongest first experiment in this review.",
+            "ar": "يقدّم ميدسكيل بالفعل مثالًا مصطنعًا. يستطيع الزائر التحقق من نتيجة محددة قبل قرار التنزيل. لذلك نقترح بدء الاختبار بشرح عملي قصير."
+          },
+          "quality": "inference",
+          "evidence": [
+            "S01",
+            "S04",
+            "S16",
+            "S17"
+          ]
+        },
+        {
+          "id": "report-2",
+          "title": {
+            "en": "Review claims before any distribution",
+            "ar": "راجع الادعاءات قبل أي نشر"
+          },
+          "body": {
+            "en": "Have a technical reviewer reproduce the example, confirm installer disclosures and check each model or language claim against its specific evaluation. Keep real patient data and clinical claims out of every asset.",
+            "ar": "كلّف مراجعًا تقنيًا بتكرار المثال والتحقق من تنبيهات التثبيت ومطابقة ادعاءات النماذج واللغات مع اختباراتها. استبعد بيانات المرضى الفعلية والادعاءات السريرية من جميع المواد."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S03",
+            "S09",
+            "S11",
+            "S14"
+          ]
+        },
+        {
+          "id": "report-3",
+          "title": {
+            "en": "Measure comprehension and activation",
+            "ar": "قِس الفهم وبدء التجربة"
+          },
+          "body": {
+            "en": "Compare the current introduction with a task-first version, separately in each language. Divide completed synthetic tasks by eligible visits. Check understanding of the use restriction before choosing a winner. Predefine the sample and decision rule, and report an inconclusive result when evidence is weak.",
+            "ar": "قارن المقدمة الحالية بنسخة تبدأ بمهمة، لكل لغة على حدة. اقسم المهام المصطنعة المكتملة على الزيارات المؤهلة. تحقّق من فهم قيد الاستخدام قبل اختيار النسخة الأفضل، وحدّد العينة وقاعدة القرار مسبقًا. اذكر عدم الحسم إن ضعفت الأدلة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S01",
+            "S02",
+            "S04"
+          ]
+        },
+        {
+          "id": "report-4",
+          "title": {
+            "en": "What remains unknown",
+            "ar": "ما الذي لا نعرفه؟"
+          },
+          "body": {
+            "en": "No comparable impression, spend, conversion or retention series was available in this sample. It cannot establish which ad ran longest, whether a hook outperformed, or which creator drove adoption. No paid media recommendation follows.",
+            "ar": "لا تتوافر في العينة سلاسل قابلة للمقارنة لمرات الظهور أو الإنفاق أو التحويل أو الاحتفاظ. لا يمكن تحديد الإعلان الأطول عرضًا أو الافتتاحية الأفضل أو صانع المحتوى المؤثر في التبني. لا نوصي بإنفاق إعلاني."
+          },
+          "quality": "gap",
+          "evidence": [
+            "S07",
+            "S08",
+            "S17",
+            "S18",
+            "S20",
+            "S21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postral",
+      "title": {
+        "en": "Fourteen pending draft proposals",
+        "ar": "أربع عشرة مسودة بانتظار الموافقة"
+      },
+      "summary": {
+        "en": "One English and one Arabic proposal per day. Each file cites its primary source. Calendar entries contain the supporting evidence.",
+        "ar": "لكل يوم مقترح بالعربية وآخر بالإنجليزية. يذكر كل ملف مصدره الأساسي وتعرض الخطة اليومية الأدلة الداعمة."
+      },
+      "items": [
+        {
+          "id": "postral-1",
+          "title": {
+            "en": "Review the destination",
+            "ar": "راجع وجهة النشر"
+          },
+          "body": {
+            "en": "The draft brand medscale and Threads destination are placeholders for review. Confirm an authorized brand and account before any transfer. There is no verified MedScale Threads account in this source set.",
+            "ar": "اسم العلامة medscale ووجهة ثريدز افتراضيان للمراجعة. تحقّق من العلامة والحساب المصرّح بهما قبل أي نقل. لا توثّق هذه المصادر حسابًا رسميًا لميدسكيل على ثريدز."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S04",
+            "S03"
+          ]
+        },
+        {
+          "id": "postral-2",
+          "title": {
+            "en": "Keep approval separate",
+            "ar": "افصل مراحل الموافقة"
+          },
+          "body": {
+            "en": "The files use the pending Postral draft format. No file authorizes scheduling, posting or advertising. Check the release version and both language variants before approving a draft transfer.",
+            "ar": "تستخدم الملفات صيغة مسودات بوسترال المعلّقة. لا يمنح أي ملف إذنًا بالجدولة أو النشر أو الإعلان. تحقّق من الإصدار والنسختين اللغويتين قبل الموافقة على نقل المسودة."
+          },
+          "quality": "proposal",
+          "evidence": [
+            "S06",
+            "S08"
+          ]
+        }
+      ]
+    }
+  ],
+  "drafts": [
+    {
+      "day": 1,
+      "language": "en",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "One synthetic FHIR record. Which identifier was masked? Try the MedScale example and follow the change yourself. Use fabricated data only.",
+          "id": "b2ce0528-6894-5834-979a-27b435660a2d"
+        },
+        "sources": [
+          {
+            "id": "S04",
+            "url": "https://medscale.si/community/",
+            "source": "https://medscale.si/community/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 1,
+      "language": "ar",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "سجل FHIR مصطنع واحد. أي معرّف أُخفي؟ جرّب مثال ميدسكيل وتتبّع التغيير بنفسك. استخدم بيانات مصطنعة فقط.",
+          "id": "b654aa83-763e-5f36-bc73-63edc7ee4b0c"
+        },
+        "sources": [
+          {
+            "id": "S04",
+            "url": "https://medscale.si/community/",
+            "source": "https://medscale.si/community/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 2,
+      "language": "en",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "What stays on your device? Explore MedScale’s synthetic privacy preview. Compare the input with the masked result before you try a research workflow.",
+          "id": "1f9d19ea-a17e-5042-9f27-d6754fb604e7"
+        },
+        "sources": [
+          {
+            "id": "S10",
+            "url": "https://medscale.si/privacy/",
+            "source": "https://medscale.si/privacy/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 2,
+      "language": "ar",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "ما الذي يبقى على جهازك؟ افتح معاينة الخصوصية في ميدسكيل وقارن المدخل المصطنع بالنتيجة بعد الإخفاء قبل تجربة مسار البحث.",
+          "id": "b0e0e76d-7af2-588f-9f93-67467f6447a3"
+        },
+        "sources": [
+          {
+            "id": "S10",
+            "url": "https://medscale.si/privacy/",
+            "source": "https://medscale.si/privacy/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 3,
+      "language": "en",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "What happened to that field after export? In a synthetic FHIR exercise, check the disclosure table for omitted fields. MedScale v0.1.0 is for research only.",
+          "id": "24aae148-0e50-5a78-b8bb-53596900cd8f"
+        },
+        "sources": [
+          {
+            "id": "S05",
+            "url": "https://medscale.si/product/interoperability/",
+            "source": "https://medscale.si/product/interoperability/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 3,
+      "language": "ar",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "ماذا حدث للحقل بعد التصدير؟ في تمرين FHIR مصطنع راجع جدول الإفصاح بحثًا عن الحقول المستبعدة. إصدار ميدسكيل 0.1.0 مخصّص للبحث فقط.",
+          "id": "31c4abad-309e-5026-b81d-ca3c8c9e4bda"
+        },
+        "sources": [
+          {
+            "id": "S05",
+            "url": "https://medscale.si/product/interoperability/",
+            "source": "https://medscale.si/product/interoperability/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 4,
+      "language": "en",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "A catalogue entry, a recorded run and clinical validation answer different questions. Inspect the evidence on a MedScale model card. Research use only.",
+          "id": "df34a436-66cb-5bcc-929f-d686c0de29f1"
+        },
+        "sources": [
+          {
+            "id": "S11",
+            "url": "https://medscale.si/models/",
+            "source": "https://medscale.si/models/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 4,
+      "language": "ar",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "الإدراج في الفهرس وسجل التشغيل والتحقق السريري أمور مختلفة. افحص الدليل في بطاقة أحد نماذج ميدسكيل. للاستخدام البحثي فقط.",
+          "id": "e0315612-aef3-5633-b465-38bbca53fbba"
+        },
+        "sources": [
+          {
+            "id": "S11",
+            "url": "https://medscale.si/models/",
+            "source": "https://medscale.si/models/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 5,
+      "language": "en",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "Which tools require consent? Follow a fictional research task through MedScale’s MCP guide and find the boundary between inspection and a governed action.",
+          "id": "fdeae1ef-2c34-5fa7-b1f5-65c8b6d5fdb4"
+        },
+        "sources": [
+          {
+            "id": "S12",
+            "url": "https://medscale.si/developers/api-mcp/",
+            "source": "https://medscale.si/developers/api-mcp/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 5,
+      "language": "ar",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "أي الأدوات تحتاج إلى موافقة؟ تتبّع مهمة بحثية افتراضية في دليل MCP لميدسكيل وحدّد الفرق بين الفحص وإجراء يتطلب إذنًا.",
+          "id": "c78e3a70-d8b8-5b1c-ae4d-a26a3c46524f"
+        },
+        "sources": [
+          {
+            "id": "S12",
+            "url": "https://medscale.si/developers/api-mcp/",
+            "source": "https://medscale.si/developers/api-mcp/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 6,
+      "language": "en",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "What does an Arabic speech benchmark actually test? MedScale reports results on 100 read-speech clips in Egyptian Arabic. Those results cannot establish performance in a clinical conversation.",
+          "id": "18cb1fdf-7ff8-573d-a000-f6e43dd53319"
+        },
+        "sources": [
+          {
+            "id": "S14",
+            "url": "https://medscale.si/benchmarks/",
+            "source": "https://medscale.si/benchmarks/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 6,
+      "language": "ar",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "ما الذي يقيسه اختبار الكلام العربي؟ يعرض ميدسكيل نتائج ١٠٠ مقطع من كلام مقروء بالعربية المصرية. لا تثبت هذه النتيجة الأداء في محادثة سريرية.",
+          "id": "08aed169-40bc-5497-a70d-4184f03b2350"
+        },
+        "sources": [
+          {
+            "id": "S14",
+            "url": "https://medscale.si/benchmarks/",
+            "source": "https://medscale.si/benchmarks/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 7,
+      "language": "en",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "Which step in the synthetic FHIR example needs a clearer explanation? Share only the step and what you expected. Keep patient information, private logs and credentials out of the discussion.",
+          "id": "5dcba78c-0965-5af1-baaf-6559efbba13b"
+        },
+        "sources": [
+          {
+            "id": "S04",
+            "url": "https://medscale.si/community/",
+            "source": "https://medscale.si/community/"
+          }
+        ]
+      }
+    },
+    {
+      "day": 7,
+      "language": "ar",
+      "proposal": {
+        "schema": "flowstack/postral-draft/1",
+        "approval": "pending",
+        "draft": {
+          "op": "draft",
+          "brand": "medscale",
+          "account": "threads",
+          "body": "أي خطوة في مثال FHIR المصطنع تحتاج إلى شرح أوضح؟ اذكر الخطوة وما كنت تتوقعه فقط. لا تشارك بيانات مرضى أو سجلات خاصة أو بيانات دخول.",
+          "id": "f27ec888-edc4-56de-9c7e-9f80dcbdb50e"
+        },
+        "sources": [
+          {
+            "id": "S04",
+            "url": "https://medscale.si/community/",
+            "source": "https://medscale.si/community/"
+          }
+        ]
+      }
+    }
+  ]
+}

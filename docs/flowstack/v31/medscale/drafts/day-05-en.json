@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "Which tools require consent? Follow a fictional research task through MedScale’s MCP guide and find the boundary between inspection and a governed action.",
+    "id": "fdeae1ef-2c34-5fa7-b1f5-65c8b6d5fdb4"
+  },
+  "sources": [
+    {
+      "id": "S12",
+      "url": "https://medscale.si/developers/api-mcp/",
+      "source": "https://medscale.si/developers/api-mcp/"
+    }
+  ]
+}

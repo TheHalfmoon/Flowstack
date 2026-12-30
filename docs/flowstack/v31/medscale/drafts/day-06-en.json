@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "What does an Arabic speech benchmark actually test? MedScale reports results on 100 read-speech clips in Egyptian Arabic. Those results cannot establish performance in a clinical conversation.",
+    "id": "18cb1fdf-7ff8-573d-a000-f6e43dd53319"
+  },
+  "sources": [
+    {
+      "id": "S14",
+      "url": "https://medscale.si/benchmarks/",
+      "source": "https://medscale.si/benchmarks/"
+    }
+  ]
+}

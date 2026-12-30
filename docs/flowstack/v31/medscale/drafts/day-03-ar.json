@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "ماذا حدث للحقل بعد التصدير؟ في تمرين FHIR مصطنع راجع جدول الإفصاح بحثًا عن الحقول المستبعدة. إصدار ميدسكيل 0.1.0 مخصّص للبحث فقط.",
+    "id": "31c4abad-309e-5026-b81d-ca3c8c9e4bda"
+  },
+  "sources": [
+    {
+      "id": "S05",
+      "url": "https://medscale.si/product/interoperability/",
+      "source": "https://medscale.si/product/interoperability/"
+    }
+  ]
+}
