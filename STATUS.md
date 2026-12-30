@@ -32,3 +32,7 @@ Independent review caught a canceled preview being counted as a write and a test
 ## Capacity follow-up
 
 FS02 and FS09 now stream chronologically sorted events from SQLite with a deterministic fallback. Dense cohorts share equal prior-day evidence, and comparison avoids constructing unrelated dashboard data. The in-memory subset passed 25 tests including equal-timestamp replay, a 4,000-row dense cohort and exact compare results across two import sequences. Public-runner verification is outstanding. [Million-row qualification](.github/workflows/scale.yml) records five fresh processes, resource limits and stable result digests. Historical 100k numbers do not measure this change.
+
+## Research follow-up
+
+FS03 and FS10 add exact minimum lift, a separate carousel likes measure, offer filtering and grouping, source metadata on both sides of a comparison, and breadth-qualified rankings. History reports exact niche cohorts with per-day coverage. The 28-test memory-only subset includes boundary, ranking, attribution and window checks. These changes do not revise the frozen 3× model, supply unseen labels or establish live data coverage.

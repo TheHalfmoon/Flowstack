@@ -15,3 +15,5 @@ If a standard hosted runner is unavailable, check the Checkout and profile check
 Retest support controls and sprint downloads after every privacy change. On narrow screens use the top Help button. Review a resumed and renamed draft, cancel removal twice, and check the workspace identity after final removal.
 
 Review the Million-row qualification log and short-lived million.json artifact. Preserve sanitized p50, p95, peak memory, DB size and input and output sizes with the tested SHA. Verify the full ordered endpoint result on the standard 100k job as well. Large comparison responses still include evidence IDs twice by contract. A large speedup without matching evidence is a failed result.
+
+Check source dates and account IDs with compare_competitors, filter market by exact offer, and compare history windows with a niche or format. The default market metric is views. For metric=likes inspect metric_value, metric_baseline, metric_lift and metric_peers. Original views lift and outlier remain unchanged. Keep unknown and partially observed dates separate and disclose that publication counts reflect only the loaded source.

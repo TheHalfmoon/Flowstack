@@ -23,10 +23,10 @@ add("bookmark","Save one observation",dict(id=ID,note=string(500)),"id")
 add("remove_bookmark","Remove a saved observation",dict(id=ID),"id")
 add("saved","Saved observations and notes",{},"",True)
 add("market","Find matches across evidence, accounts, URLs and customer words",
-    {**SCOPE,"q":string(500),"kind":enum("ad","video","text","image","carousel"),"since":DAY,"through":DAY,
+    {**SCOPE,"q":string(500),"offer":string(2048),"metric":enum("views","likes"),"kind":enum("ad","video","text","image","carousel"),"since":DAY,"through":DAY,
      "sort":enum("lift","views","date","velocity","days"),"minimum_lift":{"type":"number","minimum":0,"maximum":100000}},"",True)
-add("index","Rank categories, companies, products, hooks and formats",dict(**SCOPE,group=enum("topic","brand","format","family","product","platform","account","month","hour","kind")),"group",True)
-add("history","Compare equal adjacent periods of published posts",dict(**SCOPE,through=DAY,days=dict(type="integer",minimum=1,maximum=365)),"through")
+add("index","Rank categories, companies, products, hooks and formats",dict(**SCOPE,min_accounts=POS,group=enum("offer","topic","brand","format","family","product","platform","account","month","hour","kind")),"group",True)
+add("history","Compare equal adjacent periods of published posts",dict(**SCOPE,niche=ID,format=ID,through=DAY,days=dict(type="integer",minimum=1,maximum=365)),"through")
 add("timeline","Chronological observations for an example",dict(id=ID),"id",True)
 add("discover_competitors","Order brands by topic overlap",dict(brand=ID),"brand",True)
 add("compare_competitors","Compare scale and prior-relative views",dict(brands=dict(type="array",items=ID,minItems=1,maxItems=5,uniqueItems=True)),"brands")
@@ -75,6 +75,29 @@ def summary(rows):
                 median_lift=median(lifts) if lifts else None,outliers=sum(r["outlier"] for r in rows),
                 ids=[r["id"] for r in rows])
 
+def sources(rows):
+    return [dict(id=x["id"],account=x["account"],platform=x["platform"],source=x["source"],
+                 date=x["date"],published_at=x.get("published_at"),observed_at=x.get("observed_at"),
+                 date_basis="published" if x.get("published_at") else "first_seen" if x.get("raw_id") else "legacy")
+            for x in rows]
+
+def measure(x,metric,find):
+    from ledger import exact_median_twice
+    if metric=="views":
+        return x["views"],x.get("baseline_quarters"),x["peers"]
+    # Likes are compared only within the same carousel cohort and at the same age.
+    # Unknown counts never become zero. Retain every contributing observation ID.
+    if x["kind"]!="carousel":return None,None,[]
+    by_day=defaultdict(list)
+    refs=[]
+    for ref in x["peers"]:
+        row=find(ref)
+        if row is not None and row.get("likes") is not None:
+            by_day[row["date"]].append(row["likes"])
+            refs.append(ref)
+    denom=exact_median_twice(exact_median_twice(g) for g in by_day.values()) if len(by_day)>=3 else None
+    return x.get("likes"),denom,refs
+
 def run(view,name,a):
     from engine import day,match,norm,groups,creators,relevance,trends,ids
     from scenarios import run as scenario
@@ -121,14 +144,27 @@ def run(view,name,a):
     elif name=="market":
         since=day(a.get("since","0001-01-01"));end=day(a.get("through","9999-12-31"))
         require(since<=end,"Reversed dates")
+        metric=a.get("metric","views")
+        from fractions import Fraction
+        threshold=Fraction(str(a["minimum_lift"])) if "minimum_lift" in a else None
+        if metric=="likes":require(a.get("kind","carousel")=="carousel","Likes require carousels")
         for x in rows:
             if "kind" in a and x["kind"]!=a["kind"]:continue
-            if "minimum_lift" in a and (x["lift"] is None or x["lift"]<a["minimum_lift"]):continue
+            if "offer" in a and x.get("offer")!=a["offer"]:continue
+            if metric=="likes" and x["kind"]!="carousel":continue
             if not since<=day(x["date"])<=end:continue
             fields="brand account platform id raw_id format hook text caption topic visual source url review product offer".split()
             if "q" in a and not match(" ".join([str(x.get(k,"")) for k in fields]+x["comments"]),a["q"]):continue
+            if threshold is not None or "metric" in a:
+                value,denom,peers=measure(x,metric,find)
+                scored=value is not None and bool(denom)
+                if threshold is not None and (not scored or 4*value*threshold.denominator<denom*threshold.numerator):continue
+                if "metric" in a:
+                    x=dict(x,metric=metric,metric_value=value,metric_baseline=denom/4 if denom is not None else None,
+                           metric_lift=round(4*value/denom,4) if scored else None,metric_peers=peers)
             items.append(x)
         key=a.get("sort","lift")
+        if key=="lift" and "metric" in a:key="metric_lift"
         items.sort(key=lambda x:x["id"])
         items.sort(key=lambda x:(x.get(key) is not None,x.get(key)),reverse=True)
     elif name=="index":
@@ -137,13 +173,25 @@ def run(view,name,a):
             k=a["group"]
             v=x["date"][:7] if k=="month" else (x.get("published_at") or "")[11:13] if k=="hour" else x.get(k)
             buckets[v or "unknown"].append(x)
-        items=[dict(value=v,**summary(g)) for v,g in buckets.items()]
-        items.sort(key=lambda x:(-x["count"],x["value"]))
+        items=[dict(value=v,accounts=len({(x["platform"],x["account"]) for x in g}),**summary(g)) for v,g in buckets.items()]
+        if "min_accounts" in a:
+            items=[x for x in items if x["accounts"]>=a["min_accounts"]]
+            items.sort(key=lambda x:(-x["accounts"],-x["count"],x["value"]))
+        else:items.sort(key=lambda x:(-x["count"],x["value"]))
+        for i,item in enumerate(items,1):item["rank"]=i
     elif name=="history":
         end=day(a["through"]);span=a.get("days",7)
+        require(end>=2*span,"Date range predates calendar")
+        rows=[x for x in rows if ("niche" not in a or x["topic"]==a["niche"]) and ("format" not in a or x["format"]==a["format"])]
         for index in (0,1):
             window=[x for x in rows if index*span<=end-day(x["date"])<(index+1)*span and x["last_seen"]<=a["through"]]
-            items.append(dict(period="current" if not index else "previous",days=span,**summary(window)))
+            last=end-index*span
+            dates=[str(dt.date.fromordinal(i)) for i in range(last-span+1,last+1)]
+            observed=Counter(x["date"] for x in window)
+            coverage=[dict(date=d,count=observed[d],coverage="partial" if observed[d] else "unknown") for d in dates]
+            items.append(dict(period="current" if not index else "previous",days=span,start=dates[0],end=dates[-1],
+                              accounts=len({(x["platform"],x["account"]) for x in window}),
+                              formats=len({x["format"] for x in window}),coverage=coverage,**summary(window)))
     elif name=="timeline":
         group=[x for x in archive.values() if x["item_id"]==r.get("item_id")] or [r]
         items=sorted(group,key=lambda x:x.get("observed_at",x["date"]))
@@ -156,7 +204,10 @@ def run(view,name,a):
                 items.append(dict(brand=b,topics=sorted(common),ids=ids([x for x in rs+base if norm(x["topic"]) in common])))
         items.sort(key=lambda x:(-len(x["topics"]),x["brand"]))
     elif name=="compare_competitors":
-        items=[dict(brand=b,**summary([x for x in rows if x["brand"]==b])) for b in a["brands"]]
+        for b in a["brands"]:
+            group=[x for x in rows if x["brand"]==b]
+            items.append(dict(brand=b,posts=len(group),accounts=len({(x["platform"],x["account"]) for x in group}),
+                              ads=sum(x["kind"]=="ad" for x in group),sources=sources(group),**summary(group)))
     elif name=="creator_fit":
         for (owner,p),g in groups(rows,["account","platform"]).items():
             x=creators(g)[0]
