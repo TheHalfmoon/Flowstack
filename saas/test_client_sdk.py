@@ -37,7 +37,7 @@ class OfficialClientTest(LiveServerTestCase):
         ingest(user, workspace.pk, [row(hook)], 1)
         return workspace
 
-    def authorize(self, workspace, app):
+    def authorize(self, workspace, app, scope="read"):
         # Exercise the consent form through Django's signed-in browser fixture.
         # The registered callback is inspected locally and is never followed.
         browser = Client(enforce_csrf_checks=True, HTTP_HOST=urlsplit(self.live_server_url).netloc)
@@ -47,7 +47,7 @@ class OfficialClientTest(LiveServerTestCase):
         params = {
             "response_type": "code", "client_id": app.client_id, "redirect_uri": app.redirect_uris,
             "code_challenge_method": "S256", "code_challenge": challenge.decode().rstrip("="),
-            "resource": self.live_server_url + "/mcp/", "scope": "read", "state": state,
+            "resource": self.live_server_url + "/mcp/", "scope": scope, "state": state,
         }
         consent = browser.get("/oauth/authorize/", params)
         self.assertEqual(consent.status_code, 200)
@@ -66,7 +66,7 @@ class OfficialClientTest(LiveServerTestCase):
             "resource": params["resource"], "grant_type": "authorization_code", "code": query["code"][0],
         }
 
-    async def exercise(self, exchange):
+    async def exercise(self, exchange, cases=None):
         import httpx
         from mcp import ClientSession, McpError
         from mcp.client.streamable_http import streamable_http_client
@@ -86,7 +86,7 @@ class OfficialClientTest(LiveServerTestCase):
             response = await http.post("/oauth/token/", data=exchange)
             self.assertEqual(response.status_code, 200)
             tokens = response.json()
-            self.assertEqual(tokens["scope"], "read")
+            self.assertEqual(set(tokens["scope"].split()), {"read", "write"} if cases else {"read"})
             http.headers["Authorization"] = "Bearer " + tokens["access_token"]
             async with streamable_http_client(endpoint, http_client=http) as (read, write, _):
                 async with ClientSession(read, write) as session:
@@ -95,6 +95,23 @@ class OfficialClientTest(LiveServerTestCase):
                     self.assertEqual(info.serverInfo.name, "Flowstack")
                     tools = {t.name for t in (await session.list_tools()).tools}
                     self.assertIn("research", tools)
+                    if cases:
+                        from .test_catalog import HELD, facts
+                        self.assertEqual({k for k, _ in cases} - tools, HELD)
+                        self.assertEqual(tools - {k for k, _ in cases}, {"monitor_changes", "export_comparisons"})
+                        for name, args in cases:
+                            if name in HELD:
+                                with self.assertRaises(McpError):
+                                    await session.call_tool(name, args)
+                                continue
+                            with self.subTest(name=name):
+                                reply = await session.call_tool(name, args)
+                                self.assertFalse(reply.isError)
+                                facts(name, reply.structuredContent)
+                        for name in ["monitor_changes", "export_comparisons"]:
+                            result = await session.call_tool(name, {"language": "ar"})
+                            self.assertTrue(result.structuredContent["items"])
+                        return
                     self.assertNotIn("bookmark", tools)
                     result = await session.call_tool("research", {})
                     self.assertFalse(result.isError)
@@ -113,6 +130,23 @@ class OfficialClientTest(LiveServerTestCase):
             denied = await http.post("/mcp/", json={"jsonrpc": "2.0", "id": 7, "method": "tools/list"},
                                      headers={"Authorization": "Bearer " + tokens["access_token"]})
             self.assertEqual(denied.status_code, 401)
+
+    def test_catalog_over_streamable_http(self):
+        from .test_catalog import catalog_inputs
+        from .services import start
+        user = identity("catalog")
+        workspace = start(user, "Catalog", "example.invalid")
+        records, cases = catalog_inputs()
+        ingest(user, workspace.pk, records, 7)
+        app = Application.objects.create(
+            name="SDK catalog", client_type=Application.CLIENT_PUBLIC,
+            authorization_grant_type=Application.GRANT_AUTHORIZATION_CODE,
+            redirect_uris="https://client.example.org/return",
+        )
+        with self.settings(PUBLIC_ORIGIN=self.live_server_url):
+            exchange = self.authorize(workspace, app, "read write")
+            asyncio.run(asyncio.wait_for(self.exercise(exchange, cases), timeout=180))
+        self.assertEqual(Receipt.objects.filter(workspace=workspace, surface="mcp", settled=True).count(), 75)
 
     def test_read_scope_over_streamable_http(self):
         workspace = self.workspace("selected", "Selected opening")

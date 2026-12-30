@@ -35,8 +35,8 @@ READ = set(("research post format hook compare audience companies creators brief
             "profiles saved market index explore research_ads history timeline discover_competitors "
             "compare_competitors creator_fit analyze_comments detect_trends analyze_ad "
             "explain_recommendation breakdown get_campaign_results compare_campaigns "
-            "fill_template decks create_postral_draft").split())
-WRITE = set("memory outcome save_brand bookmark remove_bookmark record_test save_template save_deck".split())
+            "fill_template decks create_postral_draft generate_creative_brief generate_content_calendar generate_campaign export_report").split())
+WRITE = set("watch feedback memory outcome save_brand bookmark remove_bookmark record_test save_template save_deck".split())
 
 
 class Limit(ValueError):
@@ -276,7 +276,7 @@ def execute(user, workspace_id, name, args, key, surface="mcp", grant=None):
         authorize(grant is not None)
     action = "write" if canonical in WRITE else "research"
     meters = ["research"] + ([] if surface == "web" else ["mcp" if surface == "mcp" else "api"])
-    if canonical == "export_comparisons":
+    if canonical in ("export_comparisons", "export_report"):
         meters.append("exports")
     ws, actor, receipt = reserve(user, workspace_id, action, name, args, key, surface, meters, grant)
     if not receipt:
@@ -297,6 +297,10 @@ def execute(user, workspace_id, name, args, key, surface="mcp", grant=None):
         archive = {}
         rows = ledger.project([r.event for r in evidence], archive)
         doc = engine.validate(dict(rows=[], settings=actor.private))
+        if canonical == "watch" and args.get("action") == "add":
+            if (args.get("brand") not in doc["settings"]["watch"] and
+                    len(doc["settings"]["watch"]) >= limits(ws)["watches"]):
+                raise Limit("watches")
         view = engine.state(doc, ws.revision, str(ws.pk), rows)
         view["_archive"] = archive
         result = engine.operate(view, name, args)
