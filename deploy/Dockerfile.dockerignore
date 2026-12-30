@@ -1,0 +1,17 @@
+**
+!/*.py
+app.py
+cli.py
+!saas/
+!saas/**/*.py
+!saas/requirements.txt
+!saas/templates/**
+!saas/static/**
+saas/**/test_*.py
+!deploy/
+!deploy/stage.py
+**/.env*
+**/__pycache__
+**/*.pyc
+**/*.pem
+**/*.key
