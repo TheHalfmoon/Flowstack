@@ -1,0 +1,84 @@
+name,canonical,source,minimum_scope
+analyze_ad,analyze_ad,registry,read
+analyze_comments,analyze_comments,registry,read
+analyze_video,analyze_video,registry,refused
+archive_month,archive_month,registry,refused
+audience,audience,registry,read
+bookmark,bookmark,registry,read write
+breakdown,breakdown,registry,read
+briefing,briefing,registry,read
+changes,changes,registry,read
+companies,companies,registry,read
+compare,compare,registry,read
+compare_campaigns,compare_campaigns,registry,read
+compare_competitors,compare_competitors,registry,read
+competitors,competitors,registry,read
+create_postral_draft,create_postral_draft,registry,read
+creator_fit,creator_fit,registry,read
+creators,creators,registry,read
+decks,decks,registry,read
+detect_trends,detect_trends,registry,read
+diagnose,diagnose,registry,read
+discover_competitors,discover_competitors,registry,read
+explain_recommendation,explain_recommendation,registry,read
+explore,explore,registry,read
+export_comparisons,export_comparisons,hosted,read
+export_report,export_report,registry,read
+feedback,feedback,registry,read write
+fill_template,fill_template,registry,read
+find_creators,creators,registry,read
+format,format,registry,read
+generate_campaign,generate_campaign,registry,read
+generate_content_calendar,generate_content_calendar,registry,read
+generate_creative_brief,generate_creative_brief,registry,read
+get_brand_snapshot,snapshot,registry,read
+get_briefing,briefing,registry,read
+get_campaign_results,get_campaign_results,registry,read
+get_evidence,get_evidence,registry,read
+get_hook_examples,openers,registry,read
+get_whats_working,leaders,registry,read
+get_working_formats,patterns,registry,read
+history,history,registry,read
+hook,hook,registry,read
+ideas,ideas,registry,read
+index,index,registry,read
+inspect_brand,snapshot,registry,read
+inspect_format,format,registry,read
+inspect_hook,hook,registry,read
+inspect_post,post,registry,read
+leaders,leaders,registry,read
+list_companies,companies,registry,read
+log_format_status,outcome,registry,read write
+manage_memory,memory,registry,read write
+manage_watchlist,watch,registry,read write
+market,market,registry,read
+memory,memory,registry,read write
+meta_ads,meta_ads,registry,read
+monitor_changes,monitor_changes,hosted,read
+openers,openers,registry,read
+outcome,outcome,registry,read write
+patterns,patterns,registry,read
+post,post,registry,read
+profiles,profiles,registry,read
+public_lookup,public_lookup,registry,refused
+record_test,record_test,registry,read write
+remove_bookmark,remove_bookmark,registry,read write
+report_editions,report_editions,registry,refused
+research,research,registry,read
+research_ads,research_ads,registry,read
+review_delivery,review_delivery,registry,refused
+save_brand,save_brand,registry,read write
+save_deck,save_deck,registry,read write
+save_template,save_template,registry,read write
+saved,saved,registry,read
+search_intelligence,research,registry,read
+send_feedback,feedback,registry,read write
+simulate_delivery,simulate_delivery,registry,refused
+snapshot,snapshot,registry,read
+sprint,sprint,registry,read
+sweep,changes,registry,read
+timeline,timeline,registry,read
+voice_of_market,audience,registry,read
+watch,watch,registry,read write
+watch_alerts,watch_alerts,registry,refused
+watch_limit,watch_limit,registry,refused
