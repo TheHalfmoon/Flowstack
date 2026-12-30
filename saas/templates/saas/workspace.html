@@ -134,12 +134,18 @@
 <h2>{% t "Subscription and invoices" "الاشتراك والفواتير" %}</h2>
 <div class="notice">{% t "Sandbox only. No live charges. A plan changes after provider confirmation." "بيئة اختبار فقط دون أي رسوم فعلية. تتغير الباقة بعد تأكيد المزود." %}</div>
 <div class="pair"><div class="card stack">
+{% if w.billing.checkout_id %}<p>{% t "An earlier checkout is pending. Check its status before changing plans." "هناك عملية دفع معلقة. تحقق من حالتها قبل تغيير الباقة." %}</p>
+<form method="post" action="portal/">{% csrf_token %}<input type="hidden" name="checkout_id" value="{{ w.billing.checkout_id }}">
+<button name="action" value="refresh_checkout">{% t "Check checkout status" "تحقق من حالة الدفع" %}</button></form>{% endif %}
+{% if offers %}
+{% for provider,plan,interval in offers %}
 <form method="post" action="{% if w.state == 'active' %}portal/{% else %}checkout/{% endif %}">{% csrf_token %}
-{% if w.state == "active" %}<input type="hidden" name="action" value="change">{% else %}
-<label>{% t "Sandbox provider" "مزود الاختبار" %}<select name="provider"><option value="stripe">Stripe</option><option value="paddle">Paddle</option></select></label>{% endif %}
-<label>{% t "Plan" "الباقة" %}<select name="plan"><option value="starter">Starter · $29</option><option value="pro">Pro · $89</option><option value="scale">Scale · $199</option></select></label>
-<label>{% t "Interval" "المدة" %}<select name="interval"><option value="monthly">{% t "Monthly" "شهري" %}</option><option value="annual">{% t "Annual test" "اختبار سنوي" %}</option></select></label>
-<button>{% if w.state == "active" %}{% t "Change test plan" "تغيير الباقة التجريبية" %}{% else %}{% t "Open test checkout" "فتح الدفع التجريبي" %}{% endif %}</button></form>
+<input type="hidden" name="provider" value="{{ provider }}"><input type="hidden" name="plan" value="{{ plan }}">
+<input type="hidden" name="interval" value="{{ interval }}">
+<button name="action" value="change">{{ provider|title }} · {{ plan|title }} · {% if interval == 'monthly' %}{% t "Monthly" "شهري" %}{% else %}{% t "Annual" "سنوي" %}{% endif %}
+· {% if w.state == "active" %}{% t "Change test plan" "تغيير الباقة التجريبية" %}{% else %}{% t "Open test checkout" "فتح الدفع التجريبي" %}{% endif %}</button></form>
+{% endfor %}
+{% elif not w.billing.subscription %}<p>{% t "Checkout is unavailable until the test provider and its prices are configured." "الدفع غير متاح حتى إعداد مزود الاختبار والأسعار." %}</p><a href="/pricing/">{% t "Review provisional plans" "راجع الباقات المبدئية" %}</a>{% endif %}
 {% if w.billing.subscription %}<form method="post" action="portal/">{% csrf_token %}
 <button name="action" value="manage">{% t "Payment methods and receipts" "وسائل الدفع والإيصالات" %}</button>
 {% if w.state == "active" %}<button name="action" value="cancel" class="button secondary">{% t "Cancel renewal" "إلغاء التجديد" %}</button>

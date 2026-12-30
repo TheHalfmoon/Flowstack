@@ -34,7 +34,9 @@ class JourneyTests(TestCase):
         self.assertTrue(address.verified)
         if "_auth_user_id" not in client.session:
             self.assertEqual(client.post("/accounts/login/", dict(login=email, password=password)).status_code, 302)
-        self.assertContains(client.get("/app/"), "example.invalid")
+        entry = client.get("/app/")
+        self.assertEqual(entry.context["domain"], "example.invalid")
+        self.assertContains(entry, "example.invalid")
         response = client.post("/app/", dict(task="start", name="Example", domain="example.invalid", kind="team"))
         ws = Workspace.objects.get(owner=address.user)
         path = f"/app/{ws.pk}/"
@@ -61,6 +63,16 @@ class JourneyTests(TestCase):
             tick()
         self.assertEqual(Delivery.objects.filter(workspace=ws, state="sent").count(), 2)
         self.assertIn("موجز" if lang == "ar" else "Daily", mail.outbox[-1].subject)
+        guest = identity("guest"+lang)
+        self.assertRedirects(client.post(path, dict(task="invite", email=guest.email, role="analyst")), path)
+        self.assertEqual(mail.outbox[-1].to, [guest.email])
+        second = Client()
+        second.force_login(guest)
+        second.get("/?lang="+lang)
+        invitation = second.get("/app/").context["invitations"].get()
+        self.assertRedirects(second.post("/app/", dict(task="accept", token=str(invitation.pk))), path)
+        self.assertContains(second.get(path), "New")
+        self.assertEqual(second.post(path, {"task": "portable"}).status_code, 403)
         self.assertEqual(len(client.post(path, {"task": "portable"}).json()["events"]), 2)
         self.assertNotIn("password", client.post("/app/", {"task": "personal"}).content.decode())
         self.assertEqual(client.post(path+"checkout/", dict(provider="stripe", plan="pro",

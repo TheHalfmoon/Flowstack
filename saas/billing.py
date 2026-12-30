@@ -348,7 +348,7 @@ def offerings():
 
 
 def capacity(ws, plan):
-    caps = limits(Workspace(plan=plan))
+    caps = limits(Workspace(plan=plan, state="active"))
     members = Membership.objects.filter(workspace=ws).count()
     invited = Invitation.objects.filter(workspace=ws, expires__gt=timezone.now()).count()
     if members + invited > caps["seats"] or Monitor.objects.filter(workspace=ws).count() > caps["watches"]:
@@ -492,6 +492,16 @@ def respond(operation):
     return response
 
 
+def customer_response(request, workspace_id, operation):
+    response = respond(operation)
+    if response.status_code >= 400:
+        from django.shortcuts import render
+        return render(request, "saas/billing_error.html", {
+            "code": response.status_code, "workspace": workspace_id
+        }, status=response.status_code)
+    return response
+
+
 def owner(request, workspace_id):
     ws = member(request.user, workspace_id, action="billing", lock=True)
     if ws.owner_id != request.user.pk or ws.state == "suspended":
@@ -526,7 +536,7 @@ def checkout(request, workspace_id):
         account.pending_price = price
         account.save()
         return HttpResponseRedirect(url)
-    return respond(create)
+    return customer_response(request, workspace_id, create)
 
 
 @login_required
@@ -562,7 +572,7 @@ def portal(request, workspace_id):
             capacity(ws, api.prices[price][0])
         api.change(account, action, price)
         return HttpResponseRedirect(back)
-    return respond(open_portal)
+    return customer_response(request, workspace_id, open_portal)
 
 
 @csrf_exempt

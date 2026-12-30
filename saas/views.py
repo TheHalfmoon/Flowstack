@@ -282,6 +282,11 @@ def workspace(request, wid):
         key=uuid.uuid4().hex, roles=list(svc.ROLES)[1:],
         deliveries=Delivery.objects.filter(recipient=p).order_by("-created")[:10])
     if user.pk == ws.owner_id:
+        from .billing import offerings
+        account = getattr(ws, "billing", None)
+        if ws.plan != "enterprise" and ws.state in ("trial", "expired", "canceled", "active"):
+            ctx["offers"] = [choice for choice in offerings()
+                             if not account or choice[0] == account.provider]
         ctx["invoices"] = Invoice.objects.filter(workspace=ws).order_by("-occurred_at")[:25]
     if active and "invite" in perms:
         ctx.update(team=Membership.objects.filter(workspace=ws).select_related("user"),
