@@ -86,6 +86,8 @@ def start(user, name, domain, kind="personal", parent=None):
     authorize(verified(user))
     user = User.objects.select_for_update().get(pk=user.pk)
     authorize(user.is_active)
+    from .adapter import registration_open
+    authorize(registration_open())
     if not (name.strip() and len(name) <= 100 and len(domain) <= 253 and
             re.fullmatch(r"[\w-]+(?:\.[\w-]+)+", domain) and
             kind in ("personal", "team", "agency", "client")):

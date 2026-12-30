@@ -28,6 +28,9 @@ if env.get("FLOW_TRUST_EDGE") == "1" and not TEST:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1048576
 FILE_UPLOAD_HANDLERS = []
+from .oauth_config import OAUTH2_PROVIDER
+ACCOUNT_ADAPTER = "saas.adapter.Registration"
+SOCIALACCOUNT_ADAPTER = "saas.adapter.Social"
 ROOT_URLCONF = "saas.urls"
 WSGI_APPLICATION = "saas.wsgi.application"
 STATIC_URL = "/static/"
@@ -46,9 +49,9 @@ DATABASES = {"default": {
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles", "django.forms",
-    "allauth", "allauth.account", "allauth.socialaccount",
+    "saas", "allauth", "allauth.account", "allauth.socialaccount",
     "allauth.socialaccount.providers.google", "allauth.mfa", "allauth.usersessions",
-    "oauth2_provider", "saas",
+    "oauth2_provider",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

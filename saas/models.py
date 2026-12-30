@@ -110,6 +110,7 @@ class Monitor(Scoped):
     target = m.CharField(max_length=180)
     interval = m.PositiveIntegerField(default=24)
     generation = m.UUIDField(default=uuid.uuid4)
+    paused = m.BooleanField(default=False)
     due = m.DateTimeField(default=now, db_index=True)
     last_success = m.DateTimeField(null=True)
     lease_end = m.DateTimeField(null=True)
@@ -169,3 +170,7 @@ class Switch(m.Model):
 
     class Meta:
         permissions = [("operate", "Manage the service")]
+
+
+from .commerce import BillingAccount, BillingEvent, Invoice
+from .connections import Connection, PendingConsent

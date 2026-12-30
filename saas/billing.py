@@ -405,6 +405,10 @@ def reconcile(provider, api, notice, digest):
     # Equal timestamps are common. Re-read the current provider state under lock.
     row = api.subscription(notice.subscription)
     apply_subscription(ws, account, api, notice, row)
+    from .jobs import enqueue
+    receipt = Invoice.objects.filter(workspace=ws, occurred_at=notice.occurred).exists()
+    user = ws.membership_set.get(user=ws.owner)
+    enqueue(user, "payment" if receipt else "subscription", str(event.pk))
 
 
 def respond(operation):

@@ -47,7 +47,7 @@ def checksum(token):
 def current(membership):
     try:
         member(membership.user, membership.workspace_id)
-    except PermissionDenied:
+    except (PermissionDenied, Limit):
         return False
     return membership.user.is_active
 
@@ -222,7 +222,10 @@ def authorize(request):
         Membership.objects.filter(user=request.user),
         workspace_id=workspace_id,
     )
-    workspace = member(request.user, selected.workspace_id, lock=True)
+    try:
+        workspace = member(request.user, selected.workspace_id, lock=True)
+    except Limit:
+        raise PermissionDenied
     credentials["resource"] = [resource()]
     try:
         uri, _, _, _ = core.create_authorization_response(

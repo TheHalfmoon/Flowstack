@@ -82,7 +82,7 @@ def scan(mid):
         return "disabled"
     with transaction.atomic():
         stamp = now()
-        m = Monitor.objects.select_for_update().filter(pk=mid, due__lte=stamp).filter(
+        m = Monitor.objects.select_for_update().filter(pk=mid, paused=False, due__lte=stamp).filter(
             Q(lease_end__isnull=True) | Q(lease_end__lte=stamp)).first()
         if not m:
             return "skipped"
@@ -237,7 +237,7 @@ def tick(batch=50):
     Scan.objects.filter(acquired__lt=stamp-timedelta(days=30)).delete()
     Receipt.objects.filter(settled=False, reserved__lt=stamp-timedelta(minutes=5)).delete()
     Delivery.objects.filter(state="sending", created__lt=stamp-timedelta(hours=1)).update(state="uncertain")
-    for mid in Monitor.objects.filter(due__lte=stamp).order_by("due").values_list("pk", flat=True)[:batch]:
+    for mid in Monitor.objects.filter(paused=False, due__lte=stamp).order_by("due").values_list("pk", flat=True)[:batch]:
         scan(mid)
     for p in Membership.objects.select_related("workspace", "user").iterator():
         schedule(p, stamp)
