@@ -220,6 +220,9 @@ def command(request, wid, ctx):
         svc.authorize(data.get("rights") == "yes")
         events = ledger.decode(data["events"].encode())
         svc.ingest(user, wid, events, int(data["days"]))
+    elif task == "report":
+        return download(svc.execute(user, wid, "export_comparisons",
+                        {"language": request.LANGUAGE_CODE}, data["key"], "web"))
     elif task == "analysis":
         args = ledger.decode(data.get("arguments", "{}").encode())
         if data["name"] == "sprint" and data.get("product"):
@@ -278,7 +281,7 @@ def workspace(request, wid):
     ctx.update(review=review, capacity=capacity)
     ctx.update(ar=request.LANGUAGE_CODE == "ar", w=ws, p=p, active=active,
         owner=user.pk == ws.owner_id, perms=perms, enabled=jobs.enabled(), caps=caps,
-        usage=[(k, spent[k], caps[k]) for k in ("lookups", "research", "api", "mcp", "reports")],
+        usage=[(k, spent[k], caps[k]) for k in ("lookups", "research", "api", "mcp", "reports", "exports")],
         key=uuid.uuid4().hex, roles=list(svc.ROLES)[1:],
         deliveries=Delivery.objects.filter(recipient=p).order_by("-created")[:10])
     if user.pk == ws.owner_id:

@@ -32,6 +32,8 @@
 <details><summary>{% t "Structured result" "النتيجة المفصلة" %}</summary><pre>{{ raw }}</pre></details></section>{% endif %}
 <section class="stack" id="activity"><span class="eyebrow">{% t "Evidence review" "مراجعة الأدلة" %}</span>
 <h2>{% t "What changed?" "ما الذي تغير؟" %}</h2>
+{% if tools and comparisons %}<form method="post">{% csrf_token %}<input type="hidden" name="key" value="report.{{ key }}"><input type="hidden" name="task" value="report">
+<button class="button secondary">{% t "Export comparisons with citations" "تصدير المقارنات مع المراجع" %}</button></form>{% endif %}
 <div class="pair">{% for card in comparisons %}<article class="card stack">
 <span class="badge">{{ card.kind }} · {{ card.status }}</span><h3>{{ card.title }}</h3>
 <p>{{ card.before }}</p><p>{{ card.after }}</p><strong>{{ card.reason }}</strong><p>{{ card.idea }}</p>

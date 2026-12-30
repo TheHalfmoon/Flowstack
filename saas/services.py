@@ -259,27 +259,30 @@ def allowed_tools(user, workspace_id, write=False):
     ws = member(user, workspace_id, "research")
     role = Membership.objects.get(workspace=ws, user=user).role
     names = READ | (WRITE if write and "write" in ROLES[role].split() else set())
-    return [COMPARISON] + [t for t in engine.TOOLS if ALIASES.get(t["name"], t["name"]) in names]
+    return [COMPARISON, {**COMPARISON, "name": "export_comparisons",
+        "description": "Export the current cited comparison set using the workspace export quota"}] + [t for t in engine.TOOLS if ALIASES.get(t["name"], t["name"]) in names]
 
 
 def execute(user, workspace_id, name, args, key, surface="mcp", grant=None):
-    if name == "monitor_changes":
+    if name in ("monitor_changes", "export_comparisons"):
         if not isinstance(args, dict) or set(args)-{"language"} or args.get("language", "en") not in ("en", "ar"):
             raise ValueError("language")
     else:
         engine.check(name, args)
     canonical = ALIASES.get(name, name)
-    authorize(canonical in READ | WRITE or canonical == "monitor_changes")
+    authorize(canonical in READ | WRITE or canonical in ("monitor_changes", "export_comparisons"))
     authorize(surface in ("web", "api", "mcp", "desktop"))
     if surface == "mcp":
         authorize(grant is not None)
     action = "write" if canonical in WRITE else "research"
     meters = ["research"] + ([] if surface == "web" else ["mcp" if surface == "mcp" else "api"])
+    if canonical == "export_comparisons":
+        meters.append("exports")
     ws, actor, receipt = reserve(user, workspace_id, action, name, args, key, surface, meters, grant)
     if not receipt:
         return {"items": [], "as_of": "unknown", "evidence": [], "replayed": True}
     try:
-        if canonical == "monitor_changes":
+        if canonical in ("monitor_changes", "export_comparisons"):
             from .comparison import compare
             lang = args.get("language", "en")
             cards = compare(ws, lang)

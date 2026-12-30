@@ -48,6 +48,11 @@ class JourneyTests(TestCase):
         self.assertRedirects(client.post(path, dict(task="ingest", events=json.dumps(changes),
                                                    days=7, rights="yes")), path)
         self.assertContains(client.get(path), "New")
+        report = client.post(path, {"task": "report", "key": "report"})
+        self.assertIn("attachment", report.headers["Content-Disposition"])
+        self.assertEqual(len(report.json()["evidence"]), 2)
+        item = Receipt.objects.get(workspace=ws, key="report")
+        self.assertIn("exports", item.meters)
         for name in ("leaders", "patterns", "creators", "briefing", "sprint"):
             r = client.post(path, dict(task="analysis", key=name, name=name, arguments="{}", product="Example"))
             self.assertEqual(r.status_code, 200, name)
