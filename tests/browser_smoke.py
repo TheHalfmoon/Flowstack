@@ -55,12 +55,15 @@ with tempfile.TemporaryDirectory() as folder, serve(Store(Path(folder)/'test.db'
           window.fetch=async (...args)=>{
             const r=await originalFetch(...args)
             window.received=(window.received||0)+1
-            return await new Promise(resolve=>window.resumeSearch=()=>resolve(r))
+            return await new Promise(resolve=>{
+              window.resumeSearch=()=>resolve(r)
+              document.body.dataset.heldResponse=String(window.received)
+            })
           }
         }""")
         page.fill('[data-task=market] [name=q]','Travel')
         search()
-        page.wait_for_function("window.received===1")
+        page.wait_for_selector('body[data-held-response="1"]',state='attached')
         click('#cancelSearch')
         page.wait_for_selector('body:not([aria-busy])')
         page.evaluate('window.resumeSearch()')
