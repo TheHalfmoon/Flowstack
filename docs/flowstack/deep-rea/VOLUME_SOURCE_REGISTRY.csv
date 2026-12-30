@@ -1,0 +1,44 @@
+id,name,url,grade,action,observation,license,revision,checked_utc
+OC,OpenCreative,https://github.com/akibhabad/opencreative,A,acquired,All public main commits and files. S001–S023.,MIT,651aa480c751cf9e58d8ada0b46e4fae1a3a450e,2026-12-30
+PLUGIN,Claude plugin,https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/.claude-plugin/plugin.json,A,included,Entry points to same skill. S002.,MIT,1.0.0,2026-12-30
+MARKET,Claude marketplace,https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/.claude-plugin/marketplace.json,A,included,Root-relative package. S003.,MIT,651aa480c751cf9e58d8ada0b46e4fae1a3a450e,2026-12-30
+EVAL,OpenCreative paired evaluator,https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/run_eval.py,A,included,Static review and offline vote recalculation. No CLIs executed. S015–018.,MIT,651aa480c751cf9e58d8ada0b46e4fae1a3a450e,2026-12-30
+pypi_opencreative,pypi_opencreative,https://pypi.org/pypi/opencreative/json,F,metadata only,404 • No JSON package at this exact name,unknown,,2026-12-30
+pypi_tryvolume,pypi_tryvolume,https://pypi.org/pypi/tryvolume/json,F,metadata only,404 • No JSON package at this exact name,unknown,,2026-12-30
+pypi_opencreative-mcp,pypi_opencreative-mcp,https://pypi.org/pypi/opencreative-mcp/json,F,metadata only,404 • No JSON package at this exact name,unknown,,2026-12-30
+pypi_volume-mcp,pypi_volume-mcp,https://pypi.org/pypi/volume-mcp/json,F,metadata only,404 • No JSON package at this exact name,unknown,,2026-12-30
+pypi_tryvolume-mcp,pypi_tryvolume-mcp,https://pypi.org/pypi/tryvolume-mcp/json,F,metadata only,404 • No JSON package at this exact name,unknown,,2026-12-30
+crates_opencreative,crates_opencreative,https://crates.io/api/v1/crates?q=opencreative,F,metadata only,200 • 8 fuzzy results with other names,unknown,,2026-12-30
+crates_tryvolume,crates_tryvolume,https://crates.io/api/v1/crates?q=tryvolume,F,metadata only,200 • No crate hits,unknown,,2026-12-30
+mcp_opencreative,mcp_opencreative,https://registry.modelcontextprotocol.io/v0.1/servers?search=opencreative,F,metadata only,200 • Empty server search,unknown,,2026-12-30
+mcp_tryvolume,mcp_tryvolume,https://registry.modelcontextprotocol.io/v0.1/servers?search=tryvolume,F,metadata only,200 • Empty server search,unknown,,2026-12-30
+mcp_volume,mcp_volume,https://registry.modelcontextprotocol.io/v0.1/servers?search=volume&limit=100,F,metadata only,"200 • 33 version rows at limit 100, no tryvolume string in returned records",unknown,,2026-12-30
+user_orgs,user_orgs,https://api.github.com/users/akibhabad/orgs,F,metadata only,200 • Empty public membership list,unknown,,2026-12-30
+user_repos,user_repos,https://api.github.com/users/akibhabad/repos?per_page=100,F,metadata only,200 • 11 public repos. 10 other projects screened separately,unknown,,2026-12-30
+user,user,https://api.github.com/users/akibhabad,F,metadata only,200 • No company or bio in public metadata,unknown,,2026-12-30
+oc_releases,oc_releases,https://api.github.com/repos/akibhabad/opencreative/releases,F,metadata only,"200 • Empty GitHub release list, separate from plugin version",unknown,,2026-12-30
+oc_repo,oc_repo,https://api.github.com/repos/akibhabad/opencreative,E,metadata only,200 • MIT metadata and main branch,unknown,,2026-12-30
+oc_issues,oc_issues,https://api.github.com/repos/akibhabad/opencreative/issues?state=all,F,metadata only,200 • Empty public issues list,unknown,,2026-12-30
+skills,skills,https://skills.sh/akibhabad/opencreative/opencreative,E,metadata only,200 • Title matches akibhabad/opencreative,unknown,,2026-12-30
+sibling-AI-Narration-Audio-Generator,AI-Narration-Audio-Generator,https://github.com/akibhabad/AI-Narration-Audio-Generator,F,excluded pending evidence,"main/README.md no tryvolume, opencreative, volume marketing or volume.app match",unknown,,2026-12-30
+sibling-aki,aki,https://github.com/akibhabad/aki,F,excluded pending evidence,main/README.md 404,unknown,,2026-12-30
+sibling-astrophotographysite,astrophotographysite,https://github.com/akibhabad/astrophotographysite,F,excluded pending evidence,"main/README.md no tryvolume, opencreative, volume marketing or volume.app match",unknown,,2026-12-30
+sibling-bookmark-claude,bookmark-claude,https://github.com/akibhabad/bookmark-claude,F,excluded pending evidence,"main/README.md no tryvolume, opencreative, volume marketing or volume.app match",unknown,,2026-12-30
+sibling-LiftAI,LiftAI,https://github.com/akibhabad/LiftAI,F,excluded pending evidence,"main/README.md no tryvolume, opencreative, volume marketing or volume.app match",unknown,,2026-12-30
+sibling-sh-historic-pipeline,sh-historic-pipeline,https://github.com/akibhabad/sh-historic-pipeline,F,excluded pending evidence,main/README.md 404,unknown,,2026-12-30
+sibling-Stoneworks-Website-1,Stoneworks-Website-1,https://github.com/akibhabad/Stoneworks-Website-1,F,excluded pending evidence,main/README.md 404,unknown,,2026-12-30
+sibling-the-detail-lab,the-detail-lab,https://github.com/akibhabad/the-detail-lab,F,excluded pending evidence,"main/README.md no tryvolume, opencreative, volume marketing or volume.app match",unknown,,2026-12-30
+sibling-ValleyPressureWashLLC,ValleyPressureWashLLC,https://github.com/akibhabad/ValleyPressureWashLLC,F,excluded pending evidence,"main/README.md no tryvolume, opencreative, volume marketing or volume.app match",unknown,,2026-12-30
+sibling-vistawebsite,vistawebsite,https://github.com/akibhabad/vistawebsite,F,excluded pending evidence,"main/README.md no tryvolume, opencreative, volume marketing or volume.app match",unknown,,2026-12-30
+npm-opencreative,opencreative,https://www.npmjs.com/search?q=opencreative,F,index only,NPMScan search returned zero results. URL is a follow-up search.,unknown,,2026-12-30
+npm-tryvolume,tryvolume,https://www.npmjs.com/search?q=tryvolume,F,index only,NPMScan search returned zero results. URL is a follow-up search.,unknown,,2026-12-30
+npm-tryvolume.app,tryvolume.app,https://www.npmjs.com/search?q=tryvolume.app,F,index only,NPMScan search returned zero results. URL is a follow-up search.,unknown,,2026-12-30
+npm-akibhabad,akibhabad,https://www.npmjs.com/search?q=akibhabad,F,index only,NPMScan search returned zero results. URL is a follow-up search.,unknown,,2026-12-30
+gh-0,opencreative,https://github.com/search?type=repositories&q=opencreative+is%3Apublic,F,search only,"GitHub connector returned 25 rows. Coverage limited by indexing, known README references can be missed.",unknown,,2026-12-30
+gh-1,tryvolume,https://github.com/search?type=repositories&q=tryvolume+is%3Apublic,F,search only,"GitHub connector returned 0 rows. Coverage limited by indexing, known README references can be missed.",unknown,,2026-12-30
+gh-2,"""Volume Marketing LLC""",https://github.com/search?type=repositories&q=%22Volume+Marketing+LLC%22+is%3Apublic,F,search only,"GitHub connector returned 0 rows. Coverage limited by indexing, known README references can be missed.",unknown,,2026-12-30
+gh-3,"""Volume Marketing LLC"" in:readme",https://github.com/search?type=repositories&q=%22Volume+Marketing+LLC%22+in%3Areadme+is%3Apublic,F,search only,"GitHub connector returned 0 rows. Coverage limited by indexing, known README references can be missed.",unknown,,2026-12-30
+gh-4,"""tryvolume.app"" in:description",https://github.com/search?type=repositories&q=%22tryvolume.app%22+in%3Adescription+is%3Apublic,F,search only,"GitHub connector returned 0 rows. Coverage limited by indexing, known README references can be missed.",unknown,,2026-12-30
+gh-5,"""tryvolume.app"" in:readme",https://github.com/search?type=repositories&q=%22tryvolume.app%22+in%3Areadme+is%3Apublic,F,search only,"GitHub connector returned 0 rows. Coverage limited by indexing, known README references can be missed.",unknown,,2026-12-30
+gh-6,"""akibhabad/opencreative"" in:readme",https://github.com/search?type=repositories&q=%22akibhabad%2Fopencreative%22+in%3Areadme+is%3Apublic,F,search only,"GitHub connector returned 1 rows. Coverage limited by indexing, known README references can be missed.",unknown,,2026-12-30
+COLLISION,jonagotthardt/opencreative,https://github.com/jonagotthardt/opencreative,A,excluded,"README identifies Bukkit, not the ad skill. No code imported.",GPL-3.0 text,,2026-12-30

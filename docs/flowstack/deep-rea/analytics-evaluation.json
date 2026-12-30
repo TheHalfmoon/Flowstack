@@ -1,0 +1,175 @@
+{
+  "seed": 7301,
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "items": 5000,
+  "input_bytes": 1176588,
+  "state_bytes": 2581150,
+  "state_ms": [
+    278.17330000016227,
+    306.65980000048876,
+    297.6475000004939,
+    317.22570000056294,
+    316.81079999998474
+  ],
+  "median_ms": 306.65980000048876,
+  "holdout": 200,
+  "planted": 25,
+  "true_positive": 24,
+  "false_positive": 0,
+  "missed": 1,
+  "p10_multiple": 1.0,
+  "p10_views": 0.8,
+  "top_topic": "growing",
+  "language": {
+    "en": {
+      "correct": 9,
+      "total": 12,
+      "matrix": {
+        "purchase → purchase": 3,
+        "purchase → question": 1,
+        "question → question": 2,
+        "objection → other": 1,
+        "objection → objection": 2,
+        "other → other": 2,
+        "other → purchase": 1
+      },
+      "cases": [
+        {
+          "text": "I would buy this",
+          "truth": "purchase",
+          "predicted": "purchase"
+        },
+        {
+          "text": "Where can I order it?",
+          "truth": "purchase",
+          "predicted": "purchase"
+        },
+        {
+          "text": "Is it in stock?",
+          "truth": "purchase",
+          "predicted": "purchase"
+        },
+        {
+          "text": "Any discount?",
+          "truth": "purchase",
+          "predicted": "question"
+        },
+        {
+          "text": "Does the lid fit?",
+          "truth": "question",
+          "predicted": "question"
+        },
+        {
+          "text": "When did it launch?",
+          "truth": "question",
+          "predicted": "question"
+        },
+        {
+          "text": "It leaks every day",
+          "truth": "objection",
+          "predicted": "other"
+        },
+        {
+          "text": "The price is too much",
+          "truth": "objection",
+          "predicted": "objection"
+        },
+        {
+          "text": "I don't want to buy it",
+          "truth": "objection",
+          "predicted": "objection"
+        },
+        {
+          "text": "Love this",
+          "truth": "other",
+          "predicted": "other"
+        },
+        {
+          "text": "My old order arrived yesterday",
+          "truth": "other",
+          "predicted": "purchase"
+        },
+        {
+          "text": "Great colors",
+          "truth": "other",
+          "predicted": "other"
+        }
+      ]
+    },
+    "ar": {
+      "correct": 10,
+      "total": 12,
+      "matrix": {
+        "purchase → purchase": 3,
+        "purchase → question": 1,
+        "question → question": 2,
+        "objection → objection": 2,
+        "objection → other": 1,
+        "other → other": 3
+      },
+      "cases": [
+        {
+          "text": "كم السِّعر؟",
+          "truth": "purchase",
+          "predicted": "purchase"
+        },
+        {
+          "text": "بكم هذا؟",
+          "truth": "purchase",
+          "predicted": "purchase"
+        },
+        {
+          "text": "من وين أطلبه؟",
+          "truth": "purchase",
+          "predicted": "purchase"
+        },
+        {
+          "text": "عندكم توصيل؟",
+          "truth": "purchase",
+          "predicted": "question"
+        },
+        {
+          "text": "هل يناسب الأطفال؟",
+          "truth": "question",
+          "predicted": "question"
+        },
+        {
+          "text": "كيف أستخدمه؟",
+          "truth": "question",
+          "predicted": "question"
+        },
+        {
+          "text": "غالي مرّة",
+          "truth": "objection",
+          "predicted": "objection"
+        },
+        {
+          "text": "الغطاء يسرب",
+          "truth": "objection",
+          "predicted": "other"
+        },
+        {
+          "text": "ما أبي أشتريه",
+          "truth": "objection",
+          "predicted": "objection"
+        },
+        {
+          "text": "وصل الطلب أمس",
+          "truth": "other",
+          "predicted": "other"
+        },
+        {
+          "text": "شكراً لكم",
+          "truth": "other",
+          "predicted": "other"
+        },
+        {
+          "text": "لون جميل",
+          "truth": "other",
+          "predicted": "other"
+        }
+      ]
+    }
+  }
+}

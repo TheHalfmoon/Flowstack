@@ -1,0 +1,15 @@
+"""Compile into a chosen scratch folder. No install or network access."""
+from pathlib import Path
+import sys,platform,subprocess
+src=Path(__file__).resolve().parent
+dest=Path(sys.argv[1]).resolve()
+dest.mkdir(parents=True,exist_ok=True)
+suffix={'Windows':'.dll','Darwin':'.dylib'}.get(platform.system(),'.so')
+for tag,cmd in [
+    ('c',['gcc','-std=c11','-O3','-shared','-fPIC',str(src/'delta.c')]),
+    ('cpp',['g++','-std=c++17','-O3','-shared','-fPIC','-static-libgcc','-static-libstdc++',str(src/'delta.cpp')]),
+    ('rust',['rustc','--edition=2021','-O','--crate-type=cdylib',str(src/'delta.rs')])]:
+    lib=dest/('delta_'+tag+suffix)
+    r=subprocess.run(cmd+['-o',str(lib)],cwd=dest)
+    if r.returncode: raise SystemExit(f'{tag} failed')
+    print(tag,lib.stat().st_size,subprocess.check_output([cmd[0],'--version'],text=True).splitlines()[0])

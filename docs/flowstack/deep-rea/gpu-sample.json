@@ -1,0 +1,50 @@
+[
+    {
+        "utc":  "2026-12-30T19:23:45.9660487Z",
+        "peak_single_counter_pct":  3.0817097474877624,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    },
+    {
+        "utc":  "2026-12-30T19:23:46.9823380Z",
+        "peak_single_counter_pct":  3.0997571262434822,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    },
+    {
+        "utc":  "2026-12-30T19:23:47.9954237Z",
+        "peak_single_counter_pct":  3.0596128244629255,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    },
+    {
+        "utc":  "2026-12-30T19:23:49.0163277Z",
+        "peak_single_counter_pct":  3.0946886289014439,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    },
+    {
+        "utc":  "2026-12-30T19:23:50.0356619Z",
+        "peak_single_counter_pct":  3.3524628134717736,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    },
+    {
+        "utc":  "2026-12-30T19:23:51.0487325Z",
+        "peak_single_counter_pct":  3.0860336880766259,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    },
+    {
+        "utc":  "2026-12-30T19:23:52.0728446Z",
+        "peak_single_counter_pct":  3.0192690819686634,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    },
+    {
+        "utc":  "2026-12-30T19:23:53.1018421Z",
+        "peak_single_counter_pct":  3.13832638077352,
+        "process_counters":  0,
+        "peak_process_counter_pct":  null
+    }
+]

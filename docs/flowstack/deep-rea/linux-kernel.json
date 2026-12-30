@@ -1,0 +1,121 @@
+{
+  "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "processor": "",
+  "logical_cpu_count": 12,
+  "gpu_used": false,
+  "seed": 131,
+  "tests": 114,
+  "batch_pairs": 200,
+  "bytes_per_frame": 5184,
+  "methods": {
+    "python": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 85.01228399995853,
+        "min_ms": 69.72601500001474,
+        "process_seconds": 0.7666987540000001,
+        "process_cpu_pct": 99.80335232026336,
+        "cpu_sample_seconds": 0.7682094199999483,
+        "cpu_sample_iterations": 9,
+        "peak_python_bytes": 960,
+        "iterations": 9,
+        "throughput_per_sec": 11.763005920420722,
+        "wall_ms": [
+          87.8428,
+          99.27187,
+          82.64222,
+          85.01228,
+          101.42502,
+          69.72602,
+          76.90419,
+          78.28947,
+          87.09555
+        ],
+        "process_lifetime_peak_rss_bytes": 20606976,
+        "pairs_per_second": 2352.6011840841443
+      }
+    },
+    "c": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 0.761716999932105,
+        "min_ms": 0.37330399982238305,
+        "process_seconds": 0.650137575,
+        "process_cpu_pct": 100.00057019025938,
+        "cpu_sample_seconds": 0.6501338680000117,
+        "cpu_sample_iterations": 1037,
+        "peak_python_bytes": 688,
+        "iterations": 9,
+        "throughput_per_sec": 1312.8235290654327,
+        "wall_ms": [
+          1.01419,
+          1.01685,
+          1.01901,
+          0.77527,
+          0.40227,
+          0.3733,
+          0.45428,
+          0.76172,
+          0.6264
+        ],
+        "process_lifetime_peak_rss_bytes": 20606976,
+        "pairs_per_second": 262564.70581308653
+      }
+    },
+    "cpp": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 0.6617540000206645,
+        "min_ms": 0.40190200002143683,
+        "process_seconds": 0.6500903459999998,
+        "process_cpu_pct": 99.98884940890272,
+        "cpu_sample_seconds": 0.6501628430000892,
+        "cpu_sample_iterations": 1094,
+        "peak_python_bytes": 688,
+        "iterations": 9,
+        "throughput_per_sec": 1511.1355578791713,
+        "wall_ms": [
+          0.94594,
+          0.6907,
+          0.4019,
+          0.55038,
+          0.66952,
+          0.66175,
+          0.62494,
+          0.69685,
+          0.63328
+        ],
+        "process_lifetime_peak_rss_bytes": 20606976,
+        "pairs_per_second": 302227.1115758343
+      }
+    },
+    "rust": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 1.7159670001092309,
+        "min_ms": 0.7974889999786683,
+        "process_seconds": 0.653194337,
+        "process_cpu_pct": 99.9700546379842,
+        "cpu_sample_seconds": 0.6533899969999766,
+        "cpu_sample_iterations": 704,
+        "peak_python_bytes": 688,
+        "iterations": 9,
+        "throughput_per_sec": 582.7617896709811,
+        "wall_ms": [
+          1.71597,
+          1.77287,
+          1.73945,
+          1.76046,
+          1.77931,
+          1.70947,
+          0.87639,
+          0.90132,
+          0.79749
+        ],
+        "process_lifetime_peak_rss_bytes": 20606976,
+        "pairs_per_second": 116552.35793419622
+      }
+    }
+  }
+}

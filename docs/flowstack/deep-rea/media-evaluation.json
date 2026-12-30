@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "20/1"
+      }
+    ],
+    "format": {
+      "duration": "6.000000"
+    }
+  },
+  "frames": 24,
+  "sample_rate": 4,
+  "opening": [],
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "role": "opening",
+      "frame_index": 0,
+      "motion": 0.0,
+      "ocr": "Start with a clean cup",
+      "spoken": [],
+      "product_mention": true,
+      "fingerprint": [
+        255,
+        255,
+        255,
+        239,
+        230,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "role": "body",
+      "frame_index": 8,
+      "motion": 248.9558,
+      "ocr": "",
+      "spoken": [],
+      "product_mention": false,
+      "fingerprint": [
+        0,
+        0,
+        0,
+        2,
+        7,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 4.0,
+      "end": 6.0,
+      "role": "close",
+      "frame_index": 16,
+      "motion": 250.8003,
+      "ocr": "Check the lid",
+      "spoken": [],
+      "product_mention": false,
+      "fingerprint": [
+        255,
+        255,
+        255,
+        244,
+        240,
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "transcript": [],
+  "structure": "edited sequence",
+  "summary": "Start with a clean cup \u00b7 Check the lid",
+  "limits": "Mean-luminance cuts and timed text only. Roles reflect position. Mentions do not establish visual presence.",
+  "truth": [
+    "Start with a clean cup",
+    "\u0623\u0636\u0641 \u0627\u0644\u0645\u0627\u0621",
+    "Check the lid"
+  ],
+  "ocr_exact": [
+    true,
+    false,
+    true
+  ]
+}

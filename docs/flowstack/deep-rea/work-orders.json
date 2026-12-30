@@ -1,0 +1,83 @@
+[
+  {
+    "id": "WO1",
+    "evidence": "U010 L001 L010",
+    "requirement": "Import and inspect authorized data",
+    "decision": "One revisioned document, inert browser output",
+    "implementation": "app.py + engine.py + ui.js",
+    "test": "test_http, test_reject_batch, test_stale_session, test_backup_recovery",
+    "result": "Local fixture passed, no hosted equivalence"
+  },
+  {
+    "id": "WO2",
+    "evidence": "U007 L001 L002",
+    "requirement": "Explain every score",
+    "decision": "Fixed history before filters, abstain on insufficient data",
+    "implementation": "engine.py",
+    "test": "test_ground_truth, test_future_and_ties, tests/evaluate.py",
+    "result": "Synthetic pass, age and exposure bias open"
+  },
+  {
+    "id": "WO3",
+    "evidence": "S001 L004 L011",
+    "requirement": "Draft around a supported problem",
+    "decision": "Licensed four-driver adaptation and evidence limits",
+    "implementation": "creative.py",
+    "test": "test_storyboards, test_arabic, test_inert_and_host_limit",
+    "result": "Fixture pass, language quality unqualified"
+  },
+  {
+    "id": "WO4",
+    "evidence": "M002 M015 L003",
+    "requirement": "Inspect records and save context through agents",
+    "decision": "Standard input, shared core, revision pinning",
+    "implementation": "app.py + engine.py",
+    "test": "test_stdio_workflow, test_watch_bias",
+    "result": "Local pass, hosted OAuth and compatibility untested"
+  },
+  {
+    "id": "WO5",
+    "evidence": "L005 L012",
+    "requirement": "Measure media analysis",
+    "decision": "Keep single optional borrowed-buffer ABI",
+    "implementation": "media.py + native/",
+    "test": "114 differential pairs, fixture-qa.json",
+    "result": "Experiment only, native adoption withheld"
+  },
+  {
+    "id": "WO6",
+    "evidence": "U001 U023 L009",
+    "requirement": "Establish missing rights, authorized observations and master scope",
+    "decision": "No unsupported private reconstruction",
+    "implementation": "Unassigned pending evidence",
+    "test": "Permissioned walkthrough and verified contract fixtures",
+    "result": "Open"
+  },
+  {
+    "id": "WO7",
+    "evidence": "U017 U019 L009",
+    "requirement": "Restore creation and delivery where supported",
+    "decision": "Keep manual export separate from publishing",
+    "implementation": "JSON handoff only",
+    "test": "Postral sandbox, duplicate submit and cancellation",
+    "result": "Open"
+  },
+  {
+    "id": "WO8",
+    "evidence": "L006 L007",
+    "requirement": "Prepare for hosted scale",
+    "decision": "Separate conceptual relational model and cost analysis",
+    "implementation": "concept.sql + economics.py",
+    "test": "check-concept.cjs and 18 scenarios",
+    "result": "Design only, no hosted load test"
+  },
+  {
+    "id": "WO9",
+    "evidence": "L008 L010",
+    "requirement": "Qualify pilot and preserve review gaps",
+    "decision": "Separate release decision",
+    "implementation": "tests/ + Implementation-addendum.md",
+    "test": "Windows and WSL2 regression, clean install and license review",
+    "result": "Pilot only, remaining platform gates open"
+  }
+]

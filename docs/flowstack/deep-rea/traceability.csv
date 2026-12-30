@@ -1,0 +1,10 @@
+﻿id,evidence,requirement,decision,implementation,test,result
+WO1,U010 L001 L010,Import and inspect authorized data,"One revisioned document, inert browser output",app.py + engine.py + ui.js,"test_http, test_reject_batch, test_stale_session, test_backup_recovery","Local fixture passed, no hosted equivalence"
+WO2,U007 L001 L002,Explain every score,"Fixed history before filters, abstain on insufficient data",engine.py,"test_ground_truth, test_future_and_ties, tests/evaluate.py","Synthetic pass, age and exposure bias open"
+WO3,S001 L004 L011,Draft around a supported problem,Licensed four-driver adaptation and evidence limits,creative.py,"test_storyboards, test_arabic, test_inert_and_host_limit","Fixture pass, language quality unqualified"
+WO4,M002 M015 L003,Inspect records and save context through agents,"Standard input, shared core, revision pinning",app.py + engine.py,"test_stdio_workflow, test_watch_bias","Local pass, hosted OAuth and compatibility untested"
+WO5,L005 L012,Measure media analysis,Keep single optional borrowed-buffer ABI,media.py + native/,"114 differential pairs, fixture-qa.json","Experiment only, native adoption withheld"
+WO6,U001 U023 L009,"Establish missing rights, authorized observations and master scope",No unsupported private reconstruction,Unassigned pending evidence,Permissioned walkthrough and verified contract fixtures,Open
+WO7,U017 U019 L009,Restore creation and delivery where supported,Keep manual export separate from publishing,JSON handoff only,"Postral sandbox, duplicate submit and cancellation",Open
+WO8,L006 L007,Prepare for hosted scale,Separate conceptual relational model and cost analysis,concept.sql + economics.py,check-concept.cjs and 18 scenarios,"Design only, no hosted load test"
+WO9,L008 L010,Qualify pilot and preserve review gaps,Separate release decision,tests/ + Implementation-addendum.md,"Windows and WSL2 regression, clean install and license review","Pilot only, remaining platform gates open"
