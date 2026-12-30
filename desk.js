@@ -138,10 +138,10 @@ function showHelp(view){
  if(view==='setup'){
   let v={};
   try{const raw=JSON.parse(state.settings.memory['local.brandDraft']||'{}');if(raw&&typeof raw==='object')v=raw}catch{}
-  profileWizard(v,1)
+  profileWizard(v,1,v.brand)
  }
 }
-function profileWizard(v,step){
+function profileWizard(v,step,original){
  const title=T('Brand setup','إعداد العلامة')+' · '+step+' / 3';
  const input=(k,en,arLabel,n=128)=>field(k,en,arLabel,'text',n,false,v[k]||'');
  const summary=['brand','product','audience','website','handle'].map((k,i)=>v[k]?'<p><strong>'+T(['Brand','Product','Audience','Website','Handle'][i],['العلامة','المنتج','الجمهور','الموقع','الحساب'][i])+'</strong> · '+b(v[k])+'</p>':'').join('');
@@ -153,20 +153,20 @@ function profileWizard(v,step){
  const el=$('#setup-form');
  const move=async action=>{
   for(const [key,val] of new FormData(el)){if(val.trim())v[key]=val.trim();else delete v[key]}
-  if(action==='previous')return profileWizard(v,step-1);
+  if(action==='previous')return profileWizard(v,step-1,original);
   if(!v.brand)throw Error(T('Enter a brand name.','أدخل اسم العلامة.'));
-  if(action==='draft'){
-   await call('memory',{action:'save',key:'local.brandDraft',value:JSON.stringify(v)});dialog.close();return saved()
-  }
   if(step===1&&v.website){
    let u;try{u=new URL(v.website.includes('://')?v.website:'https://'+v.website)}catch{}
    if(!u||u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/'||!u.hostname.includes('.'))throw Error(T('Enter a plain domain.','أدخل نطاقًا فقط.'));
    v.website=u.origin
   }
   if(step===1&&v.handle&&!/^@?[\p{L}\p{N}_.-]+$/u.test(v.handle))throw Error(T('Check the handle.','تحقق من الحساب.'));
+  if(action==='draft'){
+   await call('memory',{action:'save',key:'local.brandDraft',value:JSON.stringify(v)});dialog.close();return saved()
+  }
   if(step===2&&(!v.product||!v.audience))throw Error(T('Confirm the product and audience.','أكّد المنتج والجمهور.'));
-  if(step<3)return profileWizard(v,step+1);
-  await call('save_brand',v);dialog.close();await saved()
+  if(step<3)return profileWizard(v,step+1,original);
+  await call('save_brand',original?{...v,draft_brand:original}:v);dialog.close();await saved()
  };
  el.onsubmit=e=>{e.preventDefault();e.stopPropagation();run(()=>move('next'))};
  el.onclick=e=>{const target=e.target.closest('[data-help]');if(target){e.stopPropagation();run(()=>move(target.dataset.help))}}

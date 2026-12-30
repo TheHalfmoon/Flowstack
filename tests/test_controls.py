@@ -26,6 +26,14 @@ class ProfileControls(unittest.TestCase):
         self.assertEqual(len(view["settings"]["records"]),1)
         self.assertEqual(self.call("profiles")["items"][0]["audience"],"مسافرون")
 
+    def test_renamed_draft(self):
+        self.call("memory",action="save",key="local.brandDraft",value='{"brand":"Coffee"}')
+        self.call("save_brand",brand="Two",product="Tea",audience="Students")
+        self.assertIn("local.brandDraft",self.s.request("state")["settings"]["memory"])
+        self.call("save_brand",brand="One",draft_brand="Coffee",product="Coffee",audience="Students")
+        self.assertNotIn("local.brandDraft",self.s.request("state")["settings"]["memory"])
+        self.assertTrue(all("draft_brand" not in row for row in self.call("profiles")["items"]))
+
     def test_forget(self):
         start=self.call("briefing")
         self.call("memory",action="save",key="audience",value="Travel")
