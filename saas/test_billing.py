@@ -196,3 +196,109 @@ class BillingTests(TestCase):
         self.assertEqual(self.http.call_count, 2)
         self.ws.refresh_from_db()
         self.assertEqual((self.ws.plan, self.ws.state), ("pro", "active"))
+
+    def test_catalog_is_offline_and_filters_invalid_configuration(self):
+        with patch.dict(os.environ, self.env, clear=True):
+            self.assertEqual(billing.offerings(), [
+                ("stripe", "pro", "monthly"), ("stripe", "scale", "annual"),
+                ("paddle", "pro", "monthly"), ("paddle", "scale", "annual")])
+            os.environ["FLOW_STRIPE_PRICE_STARTER_MONTHLY"] = "price_pm"
+            self.assertEqual({x[0] for x in billing.offerings()}, {"paddle"})
+            os.environ["FLOW_PADDLE_CHECKOUT_URL"] = "http://example.invalid/pay"
+            self.assertEqual(billing.offerings(), [])
+        self.assertFalse(self.http.called)
+        self.assertFalse(self.stripe.checkout.sessions.create.called)
+
+    def refresh(self, checkout_id="cs_test_checkout"):
+        return self.post(billing.portal, action="refresh_checkout", checkout_id=checkout_id)
+
+    def test_stripe_retry_and_verified_expiry(self):
+        sessions = self.stripe.checkout.sessions
+        sessions.create.side_effect = billing.requests.RequestException()
+        self.assertEqual(self.buy().status_code, 502)
+        first = sessions.create.call_args.kwargs["options"]["idempotency_key"]
+        sessions.create.side_effect = None
+        self.assertEqual(self.buy().status_code, 302)
+        self.assertEqual(first, sessions.create.call_args.kwargs["options"]["idempotency_key"])
+        self.assertEqual(self.refresh("cs_test_other").status_code, 409)
+        self.assertFalse(sessions.retrieve.called)
+        current = SimpleNamespace(id="cs_test_checkout", livemode=False, mode="subscription",
+                                  subscription=None, customer=None, status="open")
+        sessions.retrieve.return_value = current
+        self.assertEqual(self.refresh().status_code, 409)
+        current.status, current.livemode = "expired", True
+        self.assertEqual(self.refresh().status_code, 400)
+        current.livemode, current.customer = False, "cus_other"
+        self.assertEqual(self.refresh().status_code, 400)
+        current.customer = None
+        self.assertEqual(self.buy().status_code, 409)
+        self.assertEqual(self.refresh().status_code, 302)
+        account = BillingAccount.objects.get()
+        self.assertIsNone(account.checkout_id)
+        self.assertEqual(account.pending_price, "")
+        sessions.create.return_value.id = "cs_test_retry"
+        self.assertEqual(self.buy().status_code, 302)
+        self.assertNotEqual(first, sessions.create.call_args.kwargs["options"]["idempotency_key"])
+        self.assertEqual(self.deliver(self.event()), 409)
+        self.assertEqual(BillingAccount.objects.get().checkout_id, "cs_test_retry")
+        self.assertEqual(self.refresh().status_code, 409)
+
+    def test_paddle_recovery_needs_canceled_transaction(self):
+        account = BillingAccount.objects.create(
+            workspace=self.ws, provider="paddle", checkout_id="txn_old", pending_price="pri_pm")
+        self.http.return_value.status_code = 200
+        row = {"id": "txn_old", "status": "ready", "customer_id": None,
+               "subscription_id": None, "collection_mode": "automatic"}
+        self.http.return_value.json.return_value = {"data": row}
+        self.assertEqual(self.refresh("txn_old").status_code, 409)
+        row.update(status="canceled", id="txn_wrong")
+        self.assertEqual(self.refresh("txn_old").status_code, 400)
+        row.update(id="txn_old", subscription_id="sub_issued")
+        self.assertEqual(self.refresh("txn_old").status_code, 409)
+        row.update(subscription_id=None)
+        self.assertEqual(self.refresh("txn_old").status_code, 302)
+        self.assertEqual(self.http.call_args.args,
+                         ("GET", "https://sandbox-api.paddle.com/transactions/txn_old"))
+        account.refresh_from_db()
+        self.assertIsNone(account.checkout_id)
+        self.assertEqual(account.pending_price, "")
+
+    def test_downgrade_counts_members_invites_and_monitors(self):
+        from datetime import timedelta
+        from .models import Invitation, Membership, Monitor
+
+        self.activate()
+        owner = Membership.objects.get(workspace=self.ws)
+        invitation = Invitation.objects.create(
+            workspace=self.ws, email=self.user.email, role="viewer", sender=owner,
+            expires=timezone.now() + timedelta(hours=1))
+        params = {"action": "change", "plan": "starter", "interval": "monthly"}
+        with patch.dict(os.environ, {"FLOW_STRIPE_PRICE_STARTER_MONTHLY": "price_sm"}):
+            self.assertEqual(self.post(billing.portal, **params).status_code, 409)
+            invitation.expires = timezone.now() - timedelta(seconds=1)
+            invitation.save()
+            second = Membership.objects.create(
+                workspace=self.ws, user=get_user_model().objects.create_user(username="second"),
+                role="viewer")
+            self.assertEqual(self.post(billing.portal, **params).status_code, 409)
+            second.delete()
+            for i in range(6):
+                Monitor.objects.create(workspace=self.ws, target=str(i), approver=owner, provider="test")
+            self.assertEqual(self.post(billing.portal, **params).status_code, 409)
+            self.assertFalse(self.stripe.subscriptions.update.called)
+            Monitor.objects.filter(workspace=self.ws, target="5").delete()
+            self.assertEqual(self.post(billing.portal, **params).status_code, 302)
+
+    def test_expired_trial_can_renew_without_a_downgrade(self):
+        from datetime import timedelta
+        from .models import Monitor, Membership
+
+        owner = Membership.objects.get(workspace=self.ws)
+        self.ws.plan, self.ws.state = "pro", "expired"
+        self.ws.until = timezone.now() - timedelta(hours=1)
+        self.ws.save()
+        for i in range(6):
+            Monitor.objects.create(workspace=self.ws, target=str(i), approver=owner, provider="test")
+        with patch.dict(os.environ, {"FLOW_STRIPE_PRICE_STARTER_MONTHLY": "price_sm"}):
+            self.assertEqual(self.post(billing.checkout, plan="starter", interval="monthly").status_code, 409)
+            self.assertEqual(self.buy().status_code, 302)
