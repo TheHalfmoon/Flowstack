@@ -1,0 +1,12 @@
+# Flowstack engineering policy
+
+[TheHalfmoon/Flowstack](https://github.com/TheHalfmoon/Flowstack) is the canonical repository and permanent project home. Remote-first development is mandatory.
+
+- Resume from GitHub alone. Read STATUS.md, CONTINUATION.md, the engineering plans and the relevant tests. Keep all engineering documentation in English. Preserve English and Arabic product support.
+- Use authorized, no-charge remote development environments and standard public GitHub-hosted runners for development, verification, builds and benchmarks. Do not enable paid capacity, paid providers or purchases.
+- Keep all publishable engineering work on GitHub. No permanent local-only deliverables or unpushed completed milestones. No personal machine paths or personal OS accounts as dependencies.
+- Avoid local storage consumption. Do not create duplicate repositories, unnecessary worktrees, local containers, model downloads or large dependency trees. If minimal temporary processing is unavoidable, isolate it and remove only your own temporary files after verifying remote persistence. Preserve pre-existing work.
+- Before publishing, review the complete diff and provenance. Exclude secrets, personal information, private inputs, licensed material without redistribution permission, private instructions and machine-specific logs. Preserve licenses, attribution and source revisions. Keep binaries and caches out of Git history. Use short-lived Actions artifacts. A GitHub Release requires explicit distribution approval.
+- After each meaningful work order, review changes, run relevant tests, commit and push the working branch. Verify its remote SHA and check CI. Use pull requests and respect protection rules. Never force-push unrelated history. Record evidence, outstanding requirements and the next reproducible action in STATUS.md and CONTINUATION.md. Keep these documents current and continue independent work while an external gate remains open.
+- Keep Python as the executable reference. Adopt native replacements only with differential and workload evidence. Distinguish synthetic, historical and independently labelled results. Retain every unsupported product capability in the qualification matrix.
+- The product remains local-first for operators. Never upload their profiles, unpublished drafts or provider caches. External deployment, communication, account changes, publishing and financial actions require separate authorization.
