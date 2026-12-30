@@ -34,7 +34,7 @@ def catalog(tools):
     for name,t in base.items():
         t["annotations"]={"readOnlyHint":ALIASES.get(name,name) not in WRITES,"openWorldHint":False}
     return list(base.values())
-WRITES={"archive_month","watch_alerts","watch","memory","outcome","feedback","save_brand","bookmark","record_test","remove_bookmark","save_deck","save_template"}
+WRITES={"simulate_delivery","archive_month","watch_alerts","watch","memory","outcome","feedback","save_brand","bookmark","record_test","remove_bookmark","save_deck","save_template"}
 def tool(name,desc,fields,required,tools):
     return dict(name=name,description=desc,inputSchema={"type":"object","properties":fields,
         "required":required,"additionalProperties":False},outputSchema=copy.deepcopy(tools[0]["outputSchema"]))

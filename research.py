@@ -33,6 +33,8 @@ add("explore","Explore stable IDs, sources, formats, hooks, hours, daily metrics
 add("research_ads","Compare a single ad provider with dated status evidence and failed scans",
     dict(provider=enum("google","meta"),language=LANG,brand=ID,account=ID,q=string(500),as_of=DAY,
          failed_scans=dict(type="array",items=DAY,minItems=1,maxItems=5,uniqueItems=True)),"provider",True)
+add("review_delivery","Preview an offline delivery exercise. Use JSON action preview, view or status",dict(command=string(8000)),"command")
+add("simulate_delivery","Record an explicitly approved simulation locally, with no external delivery",dict(command=string(8000)),"command")
 add("archive_month","Seal a profile-wide monthly report or return the identical edition",dict(month=string(7),language=LANG),"month")
 add("report_editions","List archived months or open an immutable citation",dict(month=string(7),citation=ID,language=LANG),"",True)
 add("watch_alerts","Acknowledge up to 100 new local watch matches once",{})
@@ -182,7 +184,7 @@ def run(view,name,a):
     elif name=="research_ads":
         from ad_research import analyze
         return analyze(archive.values() if archive else rows,a)
-    elif name in ("archive_month","report_editions","watch_alerts"):
+    elif name in ("archive_month","report_editions","watch_alerts","review_delivery","simulate_delivery"):
         import journal
         items=journal.execute(view,name,a)
     elif name=="explore":
@@ -313,7 +315,9 @@ def run(view,name,a):
         require(path.is_file() and path.stat().st_size<10*1024*1024,"No attached analysis")
         result=resolve(decode(path.read_bytes()),a.get("revision"),a.get("shot"))
         require(result["observation"]==r["id"],"Media belongs to another observation")
-        items=[dict(result,id=r["id"])]
+        from opening_player import opening_timeline
+        full=resolve(decode(path.read_bytes()),a.get("revision"))
+        items=[dict(result,id=r["id"],opening_timeline=opening_timeline(full))]
     elif name.startswith("generate_"):
         result=scenario(view,"ideas",a)
         plan=result["items"][0]

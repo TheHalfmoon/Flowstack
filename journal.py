@@ -11,10 +11,13 @@ def month_end(month):
     return first.replace(day=calendar.monthrange(first.year,first.month)[1])
 
 def validate(j):
-    require(isinstance(j,dict) and set(j)=={"editions","alerts"},"Invalid local journal")
+    require(isinstance(j,dict) and {"editions","alerts"}<=set(j)<={"editions","alerts","delivery"},"Invalid local journal")
     require(isinstance(j["alerts"],list) and len(j["alerts"])<=10000 and
             all(plain(k,128) for k in j["alerts"]) and len(set(j["alerts"]))==len(j["alerts"]),"Invalid alert list")
     require(isinstance(j["editions"],list) and len(j["editions"])<=500,"Invalid editions")
+    if "delivery" in j:
+        import distribution
+        distribution.validate(j["delivery"])
     numbers=Counter()
     for entry in j["editions"]:
         require(isinstance(entry,dict) and set(entry)=={"month","number","data","citation","closed","observed_through"},"Invalid edition")
@@ -48,6 +51,16 @@ def describe(entry,lang,expand):
 
 def execute(view,name,args):
     journal=view["_journal"]
+    if name in ("review_delivery","simulate_delivery"):
+        import distribution
+        from ledger import decode
+        command=decode(args["command"].encode("utf8"))
+        require(type(command) is dict,"Expected an action")
+        change=command.get("action") not in ("view","status","preview")
+        require(change==(name=="simulate_delivery"),"Select the matching delivery operation")
+        result=distribution.apply(journal.get("delivery",{}),command)
+        if change:journal["delivery"]=result["state"]
+        return [result["result"]]
     entries=journal["editions"]
     month=args.get("month")
     if month:end=month_end(month)

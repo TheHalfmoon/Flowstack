@@ -30,7 +30,9 @@ def cases(row,ad):
               watch=dict(action="add",**brand),memory=dict(action="save",key="audience",value="Travel"),
               outcome=dict(format="Comparison",status="tested"),feedback=dict(message="local note"),snapshot=brand,
               sprint=product,get_evidence=hit,save_brand=dict(**brand,product="Cup",audience="Travel"),bookmark=hit,
-              remove_bookmark=hit,archive_month=dict(month="2026-12"),report_editions=dict(month="2026-12"),explore=dict(mode="reach"),market=dict(q="هل",limit=3),index=dict(group="hour"),history=dict(through="2026-12-16"),
+              remove_bookmark=hit,review_delivery=dict(command='{"action":"preview","payload":{"kind":"feedback","message":"Desk test"}}'),
+              simulate_delivery=dict(command='{"action":"preference","account":"test","stream":"weekly","enabled":true,"approved":true}'),
+              archive_month=dict(month="2026-12"),report_editions=dict(month="2026-12"),explore=dict(mode="reach"),market=dict(q="هل",limit=3),index=dict(group="hour"),history=dict(through="2026-12-16"),
               timeline=dict(id=ad),discover_competitors=brand,compare_competitors=two,creator_fit=dict(query="Travel"),
               research_ads=dict(provider="meta",language="ar"),analyze_ad=dict(id=ad),explain_recommendation=hit,breakdown=hit,analyze_video=dict(**hit,shot=2),
               generate_creative_brief=product,generate_content_calendar=product,generate_campaign=product,
@@ -55,7 +57,8 @@ def facts(name,r):
     if name=="fill_template":assert x["text"]=="Try Coffee for Students"
     if name=="save_deck":assert len(x["slides"].splitlines())==2
     if name=="analyze_comments":assert any(z["text"]=="كم السعر؟" for q in items for z in q["quotes"])
-    if name=="analyze_video":assert x["spoken"]==["cup"]
+    if name=="analyze_video":assert x["spoken"]==["cup"] and x["opening_timeline"]["duration"]==3
+    if name in ("review_delivery","simulate_delivery"):assert x["simulated"] is True
     if name=="research_ads":assert x["provider"]=="meta" and x["profitability"] is None and len(x["evidence"])>=1
     if name=="analyze_ad":assert x["days"]==6 and x["profitability"] is None
     if name=="discover_competitors":assert x["brand"]=="Nova"

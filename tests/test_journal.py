@@ -33,6 +33,23 @@ class Journal(unittest.TestCase):
         snapshot["journal"]["editions"][0]["data"][0]["views"]=1
         with self.assertRaises(ValueError):submit(self.s,snapshot)
         self.assertEqual(len(self.run_op("report_editions")),2)
+    def test_offline_delivery(self):
+        import json
+        payload=dict(kind="feedback",message="local example")
+        review=dict(action="preview",payload=payload)
+        token=self.s.request("token")
+        receipt,=self.run_op("review_delivery",command=json.dumps(review))
+        self.assertEqual(token,self.s.request("token"))
+        change=dict(action="confirm",id=receipt["id"],approved=True,payload=payload)
+        with self.assertRaises(ValueError):self.run_op("review_delivery",command=json.dumps(change))
+        for _ in range(2):self.run_op("simulate_delivery",command=json.dumps(change))
+        snapshot=self.s.request("backup")
+        self.s=Store(self.root/"copy.db")
+        submit(self.s,snapshot)
+        result,=self.run_op("review_delivery",command='{"action":"view"}')
+        self.assertEqual(result["requests"],1)
+        self.assertTrue(result["simulated"])
+
     def test_alerts(self):
         self.add(dict(self.row,id="unwatched",brand="Nova"))
         self.run_op("watch",action="add",brand="Atlas")

@@ -81,7 +81,7 @@ class Store:
                     return v
                 v["_archive"]=archive
                 if route=="report":return v
-                if name in ("archive_month","report_editions","watch_alerts"):
+                if name in ("archive_month","report_editions","watch_alerts","review_delivery","simulate_delivery"):
                     require(sequence is None,"An edition has its own citation")
                     v["_journal"]=data.get("journal",journal.empty())
                 result=operate(v,name,args)
