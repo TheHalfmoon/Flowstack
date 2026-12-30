@@ -24,7 +24,7 @@ def sync(csv_text, root):
         require(row[1] in ("discover", "account", "research", "team", "billing"), row[0])
         require(row[2] in ("tested", "partial", "render", "sample", "fixture"), row[0])
         require(row[3] in ("blocked", "pending"), "New decision requires independent review")
-        require(all(s in ("open", "render", "sample") for s in row[4:6]), row[0])
+        require(all(s in ("open", "render", "sample", "tested") for s in row[4:6]), row[0])
         require(all(re.search(r"[\u0600-\u06ff]", s) for s in row[7:12:2]), "Missing Arabic")
         require(re.fullmatch(r"[a-f0-9]{40}", row[-1]) and row[-1] == rows[0][-1], "Mixed source revisions")
         for ref in row[-2].split("|"):
@@ -185,7 +185,7 @@ def section(rows, ar):
 <div class="hero"><div>
 <p class="flag">{t("V3  /  RELEASE ON HOLD  ·  30 DEC 2026", "الإصدار الثالث  /  الإطلاق معلّق  ·  30 ديسمبر 2026")}</p>
 <h1>{t("Customer journey review", "مراجعة رحلة العميل")}</h1>
-<p>{t("39 Django tests ran in memory. Public reads covered article attention and company suggestions. Commercial social access, official sandbox checkout and named AI clients remain unverified.", "أُجري 39 اختبارًا في الذاكرة. شملت القراءات العامة الاهتمام بالمقالات واقتراحات الشركات. لم نتحقق بعد من المصادر الاجتماعية التجارية والدفع التجريبي الرسمي والاتصال بتطبيق مساعد محدّد.")}</p>
+<p>{t("Django and the official Python MCP client ran in memory. Public reads covered article attention and company suggestions. Commercial social access, official sandbox checkout and named AI clients remain unverified.", "اختُبر التطبيق وعميل بايثون الرسمي في الذاكرة. شملت القراءات العامة الاهتمام بالمقالات واقتراحات الشركات. لم نتحقق بعد من المصادر الاجتماعية التجارية والدفع التجريبي الرسمي والاتصال بتطبيق مساعد محدّد.")}</p>
 </div><div class="metric"><strong dir="ltr">0 / {len(rows)}</strong>
 <p>{t("Journeys commercially qualified", "رحلات معتمدة تجاريًا")}</p>
 <small>{blocked} {t("blocked", "متوقّفة")} · {len(rows)-blocked} {t("pending review", "بانتظار المراجعة")}</small></div></div>

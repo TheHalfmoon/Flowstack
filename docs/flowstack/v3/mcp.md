@@ -4,7 +4,7 @@ This is the hosted integration contract. Production activation and client qualif
 
 ## Operator setup
 
-Configure a canonical HTTPS origin in PUBLIC_ORIGIN without a trailing slash. Route the exact paths below through the same origin and preserve HTTPS at the application boundary. Disable logging of query strings, authorization headers, cookies and form bodies. Rate limit authorization, exchange and MCP traffic at ingress. Enforce a 128 KiB MCP body limit there as well. Run the OAuth Toolkit cleartokens command on a schedule. Use PostgreSQL in shared environments to enforce row locks.
+Set FLOW_ORIGIN to a canonical HTTPS origin without a trailing slash. Route the exact paths below through the same origin and preserve HTTPS at the application boundary. Disable logging of query strings, authorization headers, cookies and form bodies. Rate limit authorization, exchange and MCP traffic at ingress. Enforce a 128 KiB MCP body limit there as well. Run the OAuth Toolkit cleartokens command on a schedule. Use PostgreSQL in shared environments to enforce row locks.
 
 Use an administrator account to register a separate Django OAuth Toolkit application for each reviewed integration. Obtain the exact HTTPS callback from the client administrator. Configure authorization code, the matching public or confidential client type, an identifiable name and that exact callback. Leave skip authorization disabled. Provision the client ID and any confidential-client secret privately. There is no public registration endpoint. Loopback-only clients, custom callback schemes and clients that require dynamic registration are currently unqualified.
 

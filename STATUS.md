@@ -1,5 +1,15 @@
 # Engineering status
 
+**V3 commercial release HOLD.** [Tested source](https://github.com/TheHalfmoon/Flowstack/tree/eb9c3639a8a0bcdc50a0145dbfb699fcf5c376e8) · [20 journeys](docs/flowstack/v3/acceptance.csv) · [Bilingual dashboard](docs/flowstack/v3/dashboard/index.html) · [Commercial evidence and independent review](docs/flowstack/v3/qualification.md).
+
+Hosted marketing intelligence is the primary product. The service now includes bilingual public pages, verified accounts, shared workspaces, a card-free trial, sandbox subscription adapters, scoped tools, public attention monitoring, controlled reports and restricted administration. Local and self-hosted products are complementary. No production activation.
+
+The isolated Django run passed 75 checks including two official Python SDK sessions. Three checks require hosted infrastructure, covering a browser and two PostgreSQL races. The service applied 57 migrations on an empty in-memory database with no model drift. The two commercial gateways are disabled by default. No verified merchant or licensed commercial social and advertising feed is available. Provider-side billing, real device and browser testing, deployed client connections, remote builds and recovery remain open. See the [staging guide](docs/flowstack/v3/deployment.md) and [eligibility analysis](docs/flowstack/v3/economics/payments.md).
+
+The 2026-12-30 Actions incident left earlier runs waiting for runners. Check GitHub for changes since this record. Do not infer a passing hosted run from a completed local test or merge the stack before required reviews and checks pass.
+
+## Preserved V2 record
+
 **Release HOLD.** [Current component review](docs/evidence/matrix/current.md) · [CSV](docs/evidence/matrix/current.csv) · [Execution record](docs/evidence/continuous.md) · [External dependencies](docs/evidence/external.md)
 
 The implementation on work/continuous was independently checked at [0e4deb4f2](https://github.com/TheHalfmoon/Flowstack/tree/0e4deb4f2000032ceadadd405293f66a7ae6b158). The recorded run passed 145 memory-only checks, including 81 operations compared across three in-process interfaces. The 83-row review retains 15 historical results separately, credits 25 additional narrow local criteria and records 29 partial and 14 absent product capabilities. Historical checks and test-only services do not constitute present-day product qualification.

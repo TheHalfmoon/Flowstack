@@ -27,3 +27,8 @@ The signed-in Django browser fixture selects a workspace and posts the CSRF-prot
 The [1.30.0 wheel](https://pypi.org/project/mcp/1.30.0/) targets the supported protocol revision. The source distribution uses MIT licensing. Keep the copyright and license notice with any redistributed copy. The PyPI [publisher record](https://pypi.org/integrity/mcp/1.30.0/mcp-1.30.0-py3-none-any.whl/provenance) names the upstream GitHub repository and its release workflow. The inspected wheel SHA-256 is `666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0`.
 
 This check covers one SDK version and synthetic evidence over HTTP on a private loopback port. TLS termination, a real browser login, automatic client registration, SDK-managed OAuth discovery, deployed uptime and named assistant products each need separate verification.
+
+
+## Catalog test
+
+A second registered test application obtains read and write permission. The SDK checks the 81 names from the preserved V2 cases. The workspace server accepts 73 and explicitly refuses analyze_video, watch_limit, simulate_delivery, review_delivery, public_lookup, archive_month, report_editions and watch_alerts. These depend on local files, local policy, synthetic feedback or local journaling. The two added operations monitor_changes and export_comparisons share dated results with the dashboard. The latter consumes one export. The test verifies 75 settled operations. Synthetic rows demonstrate interoperability only.
