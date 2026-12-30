@@ -89,10 +89,17 @@ def assign_speech(words, shots, duration, product=""):
                 summary=" · ".join((s.get("ocr") or " ".join(s["spoken"]))[:90]
                                    for s in shots[:5] if s.get("ocr") or s["spoken"]))
 
-def analyze(file,kernel=delta,transcript=None,ocr=None,lang="eng",tessdata=None,product="",asr=None,opening=None,storyboard=None,marker=None,observation=None,speech_language=None):
+def analyze(file,kernel=delta,transcript=None,ocr=None,lang="eng",tessdata=None,product="",asr=None,opening=None,storyboard=None,marker=None,observation=None,speech_language=None,player=None,player_language="en"):
     if asr and transcript is not None: raise ValueError("supply ASR or a transcript")
     if observation is not None and (not isinstance(observation,str) or not observation.strip() or len(observation)>512):
         raise ValueError("invalid observation reference")
+    if player is not None:
+        player=Path(player)
+        if player.suffix.lower() not in (".html",".htm") or player_language not in ("en","ar"):
+            raise ValueError("choose a new HTML path and en or ar")
+        if player.exists():raise FileExistsError(player)
+        if opening and player.resolve()==Path(opening).resolve():
+            raise ValueError("choose separate destinations for MP4 and HTML")
     file=str(Path(file).resolve(strict=True))
     stat=Path(file).stat()
     with open(file,"rb") as stream: clip=hashlib.file_digest(stream,"sha256").hexdigest()
@@ -160,14 +167,22 @@ def analyze(file,kernel=delta,transcript=None,ocr=None,lang="eng",tessdata=None,
             marker_mae=error,marker_match=error<=12 if error is not None else None,
             transition="hard-cut candidate" if i else "start",
             fingerprint=hashes[round(start*rate)]))
-    after=Path(file).stat()
-    if (after.st_mtime_ns,after.st_size)!=(stat.st_mtime_ns,stat.st_size):
-        raise ValueError("clip changed during analysis")
-    return dict(metadata=info,frames=len(diffs),sample_rate=rate,duration=duration,clip_sha256=clip,
+    result=dict(metadata=info,frames=len(diffs),sample_rate=rate,duration=duration,clip_sha256=clip,
         observation=observation,product=product,transcript_source="asr" if asr else "manual" if transcript is not None else "none",
         rejected_asr=rejected,structure="single take" if len(shots)==1 else "edited sequence",
         **assign_speech(speech,shots,duration,product),
         limits="Mean-luminance cuts and timed text only. Roles reflect position. Mentions do not establish visual presence.")
+    if player is not None:
+        from opening_player import build_player
+        page=build_player(file,result,player_language)
+    after=Path(file).stat()
+    if (after.st_mtime_ns,after.st_size)!=(stat.st_mtime_ns,stat.st_size):
+        raise ValueError("clip changed during analysis")
+    if player is not None:
+        with player.open("x",encoding="utf8") as stream:
+            stream.write(page)
+    return result
+
 def similarity(x,y):
     return 1-sum(abs(a-b) for a,b in zip(x["fingerprint"],y["fingerprint"]))/2040
 if __name__=="__main__":
@@ -179,6 +194,8 @@ if __name__=="__main__":
     p.add_argument("--observation",help="Flowstack observation reference")
     p.add_argument("--save",help="create a new transcript SQLite file linked to --observation")
     p.add_argument("--opening",help="new silent MP4 path");p.add_argument("--product",default="")
+    p.add_argument("--player",help="new offline HTML with a silent opening loop and timed text")
+    p.add_argument("--player-language",choices=["en","ar"],default="en")
     p.add_argument("--storyboard",help="new folder for one PNG per shot")
     p.add_argument("--marker",nargs=3,metavar=("PNG","X","Y"),help="fixed patch, left, top in pixels (requires Pillow)")
     p.add_argument("--kernel",help="trusted, locally built native delta library path")

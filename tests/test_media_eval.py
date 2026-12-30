@@ -24,7 +24,7 @@ def sha(path):
 def obtain(folder,locale):
     """Stream WAV members by basename, without extracting archive paths."""
     base=SOURCE+locale+"/"
-    folder.mkdir(parents=True,exist_ok=True)
+    folder.mkdir(parents=True,exist_ok=False)
     with urlopen(base+"test.tsv",timeout=45) as f:
         tsv=f.read(4*1024*1024).decode("utf8")
     labels={row[1]:row[2] for row in (line.split("\t") for line in tsv.splitlines())}
@@ -36,10 +36,11 @@ def obtain(folder,locale):
                 continue
             if not 0<entry.size<=4*1024*1024:raise ValueError("unexpected audio length")
             path=folder/name
-            path.write_bytes(archive.extractfile(entry).read())
+            with path.open("xb") as stream:
+                stream.write(archive.extractfile(entry).read())
             rows.append(dict(audio=name,reference=labels[name],sha256=sha(path)))
             if len(rows)==N:break
-    if len(rows)!=N:raise ValueError("not enough labels")
+    verify_sample(locale,rows)
     (folder/"labels.json").write_text(json.dumps(rows,ensure_ascii=False),encoding="utf8")
 
 def units(text):
@@ -62,6 +63,94 @@ def errors(expected,actual):
         result[name+"_reference"]=len(ref[i])
     return result
 
+
+COHORTS=("english","arabic","saudi_dialect","mixed_natural")
+
+
+def verify_sample(locale,rows):
+    """Keep the original selection and waveform identities across hosted reruns."""
+    evidence=json.loads((root/"docs/flowstack/v2/media/measurements.json").read_bytes())
+    if evidence["revision"]!=REV or locale not in ("ar_eg","en_us"):
+        raise ValueError("unexpected public speech source")
+    frozen=evidence["cohorts"][locale]["rows"]
+    if len(rows)!=N or len(frozen)!=N:
+        raise ValueError("unexpected reference population")
+    for row,expected in zip(rows,frozen):
+        if ([row["audio"]]!=expected["utterances"] or [row["sha256"]]!=expected["input_sha256"]
+                or tuple(map(len,units(row["reference"])))!=
+                    (expected["word_reference"],expected["character_reference"])):
+            raise ValueError("pinned FLEURS sample changed")
+
+
+def timing(row, words, duration):
+    """Measure exact token matches on one minimum-edit path. Never impute a missing time."""
+    labels=row.get("timed_reference")
+    if labels is None:
+        return {}
+    media.validate_words(labels,duration)
+    ref=units(row["reference"])[0]
+    if (not labels or len(ref)!=len(labels) or labels[0]["start"]!=row["start"]
+            or max(w["end"] for w in labels)!=row["end"]
+            or any(units(w["text"])[0]!=[token] for w,token in zip(labels,ref))):
+        raise ValueError("word labels must reproduce reference tokens and speech boundaries")
+    hyp=[(token,w) for w in words for token in units(w["text"])[0]]
+    # Retain a byte per cell for deterministic backtracking, preferring diagonals on ties.
+    if len(ref)*len(hyp)>4_000_000:
+        raise ValueError("split long clips before scoring word times")
+    directions=[]
+    cost=list(range(len(hyp)+1))
+    for i,token in enumerate(ref,1):
+        prev,cost=cost,[i]
+        choices=bytearray()
+        for j,(value,_) in enumerate(hyp,1):
+            alternatives=(prev[j-1]+(token!=value),prev[j]+1,cost[-1]+1)
+            best=min(alternatives)
+            cost.append(best)
+            choices.append(alternatives.index(best))
+        directions.append(choices)
+    i,j=len(ref),len(hyp)
+    start_error=end_error=0.0
+    matched=0
+    while i and j:
+        step=directions[i-1][j-1]
+        if step==0 and ref[i-1]==hyp[j-1][0]:
+            expected,actual=labels[i-1],hyp[j-1][1]
+            start_error+=abs(expected["start"]-actual["start"])
+            end_error+=abs(expected["end"]-actual["end"])
+            matched+=1
+        if step!=2:i-=1
+        if step!=1:j-=1
+    return dict(timed_words=len(labels),matched_words=matched,
+                start_abs_s=start_error,end_abs_s=end_error)
+
+
+def validate_policy(policy,manifest_hash,model_hash):
+    """Only apply predeclared thresholds to the corpus and model they identify."""
+    if (not isinstance(policy,dict) or policy.get("manifest_sha256")!=manifest_hash
+            or policy.get("model_sha256")!=model_hash
+            or not isinstance(policy.get("thresholds"),dict)
+            or set(policy["thresholds"])!=set(COHORTS)):
+        raise ValueError("expected a matching manifest, model and four cohort policies")
+    for rule in policy["thresholds"].values():
+        keys={"min_clips","min_words","max_wer","max_cer","min_timing_coverage",
+              "max_word_start_mae_s","max_word_end_mae_s"}
+        if (not isinstance(rule,dict) or set(rule)!=keys
+                or any(type(rule[k]) is not int or rule[k]<1 for k in ("min_clips","min_words"))
+                or any(type(v) not in (float,int) or not 0<=v<float("inf") for v in rule.values())
+                or not 0<rule["min_timing_coverage"]<=1):
+            raise ValueError("invalid speech thresholds")
+    return policy["thresholds"]
+
+
+def qualify(summary,rule):
+    if (summary["n"]<rule["min_clips"] or summary["reference_words"]<rule["min_words"]
+            or summary["timed_words"]!=summary["reference_words"]):
+        return "INCONCLUSIVE"
+    if (summary["timing_coverage"]<rule["min_timing_coverage"] or summary["rejected_asr"]
+            or any(summary[k]>rule["max_"+k] for k in ("wer","cer","word_start_mae_s","word_end_mae_s"))):
+        return "FAIL"
+    return "THRESHOLDS_MET_PENDING_LABEL_AUDIT"
+
 def aggregate(rows):
     if not rows:return dict(n=0,wer=None,cer=None,decision="INCONCLUSIVE")
     words=sum(r["word_reference"] for r in rows)
@@ -76,13 +165,20 @@ def aggregate(rows):
         if values:
             result[field+"_n"]=len(values)
             result[field+"_mae"]=statistics.mean(abs(v) for v in values)
+    timed=sum(r.get("timed_words",0) for r in rows)
+    matched=sum(r.get("matched_words",0) for r in rows)
+    result.update(timed_words=timed,matched_words=matched,
+                  timing_coverage=matched/words if timed else None)
+    for edge in ("start","end"):
+        error=sum(r.get(edge+"_abs_s",0) for r in rows)
+        result["word_"+edge+"_mae_s"]=error/matched if matched else None
     return result
 
-def private_cases(path,model):
+def private_cases(path,model,thresholds=None):
     """Require independently labeled start/end of speech and a verified local clip."""
     import transcript
     items=transcript._load(path)
-    groups={k:[] for k in ("arabic","saudi_dialect","mixed_natural","english")}
+    groups={k:[] for k in COHORTS}
     seen=set()
     if not isinstance(items,list) or not items:raise ValueError("expected a nonempty list")
     for i,row in enumerate(items,1):
@@ -94,7 +190,11 @@ def private_cases(path,model):
         group=row["cohort"]
         if group not in groups:raise ValueError("unknown speech cohort")
         ref=row["reference"]
-        if not units(ref)[0]:raise ValueError("missing reference tokens")
+        if not isinstance(ref,str) or not units(ref)[0]:raise ValueError("missing reference tokens")
+        if thresholds and row.get("natural") is not True:
+            raise ValueError("qualification requires independently attested natural speech")
+        if group=="mixed_natural" and not (re.search(r"[A-Za-z]",ref) and re.search(r"[ء-ي]",ref)):
+            raise ValueError("natural mixed evaluation requires both Arabic and Latin script")
         digest=sha(file)
         if row["sha256"]!=digest or digest in seen:raise ValueError("duplicate or changed clip")
         seen.add(digest)
@@ -108,9 +208,14 @@ def private_cases(path,model):
         groups[group].append(dict(index=i,seconds=elapsed,duration=result["duration"],
             rejected_asr=len(result["rejected_asr"]),
             start_gap_s=words[0]["start"]-row["start"] if words else None,
-            end_gap_s=row["end"]-words[-1]["end"] if words else None,
+            end_gap_s=row["end"]-max(w["end"] for w in words) if words else None,
+            **timing(row,words,result["duration"]),
             **errors(ref," ".join(w["text"] for w in words))))
-    return {k:dict(summary=aggregate(v),rows=v) for k,v in groups.items()}
+    scores={k:dict(summary=aggregate(v),rows=v) for k,v in groups.items()}
+    if thresholds:
+        for cohort,group in scores.items():
+            group["summary"]["decision"]=qualify(group["summary"],thresholds[cohort])
+    return scores
 
 def run_case(folder,paths,labels,model,language):
     for source,meta in zip(paths,labels):
@@ -151,11 +256,13 @@ def main():
     p.add_argument("--libs",type=Path)
     p.add_argument("--out",type=Path)
     p.add_argument("--manifest",type=Path,help="independently labeled local clip manifest")
+    p.add_argument("--policy",type=Path,help="frozen private manifest, model and cohort thresholds")
     p.add_argument("--fixture",type=Path)
     p.add_argument("--ocr")
     p.add_argument("--tessdata",type=Path)
     args=p.parse_args()
     locales=("ar_eg","en_us")
+    if args.policy and not args.manifest:p.error("--policy requires --manifest")
     if args.fetch and args.manifest:p.error("choose a private manifest or FLEURS")
     if args.fetch:
         for locale in locales:
@@ -173,12 +280,23 @@ def main():
                 ffmpeg=media.run("ffmpeg","-version").decode().splitlines()[0],
                 compute="cpu int8, 2 threads, beam 2",cohorts={})
     if args.manifest:
-        result.update(dataset="local independent labels",revision=sha(args.manifest),license="operator-attested",
-                      cohorts=private_cases(args.manifest,args.model))
+        import transcript
+        revision=sha(args.manifest)
+        thresholds=None
+        if args.policy:
+            result["policy_sha256"]=sha(args.policy)
+            thresholds=validate_policy(transcript._load(args.policy),revision,result["model_sha256"])
+        result.update(dataset="local independent labels",revision=revision,license="operator-attested",
+                      cohorts=private_cases(args.manifest,args.model,thresholds))
+        if (sha(args.manifest)!=revision or sha(args.model/"model.bin")!=result["model_sha256"]
+                or args.policy and sha(args.policy)!=result["policy_sha256"]):
+            raise ValueError("speech inputs changed during evaluation")
         result["process_lifetime_peak_rss_bytes_excluding_children"]=peak_rss()
-        args.out.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf8")
+        with args.out.open("x",encoding="utf8") as out:
+            out.write(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
         return
     examples={lang:json.loads((args.folder/lang/"labels.json").read_text("utf8")) for lang in locales}
+    for locale in locales:verify_sample(locale,examples[locale])
     with TemporaryDirectory(dir=args.folder) as tmp:
         for cohort in ["ar_eg","en_us","mixed_splice","saudi_dialect","mixed_natural"]:
             rows=[]
