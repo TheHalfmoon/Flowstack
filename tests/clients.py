@@ -32,7 +32,7 @@ def cases(row,ad):
               sprint=product,get_evidence=hit,save_brand=dict(**brand,product="Cup",audience="Travel"),bookmark=hit,
               remove_bookmark=hit,archive_month=dict(month="2026-12"),report_editions=dict(month="2026-12"),explore=dict(mode="reach"),market=dict(q="هل",limit=3),index=dict(group="hour"),history=dict(through="2026-12-16"),
               timeline=dict(id=ad),discover_competitors=brand,compare_competitors=two,creator_fit=dict(query="Travel"),
-              analyze_ad=dict(id=ad),explain_recommendation=hit,breakdown=hit,analyze_video=dict(**hit,shot=2),
+              research_ads=dict(provider="meta",language="ar"),analyze_ad=dict(id=ad),explain_recommendation=hit,breakdown=hit,analyze_video=dict(**hit,shot=2),
               generate_creative_brief=product,generate_content_calendar=product,generate_campaign=product,
               record_test=dict(**hit,campaign="Mugs",variant="A",hypothesis="Open quickly",metric="click",successes=2,trials=10,date="2026-12-10"),
               save_template=dict(title="Demo",pattern="Try {{product}} for {{audience}}"),
@@ -56,6 +56,7 @@ def facts(name,r):
     if name=="save_deck":assert len(x["slides"].splitlines())==2
     if name=="analyze_comments":assert any(z["text"]=="كم السعر؟" for q in items for z in q["quotes"])
     if name=="analyze_video":assert x["spoken"]==["cup"]
+    if name=="research_ads":assert x["provider"]=="meta" and x["profitability"] is None and len(x["evidence"])>=1
     if name=="analyze_ad":assert x["days"]==6 and x["profitability"] is None
     if name=="discover_competitors":assert x["brand"]=="Nova"
     if name=="timeline":assert len(items)==2

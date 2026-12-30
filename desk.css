@@ -20,6 +20,7 @@ body[aria-busy] #cancelSearch{pointer-events:auto;opacity:1}
 .coverage ol{max-height:16rem;overflow:auto}
 .original{color:#4938b7;display:inline-block;margin-bottom:8px}
 #top button.compact{font-size:14px}
+.analysis-row{overflow-wrap:anywhere}.analysis-row strong{font-size:17px}.analysis-row .source-list{padding-block:4px}
 
 dialog .desk-grid>div{overflow-wrap:anywhere;min-width:0}
 dialog .desk-grid>div+div{padding:14px;border-radius:10px;background:var(--paper)}

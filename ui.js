@@ -53,7 +53,7 @@ function render(){
  chrome();
  const titles={home:T('Your briefing','موجزك'),library:T('Evidence library','مكتبة الأدلة'),trends:T('Topic trends','اتجاهات المواضيع'),audience:T('Audience signals','إشارات الجمهور'),brands:T('Brand watch','متابعة العلامات'),studio:T('Creative studio','استوديو الإبداع'),settings:T('Workspace memory','ذاكرة مساحة العمل'),data:T('Data & backup','البيانات والنسخ الاحتياطي')};
  main.innerHTML=`<div class="heading"><div><div class="eyebrow">${T('Snapshot','لقطة بتاريخ')} · ${b(state.as_of)}</div><h1>${titles[page]}</h1></div>${page==='studio'?goBtn('data',icon('data')+T('Data','البيانات')):goBtn('studio',icon('studio')+T('New sprint','خطة جديدة'),'primary')}</div>`+
- (state.total>state.rows.length?hint(T('Showing the first 5,000. The research tools search all records.','أول ٥٠٠٠ سجل. تبحث الأدوات في جميع السجلات.')):'')+({home,library,trends,audience,brands,studio,settings,data})[page]()+deskPanel(page);
+ (state.total>state.rows.length?hint(T('Showing the first 5,000. The research tools search all records.','أول ٥٠٠٠ سجل. تبحث الأدوات في جميع السجلات.')):'')+({home,library,trends,audience,brands,studio,settings,data})[page]()+deskPanel(page)+analysisPanel(page);
 }
 function navigate(k,f={}){
  dialog.close(); page=k; filters=f; offset=0; render(); main.focus({preventScroll:true}); window.scrollTo(0,0);
@@ -212,7 +212,7 @@ async function request(path,body,signal){
  if(!res.ok||x.error)throw Error(x.error||res.status);
  return x
 }
-const writes=new Set(['save_template','save_brand','bookmark','remove_bookmark','record_test','save_deck','feedback','outcome','watch','memory']);
+const writes=new Set(['archive_month','watch_alerts','save_template','save_brand','bookmark','remove_bookmark','record_test','save_deck','feedback','outcome','watch','memory']);
 async function call(name,args){
  const body={name,arguments:args,approve:true};
  const changing=writes.has(name)&&!(name==='memory'&&args.action==='read')&&!(name==='watch'&&args.action==='list');

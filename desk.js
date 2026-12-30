@@ -16,6 +16,55 @@ function textFile(body,mime,name){
 function idChoice(){
  return '<label>'+T('Example','المثال')+'<select name="id" required>'+options(state.rows.map(x=>[x.id,x.brand+' · '+x.hook.slice(0,70)]))+'</select></label>'
 }
+const researchModes=()=>[
+ ['reach',T('30-day views','مشاهدات ٣٠ يومًا')],['official',T('Verified by operator','توثيق المشغّل')],
+ ['companies',T('Company IDs','معرّفات الشركات')],['categories',T('Categories','الفئات')],
+ ['niches',T('Niches','التخصصات')],['formats',T('Format versions','إصدارات القوالب')],
+ ['slideshows',T('Photo sequences','تسلسل الصور')],['publishing_hours',T('Publishing hours','ساعات النشر')],
+ ['hooks',T('Opening rules','قواعد الافتتاحيات')],['momentum',T('Format momentum','زخم القوالب')],
+ ['daily_metrics',T('Daily measurements','القياسات اليومية')]
+];
+function analysisPanel(k){
+ if(k==='brands')return wrap(T('Watch updates','تحديثات المتابعة'),hint(T('View and acknowledge up to 100 new observations from followed brands.','اعرض حتى ١٠٠ سجل جديد للعلامات المتابعة وعلّمها كمقروءة.'))+btn('data-desk="alerts"',T('Read updates','قراءة التحديثات')))+
+ wrap(T('Ad history','سجل الإعلانات'),hint(T('Imported observations only. A missed scan cannot confirm an ad stopped.','السجلات المستوردة فقط. تعذّر الرصد لا يثبت توقف الإعلان.'))+
+ formDesk('research_ads',select('provider',T('Provider','المصدر'),[['meta','Meta'],['google','Google Ads']])+
+ field('q','Campaign or wording','الحملة أو النص','text',500,false)+field('account','Account','الحساب','text',128,false)+field('as_of','As of','حتى تاريخ','date',10,false)+
+ field('failed_scans','Failed dates for this account · YYYY-MM-DD, …','تواريخ تعذّر الرصد لهذا الحساب · YYYY-MM-DD','text',58,false),T('Compare ads','قارن الإعلانات'))+'<div id="analysis" aria-live="polite"></div>');
+ if(k==='trends')return wrap(T('Research explorer','استكشاف البيانات'),hint(T('30-day totals use the latest measurement per declared source. Momentum compares two seven-day publication windows.','تحسب الإجماليات آخر قياس لكل مصدر معلن خلال ٣٠ يومًا. يقارن الزخم فترتين مدة كل منهما ٧ أيام.'))+
+ formDesk('explore',select('mode',T('Analysis','نوع التحليل'),researchModes())+select('zone',T('Time zone for hours','المنطقة الزمنية للساعات'),['UTC','Asia/Riyadh','America/New_York'])+field('brand_id','Company ID','معرّف الشركة','text',128,false)+field('platform','Platform','المنصة','text',128,false)+field('as_of','As of','حتى تاريخ','date',10,false),T('Analyze','تحليل'))+
+ '<div id="analysis" aria-live="polite"></div>');
+ if(k==='home'&&state.rows.length)return wrap(T('Publication archive','أرشيف المنشورات'),hint(T('Includes all brands in this profile, independent of your watchlist. Earlier editions are preserved.','يشمل جميع العلامات في هذا الملف بغض النظر عن قائمة المتابعة. تُحفظ الإصدارات السابقة.'))+
+ formDesk('archive_month',field('month','Month','الشهر','month',7,true,state.as_of.slice(0,7)),T('Save monthly report','حفظ التقرير الشهري'))+btn('data-desk="editions"',T('Earlier editions','الإصدارات السابقة')));
+ return ''
+}
+let lastAnalysis;
+function analysisRow(g){
+ const refs=g.evidence||g.ids||[g.id],source=refs.filter(Boolean);
+ const names={unknown:T('Unknown','غير معروف'),early:T('Early','مبكر'),rising:T('Rising','متصاعد'),falling:T('Falling','متراجع'),steady:T('Steady','مستقر'),crowded:T('Crowded','مزدحم')};
+ const fields=[g.company_key,g.term_id,g.version,g.retired?T('Retired','متقاعد'):'',g.media_type,g.account,g.platform,
+ g.rule,g.language,g.state?names[g.state]:'',g.current!=null?fmt(g.current)+' / '+fmt(g.prior):'',
+ g.count!=null?fmt(g.count)+' '+T('records','سجل'):'',g.views!=null?fmt(g.views)+' '+T('views','مشاهدة'):'',
+ g.excluded_copies?fmt(g.excluded_copies)+' '+T('copies excluded','نسخ مستبعدة'):'',g.status_label].filter(Boolean);
+ return '<article class="analysis-row"><strong>'+b(g.value||g.hook)+'</strong>'+hint(fields.map(b).join(' · '))+
+ (g.summary?'<p>'+b(g.summary)+'</p>'+hint(b(g.notice)):'')+
+ (source.length?'<details class="source-list"><summary>'+T('Sources','المصادر')+' · '+fmt(source.length)+'</summary>'+source.slice(0,50).map(id=>detailBtn(id,b(id),'plain')).join('')+(source.length>50?hint(T('First 50 shown. Download for all IDs.','تظهر أول ٥٠ نتيجة. نزّل جميع المعرّفات.')):'')+'</details>':'')+'</article>'
+}
+async function showAnalysis(op,args){
+ const response=await call(op,args),start=args.offset||0;
+ lastAnalysis={op,args};
+ const next=response.next_offset??(op==='research_ads'&&response.items.length===args.limit?start+args.limit:null);
+ $('#analysis').innerHTML=(response.items.map(analysisRow).join('')||empty())+'<div class="help-tools">'+
+ (start?btn('data-desk="more-analysis" data-start="'+(start-args.limit)+'"',T('Previous','السابق')):'')+
+ (next?btn('data-desk="more-analysis" data-start="'+next+'"',T('Next','التالي')):'')+
+ (response.items.length?btn('id="saveAnalysis"',T('Export this page','تصدير هذه الصفحة')):'')+'</div>';
+ if($('#saveAnalysis'))$('#saveAnalysis').onclick=e=>{e.stopPropagation();download(response,op+'-'+response.as_of)}
+}
+function showEdition(e){
+ modal(b(e.month)+' · '+T('Revision ','إصدار ')+fmt(e.number),hint(b(e.notice||'')+' · '+(e.closed?T('Closed month','شهر مغلق'):T('Open month','شهر جارٍ')))+
+ '<p>'+fmt(e.count)+' '+T('posts','منشورات')+' · '+fmt(e.accounts)+' '+T('accounts','حسابات')+' · '+fmt(e.standouts)+' '+T('standouts','منشورات متفوقة')+'</p>'+
+ '<code dir="ltr">'+b(e.citation)+'</code>'+btn('data-desk="edition-save" data-ref="'+esc(e.citation)+'"',T('Download edition','تنزيل الإصدار'))+
+ e.records.slice(0,50).map(x=>detailBtn(x.id,b(x.brand)+' · '+b(x.date)+' · '+fmt(x.views),'note')).join(''))
+}
 function deskPanel(k){
  if(k==='settings')return wrap(T('Local controls','إعدادات محلية'),helpControls()+(state.settings.memory.audience?btn('data-help="forget"',T('Forget audience','نسيان الجمهور')):''))+wrap(T('Decision history','سجلّ القرارات'),[...(state.settings.log||[])].reverse().map(x=>'<article>'+b(x.date)+' · '+b(x.format)+' · '+b(x.status)+'</article>').join('')||hint(T('Save a format decision to begin.','سجّل قرارًا بشأن قالب للبدء.')));
  if(k==='home'&&state.rows.length)return wrap(T('Share a brief','مشاركة الموجز'),hint(T('Markdown includes source links and the comparison IDs. Review before sharing.','يحتوي التقرير على روابط المصادر ومعرّفات المقارنة. راجعه قبل المشاركة.'))+select('reportBrand',T('Share scope','نطاق المشاركة'),state.settings.watch.length?state.settings.watch:unique(state.rows,'brand'),'',T('Current watch scope','نطاق المتابعة الحالي'))+
@@ -95,6 +144,17 @@ document.addEventListener('submit',e=>{
    if(!args.q&&!args.offer&&args.minimum_lift==null){$('#deskResults').innerHTML=empty(T('Enter a search term.','أدخل كلمة للبحث.'));return}
    if(args.q)args.q=args.q.trim();return deskSearch({...args,limit:12})
   }
+  if(['explore','research_ads'].includes(op)){
+   if(op==='research_ads'){
+    args.language=T('en','ar');
+    if(args.failed_scans)args.failed_scans=args.failed_scans.split(',').map(x=>x.trim());
+   }
+   return showAnalysis(op,{...args,limit:12})
+  }
+  if(op==='archive_month'){
+   const response=await call(op,{...args,language:T('en','ar')});
+   await refresh();return showEdition(response.items[0])
+  }
   const x=await call(op,args);
   if(op==='fill_template')return textFile(x.items[0].text,'text/plain;charset=utf-8','Flowstack-opening.txt');
   if(op==='create_postral_draft')return download(x.items[0],'postral-pending');
@@ -109,6 +169,21 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-desk]');if(!target)return;e.stopImmediatePropagation();
  run(async()=>{
  const d=target.dataset;
+ if(d.desk==='more-analysis')return showAnalysis(lastAnalysis.op,{...lastAnalysis.args,offset:Number(d.start)});
+ if(d.desk==='editions'){
+  const response=await call('report_editions',{language:T('en','ar'),limit:50,offset:Number(d.start||0)});
+  return modal(T('Monthly archive','الأرشيف الشهري'),response.items.map(e=>'<article>'+btn('data-desk="edition" data-ref="'+esc(e.citation)+'"',b(e.month)+' · '+T('Revision ','إصدار ')+fmt(e.number))+' '+fmt(e.count)+' '+T('posts','منشورات')+hint(b(e.notice||''))+'</article>').join('')+(response.next_offset?btn('data-desk="editions" data-start="'+response.next_offset+'"',T('Next','التالي')):'')||empty())
+ }
+ if(d.desk==='edition'||d.desk==='edition-save'){
+  const e=(await call('report_editions',{language:T('en','ar'),citation:d.ref})).items[0];
+  if(d.desk==='edition-save')return download(e,e.month+'-r'+e.number);
+  return showEdition(e)
+ }
+ if(d.desk==='alerts'){
+  const response=await call('watch_alerts',{});
+  await refresh();
+  return modal(T('New watch matches','نتائج المتابعة الجديدة'),response.items.map(r=>detailBtn(r.id,b(r.brand)+' · '+b(r.hook),'note')).join('')||empty(T('No new matches.','لا توجد نتائج جديدة.')))
+ }
  if(['markdown','html','reviewReport'].includes(d.desk)){
   const brand=$('[name=reportBrand]').value,html=d.desk==='html';
   const result=await call('export_report',{language:T('en','ar'),format:html?'html':'markdown',...(brand?{only_brand:brand}:{})});

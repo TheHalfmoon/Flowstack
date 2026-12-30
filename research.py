@@ -30,6 +30,9 @@ from discovery import MODES
 add("explore","Explore stable IDs, sources, formats, hooks, hours, daily metrics and 30-day view totals",
     dict(mode=enum(*MODES),brand_id=ID,account=ID,platform=ID,topic=ID,as_of=DAY,
          zone=enum("UTC","America/New_York","Asia/Riyadh")),"mode",True)
+add("research_ads","Compare a single ad provider with dated status evidence and failed scans",
+    dict(provider=enum("google","meta"),language=LANG,brand=ID,account=ID,q=string(500),as_of=DAY,
+         failed_scans=dict(type="array",items=DAY,minItems=1,maxItems=5,uniqueItems=True)),"provider",True)
 add("archive_month","Seal a profile-wide monthly report or return the identical edition",dict(month=string(7),language=LANG),"month")
 add("report_editions","List archived months or open an immutable citation",dict(month=string(7),citation=ID,language=LANG),"",True)
 add("watch_alerts","Acknowledge up to 100 new local watch matches once",{})
@@ -176,6 +179,9 @@ def run(view,name,a):
                 if not hit:continue
                 item.update(hook=hit["hook"],source=hit["source"])
             items.append(item)
+    elif name=="research_ads":
+        from ad_research import analyze
+        return analyze(archive.values() if archive else rows,a)
     elif name in ("archive_month","report_editions","watch_alerts"):
         import journal
         items=journal.execute(view,name,a)

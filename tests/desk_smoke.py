@@ -38,12 +38,19 @@ def verify(root,artifacts):
                 assert upload(raw)==400 and s.request("token")==before
             assert upload(json.dumps(dataset()).encode())==200
             click("#confirm");p.wait_for_selector("#weekly")
+            form("archive_month")
+            p.wait_for_selector('dialog[open] [data-desk="edition-save"]')
+            click("#close")
             nav("brands")
+            form("research_ads",q="mugs")
+            assert p.locator("#analysis article").count()==3
             form("save_brand",brand="Atlas",product="Travel mug",audience="مسافرون")
             assert "مسافرون" in p.locator("main").inner_text()
             nav("library");form("market",q="هل")
             click("#deskResults [data-id]");click("[data-mark]");p.wait_for_selector('[data-desk="unmark"]')
             nav("trends");form("index");p.wait_for_selector("#deskResults article")
+            form("explore")
+            assert p.locator("#analysis article").count()>0
             form("history",days=7,through="2026-12-16")
             assert p.locator("#deskResults article").count()==2
             nav("studio")
