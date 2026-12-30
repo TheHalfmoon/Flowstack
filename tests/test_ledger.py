@@ -130,6 +130,30 @@ class Ledger(unittest.TestCase):
             self.assertFalse(enrich(validate({"rows":raw})["rows"])[0]["outlier"])
             self.s.request("replace",dict(**self.s.request("token"),data={"rows":raw},confirm=True))
             self.assertEqual(len(self.s.request("call",dict(**self.s.request("token"),name="sprint",arguments=dict(brand="A"*length,product="Mug")))["items"][0]["briefs"]),4)
+    def test_streaming_replay(self):
+        from ledger import project,events
+        from engine import state,operate
+        batch=[dict(self.row,id=k,account=a) for a in ("a","ق","A") for k in ("9","10","ب","ا")]
+        submit(self.s,self.batch(*reversed(batch)))
+        submit(self.s,self.doc)
+        for seq in (1,2):
+            with __import__("contextlib").closing(sqlite3.connect(self.db)) as c:
+                expected=project(events(c,seq))
+            key=dict(**self.s.request("token"),sequence=seq)
+            actual=self.s.request("state",key)
+            self.assertEqual(expected,actual["rows"])
+            args={"brands":["Atlas"]}
+            self.assertEqual(operate(actual,"compare",args),self.s.request("call",dict(**key,name="compare",arguments=args)))
+
+    def test_dense_peers(self):
+        import ledger
+        events=[dict(row,id=f"{day}-{i}") for day,row in enumerate(self.doc["observations"][:2]) for i in range(2000)]
+        rows=ledger.project(reversed(events))
+        next_day=[r for r in rows if r["date"]=="2026-12-02"]
+        self.assertEqual(len(next_day),2000)
+        self.assertEqual(len(next_day[0]["peers"]),2000)
+        self.assertTrue(all(x["peers"] is next_day[0]["peers"] for x in next_day))
+
     def test_large(self):
         s=self.s
         rows=self.doc["observations"][:4]

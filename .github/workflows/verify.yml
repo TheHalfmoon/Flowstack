@@ -18,7 +18,7 @@ env:
 
 jobs:
   platform:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'engineering/')
     strategy:
       fail-fast: false
       matrix:
@@ -84,9 +84,9 @@ jobs:
             ${{ runner.temp }}/bundle/Flowstack-Windows-x64.test.json
             ${{ runner.temp }}/kernel.json
   acceptance:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'engineering/')
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

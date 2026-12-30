@@ -123,6 +123,11 @@ def main():
         batch_size=BATCH,source_sha256=source_files(),sizes={},psutil=psutil.__version__)
     if args.libs:
         result["existing_native_byte_kernel"]=native(args.libs)
+    limit_file=Path("/sys/fs/cgroup/memory.max")
+    if limit_file.is_file():
+        cap=limit_file.read_text().strip()
+        result["cgroup_limit_bytes"]=int(cap) if cap.isdecimal() else None
+    result["github_revision"]=os.getenv("GITHUB_SHA")
     for n in args.sizes:
         available=psutil.virtual_memory().available
         disk=shutil.disk_usage(args.scratch).free
