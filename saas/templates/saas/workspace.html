@@ -16,9 +16,18 @@
 <div class="actions"><a class="button" href="market/">{% t "Market explorer" "مستكشف السوق" %} ↗</a>
 <a href="market/?tab=ads">{% t "Ad library" "مكتبة الإعلانات" %}</a><a href="market/?tab=hooks">{% t "Hook library" "مكتبة الافتتاحيات" %}</a>
 <a href="market/?tab=creators">{% t "Creators" "صنّاع المحتوى" %}</a></div>
+<div class="allowance">
+<details>
+<summary>{% t "Plan usage" "استهلاك الباقة" %}
+{% for name,count,cap in usage %}
+{% if name == "lookups" %} · {% t "Monthly lookups used" "عمليات البحث المباشر المستخدمة هذا الشهر" %} <bdi dir="ltr">{{ count }} / {{ cap }}</bdi>{% endif %}
+{% if cap and count >= cap %}<span class="badge">{{ name|label }} · {% t "Limit reached" "بلغت الحد" %}</span>{% endif %}{% endfor %}</summary>
 <div class="meters">{% for name,count,cap in usage %}<div><span>{{ name|label }}</span>
-<strong><bdi>{{ count }} / {{ cap }}</bdi></strong><meter min="0" max="{{ cap }}" value="{{ count }}" aria-label="{{ name|label }}"></meter></div>{% endfor %}</div>
-<p class="muted">{% t "Research resets daily at midnight UTC. Other counters reset on the first of each month." "يتجدد البحث يومياً عند منتصف الليل بتوقيت غرينتش، وبقية الحدود في أول الشهر." %}</p>
+<strong><bdi dir="ltr">{{ count }} / {{ cap }}</bdi></strong>
+{% if cap %}<meter min="0" max="{{ cap }}" value="{{ count }}" aria-label="{{ name|label }}" aria-valuetext="{{ count }} {% t 'of' 'من' %} {{ cap }} {% t 'used' 'مستخدمة' %}"></meter>{% endif %}</div>{% endfor %}</div>
+</details>
+<small>{% t "Research resets daily at midnight UTC. Other counters reset on the first of each month." "يتجدد البحث يومياً عند منتصف الليل بتوقيت غرينتش، وبقية الحدود في أول الشهر." %}</small>
+</div>
 <nav class="rail"><a href="#activity">{% t "Changes" "التغيّرات" %}</a><a href="#watch">{% t "Monitors" "المتابعة" %}</a>
 <a href="#library">{% t "Evidence" "الأدلة" %}</a>
 {% if "research" in perms %}<a href="#analysis">{% t "Research" "الأبحاث" %}</a><a href="/connections/">{% t "Assistants" "المساعدون" %}</a>{% endif %}

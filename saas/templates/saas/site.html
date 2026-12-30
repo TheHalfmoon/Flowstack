@@ -1,4 +1,4 @@
-{% extends "saas/base.html" %}
+{% extends "saas/base.html" %}{% load words %}
 {% block title %}{{ title }} · Flowstack{% endblock %}
 {% block head %}
   <meta name="description" content="{{ description }}">
@@ -54,6 +54,10 @@
           <div class="price"><bdi>${{ amount }}</bdi> {% if ar %}دولار أمريكي شهريًا{% else %}USD / month{% endif %}</div>
           <dl>
             <div class="between"><dt>{% if ar %}متابعات{% else %}Watches{% endif %}</dt><dd>{{ watches }}</dd></div>
+            {% with limits=name|plan_limits %}
+            <div class="between"><dt>{% if ar %}عمليات البحث المباشر شهريًا{% else %}Monthly lookups{% endif %}</dt><dd>{{ limits.lookups }}</dd></div>
+            <div class="between"><dt>{% if ar %}طلبات البحث يوميًا{% else %}Daily research requests{% endif %}</dt><dd>{{ limits.research }}</dd></div>
+            {% endwith %}
             <div class="between"><dt>{% if ar %}مقاعد{% else %}Seats{% endif %}</dt><dd>{{ seats }}</dd></div>
           </dl>
           <a class="button" href="/accounts/signup/">{% if ar %}جرّب مجانًا لثلاثة أيام{% else %}Try free for 3 days{% endif %}</a>
