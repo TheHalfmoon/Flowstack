@@ -10,6 +10,14 @@ def t(en, ar):
 
 
 @register.filter
+def plan_limits(name):
+    """Show the same limits used for monthly, non-trial plans."""
+    from saas.services import LIMITS, METERS
+
+    return dict(zip(METERS, LIMITS.get(name.lower(), ())))
+
+
+@register.filter
 def label(value):
     if value in ("api", "mcp"):
         return value.upper()
@@ -31,6 +39,8 @@ def label(value):
         "outliers": "الأداء الاستثنائي", "questions": "صوت العميل", "creators": "صنّاع المحتوى",
         "direct": "مباشر", "number": "رقم", "official": "رسمي", "partner": "شريك",
         "published": "منشور", "story": "مقال", "announcement": "إعلان جديد", "guide": "دليل",
+        "Comparison": "مقارنة", "comparison": "مقارنة",
+        "Walkthrough": "شرح عملي", "walkthrough": "شرح عملي",
         "question": "سؤال", "event": "فعالية", "retrospective": "حصيلة", "views": "مشاهدات",
         "likes": "إعجابات", "score": "نقاط", "active_ad": "إعلان نشط", "impressions_30d": "مرات الظهور خلال ٣٠ يوماً",
         "views_28d": "المشاهدات خلال ٢٨ يوماً", "news": "أخبار", "requested": "مطلوب",
