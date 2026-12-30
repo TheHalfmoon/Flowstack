@@ -1,4 +1,4 @@
-{% extends "saas/base.html" %}
+{% extends "saas/base.html" %}{% load words %}
 {% block title %}{% if ar %}إدارة الخدمة{% else %}Service operations{% endif %}{% endblock %}
 {% block content %}
 <section class="wrap section stack" dir="{% if ar %}rtl{% else %}ltr{% endif %}">
@@ -16,6 +16,30 @@
     <a class="button{% if tab != 'history' %} secondary{% endif %}" href="?tab=history">{% if ar %}سجل التغييرات{% else %}Audit history{% endif %}</a>
   </nav>
   {% if tab == "overview" %}
+    <section class="card stack">
+    <h2>{% t "Refunds under review" "الاستردادات قيد المراجعة" %} · {{ refunds.paginator.count }}</h2>
+    {% for group in refund_totals %}<p>{% t "Completed this month in minor units" "المكتمل هذا الشهر بالوحدات الصغرى" %} · {{ group.total }} {{ group.invoice__currency|upper }}</p>{% endfor %}
+    {% if not refund_mode %}<p class="muted">{% t "Provider submission and refresh are disabled." "الإرسال إلى المزوّد والتحديث غير مفعّلين." %}</p>{% endif %}
+    {% for r in refunds %}<details>
+    <summary><bdi>{{ r.invoice.workspace.name }} · {{ r.provider|title }} · {{ r.amount_minor }} {{ r.invoice.currency|upper }}</bdi> · {{ r.status|label }}</summary>
+    <p><bdi>{{ r.id }}</bdi></p>
+    {% if r.requested_by_id == request.user.id or r.invoice.workspace.owner_id == request.user.id %}
+    <p>{% t "Another operator must review this request." "يجب أن يراجع الطلب مشغّل آخر." %}</p>
+    {% else %}
+    <form class="stack" method="post" action="/operations/refunds/{{ r.pk }}/">{% csrf_token %}
+    <label>{% t "Audit reason without personal details" "سبب المراجعة دون بيانات شخصية" %}<input required name="reason" minlength="5" maxlength="160"></label>
+    <div class="actions">
+    {% if r.status == "requested" %}
+    <button name="action" value="reject">{% t "Reject" "رفض" %}</button>
+    {% if refund_mode %}<button name="action" value="approve">{% t "Approve sandbox refund" "الموافقة على الاسترداد التجريبي" %}</button>{% endif %}
+    {% elif refund_mode %}
+    {% if not r.external_id %}<label>{% t "Provider refund ID" "معرّف الاسترداد لدى المزوّد" %}<input required name="external_id" dir="ltr" maxlength="200"></label>{% endif %}
+    <button name="action" value="refresh">{% t "Reconcile status" "مطابقة الحالة" %}</button>
+    {% endif %}</div></form>{% endif %}</details>
+    {% endfor %}
+    <div class="actions">{% if refunds.has_previous %}<a href="?refunds={{ refunds.previous_page_number }}">{% t "Previous" "السابق" %}</a>{% endif %}
+    {% if refunds.has_next %}<a href="?refunds={{ refunds.next_page_number }}">{% t "Next" "التالي" %}</a>{% endif %}</div>
+    </section>
     <div class="grid">
       <article class="card">
         <h2>{% if ar %}التحول من التجربة إلى الدفع{% else %}Trial conversion{% endif %}</h2>

@@ -16,7 +16,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods
 
-from .commerce import Invoice
+from .commerce import Invoice, Refund
 from .models import (Audit, Delivery, Inquiry, Monitor, Observation, Organization,
                      Receipt, Scan, Switch, Trial, Workspace)
 from .operations_log import OperatorAction, ServiceCost
@@ -186,6 +186,19 @@ def console(request):
     context = {"ar": ar, "tab": tab, "as_of": at}
     if tab == "overview":
         context.update(overview(at))
+        from .refunds import sandbox
+        from .billing import Disabled
+        try:
+            sandbox()
+            context["refund_mode"] = True
+        except Disabled:
+            context["refund_mode"] = False
+        queue = Refund.objects.filter(status__in=Refund.RESERVED).select_related(
+            "invoice__workspace").order_by("created")
+        context["refunds"] = Paginator(queue, 15).get_page(request.GET.get("refunds"))
+        context["refund_totals"] = Refund.objects.filter(status="succeeded", updated__gte=at.replace(
+            day=1, hour=0, minute=0, second=0, microsecond=0)).values("invoice__currency").annotate(
+                total=Sum("amount_minor")).order_by("invoice__currency")
     else:
         term = request.GET.get("q", "").strip()[:80]
         context["term"] = term

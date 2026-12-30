@@ -9,7 +9,7 @@ from django.db import transaction
 from django.utils.timezone import now
 
 from .models import (BillingAccount, BillingEvent, Delivery, Inquiry, Invitation,
-                     Invoice, Membership, Organization, Workspace)
+                     Invoice, Membership, Organization, Refund, Workspace)
 from .services import audit, authorize, member, verified
 
 
@@ -35,6 +35,8 @@ def portable(user, wid):
         targets=list(ws.monitor_set.values("provider", "target", "interval", "last_success")),
         metrics=list(ws.snapshot_set.filter(expires__gt=now()).values(
             "day", "value", "url", "acquired", "expires", "ref")),
+        refunds=list(Refund.objects.filter(invoice__workspace=ws).values(
+            "id", "status", "amount_minor", "invoice__currency", "created", "updated")),
         invoices=list(ws.invoice_set.values("occurred_at", "amount_minor", "currency", "status")))
 
 
@@ -67,7 +69,8 @@ def drop_workspace(ws):
 def erase(user, wid):
     ws = member(user, wid, "erase", True)
     account = BillingAccount.objects.filter(workspace=ws).first()
-    if (ws.state not in ("trial", "expired", "canceled") or
+    if (Refund.objects.filter(invoice__workspace=ws, status__in=Refund.RESERVED).exists() or
+            ws.state not in ("trial", "expired", "canceled") or
             account and (account.pending_price or account.subscription and ws.state != "canceled")):
         raise ValueError("cancel_first")
     append_marker("workspace", str(ws.pk))

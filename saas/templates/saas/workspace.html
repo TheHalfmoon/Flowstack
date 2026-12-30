@@ -156,7 +156,18 @@
 <button name="action" value="manage">{% t "Payment methods and receipts" "وسائل الدفع والإيصالات" %}</button>
 {% if w.state == "active" %}<button name="action" value="cancel" class="button secondary">{% t "Cancel renewal" "إلغاء التجديد" %}</button>
 {% elif w.state == "canceling" %}<button name="action" value="resume">{% t "Resume renewal" "استئناف التجديد" %}</button>{% endif %}</form>{% endif %}
-{% for i in invoices %}<p>{{ i.occurred_at|date:"Y-m-d" }} · {{ i.status|label }} · {{ i.amount_minor }} {{ i.currency|upper }} {% t "minor units" "وحدة صغرى" %}</p>{% endfor %}
+{% for i in invoices %}<article class="card stack">
+<div class="between"><bdi dir="ltr">{{ i.occurred_at|date:"Y-m-d" }} · {{ i.provider|title }}</bdi>
+<span class="badge">{{ i.status|label }}</span></div>
+<p><bdi>{{ i.amount_minor }} {{ i.currency|upper }}</bdi> {% t "minor units" "وحدة صغرى" %} · {% t "Refunded" "المسترد" %} {{ i.refunded_minor }} · {% t "Net" "الصافي" %} {{ i.net_minor }}</p>
+{% for r in i.refunds.all %}<div class="entry">{% t "Refund" "استرداد" %} · {{ r.amount_minor }} · {{ r.status|label }} · <bdi>{{ r.updated|date:"Y-m-d H:i" }} UTC</bdi></div>{% endfor %}
+{% if i.available_minor %}<details><summary>{% t "Request a sandbox refund" "طلب استرداد تجريبي" %}</summary>
+<p>{% t "A separate operator reviews each request. Your subscription continues until canceled." "يراجع مشغّل مستقل كل طلب. يستمر الاشتراك حتى إلغائه." %}</p>
+<form class="compact" action="refund/" method="post">{% csrf_token %}
+<input type="hidden" name="invoice_id" value="{{ i.pk }}"><input type="hidden" name="request_id" value="{{ i.request_key }}">
+<label>{% t "Amount in minor units" "المبلغ بالوحدات الصغرى" %} · {{ i.currency|upper }}
+<input type="number" name="amount_minor" required min="1" max="{{ i.available_minor }}" value="{{ i.available_minor }}"></label>
+<button>{% t "Request review" "طلب المراجعة" %}</button></form></details>{% endif %}</article>{% endfor %}
 </div>
 <div class="card stack"><h3>{% t "Workspace data" "بيانات المساحة" %}</h3><form method="post">{% csrf_token %}<input type="hidden" name="task" value="portable">
 <button class="button secondary">{% t "Export shared data" "تصدير البيانات المشتركة" %}</button></form>

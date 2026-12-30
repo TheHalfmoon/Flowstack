@@ -290,7 +290,10 @@ def workspace(request, wid):
         if ws.plan != "enterprise" and ws.state in ("trial", "expired", "canceled", "active"):
             ctx["offers"] = [choice for choice in offerings()
                              if not account or choice[0] == account.provider]
-        ctx["invoices"] = Invoice.objects.filter(workspace=ws).order_by("-occurred_at")[:25]
+        ctx["invoices"] = list(Invoice.objects.filter(workspace=ws).prefetch_related(
+            "refunds").order_by("-occurred_at")[:25])
+        for doc in ctx["invoices"]:
+            doc.request_key = uuid.uuid4()
     if active and "invite" in perms:
         ctx.update(team=Membership.objects.filter(workspace=ws).select_related("user"),
                    invites=Invitation.objects.filter(workspace=ws, expires__gt=now()))

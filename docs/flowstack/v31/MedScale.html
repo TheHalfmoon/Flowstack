@@ -1,0 +1,1649 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Flowstack · MedScale</title>
+<style>/* Flowstack · ink, paper and a single chart accent. Logical layout in both directions. */
+:root {
+  --ink: #112f2b;
+  --brand: #145745;
+  --muted: #49635d;
+  --line: #cbd8ce;
+  --paper: #f7f9f4;
+  --lime: #bcf599;
+  --gap: clamp(1rem, 2.6vw, 2.15rem);
+  --corner: 1.15rem;
+  font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, dl, dd { margin: 0 }
+body { min-block-size: 100vh; display: flex; flex-direction: column; overflow-wrap: anywhere }
+main { flex: 1; min-inline-size: 0 }
+img, video, svg, textarea, select { max-inline-size: 100% }
+h1, h2, h3, .brand { font-weight: 680; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: clamp(2.1rem, 5.5vw, 4.25rem); max-inline-size: 21ch }
+h2 { font-size: clamp(1.4rem, 3vw, 2.05rem) }
+h3 { font-size: 1.23rem }
+p { max-inline-size: 68ch }
+p + p { margin-block-start: .9em }
+a { color: var(--brand); text-decoration-thickness: .08em; text-underline-offset: .2em }
+a:hover { text-decoration-thickness: .15em }
+:where(a, button, summary, textarea, input, select):focus-visible {
+  outline: .18rem solid #a34410;
+  outline-offset: .22rem;
+  box-shadow: 0 0 0 .22rem #fff;
+}
+.skip { position: absolute; inset-inline-start: 1rem; top: -10rem; background: white; padding: .8rem; z-index: 2 }
+.skip:focus { top: .5rem }
+.wrap { inline-size: min(72rem, calc(100% - 2 * var(--gap))); margin-inline: auto }
+.section { padding-block: clamp(2rem, 6vw, 5rem) }
+.stack { display: flex; flex-direction: column; gap: 1.15rem; min-inline-size: 0 }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.15rem }
+.grid > * { min-inline-size: 0 }
+.actions, .between, .mast-row, .top-links, .account-links {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.35rem;
+}
+.between, .mast-row { justify-content: space-between }
+.muted, small, .helptext { color: var(--muted) }
+.eyebrow, .badge, .stamp { font-size: .78rem; line-height: 1.4; font-weight: 700 }
+.eyebrow { letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: .6rem }
+.signal { inline-size: .65rem; block-size: .65rem; border-radius: 50%; background: #207c57; box-shadow: 0 0 0 .22rem #d8edc9 }
+.badge, .stamp { padding: .4rem .65rem; border-radius: .5rem; background: #e1f4d9 }
+.card { border-radius: var(--corner); background: white; border: 1px solid var(--line); padding: clamp(1.1rem, 3vw, 2rem) }
+.notice { background: #e5f2dc; border-inline-start: .25rem solid var(--brand); margin-block: 1.35rem; padding: 1.15rem }
+.error, .errorlist { color: #892e26 }
+.notice.error { background: #feede8; border-color: currentColor }
+input, button, textarea, select { color: inherit; font: inherit; border: 1px solid #798e84; border-radius: .68rem; padding: .68rem .84rem }
+input:not([type=checkbox], [type=radio], [type=submit], [type=hidden]), textarea, select {
+  min-inline-size: 0; inline-size: 100%; background: white; line-height: 1.45;
+}
+input:is([type=checkbox], [type=radio]) { inline-size: 1.1rem; block-size: 1.1rem; accent-color: var(--brand) }
+textarea { resize: vertical }
+label { font-size: .94rem; font-weight: 650 }
+label > :is(input, textarea, select) { font-size: 1rem; font-weight: 400; margin-block-start: .3rem }
+fieldset { min-inline-size: 0; border: 1px solid var(--line); margin: 0; padding: 1rem }
+.button, button, input[type=submit] {
+  background: var(--brand); color: white; display: inline-flex; align-items: center; justify-content: center;
+  min-block-size: 2.85rem; padding: .8rem 1.22rem; font-weight: 650; font-size: .95rem; line-height: 1.35;
+  border: 1px solid transparent; border-radius: .72rem; text-decoration: none; text-align: center; cursor: pointer;
+}
+.secondary { background: transparent; color: var(--brand); border-color: currentColor }
+.danger { background: #922e28; color: white }
+:is(button, .button, input[type=submit]):hover { background: var(--ink); color: white }
+button:disabled { opacity: .6; cursor: not-allowed }
+.table-wrap { max-inline-size: 100%; overflow-x: auto }
+table { border-collapse: collapse; text-align: start; inline-size: 100%; font-variant-numeric: tabular-nums }
+th, td { border-block-end: 1px solid var(--line); text-align: start; padding: .65rem }
+summary { cursor: pointer; padding-block: .7rem; font-weight: 650 }
+pre { overflow-x: auto; max-width: 100% }
+.mast { border-block-end: 1px solid var(--line) }
+.mast-row { padding-block: 1rem; min-block-size: 5.3rem }
+.mast a, .foot a { font-weight: 600; text-decoration: none }
+.mast a:not(.button):hover, .foot a:hover { text-decoration: underline }
+.brand { display: inline-flex; align-items: center; gap: .38rem; font-size: 1.47rem; color: inherit }
+.mast .brand, .foot .brand { font-weight: 760 }
+.account-links, .top-links { font-size: .94rem }
+.mast .button { min-block-size: 2.5rem; padding: .62rem 1rem }
+.hero { padding-block: clamp(2.8rem, 6.8vw, 6.2rem); display: grid; align-items: center; gap: clamp(2rem, 5vw, 4.4rem); grid-template-columns: 1.06fr 1fr }
+.hero > * { min-inline-size: 0 }
+.hero h1 { max-inline-size: 13ch; font-size: clamp(2.85rem, 5.7vw, 4.7rem); line-height: 1.02; letter-spacing: -.055em }
+.lead { color: var(--muted); font-size: clamp(1.12rem, 2vw, 1.34rem); max-inline-size: 54ch }
+.intro { padding-block: clamp(2.4rem, 5.8vw, 5.4rem) clamp(2rem, 4vw, 3.5rem) }
+.domain { max-inline-size: 33rem; margin-block-start: .65rem }
+.entry { display: flex; margin: .38rem 0; gap: .35rem; background: #fff; padding: .33rem; border: 1px solid #81978c; border-radius: .9rem }
+.entry input { flex: 1; border: 0 }
+.entry button { flex-shrink: 0 }
+.trace { border-radius: 1.65rem; background: #123d36; color: #f3ffec; padding: clamp(1.15rem, 3vw, 2.1rem); box-shadow: .48rem .6rem #dcebd4 }
+.trace h2 { margin-block: 1.7rem .4rem; font-size: 1.05rem; letter-spacing: 0 }
+.trace .eyebrow, .trace a { color: var(--lime) }
+.stamp { background: #ffffff14; border: 1px solid #ffffff36 }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .85rem }
+.total bdi { font-size: clamp(2.65rem, 4.9vw, 4.1rem); line-height: 1.12; letter-spacing: -.04em; font-weight: 620 }
+.trace figcaption, .trace details, .total span { font-size: .9rem; color: #d3e7db }
+.trace details { border-block-start: 1px solid #ffffff38; margin-block-start: 1rem }
+.trace td, .trace th { border-color: #ffffff36; padding: .28rem }
+.trace table { margin-block-end: .8rem }
+.trace summary { padding-block-end: 0 }
+.graph { display: block; inline-size: 100%; block-size: auto; color: #d3e7db; margin-block: 1.1rem }
+.steps, .related { border-block-start: 1px solid var(--line); padding-block-start: 2.5rem }
+.steps ol { padding: 0; list-style: none; counter-reset: step; margin-block: 1.75rem 0 }
+.steps li { display: flex; gap: 1rem; counter-increment: step }
+.steps li::before { content: counter(step, decimal-leading-zero); color: var(--brand); font-weight: 720; font-variant-numeric: tabular-nums }
+.related { margin-block-start: 3.2rem }
+.related h2 { margin-block-end: 1.65rem }
+.related a { text-decoration: none; color: var(--ink) }
+.related h3 span { color: var(--brand); font-size: 1.6rem }
+.related p, .readings p, .steps li { color: var(--muted) }
+.related a:hover { border-color: var(--brand); background: #f2f8ed }
+.readings, .questions { margin-block-end: 2.3rem }
+.readings article { border-block-start: .18rem solid var(--brand); padding-block-start: 1.45rem }
+.readings h2 { font-size: 1.32rem; margin-block-end: .8rem }
+.questions { max-inline-size: 47rem }
+.questions details { border-block-start: 1px solid var(--line); padding-block: .6rem }
+.questions p { margin-block-end: .7rem }
+.plans .card:nth-child(2) { background: #e8f5db; border-color: var(--brand) }
+.plans .button { margin-block-start: auto }
+.price bdi { font-size: 2.25rem; letter-spacing: -.04em; font-weight: 700 }
+.plans dl > div { border-block-start: 1px solid var(--line); padding-block: .65rem }
+.plans dd { font-weight: 700 }
+.account { max-inline-size: 35rem; margin-inline: auto }
+.account h1 { font-size: clamp(1.85rem, 5vw, 2.25rem); max-inline-size: 100% }
+.account label { display: inline-block; margin-block-end: .35rem }
+.account input[type=checkbox] { display: inline; min-height: 1.1rem; width: 1.1rem; vertical-align: middle }
+.account small { display: block; margin-block-start: .4rem; line-height: 1.5 }
+.account .errorlist { padding-inline-start: 1.25rem; color: #952a17 }
+.account form p { margin-block-end: 1rem }
+.account form button { margin-block-start: .9rem }
+.inquiry { max-inline-size: 42rem }
+.foot { background: #10372f; color: white; padding-block: 3.4rem; margin-block-start: 5rem }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem }
+.foot-grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem }
+.foot h2 { font-size: 1rem; margin-block-end: .35rem; letter-spacing: 0 }
+.foot p { color: #c0d9cd; max-inline-size: 28ch }
+.foot a { color: #e4f5eb; font-weight: 450 }
+.foot .brand { color: var(--lime) }
+[dir=rtl] body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; line-height: 1.85 }
+[dir=rtl] :is(h1,h2,h3,.eyebrow) { line-height: 1.45; letter-spacing: normal }
+[dir=rtl] .hero h1 { max-inline-size: 15ch }
+[dir=rtl] .trace { box-shadow: -.48rem .6rem #dcebd4 }
+@media (max-width: 58rem) {
+  .top-links { order: 3; flex: 1 0 100%; justify-content: space-between; gap: .48rem }
+  .mast-row { gap: .75rem; padding-block: .9rem }
+  .hero { grid-template-columns: 1fr; padding-block: 3rem }
+  .hero h1 { max-inline-size: 17ch }
+  .trace { inline-size: min(100%, 39rem); justify-self: center }
+  .foot-grid { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 31rem) {
+  .brand { font-size: 1.13rem }
+  .brand svg { inline-size: 1.6rem }
+  .top-links, .account-links { font-size: .86rem; gap: .64rem }
+  .mast .button { font-size: .85rem; padding: .46rem .68rem }
+  .mast-row { justify-content: center }
+  .entry { flex-direction: column }
+  .foot-grid { gap: 1.6rem 1rem; font-size: .94rem }
+  .steps ol, .grid { grid-template-columns: minmax(0,1fr) }
+  .graph text { font-size: 18px }
+}
+@media (forced-colors: active) {
+  .graph polyline, .graph circle { stroke: CanvasText }
+  .graph text { fill: CanvasText }
+  .card { border: 1px solid CanvasText }
+}
+
+.insights {padding-block:clamp(1.8rem,5vw,4rem);display:grid;gap:1.6rem;min-width:0}
+.insights h1 {font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1}
+.insights h2 {font-size:1.48rem}
+.insights h3 {font-size:1.12rem;line-height:1.42}
+.insights :is(p,blockquote) {max-inline-size:70ch}
+.insights > *, .insights :is(form,section,article,aside,details,div) {min-inline-size:0}
+.band {display:grid;grid-template-columns:1.35fr 1fr;gap:1.65rem;align-items:start}
+.brief {background:var(--ink);color:#fff;padding:clamp(1.1rem,3vw,2.2rem);border-radius:var(--corner)}
+.brief :is(a,.eyebrow) {color:var(--lime)}
+.brief :is(small,.muted) {color:#dbede3}
+.brief h2 {max-width:30ch;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.25}
+.insights .big {font-size:2.55rem;font-weight:740;line-height:1.1;letter-spacing:-.03em;color:var(--lime);display:block}
+.tally {display:flex;gap:clamp(1.15rem,4vw,3rem);flex-wrap:wrap;align-items:start}
+.tally div {flex:1}
+.tally span {font-size:.85rem}
+.filterbar {display:flex;flex-wrap:wrap;align-items:end;gap:.75rem}
+.filterbar label {flex:1;min-inline-size:min(100%,10rem)}
+.filterbar :is(input,select) {inline-size:100%;min-height:3rem}
+.filterbar button {min-height:3rem}
+.switcher {display:flex;gap:.55rem;flex-wrap:wrap}
+.switcher a {color:var(--brand);background:white;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .86rem;display:inline-flex;gap:.5rem;align-items:center;min-height:44px;font-size:.92rem;font-weight:650;text-decoration:none}
+.switcher a:hover {border-color:var(--brand)}
+.switcher a[aria-current] {background:var(--brand);border-color:var(--brand);color:white}
+.switcher b {font-size:.81rem;font-variant-numeric:tabular-nums;opacity:.86}
+.insights summary {cursor:pointer;font-weight:650;color:var(--brand);padding-block:.5rem}
+.insights .record {display:flex;flex-direction:column;gap:.85rem;background:white;border:1px solid var(--line);padding:clamp(1rem,2vw,1.55rem);border-radius:1rem}
+.record .origin {margin-block-start:auto;padding-block-start:.8rem;border-block-start:1px solid var(--line)}
+.record p+p {margin-block-start:0}
+.record code {overflow-wrap:anywhere;font-size:.8rem;direction:ltr;display:block;text-align:left}
+.record blockquote {border-inline-start:3px solid var(--brand);margin:0;padding-inline-start:1rem}
+.record .impact {font-size:1.5rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.insights .grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.insights meter {inline-size:100%;accent-color:var(--brand);display:block}
+.insights .badge {font-size:.82rem}
+.insights [type=checkbox] {display:inline;min-height:1rem;width:1rem;vertical-align:middle}
+@media(max-width:47rem){.band{grid-template-columns:1fr}.insights .big{font-size:2rem}.tally {gap:.9rem}.switcher {gap:.45rem}.switcher a {padding:.48rem .66rem}.filterbar label:first-of-type {flex-basis:100%}}
+@media print{.mast,.foot,.filterbar,.switcher,.skip,.no-print{display:none!important}.brief,.brief *{background:white;color:black!important}.record{break-inside:avoid}.insights .grid{display:block}.origin a[href^=http]:after{content:" (" attr(href) ")"}}
+.edition {display:grid;grid-template-columns:16rem 1fr;gap:clamp(1rem,3.4vw,3rem);align-items:start}
+.edition .toc {display:flex;flex-direction:column;gap:.22rem;position:sticky;top:.5rem;align-self:start}
+.toc a {display:flex;align-items:center;gap:.9rem;border-radius:.6rem;padding:.6rem .85rem;min-height:44px;text-decoration:none;font-weight:615}
+.toc a:hover {background:#e7f0e5}
+.toc a[aria-current] {background:var(--ink);color:white}
+.toc b {font-size:.78rem;font-variant-numeric:tabular-nums;font-weight:500;opacity:.8}
+.toc a[aria-current] b {color:var(--lime)}
+.edition .brief {position:relative;isolation:isolate;overflow:hidden;min-height:15rem;justify-content:center}
+.edition .brief:after {position:absolute;content:"";width:40%;height:180%;background:repeating-linear-gradient(130deg,transparent 0 18px,#beff9216 18px 38px);inset-inline-end:-4%;top:-18%;transform:rotate(-8deg);z-index:-1}
+.edition .brief p {max-width:56ch}
+.edition .grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.edition .record h3 {font-size:1.32rem}
+.edition .record {gap:1rem}
+.edition .record summary {font-size:.91rem}
+.edition .source {padding-block:.5rem;display:grid;gap:.3rem}
+.edition .record .badge {align-self:flex-start}
+.edition .record[data-kind=proposal] .badge {background:#e6e5fe;color:#443877}
+.edition .record[data-kind=inference] .badge {background:#fae8ca;color:#563708}
+.edition section {scroll-margin-block-start:1rem}
+@media(max-width:52rem){.edition {grid-template-columns:minmax(0,1fr)}.edition .toc {flex-direction:row;flex-wrap:wrap;position:static;gap:.28rem}.toc a{gap:.3rem;padding:.4rem .64rem;background:white;border:1px solid var(--line);font-size:.91rem}.toc b{display:none}.edition .brief {min-height:0}}
+@media(max-height:680px){.edition .toc{position:static}}
+@media print{.edition{display:block}.edition .toc{display:none}.edition .brief:after{display:none}.edition .brief {min-height:0}}
+
+#english:checked ~ #ar,#arabic:checked ~ #en {display:none}
+body{display:block}.mast-row {padding-block:1rem}
+body>input{position:absolute;inset-inline-start:-200vw}
+.mast label {cursor:pointer;padding:.6rem .85rem;border-radius:.6rem}
+#english:checked ~ .mast label[for=english],#arabic:checked ~ .mast label[for=arabic] {background:var(--ink);color:white}
+#english:focus-visible ~ .mast label[for=english],#arabic:focus-visible ~ .mast label[for=arabic]{outline:3px solid #a34410}
+</style></head><body>
+<input type="radio" name="lang" id="english" checked><input type="radio" name="lang" id="arabic">
+<header class="mast"><div class="wrap between mast-row"><strong class="brand">Flowstack</strong>
+<div class="actions"><label for="english">English</label><label lang="ar" for="arabic">العربية</label></div></div></header><main id="en" lang="en" dir="ltr">
+<div class="wrap insights">
+<header class="between"><div><span class="eyebrow">Field report · 2026-12-30</span>
+<h1>MedScale</h1></div>
+<div class="actions"><span class="badge">25 public sources</span>
+</div></header>
+<div class="edition">
+<nav class="toc" aria-label="Report sections">
+
+<a href="#en-product"><b>01</b>Product</a>
+
+<a href="#en-competitors"><b>02</b>Competitors</a>
+
+<a href="#en-relevance"><b>03</b>Positioning</a>
+
+<a href="#en-accounts"><b>04</b>Accounts</a>
+
+<a href="#en-marketing"><b>05</b>Content</a>
+
+<a href="#en-patterns"><b>06</b>Patterns</a>
+
+<a href="#en-questions"><b>07</b>Questions</a>
+
+<a href="#en-opportunities"><b>08</b>Opportunities</a>
+
+<a href="#en-ads"><b>09</b>Ad concepts</a>
+
+<a href="#en-calendar"><b>10</b>Calendar</a>
+
+<a href="#en-report"><b>11</b>Recommendation</a>
+
+<a href="#en-postral"><b>12</b>Postral drafts</a>
+
+</nav>
+<div class="stack">
+<section class="stack" id="en-product">
+<header class="stack brief">
+<span class="eyebrow">01 / 12 · Product</span>
+<h2>One synthetic record, one visible result</h2><p>Lead the next MedScale demonstration with a researcher tracing a field through a synthetic FHIR record. Show the result before asking for a download.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>What shipped</h3><p>MedScale v0.1.0 was published on 17 December. The free, open-source workspace presents local data inspection, model evaluation and source tracing in English and Arabic across Windows, macOS and Linux.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S01</bdi> <bdi>S02</bdi> <bdi>S06</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · MedScale · research workspace ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · MedScale · Arabic entry page ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/releases/471725312" rel="noreferrer"><bdi>S06</bdi> · GitHub · MedScale v0.1.0 release ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:01:56Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:20Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Who can use it</h3><p>The release allows research and development with synthetic workspaces and appropriately licensed nonpatient audio. Real patient records, clinical decisions and production use are outside the stated scope.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S03</bdi> <bdi>S08</bdi> <bdi>S09</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · MedScale Discussions · release announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://medscale.si/download/" rel="noreferrer"><bdi>S09</bdi> · MedScale · installer disclosures ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>First audience</h3><p>Start with health software developers and research educators. Give them a specific task they can check themselves, such as locating a masked identifier or an omitted export field.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S04</bdi> <bdi>S05</bdi> <bdi>S10</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · MedScale · FHIR and export boundaries ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · MedScale · synthetic masking preview ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-competitors">
+<header class="stack brief">
+<span class="eyebrow">02 / 12 · Competitors</span>
+<h2>Four alternatives at the point of choice</h2><p>These products overlap with a task or a budget decision. None of the reviewed pages establishes a feature-for-feature substitute.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Medplum · FHIR infrastructure</h3><p>Medplum presents an API-first platform for building health applications. Its introductory tutorial walks a developer through a sample upload and checking the result.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S15</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/" rel="noreferrer"><bdi>S15</bdi> · Medplum · FHIR platform ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:59Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · Medplum · sample import tutorial ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>LM Studio · local AI</h3><p>Bionic promotes open models, local document work and optional control across machines. The entry point is a general desktop agent.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S19</bdi> <bdi>S20</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · LM Studio · desktop product and accounts ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · LM Studio · remote control announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-11-16</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>3D Slicer · imaging research</h3><p>The open-source desktop application demonstrates image processing, segmentation and registration with task-specific examples and training links.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S22</bdi> </summary>
+<div class="source"><a href="https://slicer.org/" rel="noreferrer"><bdi>S22</bdi> · 3D Slicer · imaging demonstrations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Synthea · synthetic data</h3><p>Synthea generates simulated patient histories. Medplum explicitly presents it as an option when its two example records no longer suffice.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S23</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://synthetichealth.github.io/synthea/" rel="noreferrer"><bdi>S23</bdi> · Synthea · synthetic health data ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · Medplum · sample import tutorial ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-relevance">
+<header class="stack brief">
+<span class="eyebrow">03 / 12 · Positioning</span>
+<h2>Where MedScale can earn attention</h2><p>Choose a comparison by the evaluator’s immediate job. Avoid unsupported superiority claims.</p></header>
+<div class="grid">
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>Closest overlap · Medplum</h3><p>Both can start a FHIR lesson. For someone evaluating a local record before building an application, show how to inspect an export omission and explain its consequence.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S16</bdi> <bdi>S04</bdi> <bdi>S05</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · Medplum · sample import tutorial ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · MedScale · FHIR and export boundaries ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>Desktop choice · LM Studio</h3><p>A developer can already try a local model elsewhere. Give them a reason to inspect MedScale’s catalogue by tracing a model entry to its execution receipt and permission requirements.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S19</bdi> <bdi>S11</bdi> <bdi>S12</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · LM Studio · desktop product and accounts ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · MedScale · model catalogue ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · MedScale · MCP permission boundary ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>DICOM handoff · 3D Slicer</h3><p>Distinguish checking synthetic DICOM metadata from analysing an image. Use a field checklist for the former and avoid promising segmentation or diagnostic interpretation.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S22</bdi> <bdi>S05</bdi> </summary>
+<div class="source"><a href="https://slicer.org/" rel="noreferrer"><bdi>S22</bdi> · 3D Slicer · imaging demonstrations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · MedScale · FHIR and export boundaries ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>Upstream complement · Synthea</h3><p>The choice is whether to start by generating a population or inspecting one supplied record. Start with MedScale’s own example. Verify any cross-tool import separately.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S23</bdi> <bdi>S04</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://synthetichealth.github.io/synthea/" rel="noreferrer"><bdi>S23</bdi> · Synthea · synthetic health data ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · Medplum · sample import tutorial ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-accounts">
+<header class="stack brief">
+<span class="eyebrow">04 / 12 · Accounts</span>
+<h2>Where the projects invite conversation</h2><p>Links below were observed on official project pages. Account ownership, recent posting and platform performance were not independently verified.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>MedScale · GitHub Discussions</h3><p>The community page links to project discussions. Two dated project announcements give a public record of the move from engineering beta to release.</p>
+<a href="https://medscale.si/community/" rel="noreferrer">Visit account ↗</a>
+
+<details class="origin"><summary>Sources · <bdi>S04</bdi> <bdi>S07</bdi> <bdi>S08</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · MedScale Discussions · engineering beta ↗</a>
+<small>Published <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · MedScale Discussions · release announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="gap"><span class="badge">Unverified</span>
+<h3>MedScale · social profiles</h3><p>The reviewed home and community pages did not establish an official X, LinkedIn, Instagram, TikTok, Facebook or YouTube profile. Treat distribution there as unconfirmed.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S01</bdi> <bdi>S02</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · MedScale · research workspace ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · MedScale · Arabic entry page ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>LM Studio · X</h3><p>The product footer links to the lmstudio handle.</p>
+<a href="https://x.com/lmstudio" rel="noreferrer">Visit account ↗</a>
+
+<details class="origin"><summary>Sources · <bdi>S19</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · LM Studio · desktop product and accounts ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>LM Studio · LinkedIn</h3><p>The same footer links to the company page.</p>
+<a href="https://www.linkedin.com/company/lmstudio-ai" rel="noreferrer">Visit account ↗</a>
+
+<details class="origin"><summary>Sources · <bdi>S19</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · LM Studio · desktop product and accounts ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>3D Slicer · YouTube</h3><p>The project links to 3DSlicerChannel. Its LinkedIn link is a hashtag feed, so it is excluded from the account list.</p>
+<a href="https://www.youtube.com/c/3DSlicerChannel" rel="noreferrer">Visit account ↗</a>
+
+<details class="origin"><summary>Sources · <bdi>S22</bdi> </summary>
+<div class="source"><a href="https://slicer.org/" rel="noreferrer"><bdi>S22</bdi> · 3D Slicer · imaging demonstrations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Medplum · Discord</h3><p>The site advertises a community invite. No private conversations were accessed.</p>
+<a href="https://discord.gg/medplum" rel="noreferrer">Visit account ↗</a>
+
+<details class="origin"><summary>Sources · <bdi>S15</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/" rel="noreferrer"><bdi>S15</bdi> · Medplum · FHIR platform ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:59Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-marketing">
+<header class="stack brief">
+<span class="eyebrow">05 / 12 · Content</span>
+<h2>Six dated messages, three different promises</h2><p>Two MedScale announcements and four competitor articles show how the offer was framed. The sample cannot rank reach, conversions or paid ad longevity.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>MedScale · 5 November to 17 December</h3><p>The beta post invited technical feedback on a Windows and macOS preview. The December post added Linux to the desktop story and led readers to release files, verification material and bilingual features. The synthetic-use boundary remained.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S07</bdi> <bdi>S08</bdi> <bdi>S06</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · MedScale Discussions · engineering beta ↗</a>
+<small>Published <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · MedScale Discussions · release announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/releases/471725312" rel="noreferrer"><bdi>S06</bdi> · GitHub · MedScale v0.1.0 release ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:01:56Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:20Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Medplum · 8 October and 9 November</h3><p>The teaching article poses a classroom design problem, then offers a prototype walkthrough. The coding article follows one form through a requirements change. Each turns an abstract platform into a task a developer can inspect.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S17</bdi> <bdi>S18</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · Medplum · teaching prototype ↗</a>
+<small>Published <bdi dir="ltr">2026-10-08</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · Medplum · coding agent walkthrough ↗</a>
+<small>Published <bdi dir="ltr">2026-11-09</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>LM Studio · 16 November and 22 December</h3><p>November introduced desktop-to-desktop control. December extended the same story to iPhone and iPad. Both lead with the device pairing and the task a user can continue.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S20</bdi> <bdi>S21</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · LM Studio · remote control announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-11-16</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/bionic-ios" rel="noreferrer"><bdi>S21</bdi> · LM Studio · Bionic for iOS ↗</a>
+<small>Published <bdi dir="ltr">2026-12-22</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-patterns">
+<header class="stack brief">
+<span class="eyebrow">06 / 12 · Patterns</span>
+<h2>What repeats across the sample</h2><p>Each pattern has at least two source examples. These are editorial observations. A performance claim would require exposure and outcome data.</p></header>
+<div class="grid">
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>Open with a job someone can finish</h3><p>Both Medplum posts make a feature concrete through one learning task. MedScale already asks visitors to inspect masked identifiers. Turn that prompt into the opening frame.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S17</bdi> <bdi>S18</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · Medplum · teaching prototype ↗</a>
+<small>Published <bdi dir="ltr">2026-10-08</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · Medplum · coding agent walkthrough ↗</a>
+<small>Published <bdi dir="ltr">2026-11-09</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>Make the next release a sequel</h3><p>Both pairs of releases give the reader a change to follow across devices. For MedScale, show the same synthetic example on two supported systems and label what changed.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S07</bdi> <bdi>S08</bdi> <bdi>S20</bdi> <bdi>S21</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · MedScale Discussions · engineering beta ↗</a>
+<small>Published <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · MedScale Discussions · release announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · LM Studio · remote control announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-11-16</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/bionic-ios" rel="noreferrer"><bdi>S21</bdi> · LM Studio · Bionic for iOS ↗</a>
+<small>Published <bdi dir="ltr">2026-12-22</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Pair a capability with its limit</h3><p>MedScale separates indexed models from recorded runs, and supported exports from fields left out. Both distinctions make useful side-by-side teaching material.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S03</bdi> <bdi>S05</bdi> <bdi>S11</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · MedScale · FHIR and export boundaries ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · MedScale · model catalogue ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-questions">
+<header class="stack brief">
+<span class="eyebrow">07 / 12 · Questions</span>
+<h2>Questions an evaluator may ask</h2><p>The first three come from MedScale’s own FAQ. The last two paraphrase public 3D Slicer questions. None establishes a complaint by a paying MedScale customer.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>What leaves my device?</h3><p>The FAQ describes outbound connections as denied by default, with explicit choices for external hosts and model downloads. Demonstrate the choice using synthetic material.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S03</bdi> <bdi>S10</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · MedScale · synthetic masking preview ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Why does the installer show a warning?</h3><p>The Windows installer is unsigned and the macOS disk images lack notarization. Link to release details and stop at the warning if local policy requires it.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S03</bdi> <bdi>S09</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/download/" rel="noreferrer"><bdi>S09</bdi> · MedScale · installer disclosures ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Can I run every listed model?</h3><p>The publisher distinguishes 2,266 catalogue entries from 1,473 catalogue entries with execution evidence. Four additional external checkpoints explain the reported 1,477 total. These counts do not establish suitability for clinical use.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S03</bdi> <bdi>S11</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · MedScale · model catalogue ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Can a batch run without freezing the interface?</h3><p>A 30 December Slicer thread asks about long DICOM jobs and memory use. Test a synthetic workload before promising responsiveness in any MedScale demonstration.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S24</bdi> <bdi>S05</bdi> </summary>
+<div class="source"><a href="https://discourse.slicer.org/t/batch-processing-a-folder-of-dicom-series-with-a-python-scripted-module-without-blocking-the-slicer-gui/49560" rel="noreferrer"><bdi>S24</bdi> · 3D Slicer forum · batch responsiveness ↗</a>
+<small>Published <bdi dir="ltr">2026-12-30T17:09:36.471Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · MedScale · FHIR and export boundaries ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">Observed</span>
+<h3>Can a sample file be reused in a commercial demo?</h3><p>A 17 December Slicer thread asks who licenses a dataset and derived visual material. Record file-specific permissions separately from the software licence.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S25</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://discourse.slicer.org/t/commercial-usage-and-redistribution-of-ctabrainbaseline-nrrd/49390" rel="noreferrer"><bdi>S25</bdi> · 3D Slicer forum · rights for a demo dataset ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T20:12:24Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-opportunities">
+<header class="stack brief">
+<span class="eyebrow">08 / 12 · Opportunities</span>
+<h2>Five ideas to test in priority order</h2><p>Start with the lowest-friction task. Each idea has a proposed success measure, with no assumed baseline.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>01 · Spot the masked field</h3><p>Make a three-frame walkthrough. Point to a synthetic identifier, show the masked result and ask what changed. Measure correct answers per completed walkthrough.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S04</bdi> <bdi>S10</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · MedScale · synthetic masking preview ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · Medplum · sample import tutorial ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>02 · Follow a field across export</h3><p>Show one supported FHIR field and one omission documented in a verified synthetic export. Ask readers to locate the disclosure. Measure successful finds per attempt.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S05</bdi> <bdi>S18</bdi> </summary>
+<div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · MedScale · FHIR and export boundaries ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · Medplum · coding agent walkthrough ↗</a>
+<small>Published <bdi dir="ltr">2026-11-09</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>03 · Read a model card</h3><p>Annotate one public catalogue entry. Separate discovery, recorded execution and clinical validation. Measure how often readers classify the evidence correctly.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S03</bdi> <bdi>S11</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · MedScale · model catalogue ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>04 · Pause at the consent step</h3><p>Use a storyboard to contrast inspection with a governed action. Invite viewers to predict where approval is required. Measure correct predictions before revealing the answer.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S12</bdi> <bdi>S13</bdi> <bdi>S20</bdi> </summary>
+<div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · MedScale · MCP permission boundary ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/medagent/" rel="noreferrer"><bdi>S13</bdi> · MedAgent · proposal review ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · LM Studio · remote control announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-11-16</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>05 · Explain the Arabic benchmark</h3><p>Make an Arabic-first explainer on why a read-speech test differs from real conversation. Measure whether readers can identify the evaluated recording type.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S02</bdi> <bdi>S14</bdi> </summary>
+<div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · MedScale · Arabic entry page ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/benchmarks/" rel="noreferrer"><bdi>S14</bdi> · MedScale · Arabic speech evaluation ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-ads">
+<header class="stack brief">
+<span class="eyebrow">09 / 12 · Ad concepts</span>
+<h2>Three advertising concepts for review</h2><p>Each concept is a proposed test for a research audience. Nothing has been placed, budgeted or measured. Keep the synthetic-use boundary on the opening frame.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>A · What changed in this record?</h3><p>For FHIR educators, make a 15-second screen recording. Show a fabricated record for five seconds, reveal the masked field for five, then invite the viewer to try the synthetic example. Compare example starts per landing-page visit with a static card.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S10</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · MedScale · synthetic masking preview ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>B · Listed or actually run?</h3><p>For ML developers, build a three-panel carousel. Start with a catalogue entry, zoom in on its execution status and end with the clinical-use restriction. Invite a model-card review. Test question-led versus number-led headlines on qualified card opens.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S11</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · MedScale · model catalogue ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>C · Where must the agent stop?</h3><p>For tool builders, show a synthetic task moving from proposal to approval. Freeze before execution and ask viewers to select the next required step. Test the interactive prompt against a narrated explanation using answer accuracy.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S12</bdi> <bdi>S13</bdi> </summary>
+<div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · MedScale · MCP permission boundary ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/medagent/" rel="noreferrer"><bdi>S13</bdi> · MedAgent · proposal review ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-calendar">
+<header class="stack brief">
+<span class="eyebrow">10 / 12 · Calendar</span>
+<h2>Seven days of content, ready for review</h2><p>Start on any approved date. Prepare both language versions separately. All production, review and scheduling remain pending.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Day 1 · Synthetic FHIR walkthrough</h3><p>Open with a masked identifier in a three-frame tutorial. Invite the viewer to find it in the example. Count voluntary starts.</p>
+
+<details><summary>Review draft</summary>
+<blockquote>One synthetic FHIR record. Which identifier was masked? Try the MedScale example and follow the change yourself. Use fabricated data only.</blockquote><p><small>Threads is illustrative. Verify the destination and obtain approval before any publication.</small></p>
+<a download="day-01-en.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICJPbmUgc3ludGhldGljIEZISVIgcmVjb3JkLiBXaGljaCBpZGVudGlmaWVyIHdhcyBtYXNrZWQ/IFRyeSB0aGUgTWVkU2NhbGUgZXhhbXBsZSBhbmQgZm9sbG93IHRoZSBjaGFuZ2UgeW91cnNlbGYuIFVzZSBmYWJyaWNhdGVkIGRhdGEgb25seS4iLCAiaWQiOiAiYjJjZTA1MjgtNjg5NC01ODM0LTk3OWEtMjdiNDM1NjYwYTJkIn0sICJzb3VyY2VzIjogW3siaWQiOiAiUzA0IiwgInVybCI6ICJodHRwczovL21lZHNjYWxlLnNpL2NvbW11bml0eS8iLCAic291cmNlIjogImh0dHBzOi8vbWVkc2NhbGUuc2kvY29tbXVuaXR5LyJ9XX0=">Download pending Postral draft ↓</a></details>
+<details class="origin"><summary>Sources · <bdi>S04</bdi> <bdi>S10</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · MedScale · synthetic masking preview ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Day 2 · Privacy diagram</h3><p>Map local processing and the separate decision to allow external access. Ask readers which step needs permission. Record correct answers.</p>
+
+<details><summary>Review draft</summary>
+<blockquote>What stays on your device? Explore MedScale’s synthetic privacy preview. Compare the input with the masked result before you try a research workflow.</blockquote><p><small>Threads is illustrative. Verify the destination and obtain approval before any publication.</small></p>
+<a download="day-02-en.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICJXaGF0IHN0YXlzIG9uIHlvdXIgZGV2aWNlPyBFeHBsb3JlIE1lZFNjYWxl4oCZcyBzeW50aGV0aWMgcHJpdmFjeSBwcmV2aWV3LiBDb21wYXJlIHRoZSBpbnB1dCB3aXRoIHRoZSBtYXNrZWQgcmVzdWx0IGJlZm9yZSB5b3UgdHJ5IGEgcmVzZWFyY2ggd29ya2Zsb3cuIiwgImlkIjogIjFmOWQxOWVhLWExN2UtNTA0Mi05ZjI3LWQ2NzU0ZmI2MDRlNyJ9LCAic291cmNlcyI6IFt7ImlkIjogIlMxMCIsICJ1cmwiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9wcml2YWN5LyIsICJzb3VyY2UiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9wcml2YWN5LyJ9XX0=">Download pending Postral draft ↓</a></details>
+<details class="origin"><summary>Sources · <bdi>S10</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · MedScale · synthetic masking preview ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Day 3 · Export checklist</h3><p>Demonstrate how to compare two synthetic fields with the disclosure table. Invite readers to locate an omission. Record successful checks.</p>
+
+<details><summary>Review draft</summary>
+<blockquote>What happened to that field after export? In a synthetic FHIR exercise, check the disclosure table for omitted fields. MedScale v0.1.0 is for research only.</blockquote><p><small>Threads is illustrative. Verify the destination and obtain approval before any publication.</small></p>
+<a download="day-03-en.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICJXaGF0IGhhcHBlbmVkIHRvIHRoYXQgZmllbGQgYWZ0ZXIgZXhwb3J0PyBJbiBhIHN5bnRoZXRpYyBGSElSIGV4ZXJjaXNlLCBjaGVjayB0aGUgZGlzY2xvc3VyZSB0YWJsZSBmb3Igb21pdHRlZCBmaWVsZHMuIE1lZFNjYWxlIHYwLjEuMCBpcyBmb3IgcmVzZWFyY2ggb25seS4iLCAiaWQiOiAiMjRhYWUxNDgtMGU1MC01YTc4LWI4YmItNTM1OTY5MDBjZDhmIn0sICJzb3VyY2VzIjogW3siaWQiOiAiUzA1IiwgInVybCI6ICJodHRwczovL21lZHNjYWxlLnNpL3Byb2R1Y3QvaW50ZXJvcGVyYWJpbGl0eS8iLCAic291cmNlIjogImh0dHBzOi8vbWVkc2NhbGUuc2kvcHJvZHVjdC9pbnRlcm9wZXJhYmlsaXR5LyJ9XX0=">Download pending Postral draft ↓</a></details>
+<details class="origin"><summary>Sources · <bdi>S05</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · MedScale · FHIR and export boundaries ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · Medplum · sample import tutorial ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Day 4 · Model-card carousel</h3><p>Present the three evidence levels in concept B. Ask which one a catalogue listing proves. Record correct answers.</p>
+
+<details><summary>Review draft</summary>
+<blockquote>A catalogue entry, a recorded run and clinical validation answer different questions. Inspect the evidence on a MedScale model card. Research use only.</blockquote><p><small>Threads is illustrative. Verify the destination and obtain approval before any publication.</small></p>
+<a download="day-04-en.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICJBIGNhdGFsb2d1ZSBlbnRyeSwgYSByZWNvcmRlZCBydW4gYW5kIGNsaW5pY2FsIHZhbGlkYXRpb24gYW5zd2VyIGRpZmZlcmVudCBxdWVzdGlvbnMuIEluc3BlY3QgdGhlIGV2aWRlbmNlIG9uIGEgTWVkU2NhbGUgbW9kZWwgY2FyZC4gUmVzZWFyY2ggdXNlIG9ubHkuIiwgImlkIjogImRmMzRhNDM2LTY2Y2ItNWJjYy05MjlmLWQ2ODZjMGRlMjlmMSJ9LCAic291cmNlcyI6IFt7ImlkIjogIlMxMSIsICJ1cmwiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9tb2RlbHMvIiwgInNvdXJjZSI6ICJodHRwczovL21lZHNjYWxlLnNpL21vZGVscy8ifV19">Download pending Postral draft ↓</a></details>
+<details class="origin"><summary>Sources · <bdi>S11</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · MedScale · model catalogue ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Day 5 · Consent storyboard</h3><p>Use concept C with a fictional task. Pause for a prediction and reveal the documented permission step. Count completed responses.</p>
+
+<details><summary>Review draft</summary>
+<blockquote>Which tools require consent? Follow a fictional research task through MedScale’s MCP guide and find the boundary between inspection and a governed action.</blockquote><p><small>Threads is illustrative. Verify the destination and obtain approval before any publication.</small></p>
+<a download="day-05-en.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICJXaGljaCB0b29scyByZXF1aXJlIGNvbnNlbnQ/IEZvbGxvdyBhIGZpY3Rpb25hbCByZXNlYXJjaCB0YXNrIHRocm91Z2ggTWVkU2NhbGXigJlzIE1DUCBndWlkZSBhbmQgZmluZCB0aGUgYm91bmRhcnkgYmV0d2VlbiBpbnNwZWN0aW9uIGFuZCBhIGdvdmVybmVkIGFjdGlvbi4iLCAiaWQiOiAiZmRlYWUxZWYtMmMzNC01ZmE3LWIxZjUtNjVjOGI2ZDVmZGI0In0sICJzb3VyY2VzIjogW3siaWQiOiAiUzEyIiwgInVybCI6ICJodHRwczovL21lZHNjYWxlLnNpL2RldmVsb3BlcnMvYXBpLW1jcC8iLCAic291cmNlIjogImh0dHBzOi8vbWVkc2NhbGUuc2kvZGV2ZWxvcGVycy9hcGktbWNwLyJ9XX0=">Download pending Postral draft ↓</a></details>
+<details class="origin"><summary>Sources · <bdi>S12</bdi> <bdi>S13</bdi> </summary>
+<div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · MedScale · MCP permission boundary ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/medagent/" rel="noreferrer"><bdi>S13</bdi> · MedAgent · proposal review ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Day 6 · Arabic benchmark note</h3><p>Explain the Arabic read-speech sample and its limits with a captioned graphic. Invite readers to identify the test population. Count correct answers by language.</p>
+
+<details><summary>Review draft</summary>
+<blockquote>What does an Arabic speech benchmark actually test? MedScale reports results on 100 read-speech clips in Egyptian Arabic. Those results cannot establish performance in a clinical conversation.</blockquote><p><small>Threads is illustrative. Verify the destination and obtain approval before any publication.</small></p>
+<a download="day-06-en.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICJXaGF0IGRvZXMgYW4gQXJhYmljIHNwZWVjaCBiZW5jaG1hcmsgYWN0dWFsbHkgdGVzdD8gTWVkU2NhbGUgcmVwb3J0cyByZXN1bHRzIG9uIDEwMCByZWFkLXNwZWVjaCBjbGlwcyBpbiBFZ3lwdGlhbiBBcmFiaWMuIFRob3NlIHJlc3VsdHMgY2Fubm90IGVzdGFibGlzaCBwZXJmb3JtYW5jZSBpbiBhIGNsaW5pY2FsIGNvbnZlcnNhdGlvbi4iLCAiaWQiOiAiMThjYjFmZGYtN2ZmOC01NzNkLWEwMDAtZjZlNDNkZDUzMzE5In0sICJzb3VyY2VzIjogW3siaWQiOiAiUzE0IiwgInVybCI6ICJodHRwczovL21lZHNjYWxlLnNpL2JlbmNobWFya3MvIiwgInNvdXJjZSI6ICJodHRwczovL21lZHNjYWxlLnNpL2JlbmNobWFya3MvIn1dfQ==">Download pending Postral draft ↓</a></details>
+<details class="origin"><summary>Sources · <bdi>S14</bdi> <bdi>S02</bdi> </summary>
+<div class="source"><a href="https://medscale.si/benchmarks/" rel="noreferrer"><bdi>S14</bdi> · MedScale · Arabic speech evaluation ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · MedScale · Arabic entry page ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Day 7 · Community prompt</h3><p>Ask which synthetic walkthrough step needs clarification. Review only non-sensitive feedback. Count distinct reproducible points of friction.</p>
+
+<details><summary>Review draft</summary>
+<blockquote>Which step in the synthetic FHIR example needs a clearer explanation? Share only the step and what you expected. Keep patient information, private logs and credentials out of the discussion.</blockquote><p><small>Threads is illustrative. Verify the destination and obtain approval before any publication.</small></p>
+<a download="day-07-en.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICJXaGljaCBzdGVwIGluIHRoZSBzeW50aGV0aWMgRkhJUiBleGFtcGxlIG5lZWRzIGEgY2xlYXJlciBleHBsYW5hdGlvbj8gU2hhcmUgb25seSB0aGUgc3RlcCBhbmQgd2hhdCB5b3UgZXhwZWN0ZWQuIEtlZXAgcGF0aWVudCBpbmZvcm1hdGlvbiwgcHJpdmF0ZSBsb2dzIGFuZCBjcmVkZW50aWFscyBvdXQgb2YgdGhlIGRpc2N1c3Npb24uIiwgImlkIjogIjVkY2JhNzhjLTA5NjUtNWFmMS1iYWFmLTY1NTllZmJiYTEzYiJ9LCAic291cmNlcyI6IFt7ImlkIjogIlMwNCIsICJ1cmwiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9jb21tdW5pdHkvIiwgInNvdXJjZSI6ICJodHRwczovL21lZHNjYWxlLnNpL2NvbW11bml0eS8ifV19">Download pending Postral draft ↓</a></details>
+<details class="origin"><summary>Sources · <bdi>S04</bdi> <bdi>S07</bdi> <bdi>S08</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · MedScale Discussions · engineering beta ↗</a>
+<small>Published <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · MedScale Discussions · release announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-report">
+<header class="stack brief">
+<span class="eyebrow">11 / 12 · Recommendation</span>
+<h2>Decision for the next review</h2><p>Prioritize a small, verifiable learning outcome. Reserve broader claims and paid distribution until the evidence supports them.</p></header>
+<div class="grid">
+<article class="record" data-kind="inference"><span class="badge">Interpretation</span>
+<h3>Start with a visible task</h3><p>MedScale already offers a synthetic example. A visitor can check a specific result before deciding whether a technical download is worth their time. A walkthrough is the strongest first experiment in this review.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S01</bdi> <bdi>S04</bdi> <bdi>S16</bdi> <bdi>S17</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · MedScale · research workspace ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · Medplum · sample import tutorial ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · Medplum · teaching prototype ↗</a>
+<small>Published <bdi dir="ltr">2026-10-08</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Review claims before any distribution</h3><p>Have a technical reviewer reproduce the example, confirm installer disclosures and check each model or language claim against its specific evaluation. Keep real patient data and clinical claims out of every asset.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S03</bdi> <bdi>S09</bdi> <bdi>S11</bdi> <bdi>S14</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/download/" rel="noreferrer"><bdi>S09</bdi> · MedScale · installer disclosures ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · MedScale · model catalogue ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/benchmarks/" rel="noreferrer"><bdi>S14</bdi> · MedScale · Arabic speech evaluation ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Measure comprehension and activation</h3><p>Compare the current introduction with a task-first version, separately in each language. Divide completed synthetic tasks by eligible visits. Check understanding of the use restriction before choosing a winner. Predefine the sample and decision rule, and report an inconclusive result when evidence is weak.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S01</bdi> <bdi>S02</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · MedScale · research workspace ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · MedScale · Arabic entry page ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="gap"><span class="badge">Unverified</span>
+<h3>What remains unknown</h3><p>No comparable impression, spend, conversion or retention series was available in this sample. It cannot establish which ad ran longest, whether a hook outperformed, or which creator drove adoption. No paid media recommendation follows.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S07</bdi> <bdi>S08</bdi> <bdi>S17</bdi> <bdi>S18</bdi> <bdi>S20</bdi> <bdi>S21</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · MedScale Discussions · engineering beta ↗</a>
+<small>Published <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · MedScale Discussions · release announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · Medplum · teaching prototype ↗</a>
+<small>Published <bdi dir="ltr">2026-10-08</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · Medplum · coding agent walkthrough ↗</a>
+<small>Published <bdi dir="ltr">2026-11-09</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · LM Studio · remote control announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-11-16</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/bionic-ios" rel="noreferrer"><bdi>S21</bdi> · LM Studio · Bionic for iOS ↗</a>
+<small>Published <bdi dir="ltr">2026-12-22</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="en-postral">
+<header class="stack brief">
+<span class="eyebrow">12 / 12 · Postral drafts</span>
+<h2>Fourteen pending draft proposals</h2><p>One English and one Arabic proposal per day. Each file cites its primary source. Calendar entries contain the supporting evidence.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Review the destination</h3><p>The draft brand medscale and Threads destination are placeholders for review. Confirm an authorized brand and account before any transfer. There is no verified MedScale Threads account in this source set.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S04</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · MedScale · first synthetic experiment ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · MedScale · questions and limitations ↗</a>
+
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">Proposal</span>
+<h3>Keep approval separate</h3><p>The files use the pending Postral draft format. No file authorizes scheduling, posting or advertising. Check the release version and both language variants before approving a draft transfer.</p>
+
+
+<details class="origin"><summary>Sources · <bdi>S06</bdi> <bdi>S08</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/releases/471725312" rel="noreferrer"><bdi>S06</bdi> · GitHub · MedScale v0.1.0 release ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:01:56Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:20Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · MedScale Discussions · release announcement ↗</a>
+<small>Published <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>Checked <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div></details>
+</article></div>
+</section>
+
+<p class="muted">This edition contains public evidence and proposed tests. Engagement, customer adoption and advertising performance remain unverified.</p>
+</div></div></div>
+</main><main id="ar" lang="ar" dir="rtl">
+<div class="wrap insights">
+<header class="between"><div><span class="eyebrow">دراسة ميدانية · 2026-12-30</span>
+<h1>MedScale</h1></div>
+<div class="actions"><span class="badge">25 مصدراً عاماً</span>
+</div></header>
+<div class="edition">
+<nav class="toc" aria-label="أقسام التقرير">
+
+<a href="#ar-product"><b>01</b>المنتج</a>
+
+<a href="#ar-competitors"><b>02</b>المنافسون</a>
+
+<a href="#ar-relevance"><b>03</b>التموضع</a>
+
+<a href="#ar-accounts"><b>04</b>الحسابات</a>
+
+<a href="#ar-marketing"><b>05</b>المحتوى</a>
+
+<a href="#ar-patterns"><b>06</b>الأنماط</a>
+
+<a href="#ar-questions"><b>07</b>الأسئلة</a>
+
+<a href="#ar-opportunities"><b>08</b>الفرص</a>
+
+<a href="#ar-ads"><b>09</b>أفكار الإعلانات</a>
+
+<a href="#ar-calendar"><b>10</b>التقويم</a>
+
+<a href="#ar-report"><b>11</b>التوصية</a>
+
+<a href="#ar-postral"><b>12</b>مسودات بوسترال</a>
+
+</nav>
+<div class="stack">
+<section class="stack" id="ar-product">
+<header class="stack brief">
+<span class="eyebrow">01 / 12 · المنتج</span>
+<h2>سجل مصطنع واحد ونتيجة يراها الباحث</h2><p>ابدأ العرض المقبل بتتبّع حقل في سجل FHIR مصطنع. دع الباحث يرى النتيجة قبل دعوته إلى التنزيل.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ما الذي صدر؟</h3><p>صدر ميدسكيل 0.1.0 في 17 ديسمبر. تتيح مساحة البحث المجانية مفتوحة المصدر فحص البيانات وتقييم النماذج وتتبّع المصادر محليًا، بالعربية والإنجليزية على ويندوز وماك ولينكس.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S01</bdi> <bdi>S02</bdi> <bdi>S06</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · ميدسكيل · مساحة البحث ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · ميدسكيل · الصفحة العربية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/releases/471725312" rel="noreferrer"><bdi>S06</bdi> · غيت هب · إصدار ميدسكيل 0.1.0 ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:01:56Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:20Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>لمن صُمّم؟</h3><p>يقتصر الإصدار على البحث والتطوير في مساحات ببيانات مصطنعة ومقاطع صوتية مرخّصة لغير المرضى. لا يشمل نطاقه بيانات المرضى الفعلية أو القرارات السريرية أو التشغيل الإنتاجي.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S03</bdi> <bdi>S08</bdi> <bdi>S09</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · نقاشات ميدسكيل · إعلان الإصدار ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://medscale.si/download/" rel="noreferrer"><bdi>S09</bdi> · ميدسكيل · تنبيهات التثبيت ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>الجمهور الأول</h3><p>ابدأ بمطوري البرمجيات الصحية ومدرّسي البحث. أعطهم مهمة يمكنهم التحقق منها بأنفسهم، مثل تحديد معرّف أُخفي أو حقل لم ينتقل عند التصدير.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S04</bdi> <bdi>S05</bdi> <bdi>S10</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · ميدسكيل · حدود التبادل والتصدير ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · ميدسكيل · معاينة إخفاء المعرّفات المصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-competitors">
+<header class="stack brief">
+<span class="eyebrow">02 / 12 · المنافسون</span>
+<h2>أربعة بدائل عند اختيار أداة</h2><p>تتقاطع هذه المنتجات مع مهمة أو قرار شراء. لم تثبت الصفحات التي راجعناها وجود بديل مطابق في كل الوظائف.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ميدبلَم · بنية FHIR</h3><p>تقدّم ميدبلَم منصة لبناء التطبيقات الصحية عبر واجهات برمجية. يشرح دليل البداية رفع بيانات تجريبية والتحقق من نتيجة الاستيراد.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S15</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/" rel="noreferrer"><bdi>S15</bdi> · ميدبلَم · منصة FHIR ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:59Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · ميدبلَم · دليل استيراد بيانات تجريبية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>إل إم ستوديو · الذكاء الاصطناعي المحلي</h3><p>يركز بيونيك على النماذج المفتوحة والعمل المحلي على المستندات والتحكم الاختياري عبر أجهزة متعددة. نقطة البداية وكيل عام على الحاسوب.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S19</bdi> <bdi>S20</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · إل إم ستوديو · التطبيق والحسابات ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · إل إم ستوديو · إعلان التحكم عن بُعد ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-16</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ثري دي سلايسر · أبحاث التصوير</h3><p>يعرض التطبيق المكتبي مفتوح المصدر معالجة الصور وتقسيمها ومواءمتها من خلال أمثلة عملية وروابط تدريبية.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S22</bdi> </summary>
+<div class="source"><a href="https://slicer.org/" rel="noreferrer"><bdi>S22</bdi> · ثري دي سلايسر · عروض معالجة الصور ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>سينثيا · البيانات المصطنعة</h3><p>تولّد سينثيا سجلات مرضى افتراضيين. يقترحها دليل ميدبلَم عندما يحتاج المستخدم إلى بيانات أوسع من السجلين التجريبيين.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S23</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://synthetichealth.github.io/synthea/" rel="noreferrer"><bdi>S23</bdi> · سينثيا · بيانات صحية مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · ميدبلَم · دليل استيراد بيانات تجريبية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-relevance">
+<header class="stack brief">
+<span class="eyebrow">03 / 12 · التموضع</span>
+<h2>أين يمكن لميدسكيل جذب الاهتمام؟</h2><p>اختر المقارنة وفق المهمة التي يريد المقيّم إنجازها. تجنّب ادعاءات التفوق التي لا يدعمها دليل.</p></header>
+<div class="grid">
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>التقاطع الأقرب · ميدبلَم</h3><p>يمكن بدء درس عن FHIR بالأداتين. لمن يريد فحص سجل محلي قبل بناء تطبيق، اعرض كيف يكتشف حقلاً غاب عند التصدير وماذا يعني غيابه.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S16</bdi> <bdi>S04</bdi> <bdi>S05</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · ميدبلَم · دليل استيراد بيانات تجريبية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · ميدسكيل · حدود التبادل والتصدير ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>اختيار تطبيق مكتبي · إل إم ستوديو</h3><p>يستطيع المطور تجربة نموذج محلي بأدوات أخرى. شجعه على استكشاف فهرس ميدسكيل بتتبّع نموذج حتى سجل تشغيله والصلاحيات المطلوبة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S19</bdi> <bdi>S11</bdi> <bdi>S12</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · إل إم ستوديو · التطبيق والحسابات ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · ميدسكيل · فهرس النماذج ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · ميدسكيل · حدود صلاحيات MCP ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>تبادل ملفات DICOM · ثري دي سلايسر</h3><p>ميّز بين فحص البيانات الوصفية لملف DICOM مصطنع وتحليل الصورة. استخدم قائمة حقول للفحص ولا تعد بتقسيم الصورة أو تفسيرها تشخيصيًا.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S22</bdi> <bdi>S05</bdi> </summary>
+<div class="source"><a href="https://slicer.org/" rel="noreferrer"><bdi>S22</bdi> · ثري دي سلايسر · عروض معالجة الصور ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · ميدسكيل · حدود التبادل والتصدير ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>أداة مكمّلة · سينثيا</h3><p>الخيار هو توليد مجموعة سجلات أو فحص سجل جاهز. ابدأ بمثال ميدسكيل نفسه، واختبر توافق الاستيراد من الأدوات الأخرى على حدة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S23</bdi> <bdi>S04</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://synthetichealth.github.io/synthea/" rel="noreferrer"><bdi>S23</bdi> · سينثيا · بيانات صحية مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · ميدبلَم · دليل استيراد بيانات تجريبية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-accounts">
+<header class="stack brief">
+<span class="eyebrow">04 / 12 · الحسابات</span>
+<h2>أين تدعو المشاريع إلى الحوار؟</h2><p>ظهرت الروابط التالية في صفحات المشاريع الرسمية. لم نتحقق بصورة مستقلة من ملكية الحسابات أو حداثة النشر أو أداء المنصات.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ميدسكيل · نقاشات غيت هب</h3><p>تقود صفحة المجتمع إلى نقاشات المشروع. يوثّق إعلانان مؤرخان انتقاله من النسخة التجريبية إلى الإصدار العام.</p>
+<a href="https://medscale.si/community/" rel="noreferrer">عرض الحساب ↗</a>
+
+<details class="origin"><summary>المصادر · <bdi>S04</bdi> <bdi>S07</bdi> <bdi>S08</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · نقاشات ميدسكيل · النسخة التجريبية ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · نقاشات ميدسكيل · إعلان الإصدار ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="gap"><span class="badge">غير مؤكد</span>
+<h3>ميدسكيل · حسابات التواصل</h3><p>لم تثبت صفحات البداية والمجتمع التي راجعناها وجود حساب رسمي على إكس أو لينكدإن أو إنستغرام أو تيك توك أو فيسبوك أو يوتيوب. يبقى النشر عبرها غير مؤكد.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S01</bdi> <bdi>S02</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · ميدسكيل · مساحة البحث ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · ميدسكيل · الصفحة العربية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>إل إم ستوديو · إكس</h3><p>يربط تذييل الموقع بحساب lmstudio.</p>
+<a href="https://x.com/lmstudio" rel="noreferrer">عرض الحساب ↗</a>
+
+<details class="origin"><summary>المصادر · <bdi>S19</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · إل إم ستوديو · التطبيق والحسابات ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>إل إم ستوديو · لينكدإن</h3><p>يتضمن التذييل نفسه رابط صفحة الشركة.</p>
+<a href="https://www.linkedin.com/company/lmstudio-ai" rel="noreferrer">عرض الحساب ↗</a>
+
+<details class="origin"><summary>المصادر · <bdi>S19</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/" rel="noreferrer"><bdi>S19</bdi> · إل إم ستوديو · التطبيق والحسابات ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:06Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ثري دي سلايسر · يوتيوب</h3><p>يربط المشروع بقناة 3DSlicerChannel. يقود رابط لينكدإن إلى وسم، لذا لم ندرجه كحساب.</p>
+<a href="https://www.youtube.com/c/3DSlicerChannel" rel="noreferrer">عرض الحساب ↗</a>
+
+<details class="origin"><summary>المصادر · <bdi>S22</bdi> </summary>
+<div class="source"><a href="https://slicer.org/" rel="noreferrer"><bdi>S22</bdi> · ثري دي سلايسر · عروض معالجة الصور ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:59Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ميدبلَم · ديسكورد</h3><p>يعرض الموقع دعوة إلى مجتمعه. لم نطّلع على أي محادثات خاصة.</p>
+<a href="https://discord.gg/medplum" rel="noreferrer">عرض الحساب ↗</a>
+
+<details class="origin"><summary>المصادر · <bdi>S15</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/" rel="noreferrer"><bdi>S15</bdi> · ميدبلَم · منصة FHIR ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:59Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-marketing">
+<header class="stack brief">
+<span class="eyebrow">05 / 12 · المحتوى</span>
+<h2>ست رسائل مؤرخة وثلاثة وعود مختلفة</h2><p>يوضح إعلانان لميدسكيل وأربع مقالات للمنافسين كيف عُرضت المنتجات. لا تسمح العينة بترتيب الوصول أو التحويلات أو مدة عرض الإعلانات المدفوعة.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ميدسكيل · من 5 نوفمبر إلى 17 ديسمبر</h3><p>طلب إعلان نوفمبر ملاحظات تقنية على نسخة ويندوز وماك. أضاف إعلان ديسمبر لينكس ووجّه القرّاء إلى ملفات الإصدار ومواد التحقق ودعم اللغتين. ظلّ شرط البيانات المصطنعة واضحًا.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S07</bdi> <bdi>S08</bdi> <bdi>S06</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · نقاشات ميدسكيل · النسخة التجريبية ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · نقاشات ميدسكيل · إعلان الإصدار ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/releases/471725312" rel="noreferrer"><bdi>S06</bdi> · غيت هب · إصدار ميدسكيل 0.1.0 ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:01:56Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:20Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ميدبلَم · 8 أكتوبر و9 نوفمبر</h3><p>تطرح المقالة التعليمية مسألة تصميم داخل الصف ثم تعرض نموذجًا أوليًا. وتتتبّع مقالة البرمجة تغيير متطلبات نموذج إدخال واحد. تعرض كلتاهما المنصة من خلال مهمة يمكن للمطور فحصها.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S17</bdi> <bdi>S18</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · ميدبلَم · نموذج للتعليم ↗</a>
+<small>النشر <bdi dir="ltr">2026-10-08</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · ميدبلَم · شرح عملي لوكيل البرمجة ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-09</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>إل إم ستوديو · 16 نوفمبر و22 ديسمبر</h3><p>قدّم إعلان نوفمبر التحكم بين حاسوبين. وسّع إعلان ديسمبر الفكرة إلى آيفون وآيباد. يبدأ كلاهما بربط الأجهزة والمهمة التي يمكن للمستخدم متابعتها.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S20</bdi> <bdi>S21</bdi> </summary>
+<div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · إل إم ستوديو · إعلان التحكم عن بُعد ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-16</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/bionic-ios" rel="noreferrer"><bdi>S21</bdi> · إل إم ستوديو · بيونيك لأجهزة آبل ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-22</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-patterns">
+<header class="stack brief">
+<span class="eyebrow">06 / 12 · الأنماط</span>
+<h2>ما الذي يتكرر في العينة؟</h2><p>لكل نمط مثالان موثّقان على الأقل. هذه ملاحظات تحريرية، ويحتاج أي حكم على الأداء إلى بيانات التعرّض والنتائج.</p></header>
+<div class="grid">
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>ابدأ بمهمة يمكن إتمامها</h3><p>تحوّل مقالتا ميدبلَم الميزة إلى مهمة تعليمية واضحة. تطلب ميدسكيل بالفعل فحص المعرّفات المخفية. اجعل هذا السؤال أول لقطة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S17</bdi> <bdi>S18</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · ميدبلَم · نموذج للتعليم ↗</a>
+<small>النشر <bdi dir="ltr">2026-10-08</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · ميدبلَم · شرح عملي لوكيل البرمجة ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-09</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>اربط كل إصدار بما سبقه</h3><p>تمنح كل ثنائية من الإعلانات القارئ تغييرًا يتابعه عبر الأجهزة. اعرض المثال المصطنع نفسه على نظامين يدعمهما ميدسكيل ووضّح ما تغير.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S07</bdi> <bdi>S08</bdi> <bdi>S20</bdi> <bdi>S21</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · نقاشات ميدسكيل · النسخة التجريبية ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · نقاشات ميدسكيل · إعلان الإصدار ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · إل إم ستوديو · إعلان التحكم عن بُعد ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-16</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/bionic-ios" rel="noreferrer"><bdi>S21</bdi> · إل إم ستوديو · بيونيك لأجهزة آبل ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-22</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>اذكر حدود كل قدرة</h3><p>تفرّق ميدسكيل بين النماذج المفهرسة وتلك التي لها سجل تشغيل، وبين ما يُصدّر وما يُستبعد من الحقول. يصلح الفرقان لشرح بصري متجاور.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S03</bdi> <bdi>S05</bdi> <bdi>S11</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · ميدسكيل · حدود التبادل والتصدير ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · ميدسكيل · فهرس النماذج ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-questions">
+<header class="stack brief">
+<span class="eyebrow">07 / 12 · الأسئلة</span>
+<h2>أسئلة قد يطرحها المقيّم</h2><p>الأسئلة الثلاثة الأولى مستندة إلى صفحة ميدسكيل، والأخيران يعيدان صياغة سؤالين علنيين في مجتمع سلايسر. لا يثبت أي منها شكوى من عميل يدفع لميدسكيل.</p></header>
+<div class="grid">
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>ما الذي يغادر جهازي؟</h3><p>تذكر صفحة الأسئلة أن الاتصالات الصادرة محظورة افتراضيًا، مع خيارات صريحة للسماح بوجهات خارجية أو تنزيل نماذج. اشرح الاختيار باستخدام بيانات مصطنعة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S03</bdi> <bdi>S10</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · ميدسكيل · معاينة إخفاء المعرّفات المصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>لماذا يظهر تحذير عند التثبيت؟</h3><p>مثبّت ويندوز غير موقّع وصور أقراص ماك لم تحصل على توثيق آبل. أحِل القارئ إلى تفاصيل الإصدار، وتوقّف عند التحذير إذا كانت سياسة الجهاز تستلزم ذلك.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S03</bdi> <bdi>S09</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/download/" rel="noreferrer"><bdi>S09</bdi> · ميدسكيل · تنبيهات التثبيت ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>هل أستطيع تشغيل كل نموذج مدرج؟</h3><p>يميّز الناشر بين ٢٬٢٦٦ مدخلًا في الفهرس و١٬٤٧٣ مدخلًا لها دليل تشغيل. تفسّر أربع نقاط تحقق خارجية إضافية إجمالي ١٬٤٧٧. لا تثبت هذه الأعداد ملاءمة سريرية.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S03</bdi> <bdi>S11</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · ميدسكيل · فهرس النماذج ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>هل تستمر الواجهة في الاستجابة خلال معالجة دفعة؟</h3><p>يسأل نقاش سلايسر في 30 ديسمبر عن مهام DICOM الطويلة واستهلاك الذاكرة. اختبر حملاً مصطنعًا قبل تقديم أي وعد باستجابة ميدسكيل.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S24</bdi> <bdi>S05</bdi> </summary>
+<div class="source"><a href="https://discourse.slicer.org/t/batch-processing-a-folder-of-dicom-series-with-a-python-scripted-module-without-blocking-the-slicer-gui/49560" rel="noreferrer"><bdi>S24</bdi> · منتدى سلايسر · استجابة التطبيق أثناء المعالجة ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-30T17:09:36.471Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · ميدسكيل · حدود التبادل والتصدير ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="observed"><span class="badge">مرصود</span>
+<h3>هل يجوز إعادة استخدام ملف تجريبي في عرض تجاري؟</h3><p>يسأل نقاش سلايسر في 17 ديسمبر عن ترخيص مجموعة بيانات والمواد البصرية المشتقة منها. وثّق أذونات كل ملف بمعزل عن رخصة البرنامج.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S25</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://discourse.slicer.org/t/commercial-usage-and-redistribution-of-ctabrainbaseline-nrrd/49390" rel="noreferrer"><bdi>S25</bdi> · منتدى سلايسر · حقوق استخدام بيانات العرض ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T20:12:24Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-opportunities">
+<header class="stack brief">
+<span class="eyebrow">08 / 12 · الفرص</span>
+<h2>خمس فرص للاختبار حسب الأولوية</h2><p>ابدأ بأسهل مهمة. لكل فكرة مقياس نجاح مقترح من دون افتراض نتائج سابقة.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>١ · اعثر على الحقل المخفي</h3><p>أنشئ شرحًا من ثلاث لقطات. أشِر إلى معرّف مصطنع، اعرض نتيجة الإخفاء، ثم اسأل عمّا تغيّر. قِس نسبة الإجابات الصحيحة بين من أتمّوا الشرح.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S04</bdi> <bdi>S10</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · ميدسكيل · معاينة إخفاء المعرّفات المصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · ميدبلَم · دليل استيراد بيانات تجريبية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>٢ · تتبّع حقلًا عند التصدير</h3><p>اعرض حقل FHIR مدعومًا وحقلًا مستبعدًا من تصدير مصطنع تحققت منه. اطلب تحديد موضع الإفصاح وقِس نسبة المحاولات الناجحة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S05</bdi> <bdi>S18</bdi> </summary>
+<div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · ميدسكيل · حدود التبادل والتصدير ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · ميدبلَم · شرح عملي لوكيل البرمجة ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-09</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>٣ · اقرأ بطاقة نموذج</h3><p>اشرح مدخلًا عامًا من الفهرس. افصل بين الفهرسة والتشغيل المسجّل والتحقق السريري. قِس نسبة التصنيف الصحيح للدليل.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S03</bdi> <bdi>S11</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · ميدسكيل · فهرس النماذج ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>٤ · توقّف عند طلب الموافقة</h3><p>استخدم تسلسلًا بصريًا للمقارنة بين الفحص وإجراء يحتاج إلى موافقة. اطلب توقع موضع طلب الإذن وقِس الإجابات الصحيحة قبل كشف النتيجة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S12</bdi> <bdi>S13</bdi> <bdi>S20</bdi> </summary>
+<div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · ميدسكيل · حدود صلاحيات MCP ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/medagent/" rel="noreferrer"><bdi>S13</bdi> · ميد إيجنت · مراجعة المقترحات ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · إل إم ستوديو · إعلان التحكم عن بُعد ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-16</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>٥ · فسّر نتيجة الاختبار العربي</h3><p>اصنع شرحًا يبدأ بالعربية يوضح اختلاف الكلام المقروء عن المحادثة الطبيعية. قِس قدرة القراء على تحديد نوع التسجيل الذي شمله الاختبار.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S02</bdi> <bdi>S14</bdi> </summary>
+<div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · ميدسكيل · الصفحة العربية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/benchmarks/" rel="noreferrer"><bdi>S14</bdi> · ميدسكيل · تقييم تحويل الكلام العربي إلى نص ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-ads">
+<header class="stack brief">
+<span class="eyebrow">09 / 12 · أفكار الإعلانات</span>
+<h2>ثلاثة تصورات إعلانية للمراجعة</h2><p>كل تصور اختبار مقترح لجمهور البحث. لم تُحجز إعلانات أو ميزانيات ولم يُقَس أي أداء. أظهر قيد استخدام البيانات المصطنعة على اللقطة الأولى.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>أ · ما الذي تغيّر في هذا السجل؟</h3><p>للمدرّسين، سجّل الشاشة 15 ثانية. اعرض سجلًا مصطنعًا لخمس ثوانٍ، اكشف موضع الإخفاء لخمس أخرى، ثم ادعُ المشاهد إلى تجربة المثال. قارن نسبة بدء التجربة من زيارات الصفحة بنسخة ثابتة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S10</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · ميدسكيل · معاينة إخفاء المعرّفات المصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>ب · هل أُدرج النموذج أم شُغّل فعلًا؟</h3><p>لمطوري التعلم الآلي، صمّم ثلاث بطاقات. ابدأ بمدخل في الفهرس ثم أبرز حالة تشغيله واختم بقيد الاستخدام السريري. اطلب مراجعة البطاقة وقارن فتح تفاصيل الدليل بين عنوان يبدأ بسؤال وآخر يبدأ برقم.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S11</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · ميدسكيل · فهرس النماذج ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>ج · أين يجب أن يتوقف الوكيل؟</h3><p>لمطوري الأدوات، اعرض انتقال مهمة مصطنعة من الاقتراح إلى الموافقة. جمّد العرض قبل التنفيذ واطلب اختيار الخطوة المطلوبة. قارن دقة الإجابات بين السؤال التفاعلي والشرح الصوتي.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S12</bdi> <bdi>S13</bdi> </summary>
+<div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · ميدسكيل · حدود صلاحيات MCP ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/medagent/" rel="noreferrer"><bdi>S13</bdi> · ميد إيجنت · مراجعة المقترحات ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-calendar">
+<header class="stack brief">
+<span class="eyebrow">10 / 12 · التقويم</span>
+<h2>أسبوع محتوى جاهز للمراجعة</h2><p>ابدأ في تاريخ يحظى بالموافقة. جهّز كل نسخة لغوية على حدة. لا تزال مراحل الإنتاج والمراجعة والجدولة معلّقة.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>اليوم ١ · تجربة سجل FHIR مصطنع</h3><p>ابدأ بمعرّف مخفي في شرح من ثلاث لقطات. ادعُ المشاهد للعثور عليه في المثال واحسب مرات البدء الطوعية.</p>
+
+<details><summary>مراجعة المسودة</summary>
+<blockquote>سجل FHIR مصطنع واحد. أي معرّف أُخفي؟ جرّب مثال ميدسكيل وتتبّع التغيير بنفسك. استخدم بيانات مصطنعة فقط.</blockquote><p><small>الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر.</small></p>
+<a download="day-01-ar.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICLYs9is2YQgRkhJUiDZhdi12LfZhti5INmI2KfYrdivLiDYo9mKINmF2LnYsdmR2YEg2KPZj9iu2YHZitifINis2LHZkdioINmF2KvYp9mEINmF2YrYr9iz2YPZitmEINmI2KrYqtio2ZHYuSDYp9mE2KrYutmK2YrYsSDYqNmG2YHYs9mDLiDYp9iz2KrYrtiv2YUg2KjZitin2YbYp9iqINmF2LXYt9mG2LnYqSDZgdmC2LcuIiwgImlkIjogImI2NTRhYTgzLTc2M2UtNWYzNi1iYzczLTYzZWRjN2VlNGIwYyJ9LCAic291cmNlcyI6IFt7ImlkIjogIlMwNCIsICJ1cmwiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9jb21tdW5pdHkvIiwgInNvdXJjZSI6ICJodHRwczovL21lZHNjYWxlLnNpL2NvbW11bml0eS8ifV19">تنزيل مسودة بوسترال المعلّقة ↓</a></details>
+<details class="origin"><summary>المصادر · <bdi>S04</bdi> <bdi>S10</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · ميدسكيل · معاينة إخفاء المعرّفات المصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>اليوم ٢ · رسم للخصوصية</h3><p>ارسم مسار المعالجة المحلية ثم قرار السماح بالاتصال الخارجي. اسأل عن الخطوة التي تحتاج إلى إذن وسجّل الإجابات الصحيحة.</p>
+
+<details><summary>مراجعة المسودة</summary>
+<blockquote>ما الذي يبقى على جهازك؟ افتح معاينة الخصوصية في ميدسكيل وقارن المدخل المصطنع بالنتيجة بعد الإخفاء قبل تجربة مسار البحث.</blockquote><p><small>الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر.</small></p>
+<a download="day-02-ar.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICLZhdinINin2YTYsNmKINmK2KjZgtmJINi52YTZiSDYrNmH2KfYstmD2J8g2KfZgdiq2K0g2YXYudin2YrZhtipINin2YTYrti12YjYtdmK2Kkg2YHZiiDZhdmK2K/Ys9mD2YrZhCDZiNmC2KfYsdmGINin2YTZhdiv2K7ZhCDYp9mE2YXYtdi32YbYuSDYqNin2YTZhtiq2YrYrNipINio2LnYryDYp9mE2KXYrtmB2KfYoSDZgtio2YQg2KrYrNix2KjYqSDZhdiz2KfYsSDYp9mE2KjYrdirLiIsICJpZCI6ICJiMGUwZTc2ZC03YWYyLTU4OGYtOWY5My02NzQ2N2Y2NDQ3YTMifSwgInNvdXJjZXMiOiBbeyJpZCI6ICJTMTAiLCAidXJsIjogImh0dHBzOi8vbWVkc2NhbGUuc2kvcHJpdmFjeS8iLCAic291cmNlIjogImh0dHBzOi8vbWVkc2NhbGUuc2kvcHJpdmFjeS8ifV19">تنزيل مسودة بوسترال المعلّقة ↓</a></details>
+<details class="origin"><summary>المصادر · <bdi>S10</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/privacy/" rel="noreferrer"><bdi>S10</bdi> · ميدسكيل · معاينة إخفاء المعرّفات المصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>اليوم ٣ · قائمة تحقق للتصدير</h3><p>اشرح مقارنة حقلين مصطنعين بجدول الإفصاح. اطلب العثور على حقل مستبعد وسجّل عمليات التحقق الناجحة.</p>
+
+<details><summary>مراجعة المسودة</summary>
+<blockquote>ماذا حدث للحقل بعد التصدير؟ في تمرين FHIR مصطنع راجع جدول الإفصاح بحثًا عن الحقول المستبعدة. إصدار ميدسكيل 0.1.0 مخصّص للبحث فقط.</blockquote><p><small>الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر.</small></p>
+<a download="day-03-ar.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICLZhdin2LDYpyDYrdiv2Ksg2YTZhNit2YLZhCDYqNi52K8g2KfZhNiq2LXYr9mK2LHYnyDZgdmKINiq2YXYsdmK2YYgRkhJUiDZhdi12LfZhti5INix2KfYrNi5INis2K/ZiNmEINin2YTYpdmB2LXYp9itINio2K3Yq9mL2Kcg2LnZhiDYp9mE2K3ZgtmI2YQg2KfZhNmF2LPYqtio2LnYr9ipLiDYpdi12K/Yp9ixINmF2YrYr9iz2YPZitmEIDAuMS4wINmF2K7YtdmR2LUg2YTZhNio2K3YqyDZgdmC2LcuIiwgImlkIjogIjMxYzRhYmFkLTMwOWUtNTAyNi1iODFkLWNhM2M4YzllNGJkYSJ9LCAic291cmNlcyI6IFt7ImlkIjogIlMwNSIsICJ1cmwiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9wcm9kdWN0L2ludGVyb3BlcmFiaWxpdHkvIiwgInNvdXJjZSI6ICJodHRwczovL21lZHNjYWxlLnNpL3Byb2R1Y3QvaW50ZXJvcGVyYWJpbGl0eS8ifV19">تنزيل مسودة بوسترال المعلّقة ↓</a></details>
+<details class="origin"><summary>المصادر · <bdi>S05</bdi> <bdi>S16</bdi> </summary>
+<div class="source"><a href="https://medscale.si/product/interoperability/" rel="noreferrer"><bdi>S05</bdi> · ميدسكيل · حدود التبادل والتصدير ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · ميدبلَم · دليل استيراد بيانات تجريبية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>اليوم ٤ · سلسلة بطاقات النماذج</h3><p>اعرض مستويات الدليل الثلاثة في التصور ب. اسأل أي مستوى يثبته الإدراج في الفهرس وسجّل الإجابات الصحيحة.</p>
+
+<details><summary>مراجعة المسودة</summary>
+<blockquote>الإدراج في الفهرس وسجل التشغيل والتحقق السريري أمور مختلفة. افحص الدليل في بطاقة أحد نماذج ميدسكيل. للاستخدام البحثي فقط.</blockquote><p><small>الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر.</small></p>
+<a download="day-04-ar.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICLYp9mE2KXYr9ix2KfYrCDZgdmKINin2YTZgdmH2LHYsyDZiNiz2KzZhCDYp9mE2KrYtNi62YrZhCDZiNin2YTYqtit2YLZgiDYp9mE2LPYsdmK2LHZiiDYo9mF2YjYsSDZhdiu2KrZhNmB2KkuINin2YHYrdi1INin2YTYr9mE2YrZhCDZgdmKINio2LfYp9mC2Kkg2KPYrdivINmG2YXYp9iw2Kwg2YXZitiv2LPZg9mK2YQuINmE2YTYp9iz2KrYrtiv2KfZhSDYp9mE2KjYrdir2Yog2YHZgti3LiIsICJpZCI6ICJlMDMxNTYxMi1hZWYzLTU2MzMtYjQ2NS0zOGJiY2E1M2ZiYmEifSwgInNvdXJjZXMiOiBbeyJpZCI6ICJTMTEiLCAidXJsIjogImh0dHBzOi8vbWVkc2NhbGUuc2kvbW9kZWxzLyIsICJzb3VyY2UiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9tb2RlbHMvIn1dfQ==">تنزيل مسودة بوسترال المعلّقة ↓</a></details>
+<details class="origin"><summary>المصادر · <bdi>S11</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · ميدسكيل · فهرس النماذج ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>اليوم ٥ · مشاهد طلب الإذن</h3><p>طبّق التصور ج بمهمة افتراضية. توقّف لتلقي التوقعات ثم اكشف خطوة الموافقة الموثّقة. احسب الإجابات المكتملة.</p>
+
+<details><summary>مراجعة المسودة</summary>
+<blockquote>أي الأدوات تحتاج إلى موافقة؟ تتبّع مهمة بحثية افتراضية في دليل MCP لميدسكيل وحدّد الفرق بين الفحص وإجراء يتطلب إذنًا.</blockquote><p><small>الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر.</small></p>
+<a download="day-05-ar.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICLYo9mKINin2YTYo9iv2YjYp9iqINiq2K3Yqtin2Kwg2KXZhNmJINmF2YjYp9mB2YLYqdifINiq2KrYqNmR2Lkg2YXZh9mF2Kkg2KjYrdir2YrYqSDYp9mB2KrYsdin2LbZitipINmB2Yog2K/ZhNmK2YQgTUNQINmE2YXZitiv2LPZg9mK2YQg2YjYrdiv2ZHYryDYp9mE2YHYsdmCINio2YrZhiDYp9mE2YHYrdi1INmI2KXYrNix2KfYoSDZitiq2LfZhNioINil2LDZhtmL2KcuIiwgImlkIjogImM3OGUzYTcwLWQ4YjgtNWIxYy1hZTRkLWEyNmEzYzQ2NTI0ZiJ9LCAic291cmNlcyI6IFt7ImlkIjogIlMxMiIsICJ1cmwiOiAiaHR0cHM6Ly9tZWRzY2FsZS5zaS9kZXZlbG9wZXJzL2FwaS1tY3AvIiwgInNvdXJjZSI6ICJodHRwczovL21lZHNjYWxlLnNpL2RldmVsb3BlcnMvYXBpLW1jcC8ifV19">تنزيل مسودة بوسترال المعلّقة ↓</a></details>
+<details class="origin"><summary>المصادر · <bdi>S12</bdi> <bdi>S13</bdi> </summary>
+<div class="source"><a href="https://medscale.si/developers/api-mcp/" rel="noreferrer"><bdi>S12</bdi> · ميدسكيل · حدود صلاحيات MCP ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://medscale.si/product/medagent/" rel="noreferrer"><bdi>S13</bdi> · ميد إيجنت · مراجعة المقترحات ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>اليوم ٦ · شرح عربي لاختبار الأداء</h3><p>اشرح عينة الكلام العربي المقروء وحدودها برسم مشروح. اطلب تحديد العينة التي شملها الاختبار واحسب دقة الإجابات لكل لغة.</p>
+
+<details><summary>مراجعة المسودة</summary>
+<blockquote>ما الذي يقيسه اختبار الكلام العربي؟ يعرض ميدسكيل نتائج ١٠٠ مقطع من كلام مقروء بالعربية المصرية. لا تثبت هذه النتيجة الأداء في محادثة سريرية.</blockquote><p><small>الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر.</small></p>
+<a download="day-06-ar.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICLZhdinINin2YTYsNmKINmK2YLZitiz2Ycg2KfYrtiq2KjYp9ixINin2YTZg9mE2KfZhSDYp9mE2LnYsdio2YrYnyDZiti52LHYtiDZhdmK2K/Ys9mD2YrZhCDZhtiq2KfYptisINmh2aDZoCDZhdmC2LfYuSDZhdmGINmD2YTYp9mFINmF2YLYsdmI2KEg2KjYp9mE2LnYsdio2YrYqSDYp9mE2YXYtdix2YrYqS4g2YTYpyDYqtir2KjYqiDZh9iw2Ycg2KfZhNmG2KrZitis2Kkg2KfZhNij2K/Yp9ihINmB2Yog2YXYrdin2K/Yq9ipINiz2LHZitix2YrYqS4iLCAiaWQiOiAiMDhhZWQxNjktNDBiYy01NDk3LWE3MGQtNDE4NGYwM2IyMzUwIn0sICJzb3VyY2VzIjogW3siaWQiOiAiUzE0IiwgInVybCI6ICJodHRwczovL21lZHNjYWxlLnNpL2JlbmNobWFya3MvIiwgInNvdXJjZSI6ICJodHRwczovL21lZHNjYWxlLnNpL2JlbmNobWFya3MvIn1dfQ==">تنزيل مسودة بوسترال المعلّقة ↓</a></details>
+<details class="origin"><summary>المصادر · <bdi>S14</bdi> <bdi>S02</bdi> </summary>
+<div class="source"><a href="https://medscale.si/benchmarks/" rel="noreferrer"><bdi>S14</bdi> · ميدسكيل · تقييم تحويل الكلام العربي إلى نص ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · ميدسكيل · الصفحة العربية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>اليوم ٧ · سؤال للمجتمع</h3><p>اسأل أي خطوة في التجربة المصطنعة تحتاج إلى توضيح. راجع الملاحظات غير الحساسة فقط واحسب العقبات المختلفة التي يمكن تكرارها.</p>
+
+<details><summary>مراجعة المسودة</summary>
+<blockquote>أي خطوة في مثال FHIR المصطنع تحتاج إلى شرح أوضح؟ اذكر الخطوة وما كنت تتوقعه فقط. لا تشارك بيانات مرضى أو سجلات خاصة أو بيانات دخول.</blockquote><p><small>الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر.</small></p>
+<a download="day-07-ar.json" href="data:application/json;base64,eyJzY2hlbWEiOiAiZmxvd3N0YWNrL3Bvc3RyYWwtZHJhZnQvMSIsICJhcHByb3ZhbCI6ICJwZW5kaW5nIiwgImRyYWZ0IjogeyJvcCI6ICJkcmFmdCIsICJicmFuZCI6ICJtZWRzY2FsZSIsICJhY2NvdW50IjogInRocmVhZHMiLCAiYm9keSI6ICLYo9mKINiu2LfZiNipINmB2Yog2YXYq9in2YQgRkhJUiDYp9mE2YXYtdi32YbYuSDYqtit2KrYp9isINil2YTZiSDYtNix2K0g2KPZiNi22K3YnyDYp9iw2YPYsSDYp9mE2K7Yt9mI2Kkg2YjZhdinINmD2YbYqiDYqtiq2YjZgti52Ycg2YHZgti3LiDZhNinINiq2LTYp9ix2YMg2KjZitin2YbYp9iqINmF2LHYttmJINij2Ygg2LPYrNmE2KfYqiDYrtin2LXYqSDYo9mIINio2YrYp9mG2KfYqiDYr9iu2YjZhC4iLCAiaWQiOiAiZjI3ZWM4ODgtZWRjNC01NmRlLTljN2UtOWY4MGRjYmRiNTBlIn0sICJzb3VyY2VzIjogW3siaWQiOiAiUzA0IiwgInVybCI6ICJodHRwczovL21lZHNjYWxlLnNpL2NvbW11bml0eS8iLCAic291cmNlIjogImh0dHBzOi8vbWVkc2NhbGUuc2kvY29tbXVuaXR5LyJ9XX0=">تنزيل مسودة بوسترال المعلّقة ↓</a></details>
+<details class="origin"><summary>المصادر · <bdi>S04</bdi> <bdi>S07</bdi> <bdi>S08</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · نقاشات ميدسكيل · النسخة التجريبية ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · نقاشات ميدسكيل · إعلان الإصدار ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-report">
+<header class="stack brief">
+<span class="eyebrow">11 / 12 · التوصية</span>
+<h2>قرار المراجعة المقبلة</h2><p>أعطِ الأولوية لنتيجة تعليمية صغيرة يمكن التحقق منها. أجّل التعميمات والتوزيع المدفوع حتى تتوافر الأدلة اللازمة.</p></header>
+<div class="grid">
+<article class="record" data-kind="inference"><span class="badge">استنتاج</span>
+<h3>ابدأ بمهمة مرئية</h3><p>يقدّم ميدسكيل بالفعل مثالًا مصطنعًا. يستطيع الزائر التحقق من نتيجة محددة قبل قرار التنزيل. لذلك نقترح بدء الاختبار بشرح عملي قصير.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S01</bdi> <bdi>S04</bdi> <bdi>S16</bdi> <bdi>S17</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · ميدسكيل · مساحة البحث ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/docs/tutorials/importing-sample-data" rel="noreferrer"><bdi>S16</bdi> · ميدبلَم · دليل استيراد بيانات تجريبية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:08Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · ميدبلَم · نموذج للتعليم ↗</a>
+<small>النشر <bdi dir="ltr">2026-10-08</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>راجع الادعاءات قبل أي نشر</h3><p>كلّف مراجعًا تقنيًا بتكرار المثال والتحقق من تنبيهات التثبيت ومطابقة ادعاءات النماذج واللغات مع اختباراتها. استبعد بيانات المرضى الفعلية والادعاءات السريرية من جميع المواد.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S03</bdi> <bdi>S09</bdi> <bdi>S11</bdi> <bdi>S14</bdi> </summary>
+<div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div><div class="source"><a href="https://medscale.si/download/" rel="noreferrer"><bdi>S09</bdi> · ميدسكيل · تنبيهات التثبيت ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://medscale.si/models/" rel="noreferrer"><bdi>S11</bdi> · ميدسكيل · فهرس النماذج ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:34:00Z</bdi></small></div><div class="source"><a href="https://medscale.si/benchmarks/" rel="noreferrer"><bdi>S14</bdi> · ميدسكيل · تقييم تحويل الكلام العربي إلى نص ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>قِس الفهم وبدء التجربة</h3><p>قارن المقدمة الحالية بنسخة تبدأ بمهمة، لكل لغة على حدة. اقسم المهام المصطنعة المكتملة على الزيارات المؤهلة. تحقّق من فهم قيد الاستخدام قبل اختيار النسخة الأفضل، وحدّد العينة وقاعدة القرار مسبقًا. اذكر عدم الحسم إن ضعفت الأدلة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S01</bdi> <bdi>S02</bdi> <bdi>S04</bdi> </summary>
+<div class="source"><a href="https://medscale.si/" rel="noreferrer"><bdi>S01</bdi> · ميدسكيل · مساحة البحث ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:13Z</bdi></small></div><div class="source"><a href="https://medscale.si/ar/" rel="noreferrer"><bdi>S02</bdi> · ميدسكيل · الصفحة العربية ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="gap"><span class="badge">غير مؤكد</span>
+<h3>ما الذي لا نعرفه؟</h3><p>لا تتوافر في العينة سلاسل قابلة للمقارنة لمرات الظهور أو الإنفاق أو التحويل أو الاحتفاظ. لا يمكن تحديد الإعلان الأطول عرضًا أو الافتتاحية الأفضل أو صانع المحتوى المؤثر في التبني. لا نوصي بإنفاق إعلاني.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S07</bdi> <bdi>S08</bdi> <bdi>S17</bdi> <bdi>S18</bdi> <bdi>S20</bdi> <bdi>S21</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/432" rel="noreferrer"><bdi>S07</bdi> · نقاشات ميدسكيل · النسخة التجريبية ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-05T00:30:50Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:49Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · نقاشات ميدسكيل · إعلان الإصدار ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/an-ehr-that-teaches" rel="noreferrer"><bdi>S17</bdi> · ميدبلَم · نموذج للتعليم ↗</a>
+<small>النشر <bdi dir="ltr">2026-10-08</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://www.medplum.com/blog/ai-coding-agents-on-medplum" rel="noreferrer"><bdi>S18</bdi> · ميدبلَم · شرح عملي لوكيل البرمجة ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-09</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/agent-remote-control" rel="noreferrer"><bdi>S20</bdi> · إل إم ستوديو · إعلان التحكم عن بُعد ↗</a>
+<small>النشر <bdi dir="ltr">2026-11-16</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div><div class="source"><a href="https://lmstudio.ai/blog/bionic-ios" rel="noreferrer"><bdi>S21</bdi> · إل إم ستوديو · بيونيك لأجهزة آبل ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-22</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:37Z</bdi></small></div></details>
+</article></div>
+</section>
+<section class="stack" id="ar-postral">
+<header class="stack brief">
+<span class="eyebrow">12 / 12 · مسودات بوسترال</span>
+<h2>أربع عشرة مسودة بانتظار الموافقة</h2><p>لكل يوم مقترح بالعربية وآخر بالإنجليزية. يذكر كل ملف مصدره الأساسي وتعرض الخطة اليومية الأدلة الداعمة.</p></header>
+<div class="grid">
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>راجع وجهة النشر</h3><p>اسم العلامة medscale ووجهة ثريدز افتراضيان للمراجعة. تحقّق من العلامة والحساب المصرّح بهما قبل أي نقل. لا توثّق هذه المصادر حسابًا رسميًا لميدسكيل على ثريدز.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S04</bdi> <bdi>S03</bdi> </summary>
+<div class="source"><a href="https://medscale.si/community/" rel="noreferrer"><bdi>S04</bdi> · ميدسكيل · التجربة الأولى ببيانات مصطنعة ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:32:45Z</bdi></small></div><div class="source"><a href="https://medscale.si/faq/" rel="noreferrer"><bdi>S03</bdi> · ميدسكيل · الأسئلة والقيود ↗</a>
+
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:21Z</bdi></small></div></details>
+</article>
+<article class="record" data-kind="proposal"><span class="badge">مقترح</span>
+<h3>افصل مراحل الموافقة</h3><p>تستخدم الملفات صيغة مسودات بوسترال المعلّقة. لا يمنح أي ملف إذنًا بالجدولة أو النشر أو الإعلان. تحقّق من الإصدار والنسختين اللغويتين قبل الموافقة على نقل المسودة.</p>
+
+
+<details class="origin"><summary>المصادر · <bdi>S06</bdi> <bdi>S08</bdi> </summary>
+<div class="source"><a href="https://api.github.com/repositories/1334230426/releases/471725312" rel="noreferrer"><bdi>S06</bdi> · غيت هب · إصدار ميدسكيل 0.1.0 ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:01:56Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:20Z</bdi></small></div><div class="source"><a href="https://api.github.com/repositories/1334230426/discussions/582" rel="noreferrer"><bdi>S08</bdi> · نقاشات ميدسكيل · إعلان الإصدار ↗</a>
+<small>النشر <bdi dir="ltr">2026-12-17T15:55:20Z</bdi></small>
+<small>التحقق <bdi dir="ltr">2026-12-30T23:33:48Z</bdi></small></div></details>
+</article></div>
+</section>
+
+<p class="muted">يجمع التقرير أدلة عامة وتجارب مقترحة. لم نتحقق من التفاعل أو تبنّي العملاء أو أداء الإعلانات.</p>
+</div></div></div>
+</main></body></html>
