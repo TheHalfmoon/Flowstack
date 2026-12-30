@@ -50,3 +50,37 @@ class Withdrawal(unittest.TestCase):
         self.remove(scope="workspace")
         with self.assertRaises(ValueError):submit(store,old)
         self.assertFalse(store.request("state")["rows"])
+    def test_padded_legacy(self):
+        item=dict(self.a.request("state")["rows"][0])
+        row={k:item[k] for k in "id brand account platform date kind views topic format hook".split()}
+        row.update(source="https://example.org/s",account=" @WITHDRAW ",platform=" Reels ")
+        submit(self.a,dict(rows=[row,dict(row,id="extra",account="withdraw")]))
+        self.remove(scope="instagram",account=" @Withdraw ")
+        self.assertFalse(self.a.request("state")["rows"])
+        with self.assertRaises(ValueError):submit(self.a,dict(rows=[dict(row,account=" WITHDRAW ")]))
+    def test_previous_legacy_version(self):
+        self.a.request("demo",dict(**self.a.request("token"),confirm=True))
+        prior=self.a.request("backup")
+        self.a.request("call",dict(**self.a.request("token"),approve=True,name="memory",arguments=dict(action="save",key="city",value="Riyadh")))
+        changed=self.a.request("backup")
+        submit(self.a,prior)
+        self.remove(scope="workspace")
+        for archive in (prior,changed):
+            with self.assertRaises(ValueError):submit(self.a,archive)
+    def test_family(self):
+        archives=[self.backup]
+        for i in range(3):
+            submit(self.a,archives[0 if i<2 else -1])
+            archives.append(self.a.request("backup"))
+        self.remove(scope="workspace")
+        for archive in archives:
+            with self.assertRaises(ValueError):submit(self.a,archive)
+        submit(self.a,self.untouched)
+    def test_prior_to_account_change(self):
+        submit(self.a,self.untouched)
+        earlier=self.a.request("backup")
+        submit(self.a,dict(schema="flowstack/2",observations=[self.clip]))
+        self.remove(scope="instagram",account="withdraw")
+        self.remove(scope="workspace")
+        with self.assertRaises(ValueError):submit(self.a,earlier)
+        self.assertEqual(self.untouched,self.b.request("backup"))

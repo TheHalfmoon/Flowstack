@@ -60,6 +60,9 @@ class Store:
             if route=="removal":
                 require(p.get("collection")==identity,"Explicit profile required")
                 return withdrawal.remove(c,data,identity,rev,p)
+            # Record only opaque prior versions. Reads and canceled previews stay read-only.
+            if write and route!="preview":withdrawal.remember(c,identity,data)
+            incoming_snapshot=None
             if route=="backup":
                 result=ledger.backup(c,data,rev,identity) if history else data
                 if "journal" in data:result["journal"]=data["journal"]
@@ -97,6 +100,7 @@ class Store:
                 incoming=p.get("data") if route=="replace" else dict(rows=demo(),demo=True)
                 require(isinstance(incoming,dict),"Invalid replacement")
                 withdrawal.protected(c,incoming)
+                if route=="replace":incoming_snapshot=ledger.digest(incoming)
                 data=validate({k:v for k,v in incoming.items() if k!="journal"})
                 if "journal" in incoming:data["journal"]=journal.validate(incoming["journal"])
                 c.execute("DELETE FROM observations")
@@ -114,6 +118,7 @@ class Store:
                     require(p.get("confirm") is True and p.get("receipt")==receipt,"Recheck file and approval")
                 require(isinstance(obj,dict),"Invalid input")
                 withdrawal.protected(c,obj)
+                if "schema" not in obj:incoming_snapshot=ledger.digest(obj)
                 extra=None
                 if "journal" in obj:
                     require("schema" not in obj or obj["schema"]=="flowstack/backup-2","Journal belongs to a backup")
@@ -151,7 +156,11 @@ class Store:
                 c.execute("DELETE FROM write_receipts")
                 c.execute("DELETE FROM active_source")
                 if route in ("ingest","restore_file") and obj.get("schema")=="flowstack/backup-2":
+                    withdrawal.edge(c,identity,ledger.digest(obj["collection"]))
                     c.execute("INSERT INTO active_source VALUES(?)",(ledger.digest(obj["collection"]),))
+                elif incoming_snapshot:
+                    for owner, in c.execute("SELECT owner FROM legacy_version WHERE subject=?",(incoming_snapshot,)):
+                        withdrawal.edge(c,identity,owner)
             if request_id is not None:
                 c.execute("INSERT INTO write_receipts VALUES(?,?,?)",(request_id,fingerprint,rev+1))
                 c.execute("DELETE FROM write_receipts WHERE revision<=?",(rev+1-1024,))
