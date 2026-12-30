@@ -15,6 +15,7 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),
     path("app/<uuid:workspace_id>/checkout/", billing.checkout),
     path("app/<uuid:workspace_id>/portal/", billing.portal),
+    path("billing/paddle/pay", billing.paddle_page),
     path("billing/hooks/<str:provider>/", billing.webhook),
     path("", public.page),
     *remote.urlpatterns,

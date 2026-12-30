@@ -94,6 +94,8 @@ class JourneyTests(TestCase):
         self.assertNotIn("password", client.post("/app/", {"task": "personal"}).content.decode())
         self.assertEqual(client.post(path+"checkout/", dict(provider="stripe", plan="pro",
                                                           interval="monthly")).status_code, 503)
+        from .checkout_fixture import subscription_journey
+        subscription_journey(self, path, second, lang)
         with patch("saas.rights.append_marker") as marker:
             deleted = client.post(path+"delete/", dict(confirm=ws.name))
             if deleted.url.startswith("/accounts/reauthenticate/"):

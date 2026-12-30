@@ -23,6 +23,11 @@ class BrowserTests(StaticLiveServerTestCase):
                         self.assertEqual(page.locator("html").get_attribute("dir"),
                                          "rtl" if lang == "ar" else "ltr")
                         self.assertTrue(page.locator("main").is_visible())
+                        if slug == "accounts/signup":
+                            self.assertEqual(page.locator("h1").inner_text(),
+                                             "إنشاء حساب" if lang == "ar" else "Create account")
+                            field = "تأكيد كلمة المرور" if lang == "ar" else "Confirm password"
+                            self.assertTrue(page.get_by_label(field, exact=True).is_visible())
                         self.assertLessEqual(page.locator("html").evaluate("el => el.scrollWidth"), width+1, url)
                         page.locator("a.skip").focus()
                         self.assertEqual(page.locator(":focus").get_attribute("href"), "#main")

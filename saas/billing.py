@@ -7,7 +7,7 @@ import json
 import os
 import re
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 import requests
 import stripe
@@ -18,7 +18,7 @@ from django.db.models import Max
 from django.http import HttpResponse, HttpResponseRedirect
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from .commerce import BillingAccount, BillingEvent, Invoice
 from .models import Audit, Invitation, Membership, Monitor, Workspace
@@ -217,6 +217,59 @@ class Stripe(Gateway):
                       checkout_id, invoice)
 
 
+PADDLE_PAGE = "/billing/paddle/pay"
+
+
+def paddle_target():
+    """Permit a private provider-approved host or the built-in sandbox page."""
+    target = configured_url("PADDLE_CHECKOUT_URL")
+    token = ""
+    if urlsplit(target).path == PADDLE_PAGE:
+        from django.conf import settings
+        token = os.getenv("FLOW_PADDLE_CLIENT_TOKEN", "")
+        if (target != settings.PUBLIC_ORIGIN + PADDLE_PAGE
+                or settings.PUBLIC_ORIGIN != configured_url("BILLING_ORIGIN")
+                or not re.fullmatch(r"test_[a-zA-Z0-9_-]{12,100}", token)):
+            raise Disabled
+    return target, token
+
+
+@login_required
+@require_GET
+def paddle_page(request):
+    """Only the initiating workspace owner can load a pending checkout."""
+    from django.shortcuts import render
+
+    def display():
+        api = Paddle()
+        target, token = paddle_target()
+        if not token or target != request.build_absolute_uri(request.path):
+            raise Disabled
+        values = request.GET.getlist("_ptxn")
+        require(len(values) == 1 and len(request.GET) == 1)
+        checkout_id = identifier(values[0], "txn_")
+        account = BillingAccount.objects.filter(
+            provider="paddle", checkout_id=checkout_id,
+            workspace__owner=request.user).first()
+        if not account:
+            raise PermissionDenied
+        ws = member(request.user, account.workspace_id, "billing")
+        if (ws.state not in ("trial", "expired", "canceled") or ws.plan == "enterprise"
+                or account.pending_price not in api.prices):
+            raise Conflict
+        plan, interval = api.prices[account.pending_price]
+        return render(request, "saas/paddle.html", {
+            "token": token, "plan": plan, "interval": interval,
+            "back": configured_url("BILLING_ORIGIN") + f"/app/{ws.pk}/#billing",
+        })
+
+    result = respond(display)
+    if result.status_code >= 400:
+        return render(request, "saas/billing_error.html",
+                      {"code": result.status_code}, status=result.status_code)
+    return result
+
+
 class Paddle(Gateway):
     name = "PADDLE"
     key_prefix = "pdl_sdbx_apikey_"
@@ -245,7 +298,7 @@ class Paddle(Gateway):
         return current["status"] == "canceled" and current["subscription_id"] is None
 
     def checkout(self, account, price, back):
-        target = configured_url("PADDLE_CHECKOUT_URL")
+        target, _ = paddle_target()
         if account.checkout_id:
             row = self.current(account)
             if row["status"] not in ("draft", "ready"):
@@ -259,7 +312,7 @@ class Paddle(Gateway):
         txn = identifier(row["id"], "txn_")
         url = trusted_url(row["checkout"]["url"], {urlsplit(target).netloc})
         require(url.split("?")[0].rstrip("/") == target
-                and parse_qs(urlsplit(url).query) == {"_ptxn": [txn]})
+                and urlsplit(url).query == "_ptxn=" + txn and not urlsplit(url).fragment)
         return txn, url
 
     def portal(self, account, back):
@@ -339,7 +392,7 @@ def offerings():
         try:
             configured_url("BILLING_ORIGIN")
             if provider == "paddle":
-                configured_url("PADDLE_CHECKOUT_URL")
+                paddle_target()
             api = gateway(provider)
         except (Disabled, Invalid, ValueError):
             continue

@@ -1,0 +1,25 @@
+{% load words static %}<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE }}" dir="{% t 'ltr' 'rtl' %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>{% t "Test checkout" "الدفع التجريبي" %} · Flowstack</title>
+  <link rel="stylesheet" href="{% static 'saas/site.css' %}">
+</head>
+<body>
+<main class="wrap section" id="main">
+  <section class="account card stack">
+    <div class="eyebrow">Flowstack · Paddle</div>
+    <h1>{% t "Test checkout" "الدفع التجريبي" %}</h1>
+    <p><bdi>{{ plan|title }}</bdi> · {% if interval == "annual" %}{% t "Annual" "سنوي" %}{% else %}{% t "Monthly" "شهري" %}{% endif %}</p>
+    <p>{% t "Use sandbox details only. The workspace updates after confirmation from Paddle." "استخدم بيانات اختبار فقط. سيتم تحديث مساحة العمل بعد تأكيد العملية من مزوّد الدفع." %}</p>
+    <p id="unavailable" role="status">{% t "If checkout does not open, return to your workspace to check its status." "إذا لم تظهر نافذة الدفع، عُد إلى مساحة العمل للتحقق من حالة العملية." %}</p>
+    <a class="button" id="return" href="{{ back }}">{% t "Return to billing" "العودة إلى الفوترة" %}</a>
+  </section>
+</main>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js" referrerpolicy="no-referrer" defer></script>
+<script src="{% static 'saas/paddle.js' %}" data-token="{{ token }}" defer></script>
+</body>
+</html>

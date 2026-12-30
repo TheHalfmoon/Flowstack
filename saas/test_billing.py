@@ -172,6 +172,43 @@ class BillingTests(TestCase):
         self.ws.refresh_from_db()
         self.assertEqual(self.ws.state, "suspended")
 
+    def test_owner_bound_sandbox_page(self):
+        from .test_core import identity
+        page = billing.PADDLE_PAGE
+        address = page + "?_ptxn=txn_private"
+        token = "test_" + secrets.token_hex(16)
+        with patch.dict(os.environ, {
+                "FLOW_BILLING_ORIGIN": "https://testserver",
+                "FLOW_PADDLE_CHECKOUT_URL": "https://testserver" + page,
+                "FLOW_PADDLE_CLIENT_TOKEN": "live_disabled"}):
+            self.assertEqual(self.buy("paddle").status_code, 503)
+            self.assertNotIn("paddle", [o[0] for o in billing.offerings()])
+            self.assertFalse(self.http.called)
+            os.environ["FLOW_PADDLE_CLIENT_TOKEN"] = token
+            self.http.return_value.status_code = 201
+            self.http.return_value.json.return_value = {"data": {
+                "id": "txn_private", "checkout": {"url": "https://testserver" + address}}}
+            self.assertEqual(self.buy("paddle").url, "https://testserver" + address)
+            self.client.force_login(identity("elsewhere"))
+            self.assertEqual(self.client.get(address, secure=True).status_code, 403)
+            self.client.force_login(self.user)
+            self.assertEqual(self.client.get(address + "&_ptxn=txn_other", secure=True).status_code, 400)
+            self.assertEqual(self.client.get(page + "?_ptxn=txn_other", secure=True).status_code, 403)
+            self.assertEqual(self.client.get(address).status_code, 503)
+            self.client.get("/?lang=ar", secure=True)
+            reply = self.client.get(address, secure=True)
+            self.assertContains(reply, "الدفع التجريبي")
+            self.assertContains(reply, token)
+            self.assertContains(reply, "cdn.paddle.com/paddle/v2/paddle.js")
+            self.assertNotContains(reply, self.env["FLOW_PADDLE_KEY"])
+            self.assertNotContains(reply, self.env["FLOW_PADDLE_WEBHOOK_SECRET"])
+            self.assertEqual(reply.headers["Referrer-Policy"], "no-referrer")
+            self.assertEqual(self.http.call_count, 1)
+            self.ws.refresh_from_db()
+            self.assertEqual(self.ws.state, "trial")
+            BillingAccount.objects.update(checkout_id=None, pending_price="")
+            self.assertEqual(self.client.get(address, secure=True).status_code, 403)
+
     def test_paddle_signed_checkout(self):
         self.http.return_value.status_code = 201
         self.http.return_value.json.return_value = {"data": {
