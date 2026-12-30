@@ -212,7 +212,7 @@ async function request(path,body,signal){
  if(!res.ok||x.error)throw Error(x.error||res.status);
  return x
 }
-const writes=new Set(['archive_month','watch_alerts','save_template','save_brand','bookmark','remove_bookmark','record_test','save_deck','feedback','outcome','watch','memory']);
+const writes=new Set(['watch_limit','archive_month','watch_alerts','save_template','save_brand','bookmark','remove_bookmark','record_test','save_deck','feedback','outcome','watch','memory']);
 async function call(name,args){
  const body={name,arguments:args,approve:true};
  const changing=writes.has(name)&&!(name==='memory'&&args.action==='read')&&!(name==='watch'&&args.action==='list');

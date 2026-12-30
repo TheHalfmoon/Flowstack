@@ -34,6 +34,7 @@ def cases(row,ad):
               simulate_delivery=dict(command='{"action":"preference","account":"test","stream":"weekly","enabled":true,"approved":true}'),
               archive_month=dict(month="2026-12"),report_editions=dict(month="2026-12"),explore=dict(mode="reach"),market=dict(q="هل",limit=3),index=dict(group="hour"),history=dict(through="2026-12-16"),
               timeline=dict(id=ad),discover_competitors=brand,compare_competitors=two,creator_fit=dict(query="Travel"),
+              watch_limit=dict(limit=42),public_lookup=dict(method="get_brand_snapshot",brand="Sage",limit=99),
               research_ads=dict(provider="meta",language="ar"),analyze_ad=dict(id=ad),explain_recommendation=hit,breakdown=hit,analyze_video=dict(**hit,shot=2),
               generate_creative_brief=product,generate_content_calendar=product,generate_campaign=product,
               record_test=dict(**hit,campaign="Mugs",variant="A",hypothesis="Open quickly",metric="click",successes=2,trials=10,date="2026-12-10"),
@@ -59,6 +60,9 @@ def facts(name,r):
     if name=="analyze_comments":assert any(z["text"]=="كم السعر؟" for q in items for z in q["quotes"])
     if name=="analyze_video":assert x["spoken"]==["cup"] and x["opening_timeline"]["duration"]==3
     if name in ("review_delivery","simulate_delivery"):assert x["simulated"] is True
+    if name=="watch_limit":assert x["limit"]==42
+    if name=="public_lookup":
+        assert x["status"]=="synthetic" and len(x["items"])==8 and not r["evidence"] and all(z["brand"]=="Sage" for z in x["items"])
     if name=="research_ads":assert x["provider"]=="meta" and x["profitability"] is None and len(x["evidence"])>=1
     if name=="analyze_ad":assert x["days"]==6 and x["profitability"] is None
     if name=="discover_competitors":assert x["brand"]=="Nova"

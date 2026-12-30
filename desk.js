@@ -25,7 +25,9 @@ const researchModes=()=>[
  ['daily_metrics',T('Daily measurements','القياسات اليومية')]
 ];
 function analysisPanel(k){
- if(k==='brands')return wrap(T('Watch updates','تحديثات المتابعة'),hint(T('View and acknowledge up to 100 new observations from followed brands.','اعرض حتى ١٠٠ سجل جديد للعلامات المتابعة وعلّمها كمقروءة.'))+btn('data-desk="alerts"',T('Read updates','قراءة التحديثات')))+
+ if(k==='library')return wrap(T('Practice with public examples','تدرّب على أمثلة عامة'),hint(T('Fictional travel products · Up to eight examples · Live search is disabled. Your records stay separate.','منتجات سفر خيالية · ثمانية أمثلة كحد أقصى · البحث المباشر معطّل وسجلاتك منفصلة.'))+
+  formDesk('public_lookup',select('method',T('Show','عرض'),[['get_whats_working',T('Strong posts','منشورات ناجحة')],['get_working_formats',T('Formats','القوالب')],['get_brand_snapshot',T('Brand','العلامة')],['get_hook_examples',T('Openings','الافتتاحيات')]])+select('exampleBrand',T('Brand for snapshots','العلامة للملخصات'),['Sage','Dune','Birch']),T('Browse examples','تصفح الأمثلة'))+'<div id="examples" aria-live="polite"></div>');
+ if(k==='brands')return wrap(T('Watch updates','تحديثات المتابعة'),hint(T('View and acknowledge up to 100 new observations from followed brands.','اعرض حتى ١٠٠ سجل جديد للعلامات المتابعة وعلّمها كمقروءة.'))+btn('data-desk="alerts"',T('Read updates','قراءة التحديثات'))+formDesk('watch_limit',field('limit','Local watch limit · 1–500','حد المتابعة المحلي · ١–٥٠٠','number',3,true,state.settings.watch_limit||500),T('Set limit','تعيين الحد')))+
  wrap(T('Ad history','سجل الإعلانات'),hint(T('Imported observations only. A missed scan cannot confirm an ad stopped.','السجلات المستوردة فقط. تعذّر الرصد لا يثبت توقف الإعلان.'))+
  formDesk('research_ads',select('provider',T('Provider','المصدر'),[['meta','Meta'],['google','Google Ads']])+
  field('q','Campaign or wording','الحملة أو النص','text',500,false)+field('account','Account','الحساب','text',128,false)+field('as_of','As of','حتى تاريخ','date',10,false)+
@@ -140,6 +142,13 @@ document.addEventListener('submit',e=>{
  run(async()=>{
   const args=Object.fromEntries([...new FormData(e.target)].filter(([k,v])=>v.trim()));
   for(const k of ['days','trials','successes','min_accounts','minimum_lift'])if(k in args)args[k]=Number(args[k]);
+  if(op==='public_lookup'){
+   const x=(await call(op,{method:args.method,...(args.method==='get_brand_snapshot'?{brand:args.exampleBrand}:{})})).items[0];
+   $('#examples').innerHTML=hint(T('Fictional examples','أمثلة خيالية')+' · '+b(x.as_of))+
+    x.items.map(r=>'<article><strong>'+b(r.format)+'</strong> · '+b(r.brand||T('All brands','كل العلامات'))+hint(b(r.hook||fmt(r.examples)+' '+T('examples','مثال')))+(r.lift||r.median_lift?hint(fmt(r.lift||r.median_lift)+'×'):'')+'</article>').join('');
+   return
+  }
+  if(op==='watch_limit')args.limit=Number(args.limit);
   if(op==='withdraw'){
    if((args.scope==='workspace')===Boolean(args.account))throw Error(T('Enter an account only for Instagram.','أدخل الحساب لخيار إنستغرام فقط.'));
    const plan=await request('removal',args);

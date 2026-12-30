@@ -30,6 +30,11 @@ from discovery import MODES
 add("explore","Explore stable IDs, sources, formats, hooks, hours, daily metrics and 30-day view totals",
     dict(mode=enum(*MODES),brand_id=ID,account=ID,platform=ID,topic=ID,as_of=DAY,
          zone=enum("UTC","America/New_York","Asia/Riyadh")),"mode",True)
+add("watch_limit","Set this profile's local watch capacity. Existing targets cannot be evicted.",
+    dict(limit=dict(type="integer",minimum=1,maximum=500)),"limit")
+add("public_lookup","Explore four capped fictional public examples without using the profile as a source",
+    dict(method=enum("get_whats_working","get_working_formats","get_brand_snapshot","get_hook_examples"),
+         brand=ID,niche=ID,platform=ID,query=ID,type=ID,limit=POS),"method")
 add("research_ads","Compare a single ad provider with dated status evidence and failed scans",
     dict(provider=enum("google","meta"),language=LANG,brand=ID,account=ID,q=string(500),as_of=DAY,
          failed_scans=dict(type="array",items=DAY,minItems=1,maxItems=5,uniqueItems=True)),"provider",True)
@@ -181,6 +186,15 @@ def run(view,name,a):
                 if not hit:continue
                 item.update(hook=hit["hook"],source=hit["source"])
             items.append(item)
+    elif name=="watch_limit":
+        watches=view["settings"]["watch"]
+        require(len(watches)<=a["limit"],"Remove targets before lowering the watch limit")
+        view["settings"]["watch_limit"]=a["limit"]
+        items=[dict(limit=a["limit"],used=len(watches))]
+    elif name=="public_lookup":
+        from provider_live import lookup
+        reply=lookup(a["method"],{k:v for k,v in a.items() if k!="method"})
+        return dict(items=[reply],evidence=[],as_of=reply["as_of"])
     elif name=="research_ads":
         from ad_research import analyze
         return analyze(archive.values() if archive else rows,a)
