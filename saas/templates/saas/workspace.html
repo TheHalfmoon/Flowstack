@@ -11,7 +11,8 @@
 {% if owner %}<a href="#billing">{% t "Manage plan" "إدارة الباقة" %}</a>{% endif %}</div>
 {% if not active %}<div class="notice">{% t "Research is paused. Owners can still export data and manage billing." "البحث متوقف. يمكن للمالك تصدير البيانات وإدارة الاشتراك." %}</div>{% endif %}
 </header>
-{% if active and "view" in perms %}
+{% if capacity %}<p class="notice">{% t "Over plan capacity. Ask the owner to reduce members or monitored articles." "تجاوزت حدود الباقة. اطلب من المالك تقليل الأعضاء أو المقالات." %}</p>{% endif %}
+{% if review and "view" in perms %}
 <div class="meters">{% for name,count,cap in usage %}<div><span>{{ name|label }}</span>
 <strong><bdi>{{ count }} / {{ cap }}</bdi></strong><meter min="0" max="{{ cap }}" value="{{ count }}" aria-label="{{ name|label }}"></meter></div>{% endfor %}</div>
 <p class="muted">{% t "Research resets daily at midnight UTC. Other counters reset on the first of each month." "يتجدد البحث يومياً عند منتصف الليل بتوقيت غرينتش، وبقية الحدود في أول الشهر." %}</p>
@@ -22,8 +23,13 @@
 {% if raw %}<section class="card stack" id="result"><h2>{% t "Research result" "نتائج البحث" %}</h2>
 {% if result.replayed %}<p>{% t "Already processed. No extra usage." "تم التنفيذ سابقاً دون استهلاك إضافي." %}</p>{% endif %}
 {% for item in result.items|slice:":5" %}<div class="entry"><bdi>{{ item.brand }}</bdi> {{ item.hook|truncatechars:160 }}
-{% if item.briefs %}{% for brief in item.briefs %}<p>{{ brief }}</p>{% endfor %}{% endif %}</div>{% empty %}<p>{% t "No matching evidence." "لا توجد أدلة مطابقة." %}</p>{% endfor %}
-<details open><summary>{% t "Structured result" "النتيجة المفصلة" %}</summary><pre>{{ raw }}</pre></details></section>{% endif %}
+{% if item.briefs %}<p>{{ item.status }}</p>
+{% for brief in item.briefs %}<details {% if forloop.first %}open{% endif %}><summary>{{ brief.angle }}</summary>
+<p>{{ brief.basis }}</p><code>{{ brief.source_id|default:"" }}</code>
+<ol>{% for hook in brief.hooks %}<li>{{ hook.spoken }} · {{ hook.visual }}</li>{% endfor %}</ol>
+{% for beat in brief.script %}<div class="entry"><bdi>{{ beat.time }}</bdi> · {{ beat.line }}<p class="muted">{{ beat.shot }}</p></div>{% endfor %}
+</details>{% endfor %}{% endif %}</div>{% empty %}<p>{% t "No matching evidence." "لا توجد أدلة مطابقة." %}</p>{% endfor %}
+<details><summary>{% t "Structured result" "النتيجة المفصلة" %}</summary><pre>{{ raw }}</pre></details></section>{% endif %}
 <section class="stack" id="activity"><span class="eyebrow">{% t "Evidence review" "مراجعة الأدلة" %}</span>
 <h2>{% t "What changed?" "ما الذي تغير؟" %}</h2>
 <div class="pair">{% for card in comparisons %}<article class="card stack">
@@ -31,7 +37,7 @@
 <p>{{ card.before }}</p><p>{{ card.after }}</p><strong>{{ card.reason }}</strong><p>{{ card.idea }}</p>
 {% if card.source %}<a href="{{ card.source }}" rel="noreferrer">{% t "Open source" "عرض المصدر" %} ↗</a>{% endif %}
 <details><summary>{% t "Evidence references" "مراجع الأدلة" %}</summary><code>{{ card.evidence|join:" · " }}</code></details>
-{% if owner and card.can_propose %}<details><summary>{% t "Prepare a Postral draft" "إعداد مسودة بوسترال" %}</summary>
+{% if owner and active and card.can_propose %}<details><summary>{% t "Prepare a Postral draft" "إعداد مسودة بوسترال" %}</summary>
 <form method="post">{% csrf_token %}<input type="hidden" name="task" value="propose"><input type="hidden" name="ref" value="{{ card.ref }}">
 <label>{% t "Brand" "العلامة" %}<input name="brand" required maxlength="100"></label><label>{% t "Channel" "القناة" %}<select name="account"><option>x</option><option>threads</option></select></label>
 <label>{% t "Proposed date and time in UTC" "التوقيت المقترح بتوقيت غرينتش" %}<input name="when" required type="datetime-local"></label>
@@ -40,7 +46,7 @@
 <p class="notice">{% t "Article views measure attention. Social and advertising feeds are unavailable. Upload licensed evidence for those analyses." "تقيس مشاهدات المقالات الاهتمام فقط. مصادر الإعلانات والشبكات الاجتماعية غير متاحة. أضف أدلة مرخصة لتحليلها." %}</p>
 </section>
 <section class="stack" id="watch"><h2>{% t "Competitor monitoring" "متابعة المنافسين" %} · {{ monitors|length }} / {{ caps.watches }}</h2>
-{% if "monitor" in perms %}<div class="pair">
+{% if active and not capacity and "monitor" in perms %}<div class="pair">
 <div class="card stack"><h3>{% t "Find companies in your sector" "اكتشف شركات في قطاعك" %}</h3>
 <form method="post">{% csrf_token %}<input type="hidden" name="task" value="peers"><input type="hidden" name="key" value="{{ key }}">
 <label><input type="checkbox" name="consent" value="yes" required> {% t "Share the domain with Wikidata for this search." "مشاركة النطاق مع ويكي بيانات لهذا البحث." %} <bdi>{{ w.domain }}</bdi></label>
@@ -63,7 +69,7 @@
 {% if "monitor" in perms %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="stop"><input type="hidden" name="mid" value="{{ m.pk }}"><button class="button secondary">{% t "Stop and remove history" "إيقاف وحذف السجل" %}</button></form>{% endif %}
 </article>{% endfor %}</div></section>
 <section class="stack" id="library"><h2>{% t "Evidence library" "مكتبة الأدلة" %}</h2>
-{% if "ingest" in perms %}<details class="card"><summary>{% t "Add licensed observations" "إضافة مشاهدات مرخصة" %}</summary>
+{% if active and "ingest" in perms %}<details class="card"><summary>{% t "Add licensed observations" "إضافة مشاهدات مرخصة" %}</summary>
 <p>{% t "Paste a JSON array of Flowstack observations. Up to 250 at once. Retain only for your authorized period." "ألصق مصفوفة JSON لرصد فلوستاك حتى ٢٥٠ سجلاً. اختر مدة تتوافق مع ترخيصك." %}</p>
 <form method="post">{% csrf_token %}<input type="hidden" name="task" value="ingest"><label>JSON<textarea name="events" dir="ltr" required></textarea></label>
 <label>{% t "Retention in days" "أيام الاحتفاظ" %}<input type="number" name="days" min="1" max="{{ caps.days }}" required value="7"></label>
@@ -93,6 +99,14 @@
 <a href="/mcp-guide/">{% t "Connect an assistant" "ربط مساعد ذكي" %} ↗</a></section></div>{% endif %}
 {% endif %}
 <div class="pair">
+{% if owner and active and not capacity %}
+<div class="card stack"><h2>{% t "Client report" "تقرير العميل" %}</h2>
+<p>{% t "Share the current cited comparisons with client members. New evidence requires another approval." "شارك المقارنات الموثقة الحالية مع العملاء. تتطلب الأدلة الجديدة موافقة أخرى." %}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="approval">
+<button>{% t "Approve current evidence" "اعتماد الأدلة الحالية" %}</button>
+<button name="clear" value="yes" class="button secondary">{% t "Withdraw report" "سحب التقرير" %}</button></form></div>{% endif %}
+{% for card in client_cards %}<div class="card stack"><h3>{{ card.title }}</h3><p>{{ card.before }} → {{ card.after }}</p>
+<p>{{ card.reason }}</p><p>{{ card.idea }}</p><code>{{ card.evidence|join:" · " }}</code></div>{% endfor %}
 {% if p.role != "client" %}
 <section class="card stack" id="reports"><h2>{% t "Reports and alerts" "التقارير والتنبيهات" %}</h2>
 <p class="muted">{% t "Controlled test delivery only. Weekly reports run on Mondays in UTC." "الإرسال للاختبار فقط. التقرير الأسبوعي يوم الإثنين بتوقيت غرينتش." %}</p>
@@ -111,7 +125,7 @@
 {% for item in invites %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="revoke"><input type="hidden" name="token" value="{{ item.pk }}">
 <span>{{ item.email }} · {{ item.role|label }}</span><button class="button secondary">{% t "Revoke invitation" "إلغاء الدعوة" %}</button></form>{% endfor %}
 {% for item in team %}<details class="entry"><summary>{{ item.user.email }} · {{ item.role|label }}</summary>
-{% if item.role != "owner" and item.user_id != user.pk %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="member"><input type="hidden" name="target" value="{{ item.pk }}">
+{% if item.role != "owner" and item.user_id != user.pk and owner or item.role != "owner" and item.role != "administrator" and item.user_id != user.pk %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="member"><input type="hidden" name="target" value="{{ item.pk }}">
 <label>{% t "Change role" "تغيير الدور" %}<select name="role">{% for r in roles %}{% if owner or r != "administrator" %}<option value="{{ r }}" {% if r == item.role %}selected{% endif %}>{{ r|label }}</option>{% endif %}{% endfor %}
 {% if owner %}<option value="owner">{% t "Transfer ownership" "نقل الملكية" %}</option>{% endif %}<option value="remove">{% t "Remove member" "إزالة العضو" %}</option></select></label>
 <button>{% t "Confirm change" "تأكيد التغيير" %}</button></form>{% endif %}</details>{% endfor %}</section>{% endif %}

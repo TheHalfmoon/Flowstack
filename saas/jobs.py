@@ -12,7 +12,7 @@ from django.utils.translation import override
 from . import providers
 from .models import (Monitor, Scan, Snapshot, Delivery, Membership, Observation,
                      Receipt, Invitation, Switch, Workspace)
-from .services import (Limit, member, authorize, available, limits, reserve, settle,
+from .services import (Limit, member, authorize, available, limits, reserve, settle, over_capacity,
                        release, audit, verified)
 
 
@@ -39,6 +39,8 @@ def peers(user, wid, key):
 @transaction.atomic
 def follow(user, wid, target, hours=24):
     ws = member(user, wid, "monitor", True)
+    if over_capacity(ws):
+        raise Limit("capacity")
     if hours not in (24, 48, 168):
         raise ValueError("invalid_schedule")
     lang, title = providers._topic(target)
@@ -165,10 +167,14 @@ def letter(person, kind):
         "subscription": ("Subscription updated", "تم تحديث الاشتراك"),
         "payment": ("Payment status changed", "تغيرت حالة الدفع"),
     }[kind][ar]
-    ws = person.workspace
+    ws = Workspace.objects.get(pk=person.workspace_id)
     lines = [ws.name, ws.state, str(ws.until.date())]
     if kind in ("daily", "weekly", "alert"):
-        lines.append("مشاهدات مقالات ويكيبيديا فقط" if ar else "Wikipedia article views only")
+        lines.append("مقارنات موثقة" if ar else "Evidence comparisons")
+        from .comparison import compare
+        for card in compare(ws, person.language):
+            lines += [card["title"], card["before"], card["after"], card["reason"],
+                      card["idea"], " · ".join(card["evidence"]), card["source"]]
         for m in Monitor.objects.filter(workspace=ws):
             c = delta(m)
             if c:
@@ -220,6 +226,9 @@ def deliver(pk):
                 recipient__user__is_active=True, recipient__user__email=p.user.email)
             if report:
                 active = active.filter(recipient__generation=d.generation)
+                if not available(ws) or over_capacity(ws) or letter(p, d.kind) != (title, body):
+                    active.update(state="suppressed")
+                    return
             if not active.exists():
                 return
             try:
@@ -229,6 +238,9 @@ def deliver(pk):
                 ok = False
             Delivery.objects.filter(pk=pk).update(state="sent" if ok else "uncertain",
                                                    sent=now() if ok else None)
+            if ok and report:
+                from .slack import dispatch
+                dispatch(pk)
         transaction.on_commit(transmit)
 
 

@@ -112,6 +112,37 @@ class JourneyTests(TestCase):
         self.assertEqual(redirect.url, "/")
         self.assertContains(c.get("/cookies/"), 'dir="rtl"')
 
+    def test_client_approval_and_shared_evidence(self):
+        from .services import execute, ingest, accept, invite, member, Limit
+        from .jobs import letter
+        owner, guest = identity("chief"), identity("reviewer")
+        w = start(owner, "Example", "sample.invalid")
+        accept(guest, invite(owner, w.pk, guest.email, "client").pk)
+        ingest(owner, w.pk, [row("First"), row("Second", 2, 100)], 7)
+        path = f"/app/{w.pk}/"
+        self.client.force_login(guest)
+        self.assertNotContains(self.client.get(path), "Second")
+        self.client.force_login(owner)
+        self.client.post(path, {"task": "approval"})
+        report = execute(owner, w.pk, "monitor_changes", {}, "changes", "mcp", grant=lambda: True)
+        w.refresh_from_db()
+        ref = report["evidence"][0]
+        self.assertIn(ref, letter(w.membership_set.get(user=owner), "daily")[1])
+        self.assertContains(self.client.get(path), ref)
+        self.client.force_login(guest)
+        self.assertContains(self.client.get(path), ref)
+        w.state = "active"
+        w.save()
+        self.assertNotContains(self.client.get(path), ref)
+        w.state = "past_due"
+        w.grace = now()+timedelta(days=1)
+        w.plan = "pro"
+        w.save()
+        self.client.force_login(owner)
+        self.assertContains(self.client.get(path), ref)
+        with self.assertRaises(Limit):
+            member(owner, w.pk, "research")
+
     def test_unrelated_account(self):
         user, other = identity("user"), identity("another")
         w = start(user, "Account", "test.invalid")

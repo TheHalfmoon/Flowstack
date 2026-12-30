@@ -41,6 +41,9 @@ class TenantTests(TestCase):
 
     def test_invitation_transfer_removal(self):
         w = self.first
+        self.assertEqual(limits(w)["seats"], 2)
+        w.state = "active"
+        w.save()
         with self.assertRaises(Limit):
             invite(self.a, w.pk, self.b.email, "analyst")
         w.plan = "pro"
@@ -106,7 +109,7 @@ class TenantTests(TestCase):
             member(self.a, w.pk, action)
 
     def test_meter_last_unit(self):
-        with patch("saas.services.limits", return_value={"research": 1}):
+        with patch("saas.services.limits", return_value={**limits(self.first), "research": 1}):
             w, _, r = reserve(self.a, self.first.pk, "research", "research", {}, "one", "web", ["research"])
             with self.assertRaises(Limit):
                 reserve(self.a, w.pk, "research", "research", {}, "two", "web", ["research"])

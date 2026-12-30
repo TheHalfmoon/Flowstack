@@ -44,7 +44,20 @@ class Limit(ValueError):
 
 
 def limits(ws):
-    return dict(zip(METERS, LIMITS.get(ws.plan, (0,) * len(METERS))))
+    caps = dict(zip(METERS, LIMITS.get(ws.plan, (0,) * len(METERS))))
+    if ws.state == "trial" and ws.plan == "starter" and ws.until > now():
+        caps["seats"] = 2
+    return caps
+
+
+def over_capacity(ws):
+    caps = limits(ws)
+    return (Membership.objects.filter(workspace=ws).count() > caps["seats"] or
+            Monitor.objects.filter(workspace=ws).count() > caps["watches"])
+
+
+def reviewable(ws):
+    return available(ws) or (ws.state == "past_due" and ws.grace is not None and now() < ws.grace)
 
 
 def verified(user):
@@ -71,7 +84,9 @@ def member(user, workspace_id, action="view", lock=False):
     authorize(role in ROLES and action in ROLES[role].split())
     authorize((role == "owner") == (ws.owner_id == user.pk))
     if action not in ("billing", "erase", "export", "preferences"):
-        if not (action == "view" and ws.state == "past_due" and ws.grace and now() < ws.grace):
+        if over_capacity(ws) and (user.pk != ws.owner_id or action not in ("view", "invite", "monitor")):
+            raise Limit("capacity")
+        if not (action == "view" and reviewable(ws)):
             if not available(ws):
                 raise Limit("service_expired")
     return ws
@@ -116,6 +131,8 @@ def room(ws, accepting=False):
 @transaction.atomic
 def invite(user, wid, email, role):
     ws = member(user, wid, "invite", True)
+    if over_capacity(ws):
+        raise Limit("capacity")
     sender = Membership.objects.get(workspace=ws, user=user)
     authorize(role in ROLES and role != "owner" and
               (sender.role == "owner" or role != "administrator"))
@@ -191,6 +208,8 @@ def reserve(user, wid, action, operation, payload, key, surface, meters, grant=N
         raise ValueError("invalid_key")
     with transaction.atomic():
         ws = member(user, wid, action, True)
+        if over_capacity(ws):
+            raise Limit("capacity")
         actor = Membership.objects.get(workspace=ws, user=user)
         authorize(grant is None or grant())
         at = now()
@@ -227,17 +246,30 @@ def release(receipt):
     Receipt.objects.filter(pk=receipt.pk, lease=receipt.lease, settled=False).delete()
 
 
+COMPARISON = {
+    "name": "monitor_changes",
+    "description": "Dated workspace comparisons, sources, coverage gaps and test ideas",
+    "inputSchema": {"type": "object", "properties": {
+        "language": {"type": "string", "enum": ["en", "ar"]}}, "additionalProperties": False},
+    "annotations": {"readOnlyHint": True, "openWorldHint": False},
+}
+
+
 def allowed_tools(user, workspace_id, write=False):
     ws = member(user, workspace_id, "research")
     role = Membership.objects.get(workspace=ws, user=user).role
     names = READ | (WRITE if write and "write" in ROLES[role].split() else set())
-    return [t for t in engine.TOOLS if ALIASES.get(t["name"], t["name"]) in names]
+    return [COMPARISON] + [t for t in engine.TOOLS if ALIASES.get(t["name"], t["name"]) in names]
 
 
 def execute(user, workspace_id, name, args, key, surface="mcp", grant=None):
-    engine.check(name, args)
+    if name == "monitor_changes":
+        if not isinstance(args, dict) or set(args)-{"language"} or args.get("language", "en") not in ("en", "ar"):
+            raise ValueError("language")
+    else:
+        engine.check(name, args)
     canonical = ALIASES.get(name, name)
-    authorize(canonical in READ | WRITE)
+    authorize(canonical in READ | WRITE or canonical == "monitor_changes")
     authorize(surface in ("web", "api", "mcp", "desktop"))
     if surface == "mcp":
         authorize(grant is not None)
@@ -247,6 +279,16 @@ def execute(user, workspace_id, name, args, key, surface="mcp", grant=None):
     if not receipt:
         return {"items": [], "as_of": "unknown", "evidence": [], "replayed": True}
     try:
+        if canonical == "monitor_changes":
+            from .comparison import compare
+            lang = args.get("language", "en")
+            cards = compare(ws, lang)
+            def confirm(fresh):
+                if cards != compare(fresh, lang):
+                    raise ValueError("stale_evidence")
+            settle(receipt, action, confirm, grant)
+            return {"items": cards, "as_of": now().date().isoformat(),
+                    "evidence": [ref for card in cards for ref in card["evidence"]]}
         evidence = list(Observation.objects.filter(workspace=ws, seq__lte=ws.revision,
             observed__lte=now(), expires__gt=now()).order_by("seq", "ref"))
         archive = {}

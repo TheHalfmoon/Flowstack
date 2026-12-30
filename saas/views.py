@@ -169,11 +169,14 @@ def api(request, wid):
 def adjust(user, wid, data, lang):
     ws = svc.member(user, wid, "preferences", True)
     p = Membership.objects.get(user=user, workspace=ws)
+    before = (p.digest, p.alerts, p.language)
     p.digest = data["digest"]
     if p.digest not in ("off", "weekly", "daily"):
         raise ValueError
     p.alerts = data.get("alerts") == "yes"
-    p.generation, p.language = uuid.uuid4(), lang
+    if before != (p.digest, p.alerts, lang):
+        p.generation = uuid.uuid4()
+    p.language = lang
     p.save()
     svc.audit(ws, user, "delivery:preferences")
 
@@ -223,6 +226,18 @@ def command(request, wid, ctx):
             args = {"product": data["product"], "language": request.LANGUAGE_CODE}
         ctx["result"] = svc.execute(user, wid, data["name"], args, data["key"], "web")
         ctx["raw"] = json.dumps(ctx["result"], ensure_ascii=False, indent=2)
+    elif task == "approval":
+        with transaction.atomic():
+            ws = svc.member(user, wid, "research", True)
+            svc.authorize(ws.owner_id == user.pk)
+            if data.get("clear"):
+                ws.brand_data.pop("approved", None)
+            else:
+                cards = comparison.compare(ws, request.LANGUAGE_CODE)
+                approved = [card["evidence"] for card in cards if card["evidence"]]
+                ws.brand_data["approved"] = approved
+            ws.save(update_fields=["brand_data"])
+            svc.audit(ws, user, "client:approval")
     elif task == "propose":
         ws = svc.member(user, wid, "research")
         svc.authorize(user.pk == ws.owner_id)
@@ -253,8 +268,14 @@ def workspace(request, wid):
     p = Membership.objects.get(workspace=ws, user=user)
     caps = svc.limits(ws)
     spent = svc.usage(ws, now())
-    active = svc.available(ws)
+    capacity = svc.over_capacity(ws)
+    owner = user.pk == ws.owner_id
+    active = svc.available(ws) and (owner or not capacity)
+    review = svc.reviewable(ws) and (owner or not capacity)
     perms = svc.ROLES[p.role].split()
+    if capacity:
+        perms = ["view", "monitor", "invite"] if owner else []
+    ctx.update(review=review, capacity=capacity)
     ctx.update(ar=request.LANGUAGE_CODE == "ar", w=ws, p=p, active=active,
         owner=user.pk == ws.owner_id, perms=perms, enabled=jobs.enabled(), caps=caps,
         usage=[(k, spent[k], caps[k]) for k in ("lookups", "research", "api", "mcp", "reports")],
@@ -265,9 +286,13 @@ def workspace(request, wid):
     if active and "invite" in perms:
         ctx.update(team=Membership.objects.filter(workspace=ws).select_related("user"),
                    invites=Invitation.objects.filter(workspace=ws, expires__gt=now()))
+    if active and p.role == "client":
+        approved = ws.brand_data.get("approved", [])
+        ctx["client_cards"] = [c for c in comparison.compare(ws, request.LANGUAGE_CODE)
+                               if c["evidence"] and c["evidence"] in approved]
     if active and "research" in perms:
         ctx["tools"] = svc.allowed_tools(user, wid, write=True)
-    if active and "view" in perms:
+    if review and "view" in perms:
         ctx["comparisons"] = comparison.compare(ws, request.LANGUAGE_CODE)
         ctx.update(observations=Observation.objects.filter(workspace=ws, expires__gt=now())
                     .order_by("-observed")[:25],
