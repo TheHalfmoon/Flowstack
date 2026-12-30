@@ -1,5 +1,7 @@
 **
 !/*.py
+!docs/flowstack/deep-rea/mcp-contracts.json
+!third_party/opencreative/LICENSE
 app.py
 cli.py
 !saas/

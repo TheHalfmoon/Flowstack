@@ -1,0 +1,123 @@
+"""HTTP qualification through real Django handlers with isolated inboxes."""
+import json
+import re
+import secrets
+from datetime import timedelta
+from unittest.mock import patch
+from django.core import mail
+from django.test import TestCase, Client, override_settings
+from django.utils.timezone import now
+from allauth.account.models import EmailAddress
+from .test_core import row, identity
+from .models import Membership, Workspace, Receipt, Monitor, Snapshot, Delivery, Inquiry
+from .jobs import tick
+from .services import start
+
+
+class JourneyTests(TestCase):
+    def trial(self, lang):
+        client = self.client
+        email = lang + "@" + "example.invalid"
+        password = secrets.token_urlsafe(24)
+        direction = "rtl" if lang == "ar" else "ltr"
+        self.assertContains(client.get("/?lang="+lang), f'dir="{direction}"')
+        self.assertEqual(client.get("/app/?domain=example.invalid").status_code, 302)
+        response = client.post("/accounts/signup/", dict(email=email, password1=password, password2=password))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(len(mail.outbox), 1)
+        address = EmailAddress.objects.get(email=email)
+        self.assertFalse(address.verified)
+        link = re.search(r"/accounts/confirm-email/[-:\w]+/", mail.outbox[0].body).group()
+        self.assertContains(client.get(link), f'dir="{direction}"')
+        self.assertEqual(client.post(link).status_code, 302)
+        address.refresh_from_db()
+        self.assertTrue(address.verified)
+        if "_auth_user_id" not in client.session:
+            self.assertEqual(client.post("/accounts/login/", dict(login=email, password=password)).status_code, 302)
+        self.assertContains(client.get("/app/"), "example.invalid")
+        response = client.post("/app/", dict(task="start", name="Example", domain="example.invalid", kind="team"))
+        ws = Workspace.objects.get(owner=address.user)
+        path = f"/app/{ws.pk}/"
+        self.assertRedirects(response, path)
+        self.assertContains(client.get(path), f'dir="{direction}"')
+        self.assertTrue(now() < ws.until <= now() + timedelta(days=3))
+        self.assertEqual(ws.state, "trial")
+        changes = [row("Original"), row("New", 2, 51)]
+        self.assertRedirects(client.post(path, dict(task="ingest", events=json.dumps(changes),
+                                                   days=7, rights="yes")), path)
+        self.assertContains(client.get(path), "New")
+        for name in ("leaders", "patterns", "creators", "briefing", "sprint"):
+            r = client.post(path, dict(task="analysis", key=name, name=name, arguments="{}", product="Example"))
+            self.assertEqual(r.status_code, 200, name)
+            self.assertIn("items", r.context["result"])
+        api = f"/api/workspaces/{ws.pk}/tools/"
+        data = dict(name="search_intelligence", arguments={})
+        for _ in range(2):
+            reply = client.post(api, data, content_type="application/json", HTTP_IDEMPOTENCY_KEY="query1")
+            self.assertEqual(reply.status_code, 200)
+        self.assertTrue(reply.json()["replayed"])
+        client.post(path, dict(task="preferences", digest="daily", alerts="yes"))
+        with self.captureOnCommitCallbacks(execute=True):
+            tick()
+        self.assertEqual(Delivery.objects.filter(workspace=ws, state="sent").count(), 2)
+        self.assertIn("موجز" if lang == "ar" else "Daily", mail.outbox[-1].subject)
+        self.assertEqual(len(client.post(path, {"task": "portable"}).json()["events"]), 2)
+        self.assertNotIn("password", client.post("/app/", {"task": "personal"}).content.decode())
+        self.assertEqual(client.post(path+"checkout/", dict(provider="stripe", plan="pro",
+                                                          interval="monthly")).status_code, 503)
+        with patch("saas.rights.append_marker") as marker:
+            deleted = client.post(path+"delete/", dict(confirm=ws.name))
+            if deleted.url.startswith("/accounts/reauthenticate/"):
+                self.assertEqual(marker.call_count, 0)
+                client.post(deleted.url, {"password": password}, follow=True)
+            self.assertFalse(Workspace.objects.filter(pk=ws.pk).exists())
+            client.post("/app/delete/", dict(confirm=email))
+            self.assertFalse(EmailAddress.objects.filter(email=email).exists())
+            self.assertEqual(marker.call_count, 2)
+
+    def test_english(self):
+        self.trial("en")
+
+    def test_arabic(self):
+        self.trial("ar")
+
+    def test_recovery_and_logout(self):
+        user = identity("password")
+        user.set_password(secrets.token_urlsafe(24))
+        user.save()
+        resp = self.client.post("/accounts/password/reset/", {"email": user.email})
+        self.assertEqual(resp.status_code, 302)
+        link = re.search(r"/accounts/password/reset/key/[^\s]+/", mail.outbox[-1].body).group()
+        landing = self.client.get(link)
+        self.assertEqual(landing.status_code, 302)
+        fresh = secrets.token_urlsafe(24)
+        self.client.post(landing.url, dict(password1=fresh, password2=fresh))
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(fresh))
+        self.client.post("/accounts/login/", dict(login=user.email, password=fresh))
+        self.assertTrue("_auth_user_id" in self.client.session)
+        self.client.post("/accounts/logout/")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_intake_preferences_and_csrf(self):
+        c = Client(enforce_csrf_checks=True)
+        self.assertEqual(c.post("/inquiry/", {}).status_code, 403)
+        c.get("/contact/")
+        resp = c.post("/inquiry/", dict(email="test"+"@"+"example.invalid", kind="contact",
+                    message="Can I export?", csrfmiddlewaretoken=c.cookies["csrftoken"].value))
+        self.assertRedirects(resp, "/contact/")
+        self.assertEqual(Inquiry.objects.count(), 1)
+        self.assertFalse(mail.outbox)
+        redirect = c.get("/language/ar/", {"next": "https://example.invalid"})
+        self.assertEqual(redirect.url, "/")
+        self.assertContains(c.get("/cookies/"), 'dir="rtl"')
+
+    def test_unrelated_account(self):
+        user, other = identity("user"), identity("another")
+        w = start(user, "Account", "test.invalid")
+        self.client.force_login(other)
+        self.assertEqual(self.client.get(f"/app/{w.pk}/").status_code, 403)
+        self.assertEqual(self.client.post(f"/app/{w.pk}/", {"task": "portable"}).status_code, 403)
+        self.assertEqual(self.client.post(f"/api/workspaces/{w.pk}/tools/", {"name": "research"},
+                         content_type="application/json", HTTP_IDEMPOTENCY_KEY="blocked").status_code, 403)
+        self.assertEqual(Receipt.objects.count(), 0)

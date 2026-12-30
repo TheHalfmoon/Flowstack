@@ -7,6 +7,8 @@ RUN python -m pip install --no-cache-dir --only-binary=:all: -r /srv/requirement
     && groupadd -g 10001 flowstack \
     && useradd -u 10001 -g flowstack -M -s /usr/sbin/nologin flowstack \
     && install -d -m 0755 -o 10001 -g 10001 /srv/static
+COPY docs/flowstack/deep-rea/mcp-contracts.json /srv/docs/flowstack/deep-rea/mcp-contracts.json
+COPY third_party/opencreative/LICENSE /srv/third_party/opencreative/LICENSE
 COPY *.py /srv/
 COPY saas/ /srv/saas/
 COPY deploy/stage.py /srv/deploy/stage.py

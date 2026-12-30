@@ -142,7 +142,7 @@ def scan(mid):
 
 def enqueue(person, kind, slot):
     return Delivery.objects.get_or_create(recipient=person, workspace=person.workspace,
-        kind=kind, slot=slot, generation=person.generation, defaults={"language": person.language})[0]
+        kind=kind, slot=slot, defaults={"generation": person.generation, "language": person.language})[0]
 
 
 def schedule(person, stamp):
@@ -195,7 +195,7 @@ def deliver(pk):
             return
         p = d.recipient
         report = d.kind in ("daily", "weekly", "alert")
-        if (p.workspace_id != ws.pk or not verified(p.user) or d.generation != p.generation or
+        if (p.workspace_id != ws.pk or not verified(p.user) or report and d.generation != p.generation or
             ws.state == "suspended" or report and (not available(ws) or p.role == "client") or
             d.kind == "alert" and not p.alerts or
             d.kind in ("daily", "weekly") and d.kind != p.digest or
@@ -216,8 +216,11 @@ def deliver(pk):
         d.state = "sending"
         d.save(update_fields=["state"])
         def transmit():
-            if not Delivery.objects.filter(pk=pk, state="sending", recipient__generation=d.generation,
-                recipient__user__is_active=True).exists():
+            active = Delivery.objects.filter(pk=pk, state="sending",
+                recipient__user__is_active=True, recipient__user__email=p.user.email)
+            if report:
+                active = active.filter(recipient__generation=d.generation)
+            if not active.exists():
                 return
             try:
                 with override(p.language):

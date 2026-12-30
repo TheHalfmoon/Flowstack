@@ -152,7 +152,7 @@ class Delivery(Scoped):
     language = m.CharField(max_length=2, default="en")
 
     class Meta:
-        unique_together = [("recipient", "kind", "slot", "generation")]
+        unique_together = [("recipient", "kind", "slot")]
 
 
 class Inquiry(m.Model):

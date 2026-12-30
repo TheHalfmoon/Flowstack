@@ -29,6 +29,8 @@ if env.get("FLOW_TRUST_EDGE") == "1" and not TEST:
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1048576
 FILE_UPLOAD_HANDLERS = []
 from .oauth_config import OAUTH2_PROVIDER
+OAUTH2_PROVIDER_GRANT_MODEL = "oauth2_provider.Grant"
+OAUTH2_PROVIDER_APPLICATION_MODEL = "oauth2_provider.Application"
 ACCOUNT_ADAPTER = "saas.adapter.Registration"
 SOCIALACCOUNT_ADAPTER = "saas.adapter.Social"
 ROOT_URLCONF = "saas.urls"

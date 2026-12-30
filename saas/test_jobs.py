@@ -65,6 +65,11 @@ class MonitorTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn("موجز", mail.outbox[0].subject)
         self.assertIn("/unsubscribe/", mail.outbox[0].body)
+        import uuid
+        self.person.generation = uuid.uuid4()
+        self.person.save()
+        schedule(self.person, now())
+        self.assertEqual(Delivery.objects.count(), 1)
         d = enqueue(self.person, "alert", "new")
         deliver(d.pk)
         d.refresh_from_db()
