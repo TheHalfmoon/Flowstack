@@ -9,7 +9,7 @@ from django.db.models import Q
 from django.utils.timezone import now
 from django.utils.translation import override
 
-from . import providers
+from . import providers, channels, tracking
 from .models import (Monitor, Scan, Snapshot, Delivery, Membership, Observation,
                      Receipt, Invitation, Switch, Workspace)
 from .services import (Limit, member, authorize, available, limits, reserve, settle, over_capacity,
@@ -98,14 +98,16 @@ def scan(mid):
         ws, actor, r = reserve(m.approver.user, m.workspace_id, "monitor", "scan",
                                m.target, key, "worker", ["lookups"])
         authorize(r and actor.pk == m.approver_id)
-        rows = providers.fetch(m.provider, m.target)
+        news = m.provider != "wikimedia"
+        rows = channels.collect(m) if news else providers.fetch(m.provider, m.target)
         def commit(fresh):
             current = binding.select_for_update().first()
             authorize(current and current.lease_end > now() and enabled())
             cap = limits(fresh)
-            count = fresh.observation_set.count() + fresh.snapshot_set.count()
-            added = 0
-            for item in rows:
+            added = tracking.record(fresh, current, rows) if news else 0
+            count = (fresh.observation_set.count()+fresh.snapshot_set.count()
+                     +tracking.Signal.objects.filter(monitor__workspace=fresh).count())
+            for item in ([] if news else rows):
                 day = date.fromisoformat(item["published_at"][:10])
                 old = Snapshot.objects.filter(monitor=m, day=day).first()
                 if old:
@@ -122,6 +124,11 @@ def scan(mid):
                                 created_count=added)
             binding.update(last_success=now(), failures=0, due=now()+timedelta(hours=m.interval),
                            lease=None, lease_end=None)
+            if news:
+                if m.provider == "news" and m.last_success and added:
+                    for who in Membership.objects.filter(workspace=fresh, alerts=True).exclude(role="client"):
+                        enqueue(who, "alert", f"{mid}.{int(m.due.timestamp())}")
+                return
             comparison = delta(m)
             if m.last_success and added and comparison and comparison["change"]:
                 for recipient in Membership.objects.filter(workspace=fresh, alerts=True).exclude(role="client"):
@@ -175,7 +182,7 @@ def letter(person, kind):
         for card in compare(ws, person.language):
             lines += [card["title"], card["before"], card["after"], card["reason"],
                       card["idea"], " · ".join(card["evidence"]), card["source"]]
-        for m in Monitor.objects.filter(workspace=ws):
+        for m in Monitor.objects.filter(workspace=ws, provider="wikimedia"):
             c = delta(m)
             if c:
                 a, b = c["before"], c["after"]
@@ -248,13 +255,15 @@ def deliver(pk):
 
 def tick(batch=50):
     stamp = now()
+    tracking.purge()
     for model in (Observation, Snapshot):
         model.objects.filter(expires__lte=stamp).delete()
     Invitation.objects.filter(expires__lte=stamp).delete()
     Scan.objects.filter(acquired__lt=stamp-timedelta(days=30)).delete()
     Receipt.objects.filter(settled=False, reserved__lt=stamp-timedelta(minutes=5)).delete()
     Delivery.objects.filter(state="sending", created__lt=stamp-timedelta(hours=1)).update(state="uncertain")
-    for mid in Monitor.objects.filter(paused=False, due__lte=stamp).order_by("due").values_list("pk", flat=True)[:batch]:
+    for mid in Monitor.objects.filter(paused=False, due__lte=stamp).filter(
+            Q(lease_end__isnull=True) | Q(lease_end__lte=stamp)).order_by("due", "pk").values_list("pk", flat=True)[:batch]:
         scan(mid)
     for p in Membership.objects.select_related("workspace", "user").iterator():
         schedule(p, stamp)

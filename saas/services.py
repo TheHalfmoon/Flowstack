@@ -329,7 +329,8 @@ def ingest(user, wid, rows, valid_days):
             type(valid_days) is int and 1 <= valid_days <= caps["days"]):
         raise ValueError("invalid_import")
     history = Observation.objects.filter(workspace=ws)
-    prior = history.count() + ws.snapshot_set.count()
+    from .models import Signal
+    prior = history.count() + ws.snapshot_set.count() + Signal.objects.filter(monitor__workspace=ws).count()
     expires = now() + timedelta(days=valid_days)
     added = 0
     for raw in rows:

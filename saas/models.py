@@ -121,6 +121,18 @@ class Monitor(Scoped):
         unique_together = [("workspace", "provider", "target")]
 
 
+class Signal(m.Model):
+    """The monitor binds each observation to a workspace and an approval."""
+    monitor = m.ForeignKey(Monitor, on_delete=m.CASCADE)
+    ref = m.CharField(max_length=64)
+    acquired = m.DateTimeField(default=now)
+    expires = m.DateTimeField(db_index=True)
+    data = m.JSONField()
+
+    class Meta:
+        unique_together = [("monitor", "ref")]
+
+
 class Scan(Scoped):
     monitor = m.ForeignKey(Monitor, on_delete=m.CASCADE)
     acquired = m.DateTimeField(default=now)

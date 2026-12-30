@@ -194,13 +194,24 @@ def compare(workspace, lang="en"):
         prior[group] = row
 
     cards = list(_articles(workspace, at, tr))
+    from .tracking import active
+    news = sorted(active(workspace, public_only=True),
+                  key=lambda s: s.data["published_at"], reverse=True)
+    for record in news[:6]:
+        d = record.data
+        cards.append(_card(d["title"], "story",
+            tr("A published headline. No audience metric was supplied.",
+               "عنوان منشور دون مقياس لتفاعل الجمهور."),
+            before=d["account"] + " · " + d["published_at"], after=d["author"] + " · " + d["license"],
+            evidence=[record.ref], source=d["url"], ref=record.ref, status="published",
+            expires=record.expires.isoformat()))
     for row in sorted(latest, key=ledger.chronology, reverse=True):
         previous = archive.get(row["previous_id"])
         transition = transitions.get(row["id"])
         pair = previous or transition
         campaign = bool(transition and pair.get("campaign") and _message_changed(pair, row))
         cards.append(_observation(pair, row, campaign, records, at, tr))
-    priority = {"failed": 0, "changed": 1, "stale": 2, "gap": 3, "unchanged": 4}
+    priority = {"published": 2, "failed": 0, "changed": 1, "stale": 2, "gap": 3, "unchanged": 4}
     return sorted(cards, key=lambda card: (priority[card["status"]], not card["new_campaign"]))[:20]
 
 

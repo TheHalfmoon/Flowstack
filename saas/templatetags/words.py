@@ -27,6 +27,11 @@ def label(value):
         "payment": "الدفع", "subscription": "الاشتراك", "quota": "حد الاستخدام",
         "personal": "شخصي", "team": "فريق", "agency": "وكالة", "client": "عميل",
         "changed": "تغيّر", "unchanged": "دون تغيير", "gap": "فجوة", "stale": "قديم",
+        "published": "منشور", "story": "مقال", "announcement": "إعلان جديد", "guide": "دليل",
+        "question": "سؤال", "event": "فعالية", "retrospective": "حصيلة", "views": "مشاهدات",
+        "likes": "إعجابات", "score": "نقاط", "active_ad": "إعلان نشط", "impressions_30d": "مرات الظهور خلال ٣٠ يوماً",
+        "views_28d": "المشاهدات خلال ٢٨ يوماً", "news": "أخبار", "requested": "مطلوب",
+        "submitting": "قيد الإرسال", "succeeded": "ناجح", "rejected": "مرفوض",
         "article": "مقالة", "video": "فيديو", "text": "نص", "image": "صورة",
         "ad": "إعلان", "carousel": "صور متتابعة", "post": "منشور",
     }.get(value, value)
