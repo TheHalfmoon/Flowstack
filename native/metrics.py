@@ -281,6 +281,50 @@ def measure(args, db, size):
                 projection_oracle_rows=min(1000, size), summaries=summaries, trials=jobs)
 
 
+def provenance(libs):
+    """Fingerprint both differentials and the build recipe containing compiler flags."""
+    sources = [ROOT / name for name in ("ledger.py", "engine.py", "media.py", "native/build.py",
+                                       "native/bench.py", "native/metrics.py")]
+    for kernel in ("daily", "delta"):
+        sources += [ROOT / "native" / f"{kernel}.{ext}" for ext in ("c", "cpp", "rs")]
+        sources += [libs / f"{kernel}_{method}{SUFFIX}" for method in METHODS[1:]]
+    compilers = {}
+    for tool in ("gcc", "g++", "rustc"):
+        output = subprocess.check_output([tool, "--version"], text=True, errors="replace")
+        compilers[tool] = output.splitlines()[0]
+    return dict(sha=os.environ.get("GITHUB_SHA"),
+                source_head_sha=os.environ.get("FLOWSTACK_HEAD_SHA"),
+                runner_image=os.environ.get("ImageOS"), image_version=os.environ.get("ImageVersion"),
+                system=platform.system(), machine=platform.machine(), os_release=platform.release(),
+                python=platform.python_version(), sqlite=sqlite3.sqlite_version,
+                compilers=compilers, batch_rows=BATCH,
+                file_sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sources})
+
+
+def verify_reports(folder, *, scale=False):
+    """Require every expected artifact and complete trials before the CI upload."""
+    root = Path(folder)
+    if not scale:
+        frame = json.loads((root / "kernel.json").read_bytes())
+        for name in METHODS:
+            record = frame["methods"][name]
+            check(record["exact"] is True and record["kernel"]["iterations"] > 0,
+                  "missing frame results for " + name)
+    report = json.loads((root / ("daily1m.json" if scale else "daily.json")).read_bytes())
+    check(report["sha"] == os.environ.get("GITHUB_SHA") and
+          report["source_head_sha"] == os.environ.get("FLOWSTACK_HEAD_SHA"), "wrong revision")
+    check(report["differential"]["exact"] is True and report["trials"] == 5,
+          "incomplete daily differential")
+    for size in ((1000000,) if scale else (1000, 10000, 100000)):
+        measurement = report["sizes"][str(size)]
+        for name in METHODS:
+            trials = measurement["trials"][name]
+            check(len(trials) == report["trials"] and
+                  all(t["records"] == size and t["output_sha256"] == measurement["output_sha256"]
+                      for t in trials), f"incomplete daily results for {name} at {size}")
+    print("Verified native evidence for", report["sha"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--libs", required=True, type=Path)
@@ -299,14 +343,8 @@ def main():
         parser.error("choose output, scratch and a positive trial count")
     args.scratch.mkdir(parents=True, exist_ok=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    files = [ROOT / "ledger.py", ROOT / "engine.py", Path(__file__)]
-    files += [ROOT / "native" / ("daily."+suffix) for suffix in ("c", "cpp", "rs")]
-    files += [args.libs / ("daily_"+method+SUFFIX) for method in METHODS[1:]]
-    report = dict(sha=os.environ.get("GITHUB_SHA"), system=platform.system(), machine=platform.machine(),
-                  python=platform.python_version(), sqlite=sqlite3.sqlite_version,
-                  file_sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in files},
-                  differential=differential(args.libs), trials=args.trials,
-                  adoption="HOLD", sizes={})
+    report = dict(**provenance(args.libs), differential=differential(args.libs),
+                  trials=args.trials, adoption="HOLD", sizes={})
     for size in args.sizes:
         with tempfile.TemporaryDirectory(dir=args.scratch) as tmp:
             report["sizes"][str(size)] = measure(args, Path(tmp)/"history.db", size)
