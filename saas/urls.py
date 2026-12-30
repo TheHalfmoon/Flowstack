@@ -1,7 +1,16 @@
 from django.urls import include, path
-from . import remote, billing, public
+from . import remote, billing, public, views
 
 urlpatterns = [
+    path("app/", views.home),
+    path("app/<uuid:wid>/", views.workspace),
+    path("app/<uuid:wid>/delete/", views.destructive),
+    path("app/delete/", views.destructive),
+    path("api/workspaces/<uuid:wid>/tools/", views.api),
+    path("language/<str:code>/", views.language),
+    path("preferences/", views.preferences),
+    path("inquiry/", views.inquiry),
+    path("unsubscribe/<uuid:token>/", views.unsubscribe),
     path("accounts/", include("allauth.urls")),
     path("app/<uuid:workspace_id>/checkout/", billing.checkout),
     path("app/<uuid:workspace_id>/portal/", billing.portal),

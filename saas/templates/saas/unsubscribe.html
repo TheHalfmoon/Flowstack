@@ -1,0 +1,6 @@
+{% extends "saas/base.html" %}
+{% block content %}
+<section class="wrap section"><form method="post" class="card stack">{% csrf_token %}
+<h1>{% if ar %}إلغاء التنبيهات والتقارير{% else %}Stop alerts and reports{% endif %}</h1>
+<button>{% if ar %}إلغاء الاشتراك{% else %}Unsubscribe{% endif %}</button></form></section>
+{% endblock %}
