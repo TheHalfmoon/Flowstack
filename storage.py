@@ -2,7 +2,7 @@
 from contextlib import closing
 import json,sqlite3,uuid
 from urllib.parse import urlsplit
-import ledger
+import ledger,journal
 
 def blank():
     from engine import validate
@@ -56,7 +56,10 @@ class Store:
             if route not in ("state","backup") or payload is not None:
                 if type(p.get("revision")) is not int or p["revision"]!=rev or p.get("collection",identity)!=identity:
                     raise Conflict("Collection changed. Refresh before continuing.")
-            if route=="backup":return ledger.backup(c,data,rev,identity) if history else data
+            if route=="backup":
+                result=ledger.backup(c,data,rev,identity) if history else data
+                if "journal" in data:result["journal"]=data["journal"]
+                return result
             if route in ("state","call","report"):
                 if route=="call" and write:require(p.get("approve") is True,"Explicit approval required")
                 archive=None if route=="state" or (route=="call" and name=="compare") else {}
@@ -78,12 +81,19 @@ class Store:
                     return v
                 v["_archive"]=archive
                 if route=="report":return v
+                if name in ("archive_month","report_editions","watch_alerts"):
+                    require(sequence is None,"An edition has its own citation")
+                    v["_journal"]=data.get("journal",journal.empty())
                 result=operate(v,name,args)
+                if write and "_journal" in v:data["journal"]=journal.validate(v["_journal"])
                 if not write:return result
                 validate({k:data[k] for k in ("rows","settings","demo")})
             elif route in ("replace","demo"):
                 require(p.get("confirm") is True,"Confirm replacement")
-                data=validate(p.get("data") if route=="replace" else dict(rows=demo(),demo=True))
+                incoming=p.get("data") if route=="replace" else dict(rows=demo(),demo=True)
+                require(isinstance(incoming,dict),"Invalid replacement")
+                data=validate({k:v for k,v in incoming.items() if k!="journal"})
+                if "journal" in incoming:data["journal"]=journal.validate(incoming["journal"])
                 c.execute("DELETE FROM observations")
                 identity=uuid.uuid4().hex
                 result=dict(ok=True)
@@ -97,6 +107,12 @@ class Store:
                 else:obj,table,receipt=ledger.payload(p)
                 if route=="ingest":
                     require(p.get("confirm") is True and p.get("receipt")==receipt,"Recheck file and approval")
+                require(isinstance(obj,dict),"Invalid input")
+                extra=None
+                if "journal" in obj:
+                    require("schema" not in obj or obj["schema"]=="flowstack/backup-2","Journal belongs to a backup")
+                    extra=journal.validate(obj["journal"])
+                    obj={k:v for k,v in obj.items() if k!="journal"}
                 if "schema" not in obj:
                     data=validate(obj)
                     c.execute("DELETE FROM observations")
@@ -119,6 +135,7 @@ class Store:
                             require(fictional==data["demo"],"Demo and live observations require separate profiles")
                         data["demo"]=data["demo"] or fictional
                     else:result.pop("_fictional",None)
+                if extra is not None:data["journal"]=extra
                 result["receipt"]=receipt
                 if route=="preview" or (result["mode"]=="append" and not result["accepted"]):
                     c.rollback()

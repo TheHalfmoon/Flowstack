@@ -30,6 +30,9 @@ from discovery import MODES
 add("explore","Explore stable IDs, sources, formats, hooks, hours, daily metrics and 30-day view totals",
     dict(mode=enum(*MODES),brand_id=ID,account=ID,platform=ID,topic=ID,as_of=DAY,
          zone=enum("UTC","America/New_York","Asia/Riyadh")),"mode",True)
+add("archive_month","Seal a profile-wide monthly report or return the identical edition",dict(month=string(7),language=LANG),"month")
+add("report_editions","List archived months or open an immutable citation",dict(month=string(7),citation=ID,language=LANG),"",True)
+add("watch_alerts","Acknowledge up to 100 new local watch matches once",{})
 add("history","Compare equal adjacent periods of published posts",dict(**SCOPE,niche=ID,format=ID,through=DAY,days=dict(type="integer",minimum=1,maximum=365)),"through")
 add("timeline","Chronological observations for an example",dict(id=ID),"id",True)
 add("discover_competitors","Order brands by topic overlap",dict(brand=ID),"brand",True)
@@ -173,6 +176,9 @@ def run(view,name,a):
                 if not hit:continue
                 item.update(hook=hit["hook"],source=hit["source"])
             items.append(item)
+    elif name in ("archive_month","report_editions","watch_alerts"):
+        import journal
+        items=journal.execute(view,name,a)
     elif name=="explore":
         from discovery import explore
         items=explore(view,rows,a)
