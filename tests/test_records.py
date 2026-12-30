@@ -54,6 +54,19 @@ class Records(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.call("save_deck",id=key,title="Test",direction="down",slides="a\nb")
 
+    def test_saved_pair(self):
+        observations=self.s.request("state")["rows"]
+        post=next(x for x in observations if x["kind"]=="video")
+        ad=next(x for x in observations if x["kind"]=="ad")
+        for r in (post,post,ad):
+            self.call("bookmark",id=r["id"])
+        self.s=Store(self.s.file)
+        result=self.call("saved")
+        self.assertCountEqual([v["id"] for v in result["items"]],[post["id"],ad["id"]])
+        self.assertCountEqual(result["evidence"],[post["id"],ad["id"]])
+        for r in (post,ad):
+            item,=self.call("get_evidence",id=r["id"])["items"]
+            self.assertEqual((item["source"],item["date"]),(r["source"],r["date"]))
     def test_repeats(self):
         result=next(x for x in self.call("analyze_comments")["items"] if x["label"]=="objection")
         self.assertEqual((result["count"],result["occurrences"],len(result["quotes"])),(2,3,2))

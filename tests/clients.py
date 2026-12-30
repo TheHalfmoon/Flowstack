@@ -10,8 +10,6 @@ from app import serve
 from operations import ALIASES
 from scenario_fixture import dataset
 from test_media import _record
-from mcp import ClientSession,StdioServerParameters
-from mcp.client.stdio import stdio_client
 
 def seed(path):
     s=Store(path)
@@ -78,6 +76,8 @@ def facts(name,r):
     return r
 
 async def check(tmp,installed):
+    from mcp import ClientSession,StdioServerParameters
+    from mcp.client.stdio import stdio_client
     one=seed(tmp/"m.db");two=seed(tmp/"a.db");three=seed(tmp/"c.db")
     rows=one.request("state")["rows"];leader=rows[0]
     ad=next(x for x in rows if x["raw_id"]=="bounded")
