@@ -1,0 +1,32 @@
+<figure class="trace" aria-labelledby="trace-title">
+  <div class="between">
+    <span class="eyebrow">{% if ar %}اهتمام القرّاء{% else %}Article attention{% endif %}</span>
+    <span class="stamp">{% if ar %}لقطة مؤرّخة{% else %}Snapshot{% endif %}</span>
+  </div>
+  <h2 id="trace-title"><bdi>Apple Inc.</bdi> · {% if ar %}ويكيبيديا الإنجليزية{% else %}English Wikipedia{% endif %}</h2>
+  <div class="total"><bdi>3,548</bdi> <span>{% if ar %}مشاهدة في 29 ديسمبر 2026{% else %}views on 29 Dec 2026{% endif %}</span></div>
+  <svg class="graph" viewBox="0 0 432 200" role="img" aria-label="{% if ar %}انخفضت المشاهدات من 3649 إلى 3246 ثم وصلت إلى 3548{% else %}Views fell from 3,649 to 3,246 before recovering to 3,548{% endif %}" direction="ltr">
+    <defs>
+      <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#b5f195" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#b5f195" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M24 32H408 M24 78H408 M24 124H408 M24 170H408" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="3 5"/>
+    <path d="M24 170 {% for day,views,x,y in days %}L{{ x }} {{ y }} {% endfor %} L408 170Z" fill="url(#wash)"/>
+    <polyline fill="none" stroke="#bcf599" stroke-width="3" stroke-linejoin="round" points="{% for day,views,x,y in days %}{{ x }},{{ y }} {% endfor %}"/>
+    {% for day,views,x,y in days %}
+      <circle cx="{{ x }}" cy="{{ y }}" r="{% if forloop.last %}6{% else %}4{% endif %}" fill="#133d36" stroke="#bcf599" stroke-width="3"/>
+      <text x="{{ x }}" y="193" text-anchor="middle" fill="currentColor" font-size="14">{{ day }}</text>
+    {% endfor %}
+  </svg>
+  <figcaption>{% if ar %}23–29 ديسمبر 2026 · قراءات يومية وليست تقديرات مبيعات.{% else %}23–29 Dec 2026 · Daily pageviews. Sales are unknown.{% endif %}</figcaption>
+  <details>
+    <summary>{% if ar %}القراءات والمصدر{% else %}Readings and source{% endif %}</summary>
+    <table>
+      <thead><tr><th scope="col">{% if ar %}ديسمبر 2026{% else %}December 2026{% endif %}</th><th scope="col">{% if ar %}المشاهدات{% else %}Pageviews{% endif %}</th></tr></thead>
+      <tbody>{% for day,views,x,y in days %}<tr><th scope="row">{{ day }}</th><td>{{ views }}</td></tr>{% endfor %}</tbody>
+    </table>
+    <a href="{{ counts }}">{% if ar %}بيانات ويكيميديا · جُمعت في 30 ديسمبر 2026{% else %}Wikimedia counts · retrieved 30 Dec 2026{% endif %}</a>
+  </details>
+</figure>

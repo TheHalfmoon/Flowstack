@@ -1,0 +1,78 @@
+{% load static %}<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}" dir="{% if request.LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123d36">
+  <title>{% block title %}Flowstack{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'saas/site.css' %}">
+  {% if not canonical %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% with lang=request.LANGUAGE_CODE %}
+  <a class="skip" href="#main">{% if lang == "ar" %}انتقل إلى المحتوى{% else %}Skip to content{% endif %}</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="/" dir="ltr">
+        <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" fill="currentColor">
+          <path d="M3 8 15 2h18l-12 6H3zm0 4h18l12-6v7l-12 6H3zm0 11h10l9-4v7l-9 5H3z"/>
+        </svg>Flowstack
+      </a>
+      <nav class="top-links" aria-label="{% if lang == 'ar' %}الرئيسية{% else %}Primary{% endif %}">
+        <a href="/product/">{% if lang == "ar" %}المنتج{% else %}Product{% endif %}</a>
+        <a href="/research/">{% if lang == "ar" %}الأبحاث{% else %}Research{% endif %}</a>
+        <a href="/integrations/">{% if lang == "ar" %}التكاملات{% else %}Integrations{% endif %}</a>
+        <a href="/pricing/">{% if lang == "ar" %}الأسعار{% else %}Pricing{% endif %}</a>
+      </nav>
+      <div class="account-links">
+        {% if lang == "ar" %}<a href="/language/en/?next={{ request.path|urlencode }}" lang="en" hreflang="en">English</a>
+        {% else %}<a href="/language/ar/?next={{ request.path|urlencode }}" lang="ar" hreflang="ar">العربية</a>{% endif %}
+        {% if user.is_authenticated %}
+          <a class="button" href="/app/">{% if lang == "ar" %}مساحة العمل{% else %}Workspace{% endif %}</a>
+        {% else %}
+          <a href="/accounts/login/">{% if lang == "ar" %}دخول{% else %}Log in{% endif %}</a>
+          <a class="button" href="/accounts/signup/">{% if lang == "ar" %}جرّب مجانًا{% else %}Try free{% endif %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  {% endwith %}
+  <main id="main" tabindex="-1">
+    {% if messages %}<div class="wrap" role="status">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% block main %}{% block content %}{% endblock %}{% endblock %}
+  </main>
+  {% with lang=request.LANGUAGE_CODE %}
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div><a class="brand" href="/">Flowstack</a>
+        <p>{% if lang == "ar" %}أبحاث تسويقية بالعربية والإنجليزية.{% else %}Marketing research in English and Arabic.{% endif %}</p>
+        <a href="/status/">{% if lang == "ar" %}حالة النسخة التجريبية{% else %}Preview status{% endif %}</a>
+      </div>
+      <div>
+        <h2>{% if lang == "ar" %}استكشف{% else %}Explore{% endif %}</h2>
+        <a href="/features/">{% if lang == "ar" %}المزايا{% else %}Features{% endif %}</a>
+        <a href="/industries/">{% if lang == "ar" %}القطاعات{% else %}Industries{% endif %}</a>
+        <a href="/compare/">{% if lang == "ar" %}المقارنات{% else %}Comparisons{% endif %}</a>
+        <a href="/blog/">{% if lang == "ar" %}المدوّنة{% else %}Blog{% endif %}</a>
+      </div>
+      <div>
+        <h2>{% if lang == "ar" %}الموارد{% else %}Resources{% endif %}</h2>
+        <a href="/docs/">{% if lang == "ar" %}الدليل{% else %}Documentation{% endif %}</a>
+        <a href="/mcp-guide/">{% if lang == "ar" %}دليل MCP{% else %}MCP guide{% endif %}</a>
+        <a href="/help/">{% if lang == "ar" %}المساعدة{% else %}Help center{% endif %}</a>
+        <a href="/contact/">{% if lang == "ar" %}تواصل معنا{% else %}Contact{% endif %}</a>
+        <a href="/enterprise/">{% if lang == "ar" %}للمؤسسات{% else %}Enterprise{% endif %}</a>
+      </div>
+      <div>
+        <h2>{% if lang == "ar" %}السياسات{% else %}Policies{% endif %}</h2>
+        <a href="/privacy/">{% if lang == "ar" %}مسودة الخصوصية{% else %}Privacy draft{% endif %}</a>
+        <a href="/terms/">{% if lang == "ar" %}مسودة الشروط{% else %}Terms draft{% endif %}</a>
+        <a href="/cookies/">{% if lang == "ar" %}ملفات الارتباط{% else %}Cookie settings{% endif %}</a>
+        <a href="/delete-account/">{% if lang == "ar" %}حذف الحساب{% else %}Delete account{% endif %}</a>
+      </div>
+    </div>
+  </footer>
+  {% endwith %}
+</body>
+</html>
