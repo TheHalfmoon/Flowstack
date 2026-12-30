@@ -1,6 +1,7 @@
 """Bounded, grant-scoped reads from official social APIs. No scraping or publishing."""
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPException, HTTPSConnection
+from hashlib import sha256
 import json
 import os
 import re
@@ -79,6 +80,8 @@ def _grant(provider, target, workspace):
             _require(rights["written_commercial"] is True)
         if provider == "instagram":
             _require(re.fullmatch(_NUMBER, match["ig_user_id"]))
+        if provider == "google_ads":
+            _require(re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", match["developer_token"]))
         if provider == "google_ads" and "manager" in match:
             _require(re.fullmatch("[0-9]{10}", match["manager"]))
         if provider == "reddit":
@@ -86,6 +89,20 @@ def _grant(provider, target, workspace):
         return match
     except (TypeError, KeyError, ValueError, OverflowError, RecursionError):
         return None
+
+
+def _approval(grant):
+    # Bind to a reviewed decision, never hash or persist the credential itself.
+    terms = {k: grant.get(k) for k in (
+        "workspace", "provider", "target", "scope", "approval_ref", "permissions",
+        "expires_at", "retention_hours", "ig_user_id", "manager", "operator",
+    )}
+    return sha256(json.dumps(terms, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def approval(provider, target, workspace):
+    grant = _grant(provider, target, workspace)
+    return _approval(grant) if grant else None
 
 
 def enabled(provider, target, workspace=None):
@@ -115,6 +132,8 @@ def _request(grant, read):
     headers = {"Accept": "application/json", "User-Agent": base._AGENT}
     if read is None:
         headers["Authorization"] = "Bearer " + grant["token"]
+        if provider == "google_ads":
+            headers["developer-token"] = grant["developer_token"]
     if provider == "linkedin":
         headers.update({"LinkedIn-Version": "202611", "X-Restli-Protocol-Version": "2.0.0"})
     if provider == "google_ads" and "manager" in grant:
@@ -333,10 +352,10 @@ def _signals(grant, request):
         yield from reader(target, request)
 
 
-def collect(provider, target, *, read=None, workspace=None):
+def collect(provider, target, *, read=None, workspace=None, expected_approval=None):
     """One bounded batch. Test transports receive no bearer token. Hosts control all arguments."""
     grant = _grant(provider, target, workspace)
-    if not grant:
+    if not grant or (expected_approval is not None and expected_approval != _approval(grant)):
         raise ProviderError("Social provider disabled")
     try:
         start = base._now()
@@ -346,7 +365,7 @@ def collect(provider, target, *, read=None, workspace=None):
             raise ProviderError("Social authorization changed")
         observed = _stamp(base._now())
         expires = min(_date(grant["expires_at"]), start + timedelta(hours=grant["retention_hours"]))
-        return [dict(row, provider=provider, target=target, account=target.split(":")[-1],
+        return [dict(row, provider=provider, approval=_approval(grant), target=target, account=target.split(":")[-1],
                      observed_at=observed, expires_at=_stamp(expires)) for row in rows]
     except ProviderError:
         raise

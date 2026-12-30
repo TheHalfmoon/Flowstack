@@ -104,7 +104,8 @@ def scan(mid):
             current = binding.select_for_update().first()
             authorize(current and current.lease_end > now() and enabled())
             cap = limits(fresh)
-            added = tracking.record(fresh, current, rows) if news else 0
+            stories = []
+            added = tracking.record(fresh, current, rows, stories) if news else 0
             count = (fresh.observation_set.count()+fresh.snapshot_set.count()
                      +tracking.Signal.objects.filter(monitor__workspace=fresh).count())
             for item in ([] if news else rows):
@@ -125,9 +126,11 @@ def scan(mid):
             binding.update(last_success=now(), failures=0, due=now()+timedelta(hours=m.interval),
                            lease=None, lease_end=None)
             if news:
-                if m.provider == "news" and m.last_success and added:
+                if stories:
+                    # One alert per poll. Bind it to the latest newly published story.
+                    _, ref = max(stories)
                     for who in Membership.objects.filter(workspace=fresh, alerts=True).exclude(role="client"):
-                        enqueue(who, "alert", f"{mid}.{int(m.due.timestamp())}")
+                        enqueue(who, "alert", f"news.{mid}.{ref}")
                 return
             comparison = delta(m)
             if m.last_success and added and comparison and comparison["change"]:
@@ -195,6 +198,33 @@ def letter(person, kind):
     return title, "\n".join(lines)
 
 
+def publication(person, slot):
+    parts = slot.split(".")
+    if len(parts) != 3 or not parts[1].isdigit() or not enabled():
+        return None
+    ws = person.workspace
+    record = tracking.Signal.objects.select_related("monitor").filter(
+        monitor_id=parts[1], monitor__workspace=ws, monitor__provider="news",
+        monitor__paused=False, monitor__approver__workspace=ws, expires__gt=now(),
+        ref=parts[2],
+    ).first()
+    if not record or not channels.current(record.monitor):
+        return None
+    try:
+        member(record.monitor.approver.user, ws.pk, "monitor")
+    except (PermissionDenied, Limit):
+        return None
+    data = record.data
+    latest = record.monitor.signal_set.filter(data__id=data["id"]).order_by("-acquired", "-pk").first()
+    if latest != record:
+        return None
+    title = "منشور جديد" if person.language == "ar" else "New publication"
+    lines = [ws.name, data["account"], data["title"], data["author"], data["published_at"],
+             data["url"], data["license"], record.ref,
+             settings.PUBLIC_ORIGIN + "/unsubscribe/" + str(person.unsubscribe) + "/"]
+    return title, "\n".join(lines)
+
+
 def deliver(pk):
     d = Delivery.objects.filter(pk=pk, state="pending").first()
     if not d:
@@ -215,6 +245,12 @@ def deliver(pk):
             d.kind == "trial" and (ws.state != "trial" or not available(ws))):
             Delivery.objects.filter(pk=pk).update(state="suppressed")
             return
+        story = d.kind == "alert" and d.slot.startswith("news.")
+        message = publication(p, d.slot) if story else None
+        legacy = d.kind == "alert" and not story and d.slot.partition(".")[2].isdigit()
+        if (story and not message) or legacy:
+            Delivery.objects.filter(pk=pk).update(state="suppressed")
+            return
         if report:
             try:
                 _, _, r = reserve(p.user, ws.pk, "view", "digest", d.kind,
@@ -225,7 +261,7 @@ def deliver(pk):
             if not r:
                 return
             settle(r, "view", lambda _: None)
-        title, body = letter(p, d.kind)
+        title, body = message or letter(p, d.kind)
         d.state = "sending"
         d.save(update_fields=["state"])
         def transmit():
@@ -235,8 +271,11 @@ def deliver(pk):
                 active = active.filter(recipient__generation=d.generation)
                 current = Workspace.objects.filter(pk=ws.pk).first()
                 if (not active.exists() or not current or not available(current) or
-                        over_capacity(current) or not verified(p.user) or letter(p, d.kind) != (title, body)):
-                    active.update(state="suppressed")
+                        over_capacity(current) or not verified(p.user) or
+                        (publication(p, d.slot) if story else letter(p, d.kind)) != (title, body)):
+                    Delivery.objects.filter(pk=pk, state="sending").update(state="suppressed")
+                    if story:
+                        Receipt.objects.filter(pk=r.pk, lease=r.lease, operation="digest").delete()
                     return
             if not active.exists():
                 return
@@ -247,7 +286,7 @@ def deliver(pk):
                 ok = False
             Delivery.objects.filter(pk=pk).update(state="sent" if ok else "uncertain",
                                                    sent=now() if ok else None)
-            if ok and report:
+            if ok and report and not story:
                 from .slack import dispatch
                 dispatch(pk)
         transaction.on_commit(transmit)

@@ -20,15 +20,20 @@ def follow(user, wid, provider, target, hours):
         raise Limit("capacity")
     if ws.monitor_set.filter(provider=provider, target=target).exists():
         raise ValueError("duplicate")
+    approval = ""
+    if provider != "news":
+        from . import social
+        approval = social.approval(provider, target, str(ws.pk))
+        if not approval:
+            raise ValueError("source_disabled")
     actor = Membership.objects.get(workspace=ws, user=user)
     audit(ws, user, "monitor:source_consent")
     return Monitor.objects.create(workspace=ws, approver=actor, provider=provider,
-                                  target=target, interval=hours)
+                                  target=target, interval=hours, approval=approval)
 
 
-def record(ws, monitor, rows):
-    authorize(ws.pk == monitor.workspace_id and
-              channels.permitted(monitor.provider, monitor.target, ws.pk))
+def record(ws, monitor, rows, stories=None):
+    authorize(ws.pk == monitor.workspace_id and not monitor.paused and channels.current(monitor))
     if not isinstance(rows, list) or len(rows) > 250:
         raise ValueError("invalid_batch")
     at = now()
@@ -38,6 +43,8 @@ def record(ws, monitor, rows):
     added = 0
     for item in rows:
         try:
+            if monitor.provider != "news":
+                authorize(item.get("approval") == monitor.approval)
             url = urlsplit(item["url"])
             expires = datetime.fromisoformat(item["expires_at"])
             seen = datetime.fromisoformat(item["observed_at"])
@@ -60,6 +67,11 @@ def record(ws, monitor, rows):
             continue
         if tally+added >= caps["storage"]:
             raise Limit("storage")
+        if monitor.provider == "news" and stories is not None and monitor.last_success:
+            published = datetime.fromisoformat(item["published_at"])
+            if (monitor.last_success < published <= at
+                    and not monitor.signal_set.filter(data__id=item["id"]).exists()):
+                stories.append((published, ref))
         monitor.signal_set.create(ref=ref, data=item, expires=min(expires, at+timedelta(days=caps["days"])))
         added += 1
     return added
@@ -78,8 +90,8 @@ def active(ws, public_only=False):
     for item in items:
         m = item.monitor
         if m.pk not in validated:
-            validated[m.pk] = channels.permitted(m.provider, m.target, ws.pk)
-        if validated[m.pk]:
+            validated[m.pk] = channels.current(m)
+        if validated[m.pk] and (m.provider == "news" or item.data.get("approval") == m.approval):
             result.append(item)
     return result
 
@@ -87,7 +99,7 @@ def active(ws, public_only=False):
 def purge():
     Signal.objects.filter(expires__lte=now()).delete()
     for m in Monitor.objects.exclude(provider__in=["wikimedia", "news"]).iterator():
-        if not channels.permitted(m.provider, m.target, m.workspace_id):
+        if not channels.current(m):
             with transaction.atomic():
                 Monitor.objects.filter(pk=m.pk).update(paused=True, lease=None, lease_end=None)
                 m.signal_set.all().delete()

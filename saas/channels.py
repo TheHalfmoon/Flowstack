@@ -92,10 +92,19 @@ def permitted(provider, target, workspace_id):
     return social.enabled(provider, target, str(workspace_id))
 
 
+def current(monitor):
+    if monitor.provider == "news":
+        return permitted(monitor.provider, monitor.target, monitor.workspace_id)
+    from . import social
+    return bool(monitor.approval and monitor.approval == social.approval(
+        monitor.provider, monitor.target, str(monitor.workspace_id)))
+
+
 def collect(monitor):
-    if not permitted(monitor.provider, monitor.target, monitor.workspace_id):
+    if not current(monitor):
         raise ProviderError("Missing source permission")
     if monitor.provider == "news":
         return published(monitor.target)
     from . import social
-    return social.collect(monitor.provider, monitor.target, workspace=str(monitor.workspace_id))
+    return social.collect(monitor.provider, monitor.target, workspace=str(monitor.workspace_id),
+                          expected_approval=monitor.approval)

@@ -19,6 +19,7 @@ TARGETS = dict(youtube=CHANNEL, youtube_shorts=CHANNEL, tiktok="author_123", ins
 
 def permission(code):
     return dict(provider=code, target=TARGETS[code], workspace="one", token="test-only",
+                developer_token="offline-test-only",
                 expires_at="2026-12-30T20:00:00Z", scope=s._SCOPE[code], retention_hours=24,
                 permissions=dict(display=True, store=True, derive=True, no_charge=True,
                                  audited_exception=True, written_commercial=True),
@@ -109,6 +110,13 @@ class SocialTests(TestCase):
             self.assertFalse(s.enabled(p, target, "one"))
         self.connection.assert_not_called()
 
+    def test_google_requires_private_developer_token(self):
+        grant = permission("google_ads")
+        del grant["developer_token"]
+        self.authorize(grant)
+        self.assertFalse(s.enabled("google_ads", grant["target"], "one"))
+        self.connection.assert_not_called()
+
     def test_revoke_during_request(self):
         self.authorize(permission("tiktok"))
         def revoke(*args, **kw):
@@ -161,6 +169,8 @@ class SocialTests(TestCase):
         self.assertEqual(call_args.args[0], "POST")
         self.assertNotIn("test-only", str(call_args.args))
         self.assertEqual(call_args.kwargs["headers"]["Authorization"], "Bearer test-only")
+        self.assertEqual(call_args.kwargs["headers"]["developer-token"], "offline-test-only")
+        self.assertNotIn("offline-test-only", str(row))
         response.status = 429
         response.getheader.return_value = "123"
         with self.assertRaises(s.ProviderError) as caught:

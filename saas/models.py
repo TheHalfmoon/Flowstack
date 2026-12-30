@@ -105,6 +105,7 @@ class Observation(Scoped):
 
 
 class Monitor(Scoped):
+    approval = m.CharField(max_length=64, default="")
     approver = m.ForeignKey(Membership, on_delete=m.CASCADE)
     provider = m.CharField(max_length=32)
     target = m.CharField(max_length=180)
