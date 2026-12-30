@@ -24,7 +24,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, macos-15, windows-2025]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 18
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -48,6 +48,7 @@ jobs:
         run: |
           python -B native/build.py "${{ runner.temp }}/libs"
           python -B native/bench.py "${{ runner.temp }}/libs" "${{ runner.temp }}/kernel.json"
+          python -B native/metrics.py --libs "${{ runner.temp }}/libs" --scratch "${{ runner.temp }}/metric-scratch" --output "${{ runner.temp }}/daily.json" --sizes 1000 10000 100000 --trials 5
       - name: Assemble Windows desktop
         if: runner.os == 'Windows'
         run: python -B packaging/windows.py "$env:RUNNER_TEMP/bundle"
@@ -86,6 +87,7 @@ jobs:
             ${{ runner.temp }}/bundle/Flowstack-Windows-x64.zip.sha256
             ${{ runner.temp }}/bundle/Flowstack-Windows-x64.test.json
             ${{ runner.temp }}/kernel.json
+            ${{ runner.temp }}/daily.json
   acceptance:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'engineering/')
     runs-on: ubuntu-24.04
@@ -101,6 +103,8 @@ jobs:
         with:
           node-version: '24'
       - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
           python -m pip install -r tests/requirements-ci.txt
           python -m playwright install --with-deps chromium
       - name: Bilingual UI, API, MCP, CLI and SQLite
@@ -111,6 +115,8 @@ jobs:
           python -B tests/desk_smoke.py "$RUNNER_TEMP/results/desk"
           python -B tests/support_journey.py
           python -B tests/browser_smoke.py
+          python -B tests/test_media_player.py --browser
+          python -B tests/classic_export.py
           python -B tests/dashboard_smoke.py
           python -B tests/clients.py "$RUNNER_TEMP/results/clients.json"
       - name: End to end profile
@@ -120,3 +126,25 @@ jobs:
           name: evidence-${{ github.sha }}
           retention-days: 1
           path: ${{ runner.temp }}/results
+  native-scale:
+    if: github.event_name == 'pull_request' && github.head_ref == 'work/continuous' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Compare one million measurements in independent processes
+        run: |
+          python -B native/build.py "$RUNNER_TEMP/libs"
+          python -B native/metrics.py --libs "$RUNNER_TEMP/libs" --scratch "$RUNNER_TEMP/jobs" --output "$RUNNER_TEMP/daily1m.json" --sizes 1000000 --trials 5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-scale-${{ github.sha }}
+          retention-days: 1
+          if-no-files-found: error
+          path: ${{ runner.temp }}/daily1m.json
