@@ -1,0 +1,143 @@
+{% extends "saas/base.html" %}{% load static words %}
+{% block title %}{{ w.name }} · Flowstack{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'saas/work.css' %}">{% endblock %}
+{% block content %}
+<div class="wrap desk">
+<header class="stack">
+<div class="actions"><a href="/app/">{% t "All workspaces" "كل المساحات" %}</a> / <bdi>{{ w.domain }}</bdi>
+<span class="badge">{{ p.role|label }}</span></div>
+<h1>{{ w.name }}</h1>
+<div class="actions"><b>{{ w.plan|title }}</b> · {{ w.state|label }} · {{ w.until|date:"Y-m-d H:i" }} UTC
+{% if owner %}<a href="#billing">{% t "Manage plan" "إدارة الباقة" %}</a>{% endif %}</div>
+{% if not active %}<div class="notice">{% t "Research is paused. Owners can still export data and manage billing." "البحث متوقف. يمكن للمالك تصدير البيانات وإدارة الاشتراك." %}</div>{% endif %}
+</header>
+{% if active and "view" in perms %}
+<div class="meters">{% for name,count,cap in usage %}<div><span>{{ name|label }}</span>
+<strong><bdi>{{ count }} / {{ cap }}</bdi></strong><meter min="0" max="{{ cap }}" value="{{ count }}" aria-label="{{ name|label }}"></meter></div>{% endfor %}</div>
+<p class="muted">{% t "Research resets daily at midnight UTC. Other counters reset on the first of each month." "يتجدد البحث يومياً عند منتصف الليل بتوقيت غرينتش، وبقية الحدود في أول الشهر." %}</p>
+<nav class="rail"><a href="#activity">{% t "Changes" "التغيّرات" %}</a><a href="#watch">{% t "Monitors" "المتابعة" %}</a>
+<a href="#library">{% t "Evidence" "الأدلة" %}</a>
+{% if "research" in perms %}<a href="#analysis">{% t "Research" "الأبحاث" %}</a><a href="/connections/">{% t "Assistants" "المساعدون" %}</a>{% endif %}
+<a href="#reports">{% t "Delivery" "التقارير" %}</a>{% if "invite" in perms %}<a href="#team">{% t "Members" "الأعضاء" %}</a>{% endif %}</nav>
+{% if raw %}<section class="card stack" id="result"><h2>{% t "Research result" "نتائج البحث" %}</h2>
+{% if result.replayed %}<p>{% t "Already processed. No extra usage." "تم التنفيذ سابقاً دون استهلاك إضافي." %}</p>{% endif %}
+{% for item in result.items|slice:":5" %}<div class="entry"><bdi>{{ item.brand }}</bdi> {{ item.hook|truncatechars:160 }}
+{% if item.briefs %}{% for brief in item.briefs %}<p>{{ brief }}</p>{% endfor %}{% endif %}</div>{% empty %}<p>{% t "No matching evidence." "لا توجد أدلة مطابقة." %}</p>{% endfor %}
+<details open><summary>{% t "Structured result" "النتيجة المفصلة" %}</summary><pre>{{ raw }}</pre></details></section>{% endif %}
+<section class="stack" id="activity"><span class="eyebrow">{% t "Evidence review" "مراجعة الأدلة" %}</span>
+<h2>{% t "What changed?" "ما الذي تغير؟" %}</h2>
+<div class="pair">{% for card in comparisons %}<article class="card stack">
+<span class="badge">{{ card.kind }} · {{ card.status }}</span><h3>{{ card.title }}</h3>
+<p>{{ card.before }}</p><p>{{ card.after }}</p><strong>{{ card.reason }}</strong><p>{{ card.idea }}</p>
+{% if card.source %}<a href="{{ card.source }}" rel="noreferrer">{% t "Open source" "عرض المصدر" %} ↗</a>{% endif %}
+<details><summary>{% t "Evidence references" "مراجع الأدلة" %}</summary><code>{{ card.evidence|join:" · " }}</code></details>
+{% if owner and card.can_propose %}<details><summary>{% t "Prepare a Postral draft" "إعداد مسودة بوسترال" %}</summary>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="propose"><input type="hidden" name="ref" value="{{ card.ref }}">
+<label>{% t "Brand" "العلامة" %}<input name="brand" required maxlength="100"></label><label>{% t "Channel" "القناة" %}<select name="account"><option>x</option><option>threads</option></select></label>
+<label>{% t "Proposed date and time in UTC" "التوقيت المقترح بتوقيت غرينتش" %}<input name="when" required type="datetime-local"></label>
+<button>{% t "Download proposal only" "تحميل المقترح فقط" %}</button></form></details>{% endif %}</article>
+{% empty %}<div class="card stack"><h3>{% t "Compare two observations" "قارن مشاهدتين" %}</h3><p>{% t "Start with a company domain or follow a Wikipedia article. For a creative test, add two authorized captures of the same post." "ابدأ بنطاق شركة أو تابع مقالة في ويكيبيديا. لاختبار فكرة إبداعية أضف رصدين مرخصين للمنشور نفسه." %}</p></div>{% endfor %}</div>
+<p class="notice">{% t "Article views measure attention. Social and advertising feeds are unavailable. Upload licensed evidence for those analyses." "تقيس مشاهدات المقالات الاهتمام فقط. مصادر الإعلانات والشبكات الاجتماعية غير متاحة. أضف أدلة مرخصة لتحليلها." %}</p>
+</section>
+<section class="stack" id="watch"><h2>{% t "Competitor monitoring" "متابعة المنافسين" %} · {{ monitors|length }} / {{ caps.watches }}</h2>
+{% if "monitor" in perms %}<div class="pair">
+<div class="card stack"><h3>{% t "Find companies in your sector" "اكتشف شركات في قطاعك" %}</h3>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="peers"><input type="hidden" name="key" value="{{ key }}">
+<label><input type="checkbox" name="consent" value="yes" required> {% t "Share the domain with Wikidata for this search." "مشاركة النطاق مع ويكي بيانات لهذا البحث." %} <bdi>{{ w.domain }}</bdi></label>
+<button {% if not enabled %}disabled{% endif %}>{% t "Find peers" "استكشاف الشركات" %}</button></form>
+{% if not enabled %}<p class="muted">{% t "Public acquisition is disabled on this instance." "جمع البيانات العامة معطل هنا." %}</p>{% endif %}
+{% if searched %}{% for peer in peers %}<div class="entry"><strong>{{ peer.name }}</strong> · {{ peer.industry }} <bdi>{{ peer.target }}</bdi><a href="{{ peer.source }}" rel="noreferrer"> ↗</a></div>
+{% empty %}<p>{% t "No verified matches for this domain." "لا توجد نتائج مؤكدة لهذا النطاق." %}</p>{% endfor %}{% endif %}</div>
+<div class="card stack"><h3>{% t "Track article interest" "متابعة الاهتمام بمقال" %}</h3>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="follow"><label>{% t "Article language and title" "لغة المقال وعنوانه" %}<input dir="ltr" name="target" required list="matches" placeholder="en:Apple_Inc."></label>
+<datalist id="matches">{% for peer in peers %}<option value="{{ peer.target }}">{{ peer.name }}</option>{% endfor %}</datalist>
+<label>{% t "Check interval" "فترة التحديث" %}<select name="interval"><option value="24">{% t "Daily" "يومياً" %}</option><option value="48">{% t "Every two days" "كل يومين" %}</option><option value="168">{% t "Weekly" "أسبوعياً" %}</option></select></label>
+<label><input type="checkbox" name="consent" value="yes" required> {% t "Allow scheduled Wikimedia requests for this article." "السماح بطلبات دورية لويكيميديا لهذا المقال." %}</label>
+<button {% if not enabled %}disabled{% endif %}>{% t "Start monitoring" "بدء المتابعة" %}</button></form></div></div>{% endif %}
+<div class="grid">{% for m,d,last in monitors %}<article class="card stack">
+<h3><bdi>{{ m.target }}</bdi></h3>
+{% if m.paused %}{% t "Paused" "متوقف" %}{% elif last %}{{ last.outcome|label }} · {{ last.acquired|date:"Y-m-d H:i" }} UTC{% else %}{% t "Waiting for first check" "بانتظار أول فحص" %}{% endif %}
+{% if d %}<div class="spark" dir="ltr">{{ d.before.value }} → {{ d.after.value }}</div>
+<p><bdi>{{ d.before.day|date:"Y-m-d" }} / {{ d.after.day|date:"Y-m-d" }}</bdi> · <a href="{{ d.after.url }}" rel="noreferrer">Wikimedia ↗</a></p>
+{% else %}<p>{% t "No current comparison available." "لا تتوفر مقارنة حديثة." %}</p>{% endif %}
+{% if "monitor" in perms %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="stop"><input type="hidden" name="mid" value="{{ m.pk }}"><button class="button secondary">{% t "Stop and remove history" "إيقاف وحذف السجل" %}</button></form>{% endif %}
+</article>{% endfor %}</div></section>
+<section class="stack" id="library"><h2>{% t "Evidence library" "مكتبة الأدلة" %}</h2>
+{% if "ingest" in perms %}<details class="card"><summary>{% t "Add licensed observations" "إضافة مشاهدات مرخصة" %}</summary>
+<p>{% t "Paste a JSON array of Flowstack observations. Up to 250 at once. Retain only for your authorized period." "ألصق مصفوفة JSON لرصد فلوستاك حتى ٢٥٠ سجلاً. اختر مدة تتوافق مع ترخيصك." %}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="ingest"><label>JSON<textarea name="events" dir="ltr" required></textarea></label>
+<label>{% t "Retention in days" "أيام الاحتفاظ" %}<input type="number" name="days" min="1" max="{{ caps.days }}" required value="7"></label>
+<label><input type="checkbox" name="rights" value="yes" required> {% t "I can share and analyze these records with this workspace." "يحق لي مشاركة هذه السجلات وتحليلها في هذه المساحة." %}</label>
+<button>{% t "Import evidence" "استيراد الأدلة" %}</button></form></details>{% endif %}
+{% for item in observations %}<div class="entry"><a rel="noreferrer" href="{{ item.event.source }}">{{ item.event.brand }} · {{ item.event.hook }}</a>
+<p>{{ item.event.kind }} · <bdi>{{ item.event.observed_at }}</bdi> · {% t "Added" "أضيف في" %} {{ item.acquired|date:"Y-m-d H:i" }} UTC</p>
+<code>{{ item.ref }}</code></div>{% empty %}<p class="muted">{% t "No licensed posts or ads in this workspace." "لا توجد منشورات أو إعلانات مرخصة في المساحة." %}</p>{% endfor %}
+</section>
+{% if tools %}<div id="analysis" class="pair"><section class="card stack">
+<h2>{% t "Explore your evidence" "استكشف الأدلة" %}</h2>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="analysis"><input type="hidden" name="key" value="{{ key }}"><label>{% t "Analysis" "التحليل" %}<select name="name">
+<option value="leaders">{% t "High-performing posts" "المنشورات المتفوقة" %}</option>
+<option value="patterns">{% t "Recurring formats" "الأنماط المتكررة" %}</option>
+<option value="creators">{% t "Creator relationships" "علاقات صنّاع المحتوى" %}</option>
+<option value="briefing">{% t "Recommended tests" "اختبارات مقترحة" %}</option>
+<option value="research_ads">{% t "Advertising evidence" "أدلة الإعلانات" %}</option>
+<optgroup label="API">{% for tool in tools %}<option value="{{ tool.name }}">{{ tool.name }}</option>{% endfor %}</optgroup></select></label>
+<label>{% t "Parameters" "المعاملات" %} · JSON <textarea dir="ltr" name="arguments">{}</textarea></label>
+<p class="muted">{% t "For ads, select a provider with" "للإعلانات، حدد مزود البيانات باستخدام" %} <code>{"provider":"meta"}</code> / <code>{"provider":"google"}</code></p>
+<button>{% t "Analyze" "تحليل" %}</button></form></section>
+<section class="card stack"><h2>{% t "Creative brief" "موجز إبداعي" %}</h2>
+<p>{% t "Use the openings, formats and source links in your evidence to plan the next shoot." "خطط للتصوير القادم بناء على البدايات والأنماط وروابط المصادر المتاحة لديك." %}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="analysis"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="name" value="sprint">
+<label>{% t "Product" "المنتج" %}<input name="product" maxlength="60" required></label>
+<button>{% t "Create brief" "إعداد الموجز" %}</button></form>
+<a href="/mcp-guide/">{% t "Connect an assistant" "ربط مساعد ذكي" %} ↗</a></section></div>{% endif %}
+{% endif %}
+<div class="pair">
+{% if p.role != "client" %}
+<section class="card stack" id="reports"><h2>{% t "Reports and alerts" "التقارير والتنبيهات" %}</h2>
+<p class="muted">{% t "Controlled test delivery only. Weekly reports run on Mondays in UTC." "الإرسال للاختبار فقط. التقرير الأسبوعي يوم الإثنين بتوقيت غرينتش." %}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="preferences"><label>{% t "Briefing frequency" "وتيرة الموجز" %}<select name="digest">
+<option value="off">{% t "Off" "إيقاف" %}</option><option value="daily" {% if p.digest == "daily" %}selected{% endif %}>{% t "Daily" "يومي" %}</option>
+<option value="weekly" {% if p.digest == "weekly" %}selected{% endif %}>{% t "Weekly" "أسبوعي" %}</option></select></label>
+<label><input type="checkbox" value="yes" name="alerts" {% if p.alerts %}checked{% endif %}> {% t "Alert me when attention changes" "تنبيهي عند تغير الاهتمام" %}</label>
+<button>{% t "Save delivery preferences" "حفظ تفضيلات الإرسال" %}</button></form>
+{% for d in deliveries %}<div class="entry">{{ d.kind|label }} · {{ d.state|label }} · {{ d.created|date:"Y-m-d H:i" }} UTC</div>{% endfor %}
+</section>
+{% else %}<p class="notice">{% t "Client access is limited to approved reports." "يقتصر وصول العميل على التقارير المعتمدة." %}</p>{% endif %}
+{% if team %}<section class="card stack" id="team"><h2>{% t "Members" "الأعضاء" %} · {{ team|length }} / {{ caps.seats }}</h2>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="invite"><label>{% t "Work email" "بريد العمل" %}<input type="email" required name="email"></label>
+<label>{% t "Role" "الدور" %}<select name="role">{% for r in roles %}{% if r != "administrator" or owner %}<option value="{{ r }}" {% if r == "viewer" %}selected{% endif %}>{{ r|label }}</option>{% endif %}{% endfor %}</select></label>
+<button>{% t "Send test invitation" "إرسال دعوة اختبارية" %}</button></form>
+{% for item in invites %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="revoke"><input type="hidden" name="token" value="{{ item.pk }}">
+<span>{{ item.email }} · {{ item.role|label }}</span><button class="button secondary">{% t "Revoke invitation" "إلغاء الدعوة" %}</button></form>{% endfor %}
+{% for item in team %}<details class="entry"><summary>{{ item.user.email }} · {{ item.role|label }}</summary>
+{% if item.role != "owner" and item.user_id != user.pk %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="member"><input type="hidden" name="target" value="{{ item.pk }}">
+<label>{% t "Change role" "تغيير الدور" %}<select name="role">{% for r in roles %}{% if owner or r != "administrator" %}<option value="{{ r }}" {% if r == item.role %}selected{% endif %}>{{ r|label }}</option>{% endif %}{% endfor %}
+{% if owner %}<option value="owner">{% t "Transfer ownership" "نقل الملكية" %}</option>{% endif %}<option value="remove">{% t "Remove member" "إزالة العضو" %}</option></select></label>
+<button>{% t "Confirm change" "تأكيد التغيير" %}</button></form>{% endif %}</details>{% endfor %}</section>{% endif %}
+</div>
+{% if owner %}<section class="stack" id="billing">
+<h2>{% t "Subscription and invoices" "الاشتراك والفواتير" %}</h2>
+<div class="notice">{% t "Sandbox only. No live charges. A plan changes after provider confirmation." "بيئة اختبار فقط دون أي رسوم فعلية. تتغير الباقة بعد تأكيد المزود." %}</div>
+<div class="pair"><div class="card stack">
+<form method="post" action="{% if w.state == 'active' %}portal/{% else %}checkout/{% endif %}">{% csrf_token %}
+{% if w.state == "active" %}<input type="hidden" name="action" value="change">{% else %}
+<label>{% t "Sandbox provider" "مزود الاختبار" %}<select name="provider"><option value="stripe">Stripe</option><option value="paddle">Paddle</option></select></label>{% endif %}
+<label>{% t "Plan" "الباقة" %}<select name="plan"><option value="starter">Starter · $29</option><option value="pro">Pro · $89</option><option value="scale">Scale · $199</option></select></label>
+<label>{% t "Interval" "المدة" %}<select name="interval"><option value="monthly">{% t "Monthly" "شهري" %}</option><option value="annual">{% t "Annual test" "اختبار سنوي" %}</option></select></label>
+<button>{% if w.state == "active" %}{% t "Change test plan" "تغيير الباقة التجريبية" %}{% else %}{% t "Open test checkout" "فتح الدفع التجريبي" %}{% endif %}</button></form>
+{% if w.billing.subscription %}<form method="post" action="portal/">{% csrf_token %}
+<button name="action" value="manage">{% t "Payment methods and receipts" "وسائل الدفع والإيصالات" %}</button>
+{% if w.state == "active" %}<button name="action" value="cancel" class="button secondary">{% t "Cancel renewal" "إلغاء التجديد" %}</button>
+{% elif w.state == "canceling" %}<button name="action" value="resume">{% t "Resume renewal" "استئناف التجديد" %}</button>{% endif %}</form>{% endif %}
+{% for i in invoices %}<p>{{ i.occurred_at|date:"Y-m-d" }} · {{ i.status|label }} · {{ i.amount_minor }} {{ i.currency|upper }} {% t "minor units" "وحدة صغرى" %}</p>{% endfor %}
+</div>
+<div class="card stack"><h3>{% t "Workspace data" "بيانات المساحة" %}</h3><form method="post">{% csrf_token %}<input type="hidden" name="task" value="portable">
+<button class="button secondary">{% t "Export shared data" "تصدير البيانات المشتركة" %}</button></form>
+<details><summary>{% t "Delete this workspace" "حذف المساحة" %}</summary>
+<p>{% t "Settle billing first. All members will lose access permanently." "سوِّ الفواتير أولاً. سيفقد جميع الأعضاء الوصول نهائياً." %}</p>
+<form method="post" action="delete/">{% csrf_token %}<label>{% t "Enter the workspace name to confirm" "أدخل اسم المساحة للتأكيد" %}<input name="confirm" required></label>
+<button class="button danger">{% t "Delete permanently" "حذف نهائي" %}</button></form></details>
+</div></div></section>{% endif %}
+</div>
+{% endblock %}
