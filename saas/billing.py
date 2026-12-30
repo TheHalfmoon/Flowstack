@@ -14,14 +14,15 @@ import stripe
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, RequestDataTooBig
 from django.db import IntegrityError, transaction
+from django.db.models import Max
 from django.http import HttpResponse, HttpResponseRedirect
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .commerce import BillingAccount, BillingEvent, Invoice
-from .models import Workspace
-from .services import member
+from .models import Audit, Invitation, Membership, Monitor, Workspace
+from .services import limits, member
 
 
 class Disabled(Exception):
@@ -67,6 +68,7 @@ def configured_url(name):
     url = os.getenv("FLOW_" + name, "").rstrip("/")
     parts = urlsplit(url)
     if (not parts.hostname or parts.scheme != "https" or parts.username is not None
+            or parts.port == 0 or any(ord(ch) <= 32 for ch in url)
             or parts.query or parts.fragment or "\\" in url
             or (name == "BILLING_ORIGIN" and parts.path)):
         raise Disabled
@@ -92,6 +94,8 @@ class Gateway:
         if (os.getenv("FLOW_BILLING_MODE") != "sandbox"
                 or not self.key.startswith(self.key_prefix)
                 or not self.secret.startswith(self.hook_prefix)
+                or not re.fullmatch(r"[A-Za-z0-9_-]+", self.key)
+                or not re.fullmatch(r"[A-Za-z0-9_-]+", self.secret)
                 or len(self.key) <= len(self.key_prefix)
                 or len(self.secret) <= len(self.hook_prefix)):
             raise Disabled
@@ -100,7 +104,7 @@ class Gateway:
             for interval in ("monthly", "annual"):
                 price = os.getenv(f"FLOW_{self.name}_PRICE_{plan}_{interval}".upper())
                 if price:
-                    if price in self.prices:
+                    if price in self.prices or price == self.price_prefix:
                         raise Disabled
                     self.prices[identifier(price, self.price_prefix)] = (plan, interval)
 
@@ -122,20 +126,34 @@ class Stripe(Gateway):
         client = stripe.RequestsClient(timeout=4)
         return stripe.StripeClient(self.key, http_client=client, max_network_retries=0).v1
 
+    def current(self, account):
+        key = identifier(account.checkout_id, "cs_test_")
+        session = self.api().checkout.sessions.retrieve(key)
+        require(session.livemode is False and session.id == key and session.mode == "subscription"
+                and session.customer == account.customer)
+        return session
+
+    def terminal(self, account):
+        current = self.current(account)
+        return current.status == "expired" and current.subscription is None
+
     def checkout(self, account, price, back):
-        sessions = self.api().checkout.sessions
         if account.checkout_id:
-            current = sessions.retrieve(account.checkout_id)
-            require(current.livemode is False and current.id == account.checkout_id)
-            if current.status == "open":
-                return current.id, trusted_url(current.url, {"checkout.stripe.com"})
-            if current.status != "expired":
+            current = self.current(account)
+            if current.status != "open":
                 raise Conflict
+            return current.id, trusted_url(current.url, {"checkout.stripe.com"})
         params = dict(mode="subscription", line_items=[{"price": price, "quantity": 1}],
                       success_url=back, cancel_url=back, allow_promotion_codes=True)
         if account.customer:
             params["customer"] = account.customer
-        session = sessions.create(params)
+        # Stable even if the surrounding transaction and provisional account roll back.
+        generation = Audit.objects.filter(workspace_id=account.workspace_id,
+                                          action__startswith="checkout:retired:").aggregate(
+                                              latest=Max("pk"))["latest"]
+        material = [str(account.workspace_id), account.subscription, generation, params]
+        key = hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()
+        session = self.api().checkout.sessions.create(params, options={"idempotency_key": key})
         require(session.livemode is False)
         return identifier(session.id, "cs_test_"), trusted_url(session.url, {"checkout.stripe.com"})
 
@@ -215,11 +233,21 @@ class Paddle(Gateway):
             raise requests.RequestException("Sandbox API call rejected")
         return response.json()["data"]
 
+    def current(self, account):
+        key = identifier(account.checkout_id, "txn_")
+        row = self.request("GET", "/transactions/" + key)
+        require(row["id"] == key and row["customer_id"] == account.customer
+                and row["collection_mode"] == "automatic")
+        return row
+
+    def terminal(self, account):
+        current = self.current(account)
+        return current["status"] == "canceled" and current["subscription_id"] is None
+
     def checkout(self, account, price, back):
         target = configured_url("PADDLE_CHECKOUT_URL")
         if account.checkout_id:
-            row = self.request("GET", "/transactions/" + identifier(account.checkout_id, "txn_"))
-            require(row["id"] == account.checkout_id)
+            row = self.current(account)
             if row["status"] not in ("draft", "ready"):
                 raise Conflict
         else:
@@ -304,6 +332,33 @@ def gateway(provider):
     return Stripe() if provider == "stripe" else Paddle()
 
 
+def offerings():
+    """Return public selector tuples only. No API reads or secret values."""
+    result = []
+    for provider in ("stripe", "paddle"):
+        try:
+            configured_url("BILLING_ORIGIN")
+            if provider == "paddle":
+                configured_url("PADDLE_CHECKOUT_URL")
+            api = gateway(provider)
+        except (Disabled, Invalid, ValueError):
+            continue
+        result.extend((provider, plan, interval) for plan, interval in api.prices.values())
+    return result
+
+
+def capacity(ws, plan):
+    caps = limits(Workspace(plan=plan))
+    members = Membership.objects.filter(workspace=ws).count()
+    invited = Invitation.objects.filter(workspace=ws, expires__gt=timezone.now()).count()
+    if members + invited > caps["seats"] or Monitor.objects.filter(workspace=ws).count() > caps["watches"]:
+        raise Conflict
+
+
+def retired(checkout_id):
+    return "checkout:retired:" + hashlib.sha256(checkout_id.encode()).hexdigest()
+
+
 def record_invoice(ws, provider, notice):
     if not notice.invoice:
         return
@@ -349,7 +404,10 @@ def apply_subscription(ws, account, api, notice, row):
         require(item["quantity"] == 1 and price in api.prices)
         if account.pending_price:
             require(price == account.pending_price)
-        ws.plan, account.interval = api.prices[price]
+        plan, interval = api.prices[price]
+        if plan != ws.plan:
+            capacity(ws, plan)
+        ws.plan, account.interval = plan, interval
         ws.until = timestamp(due)
     if state == "past_due":
         # An incomplete first payment must not unlock a paid plan.
@@ -374,14 +432,16 @@ def reconcile(provider, api, notice, digest):
     keys = {"provider": provider}
     if notice.checkout_id:
         keys["checkout_id"] = notice.checkout_id
-        if not BillingAccount.objects.filter(**keys).exists():
+        # Only Paddle reuses the checkout event type for recurring invoices.
+        if provider == "paddle" and not BillingAccount.objects.filter(**keys).exists():
             keys = {"provider": provider, "subscription": notice.subscription}
     else:
         keys["subscription"] = notice.subscription
     candidate = BillingAccount.objects.filter(**keys).values_list("workspace_id", flat=True).first()
     if not candidate:
         prior = BillingEvent.objects.filter(provider=provider, external_id=notice.event_id).first()
-        if prior and prior.digest == digest:
+        if prior:
+            require(prior.digest == digest)
             return
         raise Conflict
     ws = Workspace.objects.select_for_update().get(pk=candidate)
@@ -394,7 +454,11 @@ def reconcile(provider, api, notice, digest):
         return
     require(account.provider == provider and account.customer in (None, notice.customer))
     binding = bool(account.checkout_id and notice.checkout_id == account.checkout_id)
-    if not binding and account.subscription != notice.subscription:
+    if notice.checkout_id and Audit.objects.filter(
+            workspace=ws, action=retired(notice.checkout_id)).exists():
+        raise Conflict
+    if not binding and (account.subscription != notice.subscription
+                        or (provider == "stripe" and notice.checkout_id)):
         raise Conflict
     record_invoice(ws, provider, notice)
     if ws.state == "suspended" or (account.checkout_id and not binding):
@@ -448,11 +512,17 @@ def checkout(request, workspace_id):
         price = api.price(request.POST)
         account, _ = BillingAccount.objects.select_for_update().get_or_create(
             workspace=ws, defaults={"provider": provider})
+        renewing_trial = (not account.subscription and api.prices[price][0] == ws.plan
+                          and ws.state in ("expired", "trial") and ws.until <= timezone.now())
+        if not renewing_trial:
+            capacity(ws, api.prices[price][0])
         if (account.provider != provider or account.pending_price not in ("", price)
                 or (account.subscription and ws.state == "trial")):
             raise Conflict
         back = configured_url("BILLING_ORIGIN") + f"/app/{ws.pk}/"
         account.checkout_id, url = api.checkout(account, price, back)
+        if Audit.objects.filter(workspace=ws, action=retired(account.checkout_id)).exists():
+            raise Conflict
         account.pending_price = price
         account.save()
         return HttpResponseRedirect(url)
@@ -466,17 +536,30 @@ def portal(request, workspace_id):
     def open_portal():
         ws = owner(request, workspace_id)
         account = BillingAccount.objects.select_for_update().filter(workspace=ws).first()
-        if not account or not account.customer or not account.subscription:
+        if not account:
             raise Conflict
-        api = gateway(account.provider)
         action = request.POST.get("action", "manage")
         back = configured_url("BILLING_ORIGIN") + f"/app/{ws.pk}/"
+        api = gateway(account.provider)
+        if action == "refresh_checkout":
+            if (not account.checkout_id or not account.pending_price
+                    or request.POST.get("checkout_id") != account.checkout_id
+                    or not api.terminal(account)):
+                raise Conflict
+            Audit.objects.create(workspace=ws, actor=request.user, action=retired(account.checkout_id))
+            account.checkout_id, account.pending_price = None, ""
+            account.save(update_fields=["checkout_id", "pending_price"])
+            return HttpResponseRedirect(back)
+        if not account.customer or not account.subscription:
+            raise Conflict
         if action == "manage":
             return HttpResponseRedirect(api.portal(account, back))
         allowed = {"active": {"cancel", "change"}, "canceling": {"resume"}}
         if action not in allowed.get(ws.state, set()) or ws.plan == "enterprise":
             raise Conflict
         price = api.price(request.POST) if action == "change" else None
+        if price:
+            capacity(ws, api.prices[price][0])
         api.change(account, action, price)
         return HttpResponseRedirect(back)
     return respond(open_portal)
