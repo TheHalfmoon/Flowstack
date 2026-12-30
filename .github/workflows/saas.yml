@@ -62,6 +62,23 @@ jobs:
           FLOW_TEST_BROWSER: "1"
           FLOW_TEST_MCP_SDK: "1"
         run: python -m django test saas --verbosity=2 --testrunner=saas.qualification.HostedRunner
+      - name: Restore a PostgreSQL dump and replay later deletions
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export FLOW_CI_JOURNAL="$(mktemp "$RUNNER_TEMP/fs-ci.XXXXXXXX")"
+          export PGDATABASE=fs_ci_source
+          docker exec "$POSTGRES_CONTAINER" createdb -U postgres "$PGDATABASE"
+          docker exec "$POSTGRES_CONTAINER" createdb -U postgres fs_ci_restored
+          python -m django migrate --noinput
+          python -m tools.verify_restore seed
+          docker exec "$POSTGRES_CONTAINER" pg_dump -U postgres -Fc "$PGDATABASE" |
+            docker exec -i "$POSTGRES_CONTAINER" pg_restore -U postgres -d fs_ci_restored --exit-on-error --single-transaction
+          python -m tools.verify_restore retire
+          PGDATABASE=fs_ci_restored python -m tools.verify_restore check
       - name: Build a disposable image and check runtime imports
         run: |
           docker build --file deploy/Dockerfile --tag flowstack:verify .

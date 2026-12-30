@@ -1,6 +1,6 @@
 # Sandbox catalog check and independent acceptance
 
-The management command requires an explicit provider and read opt-in. Keep it out of startup, migrations and routine CI. No real credentials or provider responses were used to qualify this implementation. The tests replace the HTTPS transport.
+The management command requires an explicit provider and read opt-in. Keep it out of startup, migrations and routine CI. No real credentials or provider responses were used to qualify this implementation. The read-only command tests replace the HTTPS transport. The bilingual [customer journey](../../../saas/checkout_fixture.py) separately executes the official Stripe SDK with a controlled transport. It inspects the outgoing line item, proration request and cancellation operation. Both gateways still require real sandbox verification.
 
 ## Controlled reads
 
