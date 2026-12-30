@@ -43,9 +43,9 @@ add("record_test","Store one variant’s controlled test result",dict(id=ID,camp
     "id campaign variant hypothesis metric successes trials date")
 add("get_campaign_results","Retrieve observed test outcomes",dict(campaign=ID),"",True)
 add("compare_campaigns","Compare weighted rates per metric and variant",dict(campaign=ID),"",True)
-add("save_deck","Save a locally editable text carousel",dict(title=ID,slides=string(2000),id=ID),"id title slides")
+add("save_deck","Save a locally editable text carousel",dict(title=ID,slides=string(2000),id=ID,direction=enum("rtl","ltr")),"id title slides")
 add("decks","List saved slide decks with attribution",{})
-add("export_report","Produce a weekly report in Markdown or HTML",dict(language=LANG,format=enum("markdown","html")))
+add("export_report","Produce a weekly report in Markdown or HTML",dict(language=LANG,format=enum("markdown","html"),only_brand=ID))
 add("create_postral_draft","Prepare a pending proposal for operator transfer",dict(id=ID,postral_brand=string(100),account=enum("x","threads"),body=string(2000)),"id postral_brand account body")
 
 def validate_records(records):
@@ -277,6 +277,13 @@ def run(view,name,a):
             items.append(dict(campaign=c,metric=m,variant=v,successes=y,trials=trials,rate=round(y/trials,6),ids=ids(g)))
         items.sort(key=lambda x:(x["campaign"],x["metric"],-x["rate"],x["variant"]))
     elif name=="export_report":
+        if "only_brand" in a:
+            brand=a["only_brand"]
+            watch=view["settings"]["watch"]
+            require(not watch or brand in watch,"Brand outside watch scope")
+            require(any(x["brand"]==brand for x in rows),"Unknown report brand")
+            view=dict(view,settings=dict(view["settings"],watch=[brand]),
+                      briefing=[x for x in view["briefing"] if x["brand"]==brand])
         for item in view["briefing"]:refs.extend([item["id"],*item["peers"]])
         from report import publication_window
         now,previous=publication_window(view)
@@ -288,6 +295,11 @@ def run(view,name,a):
             def literal(v):return re.sub(r"([\\\x60*\[\]()#|!])",r"\\\1",html.escape(" ".join(str(v).split())))
             lines=["# "+tr("Weekly brief","موجز الأسبوع")+" · "+view["as_of"],""]
             if view["demo"]:lines.extend([tr("Fictional examples","أمثلة خيالية"),""])
+            from report import totals
+            labels,summary_rows=totals(view,tr)
+            def table(row):return "| "+" | ".join(literal(col) for col in row)+" |"
+            lines.extend([table(labels),"| --- | --- | --- | --- |",*map(table,summary_rows),"",
+                tr("A dash means data or a valid comparison is missing.","الشرطة تعني غياب بيانات أو تعذر المقارنة."),""])
             for b in view["briefing"]:
                 src=find(b["id"])
                 lines.extend(["## "+literal(b["brand"])+" · "+str(b["lift"])+"×","",literal(b["hook"]),"",

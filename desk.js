@@ -18,7 +18,9 @@ function idChoice(){
 }
 function deskPanel(k){
  if(k==='settings')return wrap(T('Local controls','إعدادات محلية'),helpControls()+(state.settings.memory.audience?btn('data-help="forget"',T('Forget audience','نسيان الجمهور')):''))+wrap(T('Decision history','سجلّ القرارات'),[...(state.settings.log||[])].reverse().map(x=>'<article>'+b(x.date)+' · '+b(x.format)+' · '+b(x.status)+'</article>').join('')||hint(T('Save a format decision to begin.','سجّل قرارًا بشأن قالب للبدء.')));
- if(k==='home'&&state.rows.length)return wrap(T('Share a brief','مشاركة الموجز'),hint(T('Markdown includes source links and the comparison IDs. Review before sharing.','يحتوي التقرير على روابط المصادر ومعرّفات المقارنة. راجعه قبل المشاركة.'))+btn('data-desk="markdown"',icon('save')+T('Save Markdown','حفظ Markdown')));
+ if(k==='home'&&state.rows.length)return wrap(T('Share a brief','مشاركة الموجز'),hint(T('Markdown includes source links and the comparison IDs. Review before sharing.','يحتوي التقرير على روابط المصادر ومعرّفات المقارنة. راجعه قبل المشاركة.'))+select('reportBrand',T('Share scope','نطاق المشاركة'),state.settings.watch.length?state.settings.watch:unique(state.rows,'brand'),'',T('Current watch scope','نطاق المتابعة الحالي'))+
+ hint(T('Includes accounts, dated counts, source links, hooks, views and comparison records. Private notes and settings are excluded.','يشمل الحسابات والأعداد المؤرخة والروابط والافتتاحيات والمشاهدات وسجلات المقارنة. تُستبعد الملاحظات والإعدادات الخاصة.'))+
+ '<div class="help-tools">'+btn('data-desk="reviewReport"',T('Preview report','معاينة التقرير'))+btn('data-desk="markdown"',icon('save')+T('Save Markdown','حفظ Markdown'))+btn('data-desk="html"',T('Save HTML','حفظ HTML'))+'</div>');
  if(k==='data')return wrap(T('File format','تنسيق الملف'),hint(T('Use one row per observation with the original ID, UTC timestamp and a source you may use. Use empty publication and views only for ad sightings.','استخدم صفًا لكل مشاهدة مع المعرف الأصلي وتوقيت عالمي ومصدر مرخص. يمكن ترك وقت النشر والمشاهدات فارغين لرصد الإعلانات فقط.'))+btn('data-desk="csv"',icon('save')+T('CSV template','نموذج CSV'))+hint(T('Offline by default. No telemetry or automatic posting.','يعمل محليًا بشكل افتراضي. لا يرسل بيانات استخدام ولا ينشر تلقائيًا.')));
  if(k==='brands'){
   const profiles=recordList('save_brand');
@@ -37,7 +39,7 @@ function deskPanel(k){
   const tests=recordList('record_test'),decks=recordList('save_deck');
   return wrap(T('Creative tests','الاختبارات الإبداعية'),formDesk('record_test',idChoice()+field('campaign','Campaign','الحملة')+field('variant','Variant','النسخة')+field('hypothesis','Hypothesis','الفرضية','text',500)+field('metric','Metric','المقياس')+field('successes','Successes','النجاحات','number')+field('trials','Trials','المحاولات','number')+field('date','Date','التاريخ','date',10,true,state.as_of),T('Log result','سجّل النتيجة'))+
    tests.map(t=>'<article>'+detailBtn(t.id,b(t.campaign)+' · '+b(t.variant))+' '+b(t.metric)+' · '+fmt(t.successes)+' / '+fmt(t.trials)+' · '+fmt(100*t.successes/t.trials)+'%'+hint(b(t.hypothesis)+' · '+b(t.date))+'</article>').join(''))+
-  wrap(T('Carousel editor','محرّر الشرائح'),formDesk('save_deck',idChoice()+field('title','Deck title','عنوان المجموعة')+'<label>'+T('One slide per line, 2–12 slides','شريحة في كل سطر من ٢ إلى ١٢')+'<textarea required rows="3" maxlength="2000" name="slides"></textarea></label>',T('Save slides','حفظ الشرائح'))+
+  wrap(T('Carousel editor','محرّر الشرائح'),formDesk('save_deck',idChoice()+field('title','Deck title','عنوان المجموعة')+select('direction',T('Reading direction','اتجاه القراءة'),[['rtl',T('Right to left','من اليمين إلى اليسار')],['ltr',T('Left to right','من اليسار إلى اليمين')]],T('ltr','rtl'))+'<label>'+T('One slide per line, 2–12 slides','شريحة في كل سطر من ٢ إلى ١٢')+'<textarea required rows="3" maxlength="2000" name="slides"></textarea></label>',T('Save slides','حفظ الشرائح'))+
    decks.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+btn('data-desk="deck" data-pos="'+i+'"',T('Edit','تحرير'))+btn('data-desk="slides" data-pos="'+i+'"',T('Open slideshow','فتح الشرائح'))+'</article>').join(''))+
   wrap(T('Postral draft','مسودة Postral'),hint(T('Downloads a pending proposal. Only a local operator can transfer it.','تنزيل مقترح بانتظار الاعتماد. نقله يتطلب موافقة محلية.'))+
   formDesk('create_postral_draft',idChoice()+field('postral_brand','Postral brand ID','معرّف العلامة في Postral','text',100)+select('account',T('Target','الوجهة'),['x','threads'])+'<label>'+T('Draft','المسودة')+'<textarea name="body" maxlength="2000" required></textarea></label>',T('Download proposal','تنزيل المقترح')))
@@ -49,6 +51,9 @@ function coverageDetails(g){
  hint(T('Imported counts only. No day is assumed complete.','أعداد مستوردة فقط. لا نفترض اكتمال أي يوم.'))+
  '<ol>'+g.coverage.map(x=>'<li>'+b(x.date)+' · '+fmt(x.count)+' · '+(x.coverage==='partial'?T('Partial','جزئي'):T('Unknown','غير معروف'))+'</li>').join('')+'</ol></details>'
 }
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-task=save_deck] select[name=direction]'))e.target.form.elements.slides.dir=e.target.value
+});
 let deskQuery,retryQuery;
 async function deskSearch(query){
  const status=$('#searchState'),results=$('#deskResults');
@@ -97,8 +102,12 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-desk]');if(!target)return;e.stopImmediatePropagation();
  run(async()=>{
  const d=target.dataset;
- if(d.desk==='markdown'){
-  const result=await call('export_report',{language:T('en','ar'),format:'markdown'});return textFile(result.items[0].body,'text/markdown','Flowstack-'+state.as_of+'.md')
+ if(['markdown','html','reviewReport'].includes(d.desk)){
+  const brand=$('[name=reportBrand]').value,html=d.desk==='html';
+  const result=await call('export_report',{language:T('en','ar'),format:html?'html':'markdown',...(brand?{only_brand:brand}:{})});
+  const body=result.items[0].body;
+  if(d.desk==='reviewReport')return modal(T('Review before sharing','راجع قبل المشاركة'),hint(fmt(result.evidence.length)+' '+T('source records','سجل مصدر'))+'<pre dir="auto">'+esc(body)+'</pre>');
+  return textFile(body,html?'text/html':'text/markdown','Flowstack-'+state.as_of+(html?'.html':'.md'))
  }
  if(d.desk==='csv')return textFile('platform,account,id,brand,kind,hook,topic,format,published_at,observed_at,views,source,url\r\n','text/csv','Flowstack.csv');
  if(d.desk==='unmark'){await call('remove_bookmark',{id:d.ref});return saved()}
@@ -107,12 +116,14 @@ document.addEventListener('click',e=>{
  if(d.desk==='deck'||d.desk==='profile'){
   const op=d.desk==='deck'?'save_deck':'save_brand',el=$('[data-task="'+op+'"]'),row=recordList(op)[d.pos];
   el.reset();for(const [key,value] of Object.entries(row))el.elements.namedItem(key).value=value;
+  if(op==='save_deck')el.elements.slides.dir=el.elements.direction.value;
   el.querySelector('input').focus();return
  }
  if(d.desk==='slides'){
   const row=recordList('save_deck')[d.pos],src=(await call('get_evidence',{id:row.id})).items[0];
+  const direction=row.direction||T('ltr','rtl');
   const slides=row.slides.split('\n').filter(s=>s.trim()).map(s=>'<section><h1>'+b(s)+'</h1><small>'+b(src.source)+'</small></section>').join('');
-  textFile('<!doctype html><html lang="'+T('en','ar')+'" dir="'+T('ltr','rtl')+'"><meta charset="utf-8"><title>'+esc(row.title)+'</title><style>body{margin:0;background:#191535;color:#fff;font:4vmin system-ui}section{box-sizing:border-box;padding:11vw;display:grid;align-content:center;min-height:100vh;overflow-wrap:anywhere;break-after:page}section:nth-child(even){background:#5242d5}small{font-size:2vmin;color:#cff8ac}</style>'+slides+'</html>','text/html','Flowstack-slides.html')
+  textFile('<!doctype html><html lang="'+(direction==='rtl'?'ar':'en')+'" dir="'+direction+'"><meta charset="utf-8"><title>'+esc(row.title)+'</title><style>body{margin:0;background:#191535;color:#fff;font:4vmin system-ui}section{box-sizing:border-box;padding:11vw;display:grid;align-content:center;min-height:100vh;overflow-wrap:anywhere;break-after:page}section:nth-child(even){background:#5242d5}small{font-size:2vmin;color:#cff8ac}</style>'+slides+'</html>','text/html','Flowstack-slides.html')
  }
  })
 },true);

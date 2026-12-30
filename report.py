@@ -14,6 +14,16 @@ def publication_window(view):
         if 7<=age<14:prior.append(x)
     return today,prior
 
+def totals(view,t):
+    now,before=publication_window(view)
+    labels=[t("Brand","العلامة"),t("Last 7 days","آخر ٧ أيام"),t("Prior 7 days","الأيام السبعة السابقة"),t("Change","التغيّر")]
+    cur,old=(Counter(x["brand"] for x in rs) for rs in (now,before))
+    rows=[]
+    for name in sorted(set(view["settings"]["watch"])|cur.keys()|old.keys()):
+        change=f"{(cur[name]/old[name]-1):+.0%}" if cur[name] and old[name] else "—"
+        rows.append([name,cur[name] or "—",old[name] or "—",change])
+    return labels,rows
+
 def render(view,lang="en"):
     if lang not in ("en","ar"):raise ValueError("Select en or ar")
     ar=lang=="ar"
@@ -43,12 +53,10 @@ summary{{cursor:pointer;color:#4938b7}}li{{padding:3px}}@media print{{body{{marg
     body=[head,f'<h2>{txt(date.fromordinal(max(1,end.toordinal()-6)))} — {txt(end)}</h2>',
         '<p>'+t("Watch scope","نطاق الرصد")+' · '+(', '.join(map(txt,watch)) if watch else t("All imported brands. Follow a brand to narrow this report.","كل العلامات المستوردة. تابع علامة لتخصيص الموجز."))+'</p>',
         '<p>'+t("Counts reflect imported publication dates only. A missing observation does not prove inactivity. No live refresh or sales data.","تعتمد الأعداد على تواريخ النشر المستوردة فقط. غياب السجل لا يثبت توقف النشاط. لا توجد بيانات مبيعات أو تحديث مباشر.")+'</p>']
-    labels=[t("Brand","العلامة"),t("Last 7 days","آخر ٧ أيام"),t("Prior 7 days","الأيام السبعة السابقة"),t("Change","التغيّر")]
+    labels,summary=totals(view,t)
     body.append("<table><tr>"+"".join(f"<th>{x}</th>" for x in labels)+"</tr>")
-    cur,old=(Counter(x["brand"] for x in rs) for rs in (today,prior))
-    for b in sorted(set(watch)|cur.keys()|old.keys()):
-        change=f"{(cur[b]/old[b]-1):+.0%}" if cur[b] and old[b] else "—"
-        body.append("<tr>"+"".join(f"<td>{txt(k)}</td>" for k in [b,cur[b] or "—",old[b] or "—",change])+"</tr>")
+    for row in summary:
+        body.append("<tr>"+"".join(f"<td>{txt(k)}</td>" for k in row)+"</tr>")
     body.append("</table><small>"+t("A dash means the sample is missing or the comparison is undefined.","تشير الشرطة إلى غياب العينة أو تعذر المقارنة.")+"</small>")
     def cite(x):
         return "<li>"+" · ".join(txt(x[k]) for k in ("id","brand","platform","account","kind","date","views","source"))+"</li>"

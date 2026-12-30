@@ -23,6 +23,37 @@ class Records(unittest.TestCase):
                 for ref in result["evidence"]:
                     self.assertIn(ref,result["items"][0]["body"])
                     if ref in index:self.assertIn(index[ref]["date"],result["items"][0]["body"])
+    def test_report_field_scope(self):
+        for brand in ("Atlas","Other"):self.call("watch",action="add",brand=brand)
+        self.call("memory",action="save",key="audience",value="PRIVATE_NOTE")
+        row=dict(dataset()["observations"][0],brand="Other",account="unrelated",id="other-example")
+        submit(self.s,dict(schema="flowstack/2",observations=[row]))
+        before=self.s.request("token")
+        for lang in ("en","ar"):
+            results=[self.call("export_report",language=lang,format=f,only_brand="Atlas") for f in ("html","markdown")]
+            self.assertEqual(results[0]["evidence"],results[1]["evidence"])
+            for result in results:
+                body=result["items"][0]["body"]
+                self.assertIn("Atlas",body)
+                for secret in ("Other","unrelated","PRIVATE_NOTE"):self.assertNotIn(secret,body)
+            self.assertIn("| Atlas |",results[1]["items"][0]["body"])
+        with self.assertRaises(ValueError):self.call("export_report",only_brand="Not watched")
+        self.assertEqual(before,self.s.request("token"))
+
+    def test_report_markup(self):
+        row=dict(dataset()["observations"][0],brand="A|B <s>",account="third",id="markup")
+        submit(self.s,dict(schema="flowstack/2",observations=[row]))
+        result=self.call("export_report",only_brand="A|B <s>")["items"][0]["body"]
+        self.assertIn(r"| A\|B &lt;s&gt; |",result)
+        self.assertNotIn("<s>",result)
+
+    def test_deck_direction(self):
+        key=self.s.request("state")["rows"][0]["id"]
+        self.call("save_deck",id=key,title="إعلان",direction="rtl",slides="مرحبًا\nCoffee")
+        self.assertEqual(self.call("decks")["items"][0]["direction"],"rtl")
+        with self.assertRaises(ValueError):
+            self.call("save_deck",id=key,title="Test",direction="down",slides="a\nb")
+
     def test_repeats(self):
         result=next(x for x in self.call("analyze_comments")["items"] if x["label"]=="objection")
         self.assertEqual((result["count"],result["occurrences"],len(result["quotes"])),(2,3,2))
