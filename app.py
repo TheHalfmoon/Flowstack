@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host")!=host or (origin!=None and origin!="http://"+host) or self.headers.get("Sec-Fetch-Site")=="cross-site":
             return self.reply({"error":"Local origin required"},403)
         path=self.path.split("?",1)[0]
-        files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/ui.js":"ui.js","/studio.js":"studio.js","/studio.css":"studio.css","/desk.js":"desk.js","/desk.css":"desk.css"}
+        files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/ui.js":"ui.js","/studio.js":"studio.js","/studio.css":"studio.css","/offline_export.js":"offline_export.js","/desk.js":"desk.js","/desk.css":"desk.css"}
         try:
             if not write and path in ("/backup","/weekly-en","/weekly-ar"):
                 q=parse_qs(self.path.partition("?")[2])

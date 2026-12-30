@@ -54,6 +54,12 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
                 action("privacy");action("clear");click("#cancel")
                 assert len(store.request("state")["rows"])==66
             assert not external and not writes and len(previews)==2
+            open_help();action("privacy")
+            page.select_option('[data-task=withdraw] select',value="workspace")
+            click('[data-task=withdraw] button[type=submit]')
+            assert page.locator("#applyRemoval").is_visible()
+            action("privacy");click("#close")
+            assert writes==[base+"removal"] and not external
             assert original==store.request("token")
             open_help();action("setup");advance()
             assert page.locator("#modalError").inner_text() and not writes

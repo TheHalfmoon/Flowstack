@@ -95,7 +95,7 @@ function deskPanel(k){
   wrap(T('Creative tests','الاختبارات الإبداعية'),formDesk('record_test',idChoice()+field('campaign','Campaign','الحملة')+field('variant','Variant','النسخة')+field('hypothesis','Hypothesis','الفرضية','text',500)+field('metric','Metric','المقياس')+field('successes','Successes','النجاحات','number')+field('trials','Trials','المحاولات','number')+field('date','Date','التاريخ','date',10,true,state.as_of),T('Log result','سجّل النتيجة'))+
    tests.map(t=>'<article>'+detailBtn(t.id,b(t.campaign)+' · '+b(t.variant))+' '+b(t.metric)+' · '+fmt(t.successes)+' / '+fmt(t.trials)+' · '+fmt(100*t.successes/t.trials)+'%'+hint(b(t.hypothesis)+' · '+b(t.date))+'</article>').join(''))+
   wrap(T('Carousel editor','محرّر الشرائح'),formDesk('save_deck',idChoice()+field('title','Deck title','عنوان المجموعة')+select('direction',T('Reading direction','اتجاه القراءة'),[['rtl',T('Right to left','من اليمين إلى اليسار')],['ltr',T('Left to right','من اليسار إلى اليمين')]],T('ltr','rtl'))+'<label>'+T('One slide per line, 2–12 slides','شريحة في كل سطر من ٢ إلى ١٢')+'<textarea required rows="3" maxlength="2000" name="slides"></textarea></label>',T('Save slides','حفظ الشرائح'))+
-   decks.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+btn('data-desk="deck" data-pos="'+i+'"',T('Edit','تحرير'))+btn('data-desk="slides" data-pos="'+i+'"',T('Open slideshow','فتح الشرائح'))+'</article>').join(''))+
+   decks.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+btn('data-desk="deck" data-pos="'+i+'"',T('Edit','تحرير'))+btn('data-desk="slides" data-pos="'+i+'"',T('Open slideshow','فتح الشرائح'))+btn('data-desk="images" data-pos="'+i+'"',T('Export images','تصدير الصور'))+'</article>').join(''))+
   wrap(T('Postral draft','مسودة Postral'),hint(T('Downloads a pending proposal. Only a local operator can transfer it.','تنزيل مقترح بانتظار الاعتماد. نقله يتطلب موافقة محلية.'))+
   formDesk('create_postral_draft',idChoice()+field('postral_brand','Postral brand ID','معرّف العلامة في Postral','text',100)+select('account',T('Target','الوجهة'),['x','threads'])+'<label>'+T('Draft','المسودة')+'<textarea name="body" maxlength="2000" required></textarea></label>',T('Download proposal','تنزيل المقترح')))
  }
@@ -140,6 +140,23 @@ document.addEventListener('submit',e=>{
  run(async()=>{
   const args=Object.fromEntries([...new FormData(e.target)].filter(([k,v])=>v.trim()));
   for(const k of ['days','trials','successes','min_accounts','minimum_lift'])if(k in args)args[k]=Number(args[k]);
+  if(op==='withdraw'){
+   if((args.scope==='workspace')===Boolean(args.account))throw Error(T('Enter an account only for Instagram.','أدخل الحساب لخيار إنستغرام فقط.'));
+   const plan=await request('removal',args);
+   modal(T('Permanent local removal','حذف محلي دائم'),
+    '<strong>'+b(args.account||T('Entire workspace','المساحة بالكامل'))+' · '+fmt(plan.affected)+' '+T('observations','مشاهدة')+'</strong>'+
+    hint(T('This also clears all settings, journals, saved drafts, reports and test results for the entire profile. Remote posts, other databases, media, provider caches and external backups remain.','يحذف ذلك أيضًا جميع الإعدادات والسجلات والمسودات والتقارير ونتائج الاختبار للملف بأكمله. تبقى المنشورات الخارجية والقواعد الأخرى والوسائط وذاكرة المزود والنسخ المنفصلة.'))+
+    hint(T('A local marker blocks matching restores in this database. This does not securely erase disk sectors or prevent altered copies.','يمنع سجل محلي استعادة النسخ المطابقة داخل هذه القاعدة. لا يمسح قطاعات القرص بأمان ولا يمنع النسخ المعدلة.'))+
+    btn('data-help="privacy"',T('Cancel','إلغاء'))+btn('id="applyRemoval"',T('Remove permanently','حذف نهائي'),'danger'));
+   $('#applyRemoval').onclick=e=>{
+    e.stopPropagation();
+    run(async()=>{
+     await request('removal',{...args,confirm:true,receipt:plan.receipt});
+     replacement=null;lastAnalysis=deskQuery=retryQuery=undefined;filters={};
+     dialog.close();await refresh()
+    })
+   };return
+  }
   if(op==='market'){
    if(!args.q&&!args.offer&&args.minimum_lift==null){$('#deskResults').innerHTML=empty(T('Enter a search term.','أدخل كلمة للبحث.'));return}
    if(args.q)args.q=args.q.trim();return deskSearch({...args,limit:12})
@@ -212,6 +229,10 @@ document.addEventListener('click',e=>{
   if(op==='save_deck')el.elements.slides.dir=el.elements.direction.value;
   el.querySelector('input').focus();return
  }
+ if(d.desk==='images'){
+  modal(T('Carousel images','صور الشرائح'),'<div id="exportPreview"></div>');
+  return FlowstackExport.carousel($('#exportPreview'),recordList('save_deck')[d.pos],T('en','ar'))
+ }
  if(d.desk==='slides'){
   const row=recordList('save_deck')[d.pos],src=(await call('get_evidence',{id:row.id})).items[0];
   const direction=row.direction||T('ltr','rtl');
@@ -257,12 +278,15 @@ function showHelp(view){
    btn('data-help="preview"',T('Review diagnostic summary','مراجعة ملخص التشخيص'))+
    '<h3>'+T('Remove local records','حذف السجلات المحلية')+'</h3>'+
    hint(T('This clears observations and settings in this workspace. Separate backups, exported files, media and provider caches remain. For device disposal, also remove those files under your operating system’s data policy.','يمسح هذا الإجراء سجلات وإعدادات هذه المساحة. تبقى النسخ المنفصلة والملفات والوسائط والبيانات المؤقتة. احذفها وفق سياسة جهازك عند التخلص منه.'))+
-   btn('data-help="clear"',T('Review removal','مراجعة الحذف'),'danger'))
+   btn('data-help="clear"',T('Review removal','مراجعة الحذف'),'danger')+
+   '<h3>'+T('Block local restoration','منع الاستعادة محليًا')+'</h3>'+
+   hint(T('Remove all workspace data or one Instagram account. Both actions clear all profile settings, saved work and journals. Other accounts retain their observations when you choose Instagram.','احذف بيانات المساحة كاملة أو حساب إنستغرام واحدًا. يحذف الخياران جميع إعدادات الملف والأعمال المحفوظة والسجلات. عند اختيار إنستغرام تبقى مشاهدات الحسابات الأخرى.'))+
+   formDesk('withdraw',select('scope',T('Remove','حذف'),[['instagram',T('Instagram account','حساب إنستغرام')],['workspace',T('Entire workspace','المساحة بالكامل')]])+
+   field('account','Account · leave blank for entire workspace','الحساب · اتركه فارغًا لحذف المساحة كلها','text',128,false),T('Preview impact','معاينة الأثر')))
  }
  if(view==='preview'){
-  const s=JSON.stringify({schema:1,language:T('en','ar'),mode:state.mode,errors:state.settings.memory['local.diagnostics']==='on'?deskErrors:null,media:[]},null,2);
-  modal(T('Local preview','معاينة محلية'),'<pre dir="ltr">'+esc(s)+'</pre>'+btn('data-help="summary"',T('Save locally','حفظ محلي'))+btn('data-help="privacy"',T('Cancel','إلغاء')));
-  return
+  modal(T('Local preview','معاينة محلية'),'<div id="exportPreview"></div>');
+  return FlowstackExport.diagnostics($('#exportPreview'),{language:T('en','ar'),mode:state.mode,errors:state.settings.memory['local.diagnostics']==='on'?deskErrors:null})
  }
  if(view==='setup'){
   let v={};
@@ -319,7 +343,7 @@ document.addEventListener('click',e=>{
    deskErrors=0;await refresh();return showHelp('privacy')
   }
   if(action==='forget'){await call('memory',{action:'delete',key:'audience'});return saved()}
-  if(action==='summary')return textFile(dialog.querySelector('pre').textContent,'application/json','Flowstack-diagnostics.json');
+
   if(action==='copy'){
    const config=$('#agent-config');config.focus();config.select();
    try{await navigator.clipboard.writeText(config.value);$('#agent-status').textContent=T('Copied','تم النسخ')}
