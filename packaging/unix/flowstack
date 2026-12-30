@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+umask 077
+base=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+if [ -d "$base/Flowstack.app" ]; then
+    runtime="$base/Flowstack.app/Contents/Resources/runtime"
+else
+    runtime="$base/runtime"
+fi
+case "${1:-}" in
+    cli|media|transcript)
+        entry="$1.py"
+        shift ;;
+    stdio)
+        entry=app.py
+        shift
+        set -- --stdio "$@" ;;
+    open)
+        entry=app.py
+        shift
+        set -- --open "$@" ;;
+    serve)
+        entry=app.py
+        shift ;;
+    *)
+        echo 'Usage: flowstack {open|serve|stdio|cli|media|transcript} [arguments...]' >&2
+        exit 2 ;;
+esac
+exec python3 -B -E -s -X utf8 "$runtime/$entry" "$@"

@@ -1,0 +1,134 @@
+{
+  "nodes": [
+    {
+      "id": "LLC",
+      "label": "Volume Marketing LLC"
+    },
+    {
+      "id": "OWNER",
+      "label": "the upstream maintainer"
+    },
+    {
+      "id": "BRAND",
+      "label": "Volume"
+    },
+    {
+      "id": "OC",
+      "label": "akibhabad/opencreative"
+    },
+    {
+      "id": "PLUGIN",
+      "label": "Claude plugin"
+    },
+    {
+      "id": "MARKET",
+      "label": "Marketplace entry"
+    },
+    {
+      "id": "EVAL",
+      "label": "Evaluation CLI"
+    },
+    {
+      "id": "SKILL",
+      "label": "OpenCreative skill"
+    },
+    {
+      "id": "VOL",
+      "label": "Optional Volume data interface"
+    },
+    {
+      "id": "FS",
+      "label": "Flowstack design"
+    },
+    {
+      "id": "SKILLS",
+      "label": "skills.sh listing"
+    }
+  ],
+  "edges": [
+    {
+      "source": "LLC",
+      "target": "OC",
+      "relationship": "named copyright holder",
+      "evidence": "S001",
+      "grade": "A"
+    },
+    {
+      "source": "OWNER",
+      "target": "PLUGIN",
+      "relationship": "named author",
+      "evidence": "S002",
+      "grade": "A"
+    },
+    {
+      "source": "OWNER",
+      "target": "MARKET",
+      "relationship": "listed owner",
+      "evidence": "S003",
+      "grade": "A"
+    },
+    {
+      "source": "MARKET",
+      "target": "PLUGIN",
+      "relationship": "local distribution",
+      "evidence": "S003",
+      "grade": "A"
+    },
+    {
+      "source": "OC",
+      "target": "BRAND",
+      "relationship": "README attributes to team",
+      "evidence": "S004",
+      "grade": "B"
+    },
+    {
+      "source": "OC",
+      "target": "PLUGIN",
+      "relationship": "contains",
+      "evidence": "S002",
+      "grade": "A"
+    },
+    {
+      "source": "PLUGIN",
+      "target": "SKILL",
+      "relationship": "points to",
+      "evidence": "S002",
+      "grade": "A"
+    },
+    {
+      "source": "OC",
+      "target": "EVAL",
+      "relationship": "contains",
+      "evidence": "S015",
+      "grade": "A"
+    },
+    {
+      "source": "EVAL",
+      "target": "SKILL",
+      "relationship": "concatenates with references",
+      "evidence": "S015",
+      "grade": "A"
+    },
+    {
+      "source": "SKILL",
+      "target": "VOL",
+      "relationship": "optional examples only",
+      "evidence": "S010",
+      "grade": "A"
+    },
+    {
+      "source": "FS",
+      "target": "SKILL",
+      "relationship": "behavioral donor",
+      "evidence": "S024",
+      "grade": "E"
+    },
+    {
+      "source": "SKILLS",
+      "target": "OC",
+      "relationship": "index entry",
+      "evidence": "S026",
+      "grade": "E"
+    }
+  ]
+}

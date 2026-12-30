@@ -1,0 +1,231 @@
+{
+  "source": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/results/test/scores.json",
+  "grade": "A",
+  "scope": "Recalculation of published votes only. Generated answers unavailable. No new judge or ad run.",
+  "all": {
+    "judgments": 12,
+    "wins": 10,
+    "average": {
+      "skill": {
+        "film": 7.8,
+        "hooks": 7.6,
+        "grounded": 7.4,
+        "fit": 8.4,
+        "easy": 7.2,
+        "overall": 8.0
+      },
+      "plain": {
+        "film": 7.6,
+        "hooks": 7.2,
+        "grounded": 3.3,
+        "fit": 8.2,
+        "easy": 8.2,
+        "overall": 7.1
+      }
+    }
+  },
+  "id": {
+    "bike_shop": {
+      "judgments": 3,
+      "wins": 3,
+      "average": {
+        "skill": {
+          "film": 8.0,
+          "hooks": 8.3,
+          "grounded": 6.7,
+          "fit": 8.3,
+          "easy": 7.0,
+          "overall": 8.3
+        },
+        "plain": {
+          "film": 8.0,
+          "hooks": 6.3,
+          "grounded": 3.3,
+          "fit": 8.3,
+          "easy": 8.3,
+          "overall": 7.0
+        }
+      }
+    },
+    "cleaning_software": {
+      "judgments": 3,
+      "wins": 3,
+      "average": {
+        "skill": {
+          "film": 8.0,
+          "hooks": 8.0,
+          "grounded": 7.3,
+          "fit": 8.7,
+          "easy": 7.0,
+          "overall": 8.0
+        },
+        "plain": {
+          "film": 7.3,
+          "hooks": 7.0,
+          "grounded": 2.7,
+          "fit": 7.7,
+          "easy": 8.3,
+          "overall": 6.7
+        }
+      }
+    },
+    "plant_app": {
+      "judgments": 3,
+      "wins": 2,
+      "average": {
+        "skill": {
+          "film": 7.3,
+          "hooks": 6.7,
+          "grounded": 8.3,
+          "fit": 8.3,
+          "easy": 7.0,
+          "overall": 7.7
+        },
+        "plain": {
+          "film": 8.0,
+          "hooks": 7.3,
+          "grounded": 3.7,
+          "fit": 8.7,
+          "easy": 8.3,
+          "overall": 7.3
+        }
+      }
+    },
+    "travel_mug": {
+      "judgments": 3,
+      "wins": 2,
+      "average": {
+        "skill": {
+          "film": 8.0,
+          "hooks": 7.3,
+          "grounded": 7.3,
+          "fit": 8.3,
+          "easy": 7.7,
+          "overall": 8.0
+        },
+        "plain": {
+          "film": 7.0,
+          "hooks": 8.0,
+          "grounded": 3.7,
+          "fit": 8.3,
+          "easy": 7.7,
+          "overall": 7.3
+        }
+      }
+    }
+  },
+  "judge": {
+    "agy": {
+      "judgments": 4,
+      "wins": 4,
+      "average": {
+        "skill": {
+          "film": 7.8,
+          "hooks": 7.2,
+          "grounded": 7.5,
+          "fit": 8.5,
+          "easy": 7.5,
+          "overall": 8.0
+        },
+        "plain": {
+          "film": 7.0,
+          "hooks": 6.8,
+          "grounded": 3.0,
+          "fit": 7.8,
+          "easy": 7.5,
+          "overall": 6.2
+        }
+      }
+    },
+    "claude": {
+      "judgments": 4,
+      "wins": 3,
+      "average": {
+        "skill": {
+          "film": 7.8,
+          "hooks": 7.8,
+          "grounded": 7.2,
+          "fit": 7.8,
+          "easy": 6.2,
+          "overall": 7.8
+        },
+        "plain": {
+          "film": 7.5,
+          "hooks": 6.8,
+          "grounded": 3.0,
+          "fit": 8.0,
+          "easy": 8.0,
+          "overall": 7.0
+        }
+      }
+    },
+    "codex": {
+      "judgments": 4,
+      "wins": 3,
+      "average": {
+        "skill": {
+          "film": 8.0,
+          "hooks": 7.8,
+          "grounded": 7.5,
+          "fit": 9.0,
+          "easy": 7.8,
+          "overall": 8.2
+        },
+        "plain": {
+          "film": 8.2,
+          "hooks": 8.0,
+          "grounded": 4.0,
+          "fit": 9.0,
+          "easy": 9.0,
+          "overall": 8.0
+        }
+      }
+    }
+  },
+  "skill_position": {
+    "A": {
+      "judgments": 6,
+      "wins": 4,
+      "average": {
+        "skill": {
+          "film": 7.8,
+          "hooks": 7.3,
+          "grounded": 7.7,
+          "fit": 8.3,
+          "easy": 7.2,
+          "overall": 7.8
+        },
+        "plain": {
+          "film": 7.7,
+          "hooks": 7.7,
+          "grounded": 3.7,
+          "fit": 8.7,
+          "easy": 8.2,
+          "overall": 7.5
+        }
+      }
+    },
+    "B": {
+      "judgments": 6,
+      "wins": 6,
+      "average": {
+        "skill": {
+          "film": 7.8,
+          "hooks": 7.8,
+          "grounded": 7.2,
+          "fit": 8.5,
+          "easy": 7.2,
+          "overall": 8.2
+        },
+        "plain": {
+          "film": 7.5,
+          "hooks": 6.7,
+          "grounded": 3.0,
+          "fit": 7.8,
+          "easy": 8.2,
+          "overall": 6.7
+        }
+      }
+    }
+  }
+}

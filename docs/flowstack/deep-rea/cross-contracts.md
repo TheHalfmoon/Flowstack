@@ -1,0 +1,19 @@
+# Independent review · Contracts, scope and schema
+
+Team E reviewed the product and provenance teams’ evidence and the data team’s conceptual SQL on 30 December 2026. The review compared separate local captures, the acquired Git checkout and a disposable SQLite database. It did not query a hosted service.
+
+| Check | Evidence | Review finding and disposition |
+| --- | --- | --- |
+| Billing and quotas | B · U002, U003, M006, M010 | The FAQ, pricing page and MCP plan prose agree on monthly USD 49, 129 and 299. The FAQ and MCP page agree on annual USD 468, 1,188 and 2,988. The three rows have 5, 20 and 60 watches, 250, 1,000 and 3,000 monthly lookups, 1, 3 and 10 seats, and 2, 5 and 10 workspaces. Retain unknown daily research and breakdown limits. Do not convert these counts into total API call budgets. |
+| Vendors | B · U005, U016, M013 | The captured privacy text explicitly assigns Clerk identity, Stripe billing, Supabase Postgres and storage, Vercel hosting and AI gateway, Cloudflare edge and R2, and Trigger.dev refresh jobs. It mentions OAuth 2.1 and operational logging. Provider disclosure provides no evidence of internal table structure or which model powers an individual task. |
+| Legacy and current | B · U002, U006, M002, M005, M010. F · M014 | All 18 names in the inventory occur in the product team’s captured agent index. The crosswalk contains one local target per row. Slideshow editing, TikTok scheduling and AI image credits are described for qualifying Classic accounts. Earlier reporting of 70+ tools in U017 remains historical secondary evidence. This review did not verify the earlier count independently. Neither the current size of the Classic surface nor the removal of specific older tools follows from the 18 names. |
+| Attribution and permitted scope | A · M011, M012, M018, [file manifest](opencreative-files.csv). B · M001 | Compared the 15 files present in the vendored OpenCreative snapshot with the source team’s checkout. All matched byte for byte. The included MIT license preserves the 2026 Volume Marketing LLC notice. The grant covers the distributed material. It supplies no independent right to access or redistribute hosted datasets. The client’s 19 suggested niches are guidance. Do not constrain server behavior from them. |
+| Reciprocal review | A · M011–M012. B · M002–M006 | Team B checked the source locations and recommended recording the 19 labels, now M018. Team A independently compared names, access split and CSV order with its captured index and flagged earlier tool-count claims for historical treatment. |
+
+## Independent data checks
+
+**E · M016** The initial SQL rejected a product attached to another workspace’s brand and a duplicate organic observation. It accepted an ad linked to the wrong post within the same workspace, two rows for one brand watch, and two current values for one memory key. Snapshot descriptions also promised units without a unit column.
+
+The schema author added a compound ad-to-post constraint, uniqueness for watches and current memories, and a required unit column. An independent rerun against the regenerated [concept.sql](concept.sql) confirmed that all five invalid cases were rejected and the field was present. The included [check-concept.cjs](check-concept.cjs) adds a matching positive insert and a final foreign key check. Run it with Node.js 24 in this directory using `node check-concept.cjs`.
+
+**Disposition** · The revised conceptual constraints address these specific examples. Uniqueness alone does not implement safe retries, immutable memory history, report provenance or authorization. Test those at application and worker boundaries before multiuser deployment. The review covers the conceptual model and documentary mapping only. It confers no live parity, legal clearance or deployment approval.

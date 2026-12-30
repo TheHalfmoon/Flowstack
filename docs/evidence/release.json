@@ -1,0 +1,81 @@
+{
+  "kind": "Sanitized historical engineering run before public migration",
+  "revision": "881c38857a6b93819cc9b86604dfdca357f74eaf",
+  "public_pilot": "c69e74c30a2934c08ff47204ae67a8dd6b9df78d",
+  "environments": [
+    "Windows 11 x64 CPython 3.14.7",
+    "Ubuntu WSL2 CPython 3.14.4"
+  ],
+  "tests": {
+    "core": {
+      "status": "PASS",
+      "command": "python -B -m unittest discover -s tests -v",
+      "seconds": 34.67
+    },
+    "evaluation": {
+      "status": "PASS",
+      "command": "python -B -m unittest discover -s tests/founder_eval -v",
+      "seconds": 2.48
+    },
+    "wsl": {
+      "status": "PASS",
+      "command": "Ubuntu WSL2, repeat both unittest commands. One optional FFmpeg video test skipped.",
+      "seconds": 23.34
+    },
+    "ddl": {
+      "status": "PASS",
+      "command": "node docs/flowstack/deep-rea/check-concept.cjs",
+      "seconds": 0.09
+    },
+    "founder": {
+      "status": "PASS",
+      "command": "python -B tests/acceptance.py scratch/founder",
+      "seconds": 43.79
+    },
+    "desk": {
+      "status": "PASS",
+      "command": "python -B tests/desk_smoke.py scratch/desk",
+      "seconds": 7.79
+    },
+    "research": {
+      "status": "PASS",
+      "command": "python -B tests/dashboard_smoke.py",
+      "seconds": 20.44
+    },
+    "browser": {
+      "status": "PASS",
+      "command": "python -B tests/browser_smoke.py",
+      "seconds": 17.17
+    },
+    "clients-packaged": {
+      "status": "PASS",
+      "command": "python -B tests/clients.py scratch/clients.json --installed EXTRACTED_APP",
+      "seconds": 34.15
+    },
+    "postral": {
+      "status": "PASS",
+      "command": "python -B tests/check_postral.py ABSOLUTE_OWNER_EXECUTABLE",
+      "seconds": 1.96
+    },
+    "installed": {
+      "status": "PASS",
+      "command": "python -B tests/installed_windows.py CURRENT_ZIP PRIOR_ZIP",
+      "seconds": 122.12
+    }
+  },
+  "matrix": "matrix/qualification.csv",
+  "product_release": "HOLD",
+  "remote_verification": "GitHub Actions by public commit",
+  "postral": {
+    "contract": "owner-json/v1",
+    "binary": "af79dc70678a14407de4569ea3876f51e0423707cc6b72380abbf5e5555bdbfa",
+    "drafts": [
+      "draft",
+      "draft"
+    ],
+    "requires_approval": true,
+    "idempotent": true,
+    "conflict_rejected": true,
+    "scheduled": 0
+  }
+}

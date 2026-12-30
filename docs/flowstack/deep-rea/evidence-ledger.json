@@ -1,0 +1,647 @@
+[
+  {
+    "id": "U001",
+    "url": "https://tryvolume.app/terms",
+    "locator": "23 Dec 2026, introductory scope and Acceptable use",
+    "grade": "B",
+    "finding": "Website use included. Bars using Volume to build, benchmark for resale or train a competing competitive-intelligence, ad-library or scraping product. Forbids commercial redistribution, circumvention and trial abuse. Signed enterprise agreement can supersede.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U002",
+    "url": "https://tryvolume.app/faq",
+    "locator": "10 Dec 2026, pricing and trial, coverage and exclusions",
+    "grade": "B",
+    "finding": "Self-serve monthly and annual rates, cancellation, price adjustments, morning refresh and live lookups. Nineteen niches claimed. No audio trends, no free plan, legacy creation capabilities excluded for new subscribers.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U003",
+    "url": "https://tryvolume.app/pricing",
+    "locator": "Core through Enterprise and pricing FAQ",
+    "grade": "B",
+    "finding": "Three self-serve tiers differ by watches, monthly lookups, daily research and breakdown allowances, seats and workspaces. Monday email and Slack. Enterprise custom daily coverage and 30-day pilot.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U004",
+    "url": "https://tryvolume.app/about",
+    "locator": "10 Dec 2026, who makes Volume and audience",
+    "grade": "B",
+    "finding": "Volume Marketing LLC, cofounder the product team, Scratch AI and Arrow team. Targets growth teams, agencies and founders. Six named sources appear beside a five-platform label.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U005",
+    "url": "https://tryvolume.app/privacy",
+    "locator": "23 Dec 2026, account data, MCP logs, retention and sub-processors",
+    "grade": "B",
+    "finding": "Names Clerk, Stripe, Supabase, Vercel, Cloudflare, Trigger.dev, AI and public-data vendors, email providers and optional publishing, analytics and editor services. Describes workspace data, deletion, logs and recording retention.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U006",
+    "url": "https://tryvolume.app/llms.txt",
+    "locator": "Product description, MCP, pricing, weekly pages, hooks and trends",
+    "grade": "B",
+    "finding": "Four public tool names, 14 primary authenticated names and earlier tools for existing customers. Public 2x TikTok trend screen, fortnight comparisons, frozen monthly pages, ET time analysis and 13 rule-based hook types claimed.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U007",
+    "url": "https://tryvolume.app/working",
+    "locator": "30 Dec 2026, summary, format methodology and questions",
+    "grade": "B",
+    "finding": "Twenty niches. At least 2x account typical recent views for TikTok videos and Reels, likes for IG carousels. General format eligibility needs 3 distinct accounts. Damped ranking uses breadth and relative lift. Dated copies. Slideshow subset references two standout posts.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U008",
+    "url": "https://app.tryvolume.app/start",
+    "locator": "Initial public response, product step",
+    "grade": "C",
+    "finding": "First of six steps asks for website, app name or social handle. Preview labels include niche, category and audience. Read, back and continue controls visible. No submission.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U009",
+    "url": "https://app.tryvolume.app/welcome?from=site",
+    "locator": "Initial public response, sign-in",
+    "grade": "C",
+    "finding": "Sign-in and account-creation text plus a new-user link. Actual identity choices and credential flow untested.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U010",
+    "url": "https://tryvolume.app/",
+    "locator": "Homepage, initial text and links",
+    "grade": "C",
+    "finding": "Website or competitor field, category rankings, watch links, sample creative cards, buyer and creator previews, assistant connection, support and policy navigation. Demo duration label only.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U011",
+    "url": "https://tryvolume.app/breakdowns",
+    "locator": "Unique linked paths grouped by directory in public index",
+    "grade": "C",
+    "finding": "20 category, 250 brand, 120 format and 15 comparison destinations linked. A weekly email call to action appears. Counts are navigation coverage only.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U012",
+    "url": "https://tryvolume.app/categories/ai-saas",
+    "locator": "Public category sample, initial markup",
+    "grade": "C",
+    "finding": "30-day TikTok and Instagram company rankings plus format, hook and post cards. Email and agent actions. Ten distinct brand links and eight format links.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U013",
+    "url": "https://tryvolume.app/guides",
+    "locator": "Guide list, blog date groups and Classic notice",
+    "grade": "B",
+    "finding": "The index groups September slideshow and posting articles and November analytics comparisons. Classic-only editor, image credits and TikTok scheduling. One guide and 19 blog links.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U014",
+    "url": "https://tryvolume.app/data-deletion",
+    "locator": "4 Oct 2026, Instagram, TikTok and whole account",
+    "grade": "B",
+    "finding": "Settings and platform revocation, Instagram removal via Meta or email, distinction between internal records and previously published media, 30-day request and backup expiry.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U015",
+    "url": "https://tryvolume.app/mcp",
+    "locator": "Agent onboarding example, comparison table and prompt cards",
+    "grade": "B",
+    "finding": "Examples connect through OAuth, consult a briefing and watchlist, inspect competitors and posts, then ask the agent for scripts and negative examples. Mentions storyboards, transcripts, timed beats and text reads.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U016",
+    "url": "https://tryvolume.app/terms",
+    "locator": "Enterprise, account responsibilities, trials, billing and cancellation",
+    "grade": "B",
+    "finding": "Adult account, plan limits and teammate responsibilities. Stripe auto-renewal, possible temporary verification, suspension including MCP for late invoices, price notice and legacy approval requirements.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U017",
+    "url": "https://virlo.ai/compare/virlo-vs-volume",
+    "locator": "19 Nov pricing and comparison, corroborated by independent 5 Dec desk review and 28 Nov directory",
+    "grade": "D",
+    "finding": "Historical Core and Pro monthly rates $29.99 and $69.99, annual $299 and $699, 60 and 300 posts, 100 and 400 image credits, 3 and 15 watched accounts. November comparison and December explainer also report over 70 MCP tools.",
+    "reviewed": "2026-12-30",
+    "corroboration": [
+      "https://digitalmarketingsupermarket.com/blog/tryvolume-tiktok-slideshow-editor-explained/",
+      "https://creatorstoolbox.com/products/volume"
+    ]
+  },
+  {
+    "id": "U018",
+    "url": "https://creatorstoolbox.com/updates/volume-volume-launches-a-workspace-for-marketers-and-agents",
+    "locator": "18 Nov post, 19 Nov podcast introduction, 30 Nov launch video transcript at 00:23 to 00:43 and 5 Dec explainer",
+    "grade": "D",
+    "finding": "Agent research and TikTok scheduling coexisted in November messaging. Slideshow creation and a Mac editor in limited beta were also described in the 18 Nov post and 5 Dec explainer.",
+    "reviewed": "2026-12-30",
+    "corroboration": [
+      "https://podscan.fm/podcasts/polymaths-pod/episodes/jake-coppen-on-selling-now-to-lineleap-and-building-scratch-ai",
+      "https://www.launchvideo.com/directory/volume",
+      "https://digitalmarketingsupermarket.com/blog/tryvolume-tiktok-slideshow-editor-explained/"
+    ]
+  },
+  {
+    "id": "U019",
+    "url": "https://digitalmarketingsupermarket.com/blog/tryvolume-tiktok-slideshow-editor-explained/",
+    "locator": "5 Dec pricing and studio overview, compared with 28 Nov directory and 30 Nov launch description",
+    "grade": "D",
+    "finding": "Historical descriptions agree on unlimited TikTok account connections, scheduled TikTok posts, an Instagram carousel workflow and a social-tool allowance of 1000 and 3000 on Core and Pro respectively. Verify each field against the cited pair in REA-05.",
+    "reviewed": "2026-12-30",
+    "corroboration": [
+      "https://creatorstoolbox.com/products/volume",
+      "https://www.launchvideo.com/directory/volume"
+    ]
+  },
+  {
+    "id": "U020",
+    "url": "https://tryvolume.app/privacy",
+    "locator": "Optional social connections, Mac reports, rights and deletion",
+    "grade": "B",
+    "finding": "TikTok draft or scheduled delivery and optional Instagram Professional publishing scopes. Social connections optional. Mac diagnostic reports require confirmation and additional opt-in for footage or exports. Selective retention and revocation documented.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U021",
+    "url": "https://tryvolume.app/stories/scratch-ai",
+    "locator": "Own-app story",
+    "grade": "B",
+    "finding": "Team attributes early growth to hand-made slideshows. First-party success narrative only.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U022",
+    "url": "https://virlo.ai/compare/virlo-vs-volume",
+    "locator": "19 Nov 2026, Virlo description and pricing",
+    "grade": "B",
+    "finding": "Virlo advertises its own research product, REST and MCP and a seven-day trial. Official for Virlo only, with a commercial incentive.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U023",
+    "url": "https://tryvolume.app/faq",
+    "locator": "Limits of available public evidence",
+    "grade": "F",
+    "finding": "Authenticated screens, exact thresholds outside documented surfaces, role matrix, date of legacy transition, recurring user requests, live provider latency and billing edge cases remain unresolved.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U024",
+    "url": "https://tryvolume.app/terms",
+    "locator": "Independent evaluation policy in REA-06 and REA-09",
+    "grade": "E",
+    "finding": "Acceptance cases and architecture proposals derive from founder requirements and engineering judgment. No Volume code, service data or design assets are proposed for implementation.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U025",
+    "url": "https://tryvolume.app/",
+    "locator": "Feature descriptions and illustrative market cards",
+    "grade": "B",
+    "finding": "Mentions three-second hook loops, groupings by momentum, Meta ad status, X and LinkedIn signals, official and third-party accounts, comment and Reddit clusters, workspace memory and creators ranked for intent. Examples do not verify predictions.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U026",
+    "url": "https://tryvolume.app/pricing",
+    "locator": "Enterprise inquiry form in initial document",
+    "grade": "C",
+    "finding": "Work email, company website and up to three target suggestions requested. Pilot inquiry action visible. Submission untested.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "U027",
+    "url": "https://tryvolume.app/working",
+    "locator": "Public controls, initial response",
+    "grade": "C",
+    "finding": "Free connector links and copy action, Markdown link, brand-fit form, per-format AI handoff and optional weekly email action visible. Delivery untested.",
+    "reviewed": "2026-12-30",
+    "corroboration": []
+  },
+  {
+    "id": "M001",
+    "url": "https://tryvolume.app/terms",
+    "locator": "Acceptable use + Enterprise agreements, 23 Dec 2026",
+    "grade": "B",
+    "finding": "Use restrictions include competing intelligence, ad-library and scraping products. A separate signed enterprise agreement can supersede these terms."
+  },
+  {
+    "id": "M002",
+    "url": "https://tryvolume.app/llms.txt",
+    "locator": "Free Public Agent Endpoint",
+    "grade": "B",
+    "finding": "Four read-only tools are named. HTTP GET and Streamable HTTP JSON-RPC are described. Limits are 15 calls in 10 minutes and 40 daily per IP."
+  },
+  {
+    "id": "M003",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Find what’s working, dated 10 Dec 2026",
+    "grade": "B",
+    "finding": "Search, individual post and ad breakdown, format and hook lookup are separate actions."
+  },
+  {
+    "id": "M004",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Study companies and creators",
+    "grade": "B",
+    "finding": "Four operations cover company comparisons for up to five companies, buyer conversations, company ranking and creator search."
+  },
+  {
+    "id": "M005",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Know what to make next",
+    "grade": "B",
+    "finding": "Six actions cover briefings, watch scopes, memory, production status, event feeds and sending feedback to the provider. Earlier accounts have unspecified additional tools."
+  },
+  {
+    "id": "M006",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "How to connect + Questions + What each plan includes",
+    "grade": "B",
+    "finding": "Remote account-based OAuth is documented for Claude, Claude Code, ChatGPT, Cursor and Codex. Plan prose includes Google ads while some per-tool lists omit them."
+  },
+  {
+    "id": "M007",
+    "url": "https://tryvolume.app/mcp/skill.md",
+    "locator": "Workflow steps 1–3 + preamble",
+    "grade": "B",
+    "finding": "Client guidance requests a short intent, reads context, compares companies and illustrates search fields. Reach rank, variation count and duration are considered together."
+  },
+  {
+    "id": "M008",
+    "url": "https://tryvolume.app/mcp/skill.md",
+    "locator": "Workflow steps 4–6",
+    "grade": "B",
+    "finding": "Guidance calls for close inspection of 2–4 examples, opening timing, source links, contrary examples and confidence labels before making production decisions."
+  },
+  {
+    "id": "M009",
+    "url": "https://tryvolume.app/mcp/setup.md",
+    "locator": "Steps 1–3",
+    "grade": "B",
+    "finding": "Setup discusses client configuration and a two-week search, two close reads, three drafts and recurring Monday email. This is a suggested client routine."
+  },
+  {
+    "id": "M010",
+    "url": "https://tryvolume.app/llms.txt",
+    "locator": "What it does + Pricing + What it does not do",
+    "grade": "B",
+    "finding": "Morning checks and Monday Slack and email summaries are listed. New plans omit older production features."
+  },
+  {
+    "id": "M011",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/research-sources.md#L19-L23",
+    "locator": "OpenCreative 651aa48, research-sources lines 19–23",
+    "grade": "A",
+    "finding": "The released client reference gives four public method signatures in shorthand, including query and type filters. It contains no server schema."
+  },
+  {
+    "id": "M012",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L38-L42",
+    "locator": "OpenCreative 651aa48, SKILL lines 38–42",
+    "grade": "A",
+    "finding": "Two client GET examples supply niche and limit=8, plus a client identification header. No response contract follows from the examples."
+  },
+  {
+    "id": "M013",
+    "url": "https://tryvolume.app/terms",
+    "locator": "Trials, billing, and cancellation + Third-party AI clients",
+    "grade": "B",
+    "finding": "Past-due payment pauses MCP access and the customer manages third-party AI client permissions. No application error payload is specified."
+  },
+  {
+    "id": "M014",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Questions",
+    "grade": "F",
+    "finding": "Exact wire schemas, response field types, error codes, pagination tokens and legacy tool inventory remain unestablished by reviewed material."
+  },
+  {
+    "id": "M015",
+    "url": "mcp-contracts.json",
+    "locator": "Flowstack local interface proposal, version 0.1.0",
+    "grade": "E",
+    "finding": "The local object envelope, bounded selectors, vocabulary and validation rules are independent engineering choices."
+  },
+  {
+    "id": "M016",
+    "url": "REA-26-integrations.md",
+    "locator": "Local boundary and proposed controls, REA-26 through REA-29",
+    "grade": "E",
+    "finding": "Workspace scoping, revisions, change watermarks, reporting gates and release tests are proposed independent controls."
+  },
+  {
+    "id": "M017",
+    "url": "https://tryvolume.app/mcp/skill.md",
+    "locator": "Opening paragraph, steps 2–4",
+    "grade": "B",
+    "finding": "The playbook mentions nine-frame storyboards, the opening three seconds, account-relative lift, save rate and estimated media value. Frame selection and metric formulas are unspecified."
+  },
+  {
+    "id": "M018",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L43",
+    "locator": "OpenCreative 651aa48, SKILL line 43",
+    "grade": "A",
+    "finding": "The published client suggests 19 niche labels. Server-side enumeration and coverage are unknown."
+  },
+  {
+    "id": "S001",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/LICENSE#L1-L21",
+    "locator": "LICENSE 1-21",
+    "grade": "A",
+    "finding": "MIT and Copyright (c) 2026 Volume Marketing LLC. The permission and copyright notice must accompany copies or substantial portions."
+  },
+  {
+    "id": "S002",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/.claude-plugin/plugin.json#L2-L12",
+    "locator": ".claude-plugin/plugin.json 2-12",
+    "grade": "A",
+    "finding": "The v1.0.0 MIT plugin names the upstream maintainer (Volume) and points to the bundled OpenCreative skill."
+  },
+  {
+    "id": "S003",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/.claude-plugin/marketplace.json#L4-L13",
+    "locator": ".claude-plugin/marketplace.json 4-13",
+    "grade": "A",
+    "finding": "the upstream maintainer owns the marketplace entry. Its source resolves to the same project directory."
+  },
+  {
+    "id": "S004",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/README.md#L7-L71",
+    "locator": "README.md 7-71",
+    "grade": "B",
+    "finding": "Installation routes, public team attribution to Volume, optional source list and limitations. No ad execution claim."
+  },
+  {
+    "id": "S005",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L9-L45",
+    "locator": "skills/opencreative/SKILL.md 9-45",
+    "grade": "A",
+    "finding": "A chat response and optional workspace artifacts serve different contexts. Research covers buyer language and observed content in roughly six lookups. Blocked sources are skipped. Volume is optional."
+  },
+  {
+    "id": "S006",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L47-L56",
+    "locator": "skills/opencreative/SKILL.md 47-56",
+    "grade": "A",
+    "finding": "Ideally two buyer-derived and two post/ad-derived ideas, two or more origins, at most two concepts per source, at most one original concept. Label transfers, preserve exact facts, anonymize reviews and avoid inferring profit."
+  },
+  {
+    "id": "S007",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L60-L85",
+    "locator": "skills/opencreative/SKILL.md 60-85",
+    "grade": "A",
+    "finding": "Four buyer motivations, varied demos, short natural openings and a continuous four to six seconds of product proof. Keep the response below 900 words."
+  },
+  {
+    "id": "S008",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L87-L108",
+    "locator": "skills/opencreative/SKILL.md 87-108",
+    "grade": "A",
+    "finding": "Sector-specific claim precautions, confirmed offers, 55–68 spoken words for 30s, tonal contrast, one static talking head maximum and a relative testing plan."
+  },
+  {
+    "id": "S009",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L112-L124",
+    "locator": "skills/opencreative/SKILL.md 112-124",
+    "grade": "A",
+    "finding": "First choice, four briefs with opening variants and timed beats, shoot order with ten spare minutes, two traps and a short testing plan."
+  },
+  {
+    "id": "S010",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/research-sources.md#L5-L23",
+    "locator": "skills/opencreative/references/research-sources.md 5-23",
+    "grade": "A",
+    "finding": "Review, comparison, ad, social and trend research alternatives. Four optional public client call examples appear without implementation."
+  },
+  {
+    "id": "S011",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/voice-of-customer.md#L5-L19",
+    "locator": "skills/opencreative/references/voice-of-customer.md 5-19",
+    "grade": "A",
+    "finding": "Prefers 2–3 stars and verbatim language for pain, switching, doubt and desired outcomes. Guesses have to be explicit."
+  },
+  {
+    "id": "S012",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/hook-engineering.md#L5-L30",
+    "locator": "skills/opencreative/references/hook-engineering.md 5-30",
+    "grade": "A",
+    "finding": "Visual, voice and text opening. Eight hook mechanics and eight lines of unwanted phrasing."
+  },
+  {
+    "id": "S013",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/format-archetypes.md#L5-L16",
+    "locator": "skills/opencreative/references/format-archetypes.md 5-16",
+    "grade": "A",
+    "finding": "Ten formats mapped by stage, effort and sequence. The carousel is one format in a strategy reference."
+  },
+  {
+    "id": "S014",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/creative-testing-matrix.md#L5-L33",
+    "locator": "skills/opencreative/references/creative-testing-matrix.md 5-33",
+    "grade": "A",
+    "finding": "High order value, sub-100 USD or local and zero-budget branches have different example thresholds. Source rules only. No empirical validation supplied."
+  },
+  {
+    "id": "S015",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/run_eval.py#L21-L75",
+    "locator": "evals/run_eval.py 21-75",
+    "grade": "A",
+    "finding": "Default Sonnet generation, one Claude judge by default, six dimensions and same enabled tool list. Only one arm appends the concatenated skill and references."
+  },
+  {
+    "id": "S016",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/run_eval.py#L78-L119",
+    "locator": "evals/run_eval.py 78-119",
+    "grade": "A",
+    "finding": "Deterministic order per judge and scenario. Three supported judge CLIs. Reports mean scores and count of skill wins."
+  },
+  {
+    "id": "S017",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/scenarios.json#L1-L108",
+    "locator": "evals/scenarios.json 1-108",
+    "grade": "A",
+    "finding": "Four test and thirteen practice cases, each with a user request and judge persona."
+  },
+  {
+    "id": "S018",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/results/test/scores.json#L1-L425",
+    "locator": "evals/results/test/scores.json 1-425",
+    "grade": "A",
+    "finding": "Recomputed 10/12 votes, 7.1 to 8.0 overall, 3.3 to 7.4 grounded and 8.2 to 7.2 ease. These are saved votes for four answer pairs."
+  },
+  {
+    "id": "S019",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/examples/travel-mug.md#L3-L77",
+    "locator": "examples/travel-mug.md 3-77",
+    "grade": "A",
+    "finding": "Fictional Trailcrumb example. One TikTok source, two uses of one Zappos page, one original idea and a daily split of 100 plus four times 37.50 USD."
+  },
+  {
+    "id": "S020",
+    "url": "https://github.com/akibhabad/opencreative/compare/4b9e2ac...651aa48",
+    "locator": "Git history 4b9e2ac → 651aa48",
+    "grade": "A",
+    "finding": "All three commits. Only README edits and one illustration deletion after the initial release."
+  },
+  {
+    "id": "S021",
+    "url": "https://github.com/akibhabad/opencreative/blob/4b9e2acd191fc566971ba250d319ce78ce0d86e0/examples/travel-mug.png",
+    "locator": "examples/travel-mug.png initial commit",
+    "grade": "A",
+    "finding": "A static opening brief for the eight-hour mug check, removed in 184e739. No rendering engine demonstrated."
+  },
+  {
+    "id": "S022",
+    "url": "https://api.github.com/users/akibhabad/repos?per_page=100",
+    "locator": "Public repository list 2026-12-30",
+    "grade": "F",
+    "finding": "No additional Volume release verified from the author listing, public organization memberships or capped registry searches. Additional releases remain unknown."
+  },
+  {
+    "id": "S023",
+    "url": "https://github.com/akibhabad/opencreative/tree/651aa480c751cf9e58d8ada0b46e4fae1a3a450e",
+    "locator": "Git tree HEAD",
+    "grade": "A",
+    "finding": "Fifteen files. A single Python evaluator and no shipped frontend, hosted MCP server, model weights, raw answer pairs or native backend implementation in this snapshot."
+  },
+  {
+    "id": "S024",
+    "url": "https://github.com/akibhabad/opencreative/tree/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative",
+    "locator": "Flowstack proposal derived from skill and references",
+    "grade": "E",
+    "finding": "Separate evidence retrieval, creative composition and validation, keep source language alongside locale-specific drafts and gate unverified claims."
+  },
+  {
+    "id": "S025",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/results/test/scores.json#L128-L224",
+    "locator": "Generated answer identity example vs votes",
+    "grade": "F",
+    "finding": "Judges mention a seatbelted mug, lunch break and CNN. The displayed example has different content. The actual evaluated answer text is unknown."
+  },
+  {
+    "id": "S026",
+    "url": "https://skills.sh/akibhabad/opencreative/opencreative",
+    "locator": "Skill catalog entry title and repository path",
+    "grade": "E",
+    "finding": "A skills.sh entry under the same repository identity provides a distribution lead. Treat it as an index of the same work."
+  },
+  {
+    "id": "L001",
+    "url": "../../../engine.py",
+    "locator": "enrich, state, operate",
+    "grade": "A",
+    "finding": "Local implementation of transparent cohort ranking and workflow operations."
+  },
+  {
+    "id": "L002",
+    "url": "analytics-evaluation.json",
+    "locator": "seed 7301",
+    "grade": "E",
+    "finding": "The final 200 records had 25 planted spikes. 24 true detections, no false detections."
+  },
+  {
+    "id": "L003",
+    "url": "../../../tests/test_engine.py",
+    "locator": "test_stdio_workflow",
+    "grade": "A",
+    "finding": "A real subprocess exercises 18 local mappings and a separate sprint operation."
+  },
+  {
+    "id": "L004",
+    "url": "../../../creative.py",
+    "locator": "sprint",
+    "grade": "A",
+    "finding": "Independent deterministic English and Arabic drafting rules with per-host limits."
+  },
+  {
+    "id": "L005",
+    "url": "windows-kernel.json",
+    "locator": "methods",
+    "grade": "E",
+    "finding": "Pixel differences agree on the Windows fixture. The full-video timing advantage is small and inconsistent."
+  },
+  {
+    "id": "L006",
+    "url": "concept.sql",
+    "locator": "expanded schema",
+    "grade": "E",
+    "finding": "A proposed application model. Physical implementation upstream remains unknown."
+  },
+  {
+    "id": "L007",
+    "url": "costs.csv",
+    "locator": "scenario rows",
+    "grade": "E",
+    "finding": "Illustrative capacity and unit cost assumptions, no vendor quotes."
+  },
+  {
+    "id": "L008",
+    "url": "../egm/consolidated_review_report.md",
+    "locator": "review findings",
+    "grade": "E",
+    "finding": "Original proposal has three implementation readiness blockers. Review is distinct from the responses."
+  },
+  {
+    "id": "L009",
+    "url": "../Master-Plan-V1.md",
+    "locator": "Authority and outcome",
+    "grade": "F",
+    "finding": "Earlier master prompt and live Postral interface not verified."
+  },
+  {
+    "id": "L010",
+    "url": "../../../app.py",
+    "locator": "Protocol and Handler",
+    "grade": "A",
+    "finding": "Local-only JSON transport and stdio operations with revision checks."
+  },
+  {
+    "id": "L011",
+    "url": "../../../tests/test_creative.py",
+    "locator": "test_storyboards",
+    "grade": "A",
+    "finding": "Synthetic bilingual creative checks, no external service."
+  },
+  {
+    "id": "L012",
+    "url": "../../../media.py",
+    "locator": "analyze",
+    "grade": "A",
+    "finding": "Optional local FFmpeg, OCR and speech pipeline."
+  }
+]

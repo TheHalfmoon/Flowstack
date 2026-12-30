@@ -1,0 +1,53 @@
+{
+  "system": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "network": [
+    [
+      1,
+      "lo"
+    ]
+  ],
+  "sha256": "d42693e938ed5527cecc2a216d4ddd0a2d3f30a1777af2135a1d1ec79f340dcc",
+  "bytes": 80821,
+  "checks": [
+    "identical independent package hashes",
+    "new offline empty profile, private file and seven HTTP assets",
+    "approval, known ranking and stale backup",
+    "restart and HTTP to CLI equality",
+    "stdio MCP ranking agreement and default read-only permissions",
+    "CLI export and fresh-store restore",
+    "Python host parent pipe lifecycle on Linux",
+    "unknown file refusal, lock, reinstall and profile-preserving removal",
+    "V1 runtime to V2 upgrade preserving legacy collection and leaders"
+  ],
+  "runtime_files": {
+    "flowstack": "c6b2b1389ebcee5d655a835b3acad8cb673b45a275243a17b53dc0c3b99ff2f3",
+    "runtime/app.py": "4da03e17823a6251f8f3b9cb46be723a6d74a284fcbba03c38efe5345e7a5234",
+    "runtime/cli.py": "5db35cf6c041c2a272cf78e0c177f86311f8d5afdcc8062eec97c919514ee3fe",
+    "runtime/connectors.py": "c5fbdb307b39a959e670c62921a19a41230194170c830f9d126052dadda1eeff",
+    "runtime/creative.py": "741a00773f0b132671432370eeed7507887eee5fbb1e2687298b5b5973162713",
+    "runtime/desk.css": "caac88349d340a4d0bdf9c2008d120f962bab91d63190133805ca0ff56ce7d4f",
+    "runtime/desk.js": "7587405226e11b5ae31236573d5110ad335ad9f561ddb8aff52d60e092866da3",
+    "runtime/docs/flowstack/deep-rea/mcp-contracts.json": "99dbb8fef343fa07d3a7e40ebdedf01b2d9cfe777dfc4568bde7bd4c72a7553c",
+    "runtime/engine.py": "874bd734d7bc0f81ce4ea7d980da7db25726d3cc93a63d6643cda1ba544e3e21",
+    "runtime/index.html": "ebbd6187987c5a5c49d94b09fe799907d2c439e6f192dcf39e57d81e4156ccce",
+    "runtime/ledger.py": "ef5c3db0786381c02cf51f4af87dd415016d3e2beb0ef4134e4604c8a1cec404",
+    "runtime/mac_host.py": "d43e484423cc64b4d48e3bb1519100882e4355b447deb8179f55cef0132ec248",
+    "runtime/media.py": "73b5f582522e941358f5e23953ecb4783905d2de0faa7ffd0032e64334e81888",
+    "runtime/operations.py": "e61aee1053eb119629408866934c797bfbcc2be520fbfe74fd6743e5cfc91d44",
+    "runtime/postral.py": "eaf93e5ad61ca5e070af8483dc265f2821461624fdc1c9cc421304a559cbb307",
+    "runtime/report.py": "01ebfd84ad23ccb32f87ae80ec75f686bbcd0785dafe5d812c27e10a9674ba61",
+    "runtime/research.py": "db1352b8c3e9b6aa4b528c49f9f05f18b5c7c69f5d2d46411db6c91e9f3ae295",
+    "runtime/sample.py": "e1fb4c82eef4e745e311ed00d0bb47bce7f689061f1eaf71affbf96f76dd3b1f",
+    "runtime/scenarios.py": "632431b85bd6f8d94fdf2376257d2ec2e175ab2dcfed57574750f70cbb7cc315",
+    "runtime/storage.py": "b8265f85081309476a1da8aa83f47947d3c481550530fff2c3ec5e3d73fc51f2",
+    "runtime/studio.css": "aca1ee5ef958546cc46ebcce47b6b6c8ab686c1eef2446e9d50f675f268297cf",
+    "runtime/studio.js": "047749da3767e48e26ff54b4f94a13d7b90892445334ddb4864e6126bd9b012e",
+    "runtime/style.css": "ef1c77689c7e9e4a261ba156dbb48fe5620b20fb4bcbe8098fac8ae2d5283aa8",
+    "runtime/third_party/opencreative/LICENSE": "164bd385716bf45bc26791f56c16feaa1ddb6c1a479d4cb9d14ec676c8677697",
+    "runtime/transcript.py": "9f09c528d8904806a7999dc8b5e1e1c5868cb1aab003100dca0b02cc4c92cc51",
+    "runtime/ui.js": "bd87fc2727408d96a076b9888b5c4e8f16707e8d813b0593e1c87c0ba86190ee"
+  },
+  "tools": 70,
+  "result": "PASS for isolated Linux server workflows only"
+}

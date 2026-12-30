@@ -1,0 +1,22 @@
+# Engineering status
+
+[Canonical repository](https://github.com/TheHalfmoon/Flowstack) · [Next work](CONTINUATION.md) · [Evidence](docs/evidence/README.md)
+
+**Release decision remains HOLD.** The application is usable for local evaluation. Complete product qualification is open. The first sanitized revision preserves V1 at [c69e74c](https://github.com/TheHalfmoon/Flowstack/commit/c69e74c30a2934c08ff47204ae67a8dd6b9df78d). V2 extends it without importing private history. See [Master Plan V2](docs/flowstack/Master-Plan-V2.md) and [all 83 criteria](docs/evidence/matrix/qualification.csv).
+
+|Order|Verified work in the incoming snapshot|Still required|
+|---|---|---|
+|FS00|Five-stage EGM, baseline rerun, correction of three earlier blockers|Recheck every new boundary|
+|FS01|83 rows, 43 chapters and 15 MIT donor hashes|Resolve missing capabilities independently|
+|FS02|Typed imports, replay, historical keys, conflicts, restoration and isolation|Bound resource use on larger datasets|
+|FS03|Strict evaluator, negatives, frozen chart proxy and synthetic comparison|Independent time-labelled spike cohort|
+|FS04|Timed corrections, OCR, scene timing, English and Arabic measurements|Saudi speech, natural mixed speech and quality gates|
+|FS05|Four analyst journeys, both languages, 24 requested runs plus eight CLI runs|Representative operator and language review|
+|FS06|70 operations compared through SDK stdio, API and CLI including aliases|Individual host compatibility and separate permission model for any remote transport|
+|FS07|Windows clean install, recovery, upgrade and removal under a disposable profile|Manual visible desktop, release signing and clean-host tests|
+|FS08|One independent public chart archive and local Postral v1 draft creation|Provider-specific rights, fresh data and withdrawal beyond caches|
+|FS09|Five repetitions per scale through 100k. Native C, C++ and Rust differential evidence|Million-row job and sustained capacity. No mandatory native kernel yet|
+|FS10|15 local checks met, 43 partial and 25 absent on the incoming matrix|Work through each row, including services with additional rights requirements|
+|FS11|Windows installed retest and isolated Linux under WSL2|Remote runner evidence, physical targets, macOS and release gates|
+
+The incoming measurements belong to the recorded pre-publication source fingerprints. Public CI status must be checked for the exact public SHA. A green CI run alone cannot establish complete commercial parity.

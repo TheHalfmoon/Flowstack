@@ -1,0 +1,9 @@
+# Continue engineering
+
+1. Check the latest GitHub Actions run for the current branch and the [83-component register](docs/evidence/matrix/qualification.csv). Preserve the historical snapshot. Record any new component decisions in the next release evidence.
+2. On a remote branch, run the Python suites and the actual client checks in the CI workflow. Keep public runner inputs synthetic or independently licensed. Verify fresh checkout, application startup, installed behavior and all cited IDs.
+3. Prioritize unresolved local research and export features in FS10. Supply an independent acceptance test and a precise result for each change. The original Deep REA dashboard remains a historical snapshot.
+4. For real spike evaluation use the [frozen criteria](docs/flowstack/v2/evaluation-freeze.md) and [evaluation adapter](docs/flowstack/v2/providers/README.md). Obtain independently adjudicated labels for an unseen cohort with time-stamped observations before evaluating. Do not publish private input or derived user reports.
+5. Validate native desktop behavior on actual targets and try a larger controlled benchmark only on free remote capacity. Record package digests and dependencies. Never mark an external dependency accepted solely on the strength of a fixture.
+
+No operator database or previous conversation is needed to build and test the offline core. An approved Postral executable is needed only to repeat the separate optional interoperability exercise. [Remote policy](AGENTS.md) governs all future work.

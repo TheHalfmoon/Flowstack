@@ -1,0 +1,53 @@
+from pathlib import Path
+import sys,tempfile,threading,json
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root))
+from app import Store,serve
+with tempfile.TemporaryDirectory() as folder, serve(Store(Path(folder)/'test.db',examples=True)) as srv, sync_playwright() as pw:
+    worker=threading.Thread(target=srv.serve_forever,daemon=True);worker.start()
+    browser=pw.chromium.launch(headless=True,executable_path=__import__('os').environ.get('FLOWSTACK_CHROMIUM'))
+    page=browser.new_page(viewport={'width':1440,'height':960},accept_downloads=True)
+    page.set_default_timeout(30000);errors=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    page.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
+    page.goto('http://127.0.0.1:'+str(srv.server_port)+'/')
+    page.wait_for_selector('[data-page=studio]')
+    page.screenshot(path=folder+'/overview.png')
+    def click(sel):page.locator(sel).first.click()
+    try:
+        with page.expect_download() as weekly:click('#weekly')
+        assert 'P1-01' in Path(weekly.value.path()).read_text(encoding='utf8')
+        assert page.locator('.focus .white').evaluate("el=>getComputedStyle(el).color")!='rgb(255, 255, 255)'
+        click('.focus .white');page.wait_for_selector('dialog[open]');click('#close')
+        click('[data-page=library]')
+        page.select_option('select[name=kind]','ad')
+        click('#filter button[type=submit]')
+        print('ads',page.locator('#results [data-id]').evaluate_all('els=>els.map(x=>x.dataset.id)'))
+        assert page.locator('#results [data-id]').first.get_attribute('data-id')=='AD-1'
+        for name in ['library','audience','trends','brands','settings','studio']:
+            click('[data-page='+name+']')
+            print(name,page.locator('body').inner_text()[:110])
+        page.locator('#sprint [name=product]').fill('Travel cup')
+        click('#sprint button[type=submit]')
+        page.wait_for_selector('#exportDraft')
+        with page.expect_download() as dl:click('#exportDraft')
+        draft=Path(dl.value.path()).read_text(encoding='utf8')
+        print('draft bytes',len(draft),draft[:115])
+        page.screenshot(path=folder+'/draft.png')
+        click('#lang')
+        page.set_viewport_size({'width':390,'height':844})
+        page.screenshot(path=folder+'/mobile.png')
+        print('mobile',page.evaluate('document.body.scrollWidth'),page.locator('html').get_attribute('dir'))
+        click('[data-page=data]')
+        with page.expect_download() as save:click('#backup')
+        backup=Path(save.value.path());print('backup',len(json.loads(backup.read_text(encoding='utf8'))['rows']))
+        page.locator('#file').set_input_files(backup)
+        if page.locator('#rights').count():page.locator('#rights').check()
+        click('#replace');click('#confirm')
+        page.wait_for_timeout(350)
+        print('errors',errors)
+        assert not errors
+    finally:
+        print('last page:',page.locator('body').inner_text()[-330:]);print('browser errors:',errors)
+        browser.close();srv.shutdown();worker.join()

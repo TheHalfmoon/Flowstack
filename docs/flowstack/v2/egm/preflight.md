@@ -1,0 +1,4 @@
+# Google EGM review scope
+Classic, uninterrupted under the engineering brief. The feature is lines 1–18 of [the frozen target](../review-target.md). Implementation starts at “Detailed Implementation Plan” on line 19 and ends at line 33. One active file. No OpenSpec or linked attachment. Relative root is the V2 checkout. All references are readable. Review artifacts live in this directory.
+
+Reviewers receive the engineering work orders from ../input and docs/flowstack/v2/baseline-audit.md as read-only references. The comprehension reviewer receives only the target. The intermediate reviewer receives prior reports. Stage 9 receives the feature as read-only context. The launch prompt supplies continuous authorization for these stages. Readiness here concerns engineering decisions. It cannot establish product acceptance.

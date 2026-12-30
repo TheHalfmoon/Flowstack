@@ -1,0 +1,650 @@
+{
+  "scope": "Documentary comparison only. No hosted calls. Null denotes unknown (M014), including required fields, pagination and errors. Dependencies, agent pattern, evidence requirements, mapping and gap are engineering assessments (E), not assertions of upstream design.",
+  "common": {
+    "public": "M002 documents read-only GET or MCP and IP rate ceilings. M007 recommends an intent on every call but M012 shows no such argument for two public requests. Enforcement unknown.",
+    "account": "M006 and M013. Sign in via OAuth. Past-due payments may pause access. Daily numerical ceilings and error representations unknown."
+  },
+  "tools": [
+    {
+      "name": "search_intelligence",
+      "access": "account OAuth",
+      "purpose": "Locate examples across topics, handles, companies or links.",
+      "documentedArgumentExamples": [
+        {
+          "name": "entity",
+          "type": "quoted value",
+          "locator": "M007",
+          "example": [
+            "posts",
+            "formats",
+            "hooks",
+            "ads"
+          ],
+          "required": null
+        },
+        {
+          "name": "platform",
+          "type": "quoted examples",
+          "locator": "M007",
+          "example": [
+            "tiktok",
+            "instagram",
+            "x",
+            "linkedin"
+          ],
+          "required": null
+        },
+        {
+          "name": "topic",
+          "type": "type unspecified",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        },
+        {
+          "name": "visual_setup",
+          "type": "type unspecified",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        },
+        {
+          "name": "min_ad_days",
+          "type": "numeric example",
+          "locator": "M007",
+          "example": 30,
+          "required": null
+        },
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Overperformers and ads with numeric context and links.",
+      "filters": "Topic, visual setting, network, ad age and object kind.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Indexed observations, network identifiers, account history, ad start times.",
+      "agent_pattern": "Select comparators, then inspect specific rows.",
+      "evidence_requirements": "Cite link, window, denominator and source network.",
+      "flowstack": "research",
+      "gap": "No live network or URL resolution. Verify each filter separately.",
+      "evidence": [
+        "M003",
+        "M007",
+        "M006"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "inspect_post",
+      "access": "account OAuth",
+      "purpose": "Examine one social post or Meta ad.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Opening, media, narrative beats and transcript where available.",
+      "filters": "A post link is described in prose.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Post identity, content rights, transcript and timing evidence.",
+      "agent_pattern": "Examine selected references before writing.",
+      "evidence_requirements": "Bind each assertion to a source and available time range.",
+      "flowstack": "post",
+      "gap": "Local ID only. Remote media fetching and hosted analysis excluded.",
+      "evidence": [
+        "M003",
+        "M008",
+        "M017",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "inspect_format",
+      "access": "account OAuth",
+      "purpose": "Explain how a repeatable format unfolds.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Ordered structure and evidence of continuing performance.",
+      "filters": "One format, exact selector undocumented.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Format labels, dated observations and comparison groups.",
+      "agent_pattern": "Check the structure before adapting a concept.",
+      "evidence_requirements": "Show at least one example and distinguish recent from stale.",
+      "flowstack": "format",
+      "gap": "Local examples alone do not establish durable performance.",
+      "evidence": [
+        "M003",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "inspect_hook",
+      "access": "account OAuth",
+      "purpose": "Study an opening move.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Opening explanation and supporting examples.",
+      "filters": "One hook, selector undocumented.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Hook labels, associated posts and timing.",
+      "agent_pattern": "Compare examples before drafting an opening.",
+      "evidence_requirements": "Point to source IDs and separate transcript from inference.",
+      "flowstack": "hook",
+      "gap": "Text matches cannot demonstrate equivalent visual reasoning.",
+      "evidence": [
+        "M003",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "inspect_brand",
+      "access": "account OAuth",
+      "purpose": "Compare company activity.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Paid and organic activity across companies.",
+      "filters": "Up to five companies. Names, websites and handles discussed at group level.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Brand resolution, account ownership, observations and time windows.",
+      "agent_pattern": "Compare active and weak examples on like-for-like measures.",
+      "evidence_requirements": "Indicate attribution quality, network coverage and date.",
+      "flowstack": "compare",
+      "gap": "Local labels only. No identity resolution or unseen-brand coverage assumed.",
+      "evidence": [
+        "M004",
+        "M006",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "voice_of_market",
+      "access": "account OAuth",
+      "purpose": "Summarize reactions to watched competitors.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Recurring objections, switch motives and response angles.",
+      "filters": "Watched companies. Exact selection mechanism unknown.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Permitted comments, deduplication and clusters.",
+      "agent_pattern": "Check audience objections against the proposed claim.",
+      "evidence_requirements": "Keep quote references and counts separate from generated responses.",
+      "flowstack": "audience",
+      "gap": "Offline notes do not constitute a monitored comment feed.",
+      "evidence": [
+        "M004",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "list_companies",
+      "access": "account OAuth",
+      "purpose": "Discover companies by market visibility.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Companies leading on views.",
+      "filters": "Market scope named in prose.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Normalized brands and dated view totals.",
+      "agent_pattern": "Shortlist candidates and resolve ambiguous labels.",
+      "evidence_requirements": "Explain ranking window, coverage and metric.",
+      "flowstack": "companies",
+      "gap": "Local discovery coverage limited to ingested labels.",
+      "evidence": [
+        "M004",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "find_creators",
+      "access": "account OAuth",
+      "purpose": "Find relevant people or inspect an account.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Buyer-intent-based candidates or a specific account.",
+      "filters": "Market or TikTok, Instagram, X or LinkedIn account.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Account identifiers, observations and audience signals.",
+      "agent_pattern": "Select candidates for manual review.",
+      "evidence_requirements": "Separate observed interactions from inferred buyer intent.",
+      "flowstack": "creators",
+      "gap": "No live account resolution. A high count cannot verify purchase intent.",
+      "evidence": [
+        "M004",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "get_briefing",
+      "access": "account OAuth",
+      "purpose": "Read workspace changes and context.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Noteworthy changes across watched companies, including buyer reactions.",
+      "filters": "Current workspace and monitored scope.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Watch set, context, dated events and prior window.",
+      "agent_pattern": "Start a session, identify changes, then request supporting records.",
+      "evidence_requirements": "Keep baseline and comparison cutoffs. Flag gaps.",
+      "flowstack": "briefing",
+      "gap": "Point-in-time response does not imply recurring delivery.",
+      "evidence": [
+        "M005",
+        "M007",
+        "M010"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "manage_watchlist",
+      "access": "account OAuth",
+      "purpose": "Maintain monitoring scope.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Scope change described. Mutation return type unknown.",
+      "filters": "Company, account, hook, format or topic.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Workspace membership, watch targets and entitlement.",
+      "agent_pattern": "Explicitly select subjects before monitoring.",
+      "evidence_requirements": "Record authorized scope, actor and outcome.",
+      "flowstack": "watch",
+      "gap": "Local brand list only. No other target types or background feed promised.",
+      "evidence": [
+        "M005",
+        "M009",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "manage_memory",
+      "access": "account OAuth",
+      "purpose": "Recall or preserve workspace context.",
+      "documentedArgumentExamples": [
+        {
+          "name": "action",
+          "type": "quoted examples",
+          "locator": "M007 M008",
+          "example": [
+            "read",
+            "save"
+          ],
+          "required": null
+        },
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Voice, audience and creative preferences across sessions.",
+      "filters": "Read or save. Field-level schema unknown.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Scoped preferences and authorship.",
+      "agent_pattern": "Read before planning. Save a durable user correction.",
+      "evidence_requirements": "Keep preference provenance apart from market facts.",
+      "flowstack": "memory",
+      "gap": "Key-value storage cannot prove personalized recall quality.",
+      "evidence": [
+        "M005",
+        "M007",
+        "M008"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "log_format_status",
+      "access": "account OAuth",
+      "purpose": "Record a production decision or result.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "State intended to reduce repeated suggestions. Acknowledgement unknown.",
+      "filters": "Filmed, chosen, ruled-out and performance concepts in prose.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Format identifier and outcome history.",
+      "agent_pattern": "Record disposition, then check future suggestions.",
+      "evidence_requirements": "Persist time, format and reason. Verify suppression separately.",
+      "flowstack": "outcome",
+      "gap": "Recording does not certify downstream suppression.",
+      "evidence": [
+        "M005",
+        "M008",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "sweep",
+      "access": "account OAuth",
+      "purpose": "Feed new posts and ads into user-defined alerts.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "New records for an alerting workflow.",
+      "filters": "Newness stated, time or cursor inputs unknown.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Dated observations, recipient scope and deduplication.",
+      "agent_pattern": "Route qualifying changes to a separately authorized destination.",
+      "evidence_requirements": "Keep event IDs, cutoff and delivery receipt.",
+      "flowstack": "changes",
+      "gap": "Local change retrieval only. Push, scheduling and retries separate.",
+      "evidence": [
+        "M005",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "send_feedback",
+      "access": "account OAuth",
+      "purpose": "Tell the provider about gaps or failures.",
+      "documentedArgumentExamples": [
+        {
+          "name": "intent",
+          "type": "short string recommended by playbook, enforcement unknown",
+          "locator": "M007",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "External feedback submission. Receipt schema unknown.",
+      "filters": "Problem and desired capability in prose.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Destination, consent and redaction.",
+      "agent_pattern": "Review and authorize communication before sending.",
+      "evidence_requirements": "Keep redacted local record and receipt if sent.",
+      "flowstack": "feedback",
+      "gap": "Local-only note by design. No vendor delivery.",
+      "evidence": [
+        "M005",
+        "M008",
+        "M007"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "get_whats_working",
+      "access": "public read-only",
+      "purpose": "Browse notable posts by market.",
+      "documentedArgumentExamples": [
+        {
+          "name": "niche",
+          "type": "wire type unspecified",
+          "locator": "M011",
+          "example": null,
+          "required": null
+        },
+        {
+          "name": "platform",
+          "type": "wire type unspecified",
+          "locator": "M011",
+          "example": null,
+          "required": null
+        },
+        {
+          "name": "limit",
+          "type": "integer literal in GET query",
+          "locator": "M012",
+          "example": 8,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Posts above account norms.",
+      "filters": "Niche and platform, with example row limit.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Topics, network labels and comparable observations.",
+      "agent_pattern": "Select leads for closer review.",
+      "evidence_requirements": "Show baseline count, window and item reference.",
+      "flowstack": "leaders",
+      "gap": "No provider corpus. Local scope and formula differ.",
+      "evidence": [
+        "M002",
+        "M011",
+        "M012"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "get_working_formats",
+      "access": "public read-only",
+      "purpose": "Find repeatable structures.",
+      "documentedArgumentExamples": [
+        {
+          "name": "niche",
+          "type": "wire type unspecified",
+          "locator": "M011",
+          "example": null,
+          "required": null
+        },
+        {
+          "name": "query",
+          "type": "wire type unspecified",
+          "locator": "M011",
+          "example": null,
+          "required": null
+        },
+        {
+          "name": "limit",
+          "type": "integer literal in GET query",
+          "locator": "M012",
+          "example": 8,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Formats with examples and opening formulas.",
+      "filters": "Niche, query and example row limit.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Labeled groups and representative posts.",
+      "agent_pattern": "Choose a pattern and inspect its examples.",
+      "evidence_requirements": "Show sample size, diversity and source IDs.",
+      "flowstack": "patterns",
+      "gap": "Local topic grouping lacks external query coverage.",
+      "evidence": [
+        "M002",
+        "M011",
+        "M012"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "get_brand_snapshot",
+      "access": "public read-only",
+      "purpose": "Look up a covered brand.",
+      "documentedArgumentExamples": [
+        {
+          "name": "brand",
+          "type": "wire type unspecified",
+          "locator": "M011",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Public brand examples including ads and posts.",
+      "filters": "Brand.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Brand labels, posts and ads.",
+      "agent_pattern": "Check coverage before comparing brands.",
+      "evidence_requirements": "Distinguish zero matches from zero real activity.",
+      "flowstack": "snapshot",
+      "gap": "Only imported brand records. No remote sources.",
+      "evidence": [
+        "M002",
+        "M011"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    },
+    {
+      "name": "get_hook_examples",
+      "access": "public read-only",
+      "purpose": "Find examples of opening lines.",
+      "documentedArgumentExamples": [
+        {
+          "name": "niche",
+          "type": "wire type unspecified",
+          "locator": "M011",
+          "example": null,
+          "required": null
+        },
+        {
+          "name": "type",
+          "type": "wire type unspecified",
+          "locator": "M011",
+          "example": null,
+          "required": null
+        }
+      ],
+      "requiredFields": null,
+      "results": "Openings with associated posts.",
+      "filters": "Niche and type.",
+      "pagination": null,
+      "errorEnvelope": null,
+      "dependencies": "Opening labels and source links.",
+      "agent_pattern": "Use as reference, then write an original alternative.",
+      "evidence_requirements": "Cite the example and label generated text separately.",
+      "flowstack": "openers",
+      "gap": "Topic selector only. No claim of equivalent type taxonomy.",
+      "evidence": [
+        "M002",
+        "M011"
+      ],
+      "designEvidence": "M015",
+      "unknownEvidence": "M014"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "exact": 5,
+  "characters": 80,
+  "edits": 2,
+  "cer": 0.025,
+  "observations": [
+    {
+      "label": "افتح العلبة",
+      "raw": "افتح العلبة.",
+      "mode": "cropped-raw-line",
+      "exact": false,
+      "reference_units": 10,
+      "edit_distance": 0,
+      "error_rate": 0.0
+    },
+    {
+      "label": "هل يكفي كوب واحد؟",
+      "raw": "هل يكفي كوب واحد؟",
+      "mode": "block-or-line",
+      "exact": true,
+      "reference_units": 13,
+      "edit_distance": 0,
+      "error_rate": 0.0
+    },
+    {
+      "label": "صباح الخير",
+      "raw": "صباح الخير",
+      "mode": "block-or-line",
+      "exact": true,
+      "reference_units": 9,
+      "edit_distance": 0,
+      "error_rate": 0.0
+    },
+    {
+      "label": "جرّب الآن",
+      "raw": "جرب الآن",
+      "mode": "block-or-line",
+      "exact": false,
+      "reference_units": 7,
+      "edit_distance": 0,
+      "error_rate": 0.0
+    },
+    {
+      "label": "السعر ١٢ ريال",
+      "raw": "السعر ‎VY‏ ريال",
+      "mode": "block-or-line",
+      "exact": false,
+      "reference_units": 11,
+      "edit_distance": 2,
+      "error_rate": 0.18181818181818182
+    },
+    {
+      "label": "أغلق الغطاء",
+      "raw": "أغلق الغطاء",
+      "mode": "cropped-raw-line",
+      "exact": true,
+      "reference_units": 10,
+      "edit_distance": 0,
+      "error_rate": 0.0
+    },
+    {
+      "label": "عرض محدود",
+      "raw": "عرض محدود",
+      "mode": "cropped-raw-line",
+      "exact": true,
+      "reference_units": 8,
+      "edit_distance": 0,
+      "error_rate": 0.0
+    },
+    {
+      "label": "طريقة التحضير",
+      "raw": "طريقة التحضير",
+      "mode": "block-or-line",
+      "exact": true,
+      "reference_units": 12,
+      "edit_distance": 0,
+      "error_rate": 0.0
+    }
+  ]
+}

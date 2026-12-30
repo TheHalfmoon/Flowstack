@@ -1,0 +1,2496 @@
+{
+  "cohort": "fictional bilingual observations",
+  "tested_surfaces": 4,
+  "founder_runs": 24,
+  "extra_cli_runs": 8,
+  "distinct_citations_resolved": 34,
+  "input_sha256": "ae8b9fe2ca415fedb14a2e9680099d7a8e86c2b48434f9cd75fe7d3c4f541eda",
+  "results": [
+    {
+      "name": "diagnose",
+      "lang": "en",
+      "response": {
+        "items": [
+          {
+            "posts": [
+              {
+                "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T15:00:00Z",
+                "source": "https://south.example/clips/15",
+                "views": 2200,
+                "baseline": 1000.0,
+                "lift": 2.2,
+                "peers": [
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false,
+                "uncertainty": "Descriptive comparison. Timing and distribution may differ.",
+                "published_at": "2026-12-15T15:00:00Z",
+                "experiment": "Open with a question instead of a statement. Compare three-second retention. Split the same audience evenly. Keep the rest fixed. Read both at 48 hours."
+              },
+              {
+                "id": "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T08:00:00Z",
+                "source": "https://north.example/clips/15",
+                "views": 400,
+                "baseline": 100.0,
+                "lift": 4.0,
+                "peers": [
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                  "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                  "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+                  "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": true,
+                "uncertainty": "Descriptive comparison. Timing and distribution may differ.",
+                "published_at": "2026-12-15T08:00:00Z",
+                "experiment": "Show the result in the first frame. Compare the share of viewers who finish. Split the same audience evenly. Keep the rest fixed. Read both at 48 hours."
+              },
+              {
+                "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T15:00:00Z",
+                "source": "https://south.example/clips/14",
+                "views": 1200,
+                "baseline": 1000.0,
+                "lift": 1.2,
+                "peers": [
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false,
+                "uncertainty": "Descriptive comparison. Timing and distribution may differ.",
+                "published_at": "2026-12-14T15:00:00Z",
+                "experiment": "Add one short caption to the opening. Compare saves per thousand views. Split the same audience evenly. Keep the rest fixed. Read both at 48 hours."
+              }
+            ],
+            "insufficient": false,
+            "language": "en",
+            "coverage": 30,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+          "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+          "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+          "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+          "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+          "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+          "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+          "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+          "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+          "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+          "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+          "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+          "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+          "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+          "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+          "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+          "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+          "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+          "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+          "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+          "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+          "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+          "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+          "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+          "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+          "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+          "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    },
+    {
+      "name": "competitors",
+      "lang": "en",
+      "response": {
+        "items": [
+          {
+            "raw": [
+              {
+                "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T15:00:00Z",
+                "source": "https://south.example/clips/15",
+                "views": 2200,
+                "baseline": 1000.0,
+                "lift": 2.2,
+                "peers": [
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T15:00:00Z",
+                "source": "https://south.example/clips/14",
+                "views": 1200,
+                "baseline": 1000.0,
+                "lift": 1.2,
+                "peers": [
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                "raw_id": "clip-02",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 2",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-02",
+                "observed_at": "2026-12-03T15:00:00Z",
+                "source": "https://south.example/clips/2",
+                "views": 1000,
+                "baseline": null,
+                "lift": null,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0"
+                ],
+                "prior_days": 1,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                "raw_id": "clip-12",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 12",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-12",
+                "observed_at": "2026-12-13T15:00:00Z",
+                "source": "https://south.example/clips/12",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425"
+                ],
+                "prior_days": 11,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                "raw_id": "clip-05",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 5",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-05",
+                "observed_at": "2026-12-06T15:00:00Z",
+                "source": "https://south.example/clips/5",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866"
+                ],
+                "prior_days": 4,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                "raw_id": "clip-03",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 3",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-03",
+                "observed_at": "2026-12-04T15:00:00Z",
+                "source": "https://south.example/clips/3",
+                "views": 1000,
+                "baseline": null,
+                "lift": null,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d"
+                ],
+                "prior_days": 2,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                "raw_id": "clip-06",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 6",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-06",
+                "observed_at": "2026-12-07T15:00:00Z",
+                "source": "https://south.example/clips/6",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b"
+                ],
+                "prior_days": 5,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                "raw_id": "clip-04",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 4",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-04",
+                "observed_at": "2026-12-05T15:00:00Z",
+                "source": "https://south.example/clips/4",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c"
+                ],
+                "prior_days": 3,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                "raw_id": "clip-07",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 7",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-07",
+                "observed_at": "2026-12-08T15:00:00Z",
+                "source": "https://south.example/clips/7",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d"
+                ],
+                "prior_days": 6,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                "raw_id": "clip-10",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 10",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-10",
+                "observed_at": "2026-12-11T15:00:00Z",
+                "source": "https://south.example/clips/10",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741"
+                ],
+                "prior_days": 9,
+                "age_day": 1,
+                "outlier": false
+              }
+            ],
+            "relative": [
+              {
+                "id": "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T08:00:00Z",
+                "source": "https://north.example/clips/15",
+                "views": 400,
+                "baseline": 100.0,
+                "lift": 4.0,
+                "peers": [
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                  "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                  "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+                  "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": true
+              },
+              {
+                "id": "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T08:00:00Z",
+                "source": "https://north.example/clips/14",
+                "views": 300,
+                "baseline": 100.0,
+                "lift": 3.0,
+                "peers": [
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                  "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                  "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": true
+              },
+              {
+                "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T15:00:00Z",
+                "source": "https://south.example/clips/15",
+                "views": 2200,
+                "baseline": 1000.0,
+                "lift": 2.2,
+                "peers": [
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T15:00:00Z",
+                "source": "https://south.example/clips/14",
+                "views": 1200,
+                "baseline": 1000.0,
+                "lift": 1.2,
+                "peers": [
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                "raw_id": "clip-11",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 11",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-11",
+                "observed_at": "2026-12-12T08:00:00Z",
+                "source": "https://north.example/clips/11",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2"
+                ],
+                "prior_days": 10,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                "raw_id": "clip-07",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 7",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-07",
+                "observed_at": "2026-12-08T08:00:00Z",
+                "source": "https://north.example/clips/7",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319"
+                ],
+                "prior_days": 6,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                "raw_id": "clip-04",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 4",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-04",
+                "observed_at": "2026-12-05T08:00:00Z",
+                "source": "https://north.example/clips/4",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa"
+                ],
+                "prior_days": 3,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                "raw_id": "clip-10",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 10",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-10",
+                "observed_at": "2026-12-11T08:00:00Z",
+                "source": "https://north.example/clips/10",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79"
+                ],
+                "prior_days": 9,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                "raw_id": "clip-12",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 12",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-12",
+                "observed_at": "2026-12-13T08:00:00Z",
+                "source": "https://north.example/clips/12",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7"
+                ],
+                "prior_days": 11,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                "raw_id": "clip-12",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 12",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-12",
+                "observed_at": "2026-12-13T15:00:00Z",
+                "source": "https://south.example/clips/12",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425"
+                ],
+                "prior_days": 11,
+                "age_day": 1,
+                "outlier": false
+              }
+            ],
+            "scored": 24,
+            "missing": 6,
+            "patterns": [
+              {
+                "format": "Walkthrough",
+                "count": 4,
+                "examples": [
+                  "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                  "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+                  "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "counterexample": {
+                  "id": "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+                  "raw_id": "clip-13",
+                  "brand": "Atlas",
+                  "account": "north",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 13",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-13",
+                  "observed_at": "2026-12-14T08:00:00Z",
+                  "source": "https://north.example/clips/13",
+                  "views": 50,
+                  "baseline": 100.0,
+                  "lift": 0.5,
+                  "peers": [
+                    "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                    "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                    "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                    "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                    "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                    "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                    "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                    "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                    "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                    "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                    "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                    "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e"
+                  ],
+                  "prior_days": 12,
+                  "age_day": 1,
+                  "outlier": false
+                }
+              }
+            ],
+            "insufficient": false,
+            "caution": "A repeated format can also underperform. Verify the matched examples.",
+            "language": "en",
+            "coverage": 30,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+          "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+          "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+          "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+          "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+          "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+          "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+          "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+          "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+          "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+          "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+          "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+          "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+          "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+          "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+          "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+          "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+          "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+          "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+          "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+          "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+          "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+          "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+          "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+          "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+          "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+          "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+          "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+          "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+          "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    },
+    {
+      "name": "ideas",
+      "lang": "en",
+      "response": {
+        "items": [
+          {
+            "concepts": [
+              {
+                "title": "The first move",
+                "opening": "What happens if I start here?",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "What happens if I start here?",
+                    "shot": "Move into a tight close-up."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "Here’s Travel mug. I’ll start right at the beginning so you can see where my hand goes.",
+                    "shot": "Show the name. Follow the steps from above."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "Watch the water level as I tilt the jug back.",
+                    "shot": "Uncut · Pour cool water to a visible level."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "Now let’s see that again from the side. See where I started, and where I ended up?",
+                    "shot": "Replay from the side."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "Save this close-up for the first time you try it.",
+                    "shot": "End on the product."
+                  }
+                ],
+                "basis": "Keyword match · 4.00× usual views. Borrow framing only.",
+                "evidence": {
+                  "id": "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                  "raw_id": "clip-15",
+                  "brand": "Atlas",
+                  "account": "north",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-15",
+                  "observed_at": "2026-12-16T08:00:00Z",
+                  "source": "https://north.example/clips/15"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-17"
+              },
+              {
+                "title": "The awkward step",
+                "opening": "What’s included in that price?",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "What’s included in that price?",
+                    "shot": "Move between two options."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "When I’m thinking about switching to Travel mug, that’s the first thing I’d want to check.",
+                    "shot": "Show the name."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "Here’s the part I’d look at first. Can you see it?",
+                    "shot": "Uncut · Show verified inclusions and the current total."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "Take the one you use now and check the same thing. Does that change which one you’d choose?",
+                    "shot": "Pair both attempts."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "Tell me what else you’d compare before making the switch.",
+                    "shot": "End on the product."
+                  }
+                ],
+                "basis": "Keyword match · comment mentioning cost. Test this concern separately.",
+                "evidence": {
+                  "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                  "raw_id": "clip-15",
+                  "brand": "Atlas",
+                  "account": "south",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-15",
+                  "observed_at": "2026-12-16T15:00:00Z",
+                  "source": "https://south.example/clips/15"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-18"
+              },
+              {
+                "title": "A minute to myself",
+                "opening": "Can the rest wait a minute?",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "Can the rest wait a minute?",
+                    "shot": "Turn a notification off."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "Picture a morning with a little room to spare. Here’s where Travel mug comes into the picture.",
+                    "shot": "Show the name. Follow the steps from above."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "A quiet sip before the first call of the day.",
+                    "shot": "Uncut · Sit down and lift the mug for a quiet sip."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "This is the bit I’d keep. A little time to myself before the rest of the day starts.",
+                    "shot": "Widen to the room."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "What would you do with a quiet minute like this?",
+                    "shot": "End on the product."
+                  }
+                ],
+                "basis": "Keyword match · 3.00× usual views. Borrow framing only.",
+                "evidence": {
+                  "id": "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+                  "raw_id": "clip-14",
+                  "brand": "Atlas",
+                  "account": "north",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-14",
+                  "observed_at": "2026-12-15T08:00:00Z",
+                  "source": "https://north.example/clips/14"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-19"
+              },
+              {
+                "title": "Before deciding",
+                "opening": "Would it fit in the space I have?",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "Would it fit in the space I have?",
+                    "shot": "Bring the reference into focus."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "Before I make up my mind about Travel mug, I want to see this part up close.",
+                    "shot": "Show the name."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "Here it is. I’ll hold it still for a moment.",
+                    "shot": "Uncut · Compare measurements against the actual space."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "Pause right here and compare that with what you need. It might be different for the next person.",
+                    "shot": "Hold the detail."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "What else should we check? Leave your question below.",
+                    "shot": "End on the product."
+                  }
+                ],
+                "basis": "Keyword match · comment mentioning fit. Test this concern separately.",
+                "evidence": {
+                  "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                  "raw_id": "clip-14",
+                  "brand": "Atlas",
+                  "account": "south",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-14",
+                  "observed_at": "2026-12-15T15:00:00Z",
+                  "source": "https://south.example/clips/14"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-20"
+              },
+              {
+                "title": "Spot the detail",
+                "opening": "Can you spot the missing detail on Travel mug?",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "Can you spot the missing detail on Travel mug?",
+                    "shot": "Cover one detail with a card."
+                  },
+                  {
+                    "time": "3–8s",
+                    "line": "Take another look before I move the card.",
+                    "shot": "Hold a still close-up for five seconds."
+                  },
+                  {
+                    "time": "8–15s",
+                    "line": "Did you remember it? What gave it away?",
+                    "shot": "Slide the card away and replay the reveal."
+                  }
+                ],
+                "basis": "Related topic. Test recall of one detail.",
+                "evidence": {
+                  "id": "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "raw_id": "clip-13",
+                  "brand": "Atlas",
+                  "account": "south",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 13",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-13",
+                  "observed_at": "2026-12-14T15:00:00Z",
+                  "source": "https://south.example/clips/13"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-21"
+              }
+            ],
+            "insufficient": false,
+            "caution": "These are draft tests. Verify the product, wording and permissions before filming.",
+            "language": "en",
+            "coverage": 30,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+          "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+          "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+          "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+          "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+          "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+          "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+          "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+          "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+          "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+          "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+          "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+          "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+          "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+          "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+          "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+          "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+          "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+          "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+          "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+          "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+          "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+          "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+          "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+          "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+          "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+          "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+          "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+          "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    },
+    {
+      "name": "meta_ads",
+      "lang": "en",
+      "response": {
+        "items": [
+          {
+            "ads": [
+              {
+                "id": "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d",
+                "raw_id": "known",
+                "brand": "Atlas",
+                "account": "Atlas-M",
+                "platform": "Meta",
+                "hook": "Two mugs, one question",
+                "format": "Comparison",
+                "family": "direct",
+                "date": "2026-12-06",
+                "observed_at": "2026-12-16T10:00:00Z",
+                "source": "https://ads.example/known",
+                "start": "2026-12-06",
+                "end": "2026-12-16",
+                "days": 11,
+                "known_start": true,
+                "first_id": "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d"
+              },
+              {
+                "id": "o_24bf8407501a39a0a14a9e07c5bd39a1ec94d179e27cfffb98c15ba8bccb83f0",
+                "raw_id": "bounded",
+                "brand": "Atlas",
+                "account": "Atlas-M",
+                "platform": "Meta",
+                "hook": "Two mugs, one question",
+                "format": "Comparison",
+                "family": "direct",
+                "date": "2026-12-10",
+                "observed_at": "2026-12-15T10:00:00Z",
+                "source": "https://ads.example/bounded",
+                "start": "2026-12-10",
+                "end": "2026-12-15",
+                "days": 6,
+                "known_start": false,
+                "first_id": "o_be387a9e5947028c730ae9364652228c3433d6c2958a134b477887ce4b9f5d33"
+              },
+              {
+                "id": "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc",
+                "raw_id": "single",
+                "brand": "Atlas",
+                "account": "Atlas-M",
+                "platform": "Meta",
+                "hook": "Two mugs, one question",
+                "format": "Comparison",
+                "family": "direct",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-14T10:00:00Z",
+                "source": "https://ads.example/single",
+                "start": "2026-12-14",
+                "end": "2026-12-14",
+                "days": 1,
+                "known_start": false,
+                "first_id": "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc"
+              }
+            ],
+            "scripts": [
+              {
+                "title": "Demonstration",
+                "line": "How does Travel mug work? Watch my hands. Here is the step I would check first.",
+                "shot": "Show the step in one take. End on the actual result.",
+                "source_id": "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d",
+                "basis": "Test against the observed Comparison format."
+              },
+              {
+                "title": "Comparison",
+                "line": "Would you switch to Travel mug? Compare these two attempts. Which fits your routine?",
+                "shot": "Match the framing and conditions. Play both attempts side by side.",
+                "source_id": "o_24bf8407501a39a0a14a9e07c5bd39a1ec94d179e27cfffb98c15ba8bccb83f0",
+                "basis": "Test against the observed Comparison format."
+              },
+              {
+                "title": "Buyer question",
+                "line": "Before choosing Travel mug, what would you inspect? Pause here. Is that the detail you need?",
+                "shot": "Zoom in on one verified detail. Hold it long enough to inspect.",
+                "source_id": "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc",
+                "basis": "Test against the observed Comparison format."
+              }
+            ],
+            "insufficient": false,
+            "caution": "Windows include both UTC dates. Sightings cannot establish continuous delivery or profit.",
+            "language": "en",
+            "coverage": 3,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d",
+          "o_24bf8407501a39a0a14a9e07c5bd39a1ec94d179e27cfffb98c15ba8bccb83f0",
+          "o_be387a9e5947028c730ae9364652228c3433d6c2958a134b477887ce4b9f5d33",
+          "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    },
+    {
+      "name": "diagnose",
+      "lang": "ar",
+      "response": {
+        "items": [
+          {
+            "posts": [
+              {
+                "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T15:00:00Z",
+                "source": "https://south.example/clips/15",
+                "views": 2200,
+                "baseline": 1000.0,
+                "lift": 2.2,
+                "peers": [
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false,
+                "uncertainty": "مقارنة وصفية. قد يختلف توقيت النشر والتوزيع.",
+                "published_at": "2026-12-15T15:00:00Z",
+                "experiment": "ابدأ بسؤال بدل الجملة الخبرية. قارن نسبة من واصلوا المشاهدة بعد ثلاث ثوانٍ. قسّم الجمهور نفسه بالتساوي وثبّت بقية العوامل. قارن النسختين بعد ٤٨ ساعة."
+              },
+              {
+                "id": "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T08:00:00Z",
+                "source": "https://north.example/clips/15",
+                "views": 400,
+                "baseline": 100.0,
+                "lift": 4.0,
+                "peers": [
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                  "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                  "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+                  "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": true,
+                "uncertainty": "مقارنة وصفية. قد يختلف توقيت النشر والتوزيع.",
+                "published_at": "2026-12-15T08:00:00Z",
+                "experiment": "أظهر النتيجة في أول لقطة. قارن نسبة من يشاهدون المقطع كاملًا. قسّم الجمهور نفسه بالتساوي وثبّت بقية العوامل. قارن النسختين بعد ٤٨ ساعة."
+              },
+              {
+                "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T15:00:00Z",
+                "source": "https://south.example/clips/14",
+                "views": 1200,
+                "baseline": 1000.0,
+                "lift": 1.2,
+                "peers": [
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false,
+                "uncertainty": "مقارنة وصفية. قد يختلف توقيت النشر والتوزيع.",
+                "published_at": "2026-12-14T15:00:00Z",
+                "experiment": "أضف سطرًا قصيرًا في البداية. قارن عدد مرات الحفظ لكل ألف مشاهدة. قسّم الجمهور نفسه بالتساوي وثبّت بقية العوامل. قارن النسختين بعد ٤٨ ساعة."
+              }
+            ],
+            "insufficient": false,
+            "language": "ar",
+            "coverage": 30,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+          "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+          "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+          "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+          "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+          "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+          "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+          "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+          "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+          "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+          "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+          "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+          "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+          "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+          "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+          "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+          "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+          "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+          "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+          "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+          "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+          "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+          "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+          "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+          "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+          "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+          "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    },
+    {
+      "name": "competitors",
+      "lang": "ar",
+      "response": {
+        "items": [
+          {
+            "raw": [
+              {
+                "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T15:00:00Z",
+                "source": "https://south.example/clips/15",
+                "views": 2200,
+                "baseline": 1000.0,
+                "lift": 2.2,
+                "peers": [
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T15:00:00Z",
+                "source": "https://south.example/clips/14",
+                "views": 1200,
+                "baseline": 1000.0,
+                "lift": 1.2,
+                "peers": [
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                "raw_id": "clip-02",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 2",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-02",
+                "observed_at": "2026-12-03T15:00:00Z",
+                "source": "https://south.example/clips/2",
+                "views": 1000,
+                "baseline": null,
+                "lift": null,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0"
+                ],
+                "prior_days": 1,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                "raw_id": "clip-12",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 12",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-12",
+                "observed_at": "2026-12-13T15:00:00Z",
+                "source": "https://south.example/clips/12",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425"
+                ],
+                "prior_days": 11,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                "raw_id": "clip-05",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 5",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-05",
+                "observed_at": "2026-12-06T15:00:00Z",
+                "source": "https://south.example/clips/5",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866"
+                ],
+                "prior_days": 4,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                "raw_id": "clip-03",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 3",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-03",
+                "observed_at": "2026-12-04T15:00:00Z",
+                "source": "https://south.example/clips/3",
+                "views": 1000,
+                "baseline": null,
+                "lift": null,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d"
+                ],
+                "prior_days": 2,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                "raw_id": "clip-06",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 6",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-06",
+                "observed_at": "2026-12-07T15:00:00Z",
+                "source": "https://south.example/clips/6",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b"
+                ],
+                "prior_days": 5,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                "raw_id": "clip-04",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 4",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-04",
+                "observed_at": "2026-12-05T15:00:00Z",
+                "source": "https://south.example/clips/4",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c"
+                ],
+                "prior_days": 3,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                "raw_id": "clip-07",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 7",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-07",
+                "observed_at": "2026-12-08T15:00:00Z",
+                "source": "https://south.example/clips/7",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d"
+                ],
+                "prior_days": 6,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                "raw_id": "clip-10",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 10",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-10",
+                "observed_at": "2026-12-11T15:00:00Z",
+                "source": "https://south.example/clips/10",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741"
+                ],
+                "prior_days": 9,
+                "age_day": 1,
+                "outlier": false
+              }
+            ],
+            "relative": [
+              {
+                "id": "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T08:00:00Z",
+                "source": "https://north.example/clips/15",
+                "views": 400,
+                "baseline": 100.0,
+                "lift": 4.0,
+                "peers": [
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                  "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                  "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+                  "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": true
+              },
+              {
+                "id": "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T08:00:00Z",
+                "source": "https://north.example/clips/14",
+                "views": 300,
+                "baseline": 100.0,
+                "lift": 3.0,
+                "peers": [
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                  "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                  "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": true
+              },
+              {
+                "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                "raw_id": "clip-15",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-15",
+                "observed_at": "2026-12-16T15:00:00Z",
+                "source": "https://south.example/clips/15",
+                "views": 2200,
+                "baseline": 1000.0,
+                "lift": 2.2,
+                "peers": [
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                "raw_id": "clip-14",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-15T15:00:00Z",
+                "source": "https://south.example/clips/14",
+                "views": 1200,
+                "baseline": 1000.0,
+                "lift": 1.2,
+                "peers": [
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+                  "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                  "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999"
+                ],
+                "prior_days": 12,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                "raw_id": "clip-11",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 11",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-11",
+                "observed_at": "2026-12-12T08:00:00Z",
+                "source": "https://north.example/clips/11",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2"
+                ],
+                "prior_days": 10,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                "raw_id": "clip-07",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 7",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-07",
+                "observed_at": "2026-12-08T08:00:00Z",
+                "source": "https://north.example/clips/7",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319"
+                ],
+                "prior_days": 6,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                "raw_id": "clip-04",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 4",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-04",
+                "observed_at": "2026-12-05T08:00:00Z",
+                "source": "https://north.example/clips/4",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa"
+                ],
+                "prior_days": 3,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                "raw_id": "clip-10",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 10",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-10",
+                "observed_at": "2026-12-11T08:00:00Z",
+                "source": "https://north.example/clips/10",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79"
+                ],
+                "prior_days": 9,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+                "raw_id": "clip-12",
+                "brand": "Atlas",
+                "account": "north",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 12",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-12",
+                "observed_at": "2026-12-13T08:00:00Z",
+                "source": "https://north.example/clips/12",
+                "views": 100,
+                "baseline": 100.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                  "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                  "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                  "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                  "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                  "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                  "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                  "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                  "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                  "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                  "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7"
+                ],
+                "prior_days": 11,
+                "age_day": 1,
+                "outlier": false
+              },
+              {
+                "id": "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+                "raw_id": "clip-12",
+                "brand": "Atlas",
+                "account": "south",
+                "platform": "Reels",
+                "hook": "هل يناسبك هذا الكوب؟ Mug 12",
+                "format": "Walkthrough",
+                "family": "question",
+                "date": "2026-12-12",
+                "observed_at": "2026-12-13T15:00:00Z",
+                "source": "https://south.example/clips/12",
+                "views": 1000,
+                "baseline": 1000.0,
+                "lift": 1.0,
+                "peers": [
+                  "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+                  "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+                  "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+                  "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+                  "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+                  "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+                  "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+                  "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+                  "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+                  "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+                  "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425"
+                ],
+                "prior_days": 11,
+                "age_day": 1,
+                "outlier": false
+              }
+            ],
+            "scored": 24,
+            "missing": 6,
+            "patterns": [
+              {
+                "format": "Walkthrough",
+                "count": 4,
+                "examples": [
+                  "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                  "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+                  "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                  "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1"
+                ],
+                "counterexample": {
+                  "id": "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+                  "raw_id": "clip-13",
+                  "brand": "Atlas",
+                  "account": "north",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 13",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-13",
+                  "observed_at": "2026-12-14T08:00:00Z",
+                  "source": "https://north.example/clips/13",
+                  "views": 50,
+                  "baseline": 100.0,
+                  "lift": 0.5,
+                  "peers": [
+                    "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45",
+                    "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+                    "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+                    "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+                    "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+                    "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+                    "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+                    "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+                    "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+                    "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+                    "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+                    "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e"
+                  ],
+                  "prior_days": 12,
+                  "age_day": 1,
+                  "outlier": false
+                }
+              }
+            ],
+            "insufficient": false,
+            "caution": "قد يضعف أداء القالب المتكرر أيضًا. راجع الأمثلة المشابهة.",
+            "language": "ar",
+            "coverage": 30,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+          "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+          "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+          "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+          "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+          "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+          "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+          "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+          "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+          "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+          "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+          "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+          "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+          "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+          "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0",
+          "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+          "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+          "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+          "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+          "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+          "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+          "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+          "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+          "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+          "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+          "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+          "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+          "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+          "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+          "o_e9680fd4f856acd91023c8f77bc66451ce196a6e2b0307a73cb467bfbf4fdd45"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    },
+    {
+      "name": "ideas",
+      "lang": "ar",
+      "response": {
+        "items": [
+          {
+            "concepts": [
+              {
+                "title": "الخطوة الأولى",
+                "opening": "ماذا يحدث لو بدأنا من هنا؟",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "ماذا يحدث لو بدأنا من هنا؟",
+                    "shot": "اقترب من موضع الحركة."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "هذا هو المنتج الذي سنجرّبه اليوم، Travel mug. خلّونا نبدأ من أول خطوة ونشوفها معًا عن قرب.",
+                    "shot": "أظهر الاسم. صوّر تسلسل الخطوات من الأعلى."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "لاحظوا مستوى الماء داخل الكوب وأنا أرفع الإبريق قليلًا.",
+                    "shot": "بلا قطع · صبّ ماءً باردًا حتى يظهر مستواه."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "والآن نعيدها من الجانب حتى تظهر الحركة كاملة. لاحظوا مكان يدي في البداية وأين وصلت في النهاية.",
+                    "shot": "أعد من الجانب."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "احفظوا المقطع حتى ترجعوا لهذه الخطوة وقت التجربة.",
+                    "shot": "اختم بصورة المنتج."
+                  }
+                ],
+                "basis": "تطابق لفظي · المشاهدات 4.00 ضعف المعتاد. اقتبس أسلوب التصوير فقط.",
+                "evidence": {
+                  "id": "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+                  "raw_id": "clip-15",
+                  "brand": "Atlas",
+                  "account": "north",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-15",
+                  "observed_at": "2026-12-16T08:00:00Z",
+                  "source": "https://north.example/clips/15"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-17"
+              },
+              {
+                "title": "لحظة الارتباك",
+                "opening": "ماذا يشمل هذا السعر؟",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "ماذا يشمل هذا السعر؟",
+                    "shot": "تنقّل بين خيارين."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "عندما أفكّر في تجربة Travel mug بدلًا من الخيار المعتاد، هذا أول شيء أحب أن أتأكد منه.",
+                    "shot": "أظهر الاسم."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "هذه هي النقطة التي أقصدها. خلّونا نشوفها معًا عن قرب.",
+                    "shot": "بلا قطع · أظهر السعر الحالي وما يشمله بعد التحقّق."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "جرّبوا الآن أن تتأكدوا من نفس النقطة في الخيار الذي تستخدمونه عادةً. هل تغيّر رأيكم بعد المقارنة؟",
+                    "shot": "اعرض المحاولتين."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "ما الذي تحبّون مقارنته أيضًا قبل تغيير خياركم المعتاد؟",
+                    "shot": "اختم بصورة المنتج."
+                  }
+                ],
+                "basis": "تطابق لفظي · تعليق حول التكلفة. اختبر هذا التساؤل على حدة.",
+                "evidence": {
+                  "id": "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+                  "raw_id": "clip-15",
+                  "brand": "Atlas",
+                  "account": "south",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 15",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-15",
+                  "observed_at": "2026-12-16T15:00:00Z",
+                  "source": "https://south.example/clips/15"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-18"
+              },
+              {
+                "title": "دقيقة هدوء",
+                "opening": "ممكن نؤجّل الباقي دقيقة؟",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "ممكن نؤجّل الباقي دقيقة؟",
+                    "shot": "أغلق التنبيهات بحركة واضحة."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "تخيّلوا معي صباحًا نقدر نأخذ فيه وقتنا على مهل. في لحظة مثل هذه يأتي دور Travel mug.",
+                    "shot": "أظهر الاسم. صوّر تسلسل الخطوات من الأعلى."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "رشفة صغيرة على مهل قبل أول مكالمة في هذا اليوم.",
+                    "shot": "بلا قطع · اجلس وارشف من الكوب على مهل."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "هذه اللحظة بالذات أحب أن أتركها لنفسي، قبل أن تبدأ المواعيد وتصل الرسائل ويزدحم باقي اليوم.",
+                    "shot": "وسّع الكادر."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "وأنتم، كيف تحبّون أن تقضوا دقيقة هادئة في الصباح؟",
+                    "shot": "اختم بصورة المنتج."
+                  }
+                ],
+                "basis": "تطابق لفظي · المشاهدات 3.00 ضعف المعتاد. اقتبس أسلوب التصوير فقط.",
+                "evidence": {
+                  "id": "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+                  "raw_id": "clip-14",
+                  "brand": "Atlas",
+                  "account": "north",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-14",
+                  "observed_at": "2026-12-15T08:00:00Z",
+                  "source": "https://north.example/clips/14"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-19"
+              },
+              {
+                "title": "قبل القرار",
+                "opening": "هل يناسب المساحة الموجودة عندي؟",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "هل يناسب المساحة الموجودة عندي؟",
+                    "shot": "انقل التركيز إلى المرجع."
+                  },
+                  {
+                    "time": "3–10s",
+                    "line": "قبل أن أقرّر إذا كان Travel mug هو الخيار المناسب لي، أحب أن أتأكد من هذه النقطة.",
+                    "shot": "أظهر الاسم."
+                  },
+                  {
+                    "time": "10–15s",
+                    "line": "ها هي أمامكم. سأثبّت الصورة قليلًا حتى تظهر التفاصيل بوضوح.",
+                    "shot": "بلا قطع · قارن القياسات بالمساحة المتاحة فعلًا."
+                  },
+                  {
+                    "time": "15–24s",
+                    "line": "أوقفوا الفيديو هنا وقارنوا ما تشاهدونه بما تحتاجونه فعلًا. ما يناسبني قد يختلف عما يناسب شخصًا آخر.",
+                    "shot": "ثبّت التفصيل."
+                  },
+                  {
+                    "time": "24–30s",
+                    "line": "ما الذي تحبّون أن نفحصه أيضًا؟ اكتبوا أسئلتكم في التعليقات.",
+                    "shot": "اختم بصورة المنتج."
+                  }
+                ],
+                "basis": "تطابق لفظي · تعليق حول المقاس. اختبر هذا التساؤل على حدة.",
+                "evidence": {
+                  "id": "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+                  "raw_id": "clip-14",
+                  "brand": "Atlas",
+                  "account": "south",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 14",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-14",
+                  "observed_at": "2026-12-15T15:00:00Z",
+                  "source": "https://south.example/clips/14"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-20"
+              },
+              {
+                "title": "اكتشف التفصيل",
+                "opening": "هل تلاحظون التفصيل المخفي في Travel mug؟",
+                "shots": [
+                  {
+                    "time": "0–3s",
+                    "line": "هل تلاحظون التفصيل المخفي في Travel mug؟",
+                    "shot": "غطّ تفصيلًا واحدًا ببطاقة."
+                  },
+                  {
+                    "time": "3–8s",
+                    "line": "ألقوا نظرة ثانية قبل أن أرفع البطاقة.",
+                    "shot": "ثبّت اللقطة المقرّبة لخمس ثوانٍ."
+                  },
+                  {
+                    "time": "8–15s",
+                    "line": "هل تذكّرتموه؟ كيف عرفتم؟",
+                    "shot": "اسحب البطاقة ثم أعد لقطة الكشف."
+                  }
+                ],
+                "basis": "موضوع ذو صلة. اختبر تذكّر تفصيل واحد.",
+                "evidence": {
+                  "id": "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+                  "raw_id": "clip-13",
+                  "brand": "Atlas",
+                  "account": "south",
+                  "platform": "Reels",
+                  "hook": "هل يناسبك هذا الكوب؟ Mug 13",
+                  "format": "Walkthrough",
+                  "family": "question",
+                  "date": "2026-12-13",
+                  "observed_at": "2026-12-14T15:00:00Z",
+                  "source": "https://south.example/clips/13"
+                },
+                "hypothesis": false,
+                "shoot_on": "2026-12-21"
+              }
+            ],
+            "insufficient": false,
+            "caution": "هذه مسودات للتجربة. تحقّق من المنتج والصياغة والأذونات قبل التصوير.",
+            "language": "ar",
+            "coverage": 30,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_5515a69cd476ad89acf71528bc015506fc25532fa7e18e989b745819941e4516",
+          "o_5c4528a54518d9893e892e21da7b6c839544e9885c991d1ac10d492d9ed34ffa",
+          "o_18dc34d8917d87e262e64bfc662a593a1f0eb8a911e85ddc6520ee3739d1be32",
+          "o_76b70ecd2fb33a6624b30a01fae82fa7813fa253b8b997daa1bb684c648f7b2b",
+          "o_6579bd661365a08f4d6f1fc9b742744aac96289a4a84d3fafa0358c4ccd96319",
+          "o_02d6d8889d79b7dea2dde48a312c30e592ee4f5bfc1a2a64390d63711fe2caa2",
+          "o_b34bb250129575d868268b3f6b90746675f899a72567eba5201c1ba37c0d8e60",
+          "o_cc134168be7f4f277fea936a1d8988ee13ccad6b9eb920ca04d20fe139000e79",
+          "o_278aea38c11084e19102756d68f21829ced75c129e782f815cb5319d4903f6d2",
+          "o_0215450214a8a6f15a14a90ec1de1db0ab7f880c89e0b41100ac3fa0c90ebfb7",
+          "o_33240b3f05dbb7964907c8419177669c7f46a3c1e66f0de513b19961958c139e",
+          "o_f9f430e7ae4827f487bb0bb18f3e466ca80eea1c821678ffd77572f48623522b",
+          "o_36d073a3cd31b7f7000a9331e1a6d6cedb86ca3cc4ec2fb4b80cc2fb69139693",
+          "o_9bc639ed2c7cb73f01b24044c185626f659e5d8b8256feb861cc8c0600b9b64c",
+          "o_7c06ab590ff3b791e57bb343563ddb47b80672ac14b82b19779a2f4b9576762c",
+          "o_84ad62a31930ab6aab0ea7407f875caf43c01526a85b499a19329b5fd2278866",
+          "o_7aeed55515f4b62e60ea49b98a5816b4a08a0979a8a5cb4f400b010b9773ba0b",
+          "o_84030c9a2cb4ee421150baf7676629f4858a2779b2d13a7c64cf5e5534507c4d",
+          "o_84e8366f547b3782acc205aec7d174a1821019b18d3ddd9de9384377dd06afc7",
+          "o_c23898baf042c469b291b123acdf965fa4f9978f2ab0b342968449a4effd635b",
+          "o_bb72c9c7e84fa9e3b89d906c8fb38556da62c957a12f779aa18338340ad15741",
+          "o_a24d5a211b43f416134cfe3d6b38749bd9504c356806a2d4740cc831a56c97e2",
+          "o_a8e37ea1f5c36c9f766f01a847f3b73e2d0113362e366fc650ea372044c8b425",
+          "o_5d276b06e8667ff2bd10b4c62ccb6402e7718df21a5a552eb6267a2323e8fc0f",
+          "o_867526224b0c0ba42c88cb71bd86e198065dc0977d27c14485fd17a6de6a1999",
+          "o_dbeba141a6f8535bedef0065b2015ee8a2ba05553f82a5949a8f5c51672faba1",
+          "o_7d1e1f755a8c951aac2c5be14239c9c4a425b04ee74fad53847dcda0266c667c",
+          "o_14b3ad62cf8574904ed7fd9dafcacf5da30d5347c42c8236d53ed11f9ef9532d",
+          "o_cbceadbc3347d939819a73e6c1e6d8f497bdc43700be61fa0781f6f345ec1dc0"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    },
+    {
+      "name": "meta_ads",
+      "lang": "ar",
+      "response": {
+        "items": [
+          {
+            "ads": [
+              {
+                "id": "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d",
+                "raw_id": "known",
+                "brand": "Atlas",
+                "account": "Atlas-M",
+                "platform": "Meta",
+                "hook": "Two mugs, one question",
+                "format": "Comparison",
+                "family": "direct",
+                "date": "2026-12-06",
+                "observed_at": "2026-12-16T10:00:00Z",
+                "source": "https://ads.example/known",
+                "start": "2026-12-06",
+                "end": "2026-12-16",
+                "days": 11,
+                "known_start": true,
+                "first_id": "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d"
+              },
+              {
+                "id": "o_24bf8407501a39a0a14a9e07c5bd39a1ec94d179e27cfffb98c15ba8bccb83f0",
+                "raw_id": "bounded",
+                "brand": "Atlas",
+                "account": "Atlas-M",
+                "platform": "Meta",
+                "hook": "Two mugs, one question",
+                "format": "Comparison",
+                "family": "direct",
+                "date": "2026-12-10",
+                "observed_at": "2026-12-15T10:00:00Z",
+                "source": "https://ads.example/bounded",
+                "start": "2026-12-10",
+                "end": "2026-12-15",
+                "days": 6,
+                "known_start": false,
+                "first_id": "o_be387a9e5947028c730ae9364652228c3433d6c2958a134b477887ce4b9f5d33"
+              },
+              {
+                "id": "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc",
+                "raw_id": "single",
+                "brand": "Atlas",
+                "account": "Atlas-M",
+                "platform": "Meta",
+                "hook": "Two mugs, one question",
+                "format": "Comparison",
+                "family": "direct",
+                "date": "2026-12-14",
+                "observed_at": "2026-12-14T10:00:00Z",
+                "source": "https://ads.example/single",
+                "start": "2026-12-14",
+                "end": "2026-12-14",
+                "days": 1,
+                "known_start": false,
+                "first_id": "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc"
+              }
+            ],
+            "scripts": [
+              {
+                "title": "عرض عملي",
+                "line": "كيف يعمل Travel mug؟ تابعوا حركة يدي. هذه أول خطوة أحب التأكد منها.",
+                "shot": "صوّر الخطوة في لقطة متصلة. اختم بالنتيجة الفعلية.",
+                "source_id": "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d",
+                "basis": "اختبر النسخة مقارنة بالقالب المرصود «Comparison». "
+              },
+              {
+                "title": "مقارنة",
+                "line": "هل تفكّرون في تجربة Travel mug؟ قارنوا المحاولتين. أيهما تناسب يومكم؟",
+                "shot": "ثبّت زاوية التصوير والظروف واعرض المحاولتين جنبًا إلى جنب.",
+                "source_id": "o_24bf8407501a39a0a14a9e07c5bd39a1ec94d179e27cfffb98c15ba8bccb83f0",
+                "basis": "اختبر النسخة مقارنة بالقالب المرصود «Comparison». "
+              },
+              {
+                "title": "سؤال المشتري",
+                "line": "قبل اختيار Travel mug، ما الذي تودّون فحصه؟ توقّفوا هنا. هل هذا ما تبحثون عنه؟",
+                "shot": "قرّب الصورة على تفصيل موثّق واترك وقتًا لفحصه.",
+                "source_id": "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc",
+                "basis": "اختبر النسخة مقارنة بالقالب المرصود «Comparison». "
+              }
+            ],
+            "insufficient": false,
+            "caution": "تحتسب الفترات يومي البداية والنهاية بالتوقيت العالمي. الرصد لا يثبت العرض المتواصل أو الربح.",
+            "language": "ar",
+            "coverage": 3,
+            "latest": "2026-12-16",
+            "stale": false,
+            "legacy": false
+          }
+        ],
+        "evidence": [
+          "o_0900d036fbdb24057fad764287bb8517fc88406a9df1c255d2b97716b1bc188d",
+          "o_24bf8407501a39a0a14a9e07c5bd39a1ec94d179e27cfffb98c15ba8bccb83f0",
+          "o_be387a9e5947028c730ae9364652228c3433d6c2958a134b477887ce4b9f5d33",
+          "o_886ac4b14c39d1e4a061613167099868d6ce3eb8a1ae95bcbfe0ed635e8827fc"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "verified": [
+        "API",
+        "MCP",
+        "CLI",
+        "UI"
+      ]
+    }
+  ]
+}

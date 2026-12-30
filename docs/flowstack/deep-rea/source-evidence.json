@@ -1,0 +1,184 @@
+[
+  {
+    "id": "S001",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/LICENSE#L1-L21",
+    "locator": "LICENSE 1-21",
+    "grade": "A",
+    "finding": "MIT and Copyright (c) 2026 Volume Marketing LLC. The permission and copyright notice must accompany copies or substantial portions."
+  },
+  {
+    "id": "S002",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/.claude-plugin/plugin.json#L2-L12",
+    "locator": ".claude-plugin/plugin.json 2-12",
+    "grade": "A",
+    "finding": "The v1.0.0 MIT plugin names the upstream maintainer (Volume) and points to the bundled OpenCreative skill."
+  },
+  {
+    "id": "S003",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/.claude-plugin/marketplace.json#L4-L13",
+    "locator": ".claude-plugin/marketplace.json 4-13",
+    "grade": "A",
+    "finding": "the upstream maintainer owns the marketplace entry. Its source resolves to the same project directory."
+  },
+  {
+    "id": "S004",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/README.md#L7-L71",
+    "locator": "README.md 7-71",
+    "grade": "B",
+    "finding": "Installation routes, public team attribution to Volume, optional source list and limitations. No ad execution claim."
+  },
+  {
+    "id": "S005",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L9-L45",
+    "locator": "skills/opencreative/SKILL.md 9-45",
+    "grade": "A",
+    "finding": "A chat response and optional workspace artifacts serve different contexts. Research covers buyer language and observed content in roughly six lookups. Blocked sources are skipped. Volume is optional."
+  },
+  {
+    "id": "S006",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L47-L56",
+    "locator": "skills/opencreative/SKILL.md 47-56",
+    "grade": "A",
+    "finding": "Ideally two buyer-derived and two post/ad-derived ideas, two or more origins, at most two concepts per source, at most one original concept. Label transfers, preserve exact facts, anonymize reviews and avoid inferring profit."
+  },
+  {
+    "id": "S007",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L60-L85",
+    "locator": "skills/opencreative/SKILL.md 60-85",
+    "grade": "A",
+    "finding": "Four buyer motivations, varied demos, short natural openings and a continuous four to six seconds of product proof. Keep the response below 900 words."
+  },
+  {
+    "id": "S008",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L87-L108",
+    "locator": "skills/opencreative/SKILL.md 87-108",
+    "grade": "A",
+    "finding": "Sector-specific claim precautions, confirmed offers, 55–68 spoken words for 30s, tonal contrast, one static talking head maximum and a relative testing plan."
+  },
+  {
+    "id": "S009",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L112-L124",
+    "locator": "skills/opencreative/SKILL.md 112-124",
+    "grade": "A",
+    "finding": "First choice, four briefs with opening variants and timed beats, shoot order with ten spare minutes, two traps and a short testing plan."
+  },
+  {
+    "id": "S010",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/research-sources.md#L5-L23",
+    "locator": "skills/opencreative/references/research-sources.md 5-23",
+    "grade": "A",
+    "finding": "Review, comparison, ad, social and trend research alternatives. Four optional public client call examples appear without implementation."
+  },
+  {
+    "id": "S011",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/voice-of-customer.md#L5-L19",
+    "locator": "skills/opencreative/references/voice-of-customer.md 5-19",
+    "grade": "A",
+    "finding": "Prefers 2–3 stars and verbatim language for pain, switching, doubt and desired outcomes. Guesses have to be explicit."
+  },
+  {
+    "id": "S012",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/hook-engineering.md#L5-L30",
+    "locator": "skills/opencreative/references/hook-engineering.md 5-30",
+    "grade": "A",
+    "finding": "Visual, voice and text opening. Eight hook mechanics and eight lines of unwanted phrasing."
+  },
+  {
+    "id": "S013",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/format-archetypes.md#L5-L16",
+    "locator": "skills/opencreative/references/format-archetypes.md 5-16",
+    "grade": "A",
+    "finding": "Ten formats mapped by stage, effort and sequence. The carousel is one format in a strategy reference."
+  },
+  {
+    "id": "S014",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/creative-testing-matrix.md#L5-L33",
+    "locator": "skills/opencreative/references/creative-testing-matrix.md 5-33",
+    "grade": "A",
+    "finding": "High order value, sub-100 USD or local and zero-budget branches have different example thresholds. Source rules only. No empirical validation supplied."
+  },
+  {
+    "id": "S015",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/run_eval.py#L21-L75",
+    "locator": "evals/run_eval.py 21-75",
+    "grade": "A",
+    "finding": "Default Sonnet generation, one Claude judge by default, six dimensions and same enabled tool list. Only one arm appends the concatenated skill and references."
+  },
+  {
+    "id": "S016",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/run_eval.py#L78-L119",
+    "locator": "evals/run_eval.py 78-119",
+    "grade": "A",
+    "finding": "Deterministic order per judge and scenario. Three supported judge CLIs. Reports mean scores and count of skill wins."
+  },
+  {
+    "id": "S017",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/scenarios.json#L1-L108",
+    "locator": "evals/scenarios.json 1-108",
+    "grade": "A",
+    "finding": "Four test and thirteen practice cases, each with a user request and judge persona."
+  },
+  {
+    "id": "S018",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/results/test/scores.json#L1-L425",
+    "locator": "evals/results/test/scores.json 1-425",
+    "grade": "A",
+    "finding": "Recomputed 10/12 votes, 7.1 to 8.0 overall, 3.3 to 7.4 grounded and 8.2 to 7.2 ease. These are saved votes for four answer pairs."
+  },
+  {
+    "id": "S019",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/examples/travel-mug.md#L3-L77",
+    "locator": "examples/travel-mug.md 3-77",
+    "grade": "A",
+    "finding": "Fictional Trailcrumb example. One TikTok source, two uses of one Zappos page, one original idea and a daily split of 100 plus four times 37.50 USD."
+  },
+  {
+    "id": "S020",
+    "url": "https://github.com/akibhabad/opencreative/compare/4b9e2ac...651aa48",
+    "locator": "Git history 4b9e2ac → 651aa48",
+    "grade": "A",
+    "finding": "All three commits. Only README edits and one illustration deletion after the initial release."
+  },
+  {
+    "id": "S021",
+    "url": "https://github.com/akibhabad/opencreative/blob/4b9e2acd191fc566971ba250d319ce78ce0d86e0/examples/travel-mug.png",
+    "locator": "examples/travel-mug.png initial commit",
+    "grade": "A",
+    "finding": "A static opening brief for the eight-hour mug check, removed in 184e739. No rendering engine demonstrated."
+  },
+  {
+    "id": "S022",
+    "url": "https://api.github.com/users/akibhabad/repos?per_page=100",
+    "locator": "Public repository list 2026-12-30",
+    "grade": "F",
+    "finding": "No additional Volume release verified from the author listing, public organization memberships or capped registry searches. Additional releases remain unknown."
+  },
+  {
+    "id": "S023",
+    "url": "https://github.com/akibhabad/opencreative/tree/651aa480c751cf9e58d8ada0b46e4fae1a3a450e",
+    "locator": "Git tree HEAD",
+    "grade": "A",
+    "finding": "Fifteen files. A single Python evaluator and no shipped frontend, hosted MCP server, model weights, raw answer pairs or native backend implementation in this snapshot."
+  },
+  {
+    "id": "S024",
+    "url": "https://github.com/akibhabad/opencreative/tree/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative",
+    "locator": "Flowstack proposal derived from skill and references",
+    "grade": "E",
+    "finding": "Separate evidence retrieval, creative composition and validation, keep source language alongside locale-specific drafts and gate unverified claims."
+  },
+  {
+    "id": "S025",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/evals/results/test/scores.json#L128-L224",
+    "locator": "Generated answer identity example vs votes",
+    "grade": "F",
+    "finding": "Judges mention a seatbelted mug, lunch break and CNN. The displayed example has different content. The actual evaluated answer text is unknown."
+  },
+  {
+    "id": "S026",
+    "url": "https://skills.sh/akibhabad/opencreative/opencreative",
+    "locator": "Skill catalog entry title and repository path",
+    "grade": "E",
+    "finding": "A skills.sh entry under the same repository identity provides a distribution lead. Treat it as an index of the same work."
+  }
+]

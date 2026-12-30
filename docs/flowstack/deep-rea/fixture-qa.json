@@ -1,0 +1,276 @@
+{
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "20/1"
+      }
+    ],
+    "format": {
+      "duration": "6.000000"
+    }
+  },
+  "frames": 24,
+  "sample_rate": 4,
+  "opening": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "text": "Start"
+    },
+    {
+      "start": 0.5,
+      "end": 0.76,
+      "text": "with"
+    },
+    {
+      "start": 0.76,
+      "end": 0.9,
+      "text": "a"
+    },
+    {
+      "start": 0.9,
+      "end": 1.06,
+      "text": "clean"
+    },
+    {
+      "start": 1.06,
+      "end": 1.76,
+      "text": "cup."
+    },
+    {
+      "start": 2.38,
+      "end": 2.54,
+      "text": "Add"
+    },
+    {
+      "start": 2.54,
+      "end": 2.98,
+      "text": "water."
+    }
+  ],
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "role": "opening",
+      "frame_index": 0,
+      "motion": 0.0,
+      "ocr": "Start with a clean cup",
+      "spoken": [
+        "Start",
+        "with",
+        "a",
+        "clean",
+        "cup."
+      ],
+      "ocr_mode": "block-or-line",
+      "thumbnail": "shot-0001.png",
+      "sample_time": 1.0,
+      "marker_mae": 0.452,
+      "marker_match": true,
+      "transition": "start",
+      "product_mention": true,
+      "fingerprint": [
+        255,
+        255,
+        255,
+        239,
+        230,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "role": "body",
+      "frame_index": 8,
+      "motion": 248.9558,
+      "ocr": "أضف الماع",
+      "spoken": [
+        "Add",
+        "water.",
+        "Check"
+      ],
+      "ocr_mode": "cropped-raw-line",
+      "thumbnail": "shot-0002.png",
+      "sample_time": 3.0,
+      "marker_mae": 218.336,
+      "marker_match": false,
+      "transition": "hard-cut candidate",
+      "product_mention": false,
+      "fingerprint": [
+        0,
+        0,
+        0,
+        2,
+        7,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 4.0,
+      "end": 6.0,
+      "role": "close",
+      "frame_index": 16,
+      "motion": 250.8003,
+      "ocr": "Check the lid",
+      "spoken": [
+        "the",
+        "lid."
+      ],
+      "ocr_mode": "block-or-line",
+      "thumbnail": "shot-0003.png",
+      "sample_time": 5.0,
+      "marker_mae": 38.466,
+      "marker_match": false,
+      "transition": "hard-cut candidate",
+      "product_mention": false,
+      "fingerprint": [
+        255,
+        255,
+        255,
+        244,
+        240,
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "text": "Start"
+    },
+    {
+      "start": 0.5,
+      "end": 0.76,
+      "text": "with"
+    },
+    {
+      "start": 0.76,
+      "end": 0.9,
+      "text": "a"
+    },
+    {
+      "start": 0.9,
+      "end": 1.06,
+      "text": "clean"
+    },
+    {
+      "start": 1.06,
+      "end": 1.76,
+      "text": "cup."
+    },
+    {
+      "start": 2.38,
+      "end": 2.54,
+      "text": "Add"
+    },
+    {
+      "start": 2.54,
+      "end": 2.98,
+      "text": "water."
+    },
+    {
+      "start": 3.82,
+      "end": 4.04,
+      "text": "Check"
+    },
+    {
+      "start": 4.04,
+      "end": 4.24,
+      "text": "the"
+    },
+    {
+      "start": 4.24,
+      "end": 4.48,
+      "text": "lid."
+    }
+  ],
+  "structure": "edited sequence",
+  "summary": "Start with a clean cup · أضف الماع · Check the lid",
+  "limits": "Mean-luminance cuts and timed text only. Roles reflect position. Mentions do not establish visual presence.",
+  "truth": [
+    "Start with a clean cup",
+    "أضف الماء",
+    "Check the lid"
+  ],
+  "ocr_exact": [
+    true,
+    false,
+    true
+  ],
+  "checks": {
+    "exact_shots": true,
+    "sample_count": true,
+    "opening_length": true,
+    "opening_silent": true,
+    "opening_interval": true,
+    "boundary_assignment": true,
+    "thumbnails": true,
+    "patch": true,
+    "stable_result": true,
+    "mention": true
+  },
+  "timings": [
+    {
+      "seconds": 9.080165399999714,
+      "videos_per_second": 0.1101301524749793,
+      "parent_cpu_pct": 41.29880717811724,
+      "process_lifetime_peak_rss_bytes": 233005056
+    },
+    {
+      "seconds": 6.176403899999968,
+      "videos_per_second": 0.16190651003248105,
+      "parent_cpu_pct": 46.29514271241255,
+      "process_lifetime_peak_rss_bytes": 251396096
+    }
+  ],
+  "gpu_acceleration_requested": false,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.13 (main, Jun 23 2026, 15:23:43) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "pillow": "13.0.0",
+    "arabic-reshaper": "3.1.0",
+    "python-bidi": "0.7.0",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.5",
+    "numpy": "2.6.0"
+  },
+  "hashes": {
+    "arial.ttf": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404",
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ara.traineddata": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
+    "cuts.mp4": "cb3011ec336aff2e3706a4e8a26675945be99dde5199f0c79efe6ace86911f9d",
+    "voice.wav": "926245e4389cdc64adfa42aa071c162e204eab66d43809be3a0b7136180f028c",
+    "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+  },
+  "ffmpeg": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "tesseract": "tesseract v5.4.0.20240606",
+  "arabic_cer": {
+    "reference_units": 8,
+    "edit_distance": 1,
+    "error_rate": 0.125
+  },
+  "similarities": {
+    "first_last": 0.9926470588235294,
+    "first_middle": 0.02450980392156865
+  },
+  "speech_truth": "Start with a clean cup. Add water. Check the lid.",
+  "english_wer": {
+    "reference_units": 10,
+    "edit_distance": 0,
+    "error_rate": 0.0
+  }
+}

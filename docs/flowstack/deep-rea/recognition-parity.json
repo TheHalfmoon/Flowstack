@@ -1,0 +1,35 @@
+{
+  "c": {
+    "frames": true,
+    "limits": true,
+    "metadata": true,
+    "opening": true,
+    "sample_rate": true,
+    "shots": true,
+    "structure": true,
+    "summary": true,
+    "transcript": true
+  },
+  "cpp": {
+    "frames": true,
+    "limits": true,
+    "metadata": true,
+    "opening": true,
+    "sample_rate": true,
+    "shots": true,
+    "structure": true,
+    "summary": true,
+    "transcript": true
+  },
+  "rust": {
+    "frames": true,
+    "limits": true,
+    "metadata": true,
+    "opening": true,
+    "sample_rate": true,
+    "shots": true,
+    "structure": true,
+    "summary": true,
+    "transcript": true
+  }
+}

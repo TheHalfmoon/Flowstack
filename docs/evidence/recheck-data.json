@@ -1,0 +1,54 @@
+{
+  "chart": {
+    "matched": [
+      "candidate.csv",
+      "comparator.csv",
+      "exclusions.csv",
+      "labels.csv"
+    ],
+    "candidate": {
+      "f1": 0.3540983606557377,
+      "false_positive_rate": 0.11494252873563218,
+      "fn": 187,
+      "fp": 10,
+      "n": 328,
+      "precision": 0.84375,
+      "recall": 0.22406639004149378,
+      "tn": 77,
+      "tp": 54,
+      "weighted_cost": 207
+    }
+  },
+  "synthetic": {
+    "matched": [
+      "candidate.csv",
+      "comparator.csv",
+      "exclusions.csv",
+      "labels.csv"
+    ],
+    "candidate": {
+      "f1": 0.9795918367346939,
+      "false_positive_rate": 0.0,
+      "fn": 1,
+      "fp": 0,
+      "n": 200,
+      "precision": 1.0,
+      "recall": 0.96,
+      "tn": 175,
+      "tp": 24,
+      "weighted_cost": 1
+    }
+  },
+  "historical_workspace": {
+    "rows": 2839,
+    "source": "US chart v115",
+    "as_of": "2018-06-13",
+    "accounts": 1025,
+    "mode": "legacy",
+    "rejected": 0,
+    "input_sha256": "859a643b90f5607dfc62374c63b4bd657fad3ee804e32287e5442eac8baa819b",
+    "example_views": 1469703
+  },
+  "four_weekly_exports_checked": true,
+  "runtime": "Windows-11-10.0.26300-SP0"
+}

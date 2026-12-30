@@ -1,0 +1,84 @@
+﻿id,domain,requirement,evidence,grade,decision,implementation,check,status,parity
+P001,Entry,Header,U010,C,WO1,local navigation,Keyboard can reach each enabled destination,Local analogue,Unverified
+P002,Entry,Market input,U010,C,WO1,library search,Whitespace does not launch research,Local analogue,Unverified
+P003,Entry,Company shortcut,U010,C,WO1,brand filters,Deep link never creates an active watch alone,Local analogue,Unverified
+P004,Entry,Product demo,U010,C,WO1,synthetic workspace,Failure retains text alternative,Local analogue,Unverified
+P005,Entry,Support footer,U010,C,WO6,No qualified equivalent,Removal route remains discoverable,Open,Unverified
+P006,Entry,Product intake,U008,C,WO6,No qualified equivalent,Accept name-only input and preserve Arabic,Open,Unverified
+P007,Entry,Profile preview,U008,C,WO6,No qualified equivalent,Uncertain labels remain editable,Open,Unverified
+P008,Entry,Step navigation,U008,C,WO6,No qualified equivalent,Back preserves the edited draft,Open,Unverified
+P009,Entry,Authentication entry,U009,C,WO6,No qualified equivalent,No paid state before verification,Open,Unverified
+P010,Entry,Enterprise inquiry,U026,C,WO6,No qualified equivalent,Submission requires explicit action and deduplicates retries,Open,Unverified
+P011,Public research,Category index,U011,C,WO1,topics,Never collapse alternate taxonomies silently,Local analogue,Unverified
+P012,Public research,Company index,U011,C,WO1,companies,Two brands with same name retain unique IDs,Local analogue,Unverified
+P013,Public research,Format index,U011,C,WO1,patterns,Deprecated IDs preserve prior citations,Local analogue,Unverified
+P014,Public research,Comparison index,U011,C,WO1,compare,Comparison shows source date and author,Local analogue,Unverified
+P015,Public research,Guide library,U013,B,WO6,No qualified equivalent,Historic advice carries eligibility warning,Open,Unverified
+P016,Public research,Company ranking,U012,C,WO1,companies,A repost cannot enter a sum twice with the same source ID,Local analogue,Unverified
+P017,Public research,Format card,U012,C,WO1,patterns,Three posts by one account show breadth one,Local analogue,Unverified
+P018,Public research,Hook card,U012,C,WO1,openers,A missing baseline produces no multiple,Local analogue,Unverified
+P019,Public research,Post card,U012,C,WO1,post,Original link is labeled with network and observation date,Local analogue,Unverified
+P020,Public research,Weekly summary,U007,B,WO2,briefing,Filtered counts reconcile to fixture totals,Local analogue,Unverified
+P021,Public research,Outlier screen,U007,B,WO2,leaders,Choose metric explicitly and handle missing denominator,Local analogue,Unverified
+P022,Public research,Format ranking,U007,B,WO1,patterns,Fixture distinguishes account breadth from raw post count,Local analogue,Unverified
+P023,Public research,Slideshow subset,U007,B,WO1,carousel import,Media filter never treats a Reel as a carousel,Local analogue,Unverified
+P024,Public research,Dated archive,U007,B,WO6,No qualified equivalent,Reopening a historical citation preserves its version,Open,Unverified
+P025,Public research,Markdown handoff,U027,C,WO1,JSON export,Text preserves evidence IDs and dates,Local analogue,Unverified
+P026,Public research,Brand fit,U027,C,WO6,No qualified equivalent,URL recognition never fetches without explicit choice,Open,Unverified
+P027,Public research,AI handoff,U027,C,WO4,stdio,Denied clipboard access shows selectable text,Local analogue,Unverified
+P028,Public research,Trend comparison,U006,B,WO2,trends,Use disjoint windows and label partial days,Local analogue,Unverified
+P029,Public research,Monthly archive,U006,B,WO6,No qualified equivalent,Late observations create a revision with notice,Open,Unverified
+P030,Public research,Time chart,U006,B,WO2,history chart,Zone conversion respects daylight saving changes,Local analogue,Unverified
+P031,Public research,Hook taxonomy,U006,B,WO1,family label,Record matching language and unclassified items,Local analogue,Unverified
+P032,Public research,Product grouping,U006,B,WO6,No qualified equivalent,Offer taxonomy remains independent of subject,Open,Unverified
+P033,Intelligence,Live research,U002,B,WO1,research over local inputs only,Missing provider clearly disables live results,Local analogue,Unverified
+P034,Intelligence,Post breakdown,U015,B,WO1,post,Every beat falls inside asset duration,Local analogue,Unverified
+P035,Intelligence,Text breakdown,U015,B,WO1,signals,No visual evidence invented from text,Local analogue,Unverified
+P036,Intelligence,Opening loop,U025,B,WO5,silent opening extraction,Short clips stop at media end and keyboard can pause,Local analogue,Unverified
+P037,Intelligence,Hook templates,U025,B,WO3,sprint,Hide unmatched placeholders before export,Local analogue,Unverified
+P038,Intelligence,Momentum state,U025,B,WO2,topic change,Sparse history yields unknown,Local analogue,Unverified
+P039,Intelligence,Account attribution,U025,B,WO1,declared metadata,Uncertain link cannot enter official totals,Local analogue,Unverified
+P040,Intelligence,Ad lifecycle,U025,B,WO2,observed span only,Failed collection cannot stop an ad,Local analogue,Unverified
+P041,Intelligence,Google ad research,U003,B,WO6,No qualified equivalent,Google fields cannot silently inherit Meta semantics,Open,Unverified
+P042,Intelligence,Social momentum,U025,B,WO2,reach lift,Raw totals retain network labels,Local analogue,Unverified
+P043,Intelligence,Buyer themes,U025,B,WO3,audience,Deduplicate before counting a repeated message,Local analogue,Unverified
+P044,Intelligence,Quote evidence,U025,B,WO3,source-linked excerpts,Generated response cannot be labeled as a quote,Local analogue,Unverified
+P045,Intelligence,Creator selection,U025,B,WO3,creators,Intent proxy never states confirmed purchases,Local analogue,Unverified
+P046,Intelligence,Script drafting,U015,B,WO3,sprint,Draft cites support and separates claims from hypotheses,Local analogue,Unverified
+P047,Intelligence,Counterexamples,U015,B,WO6,No qualified equivalent,No adverse claim without comparative examples,Open,Unverified
+P048,Workspace,Brand profile,U005,B,WO4,snapshot,Cross-workspace reads return no private notes,Local analogue,Unverified
+P049,Workspace,Saved research,U005,B,WO4,backup,Repeat saves are idempotent,Local analogue,Unverified
+P050,Workspace,Brand memory,U005,B,WO4,memory,Deleting a note removes it from new briefs,Local analogue,Unverified
+P051,Workspace,Work log,U006,B,WO4,outcome,History survives subsequent status changes,Local analogue,Unverified
+P052,Workspace,Watchlist,U003,B,WO4,watch,Concurrent adds never exceed configured limit,Local analogue,Unverified
+P053,Workspace,Market alerts,U025,B,WO4,changes on demand,Identical update triggers at most one alert,Local analogue,Unverified
+P054,Workspace,Weekly digest,U003,B,WO4,briefing on demand,One channel failure cannot repeat successful delivery,Local analogue,Unverified
+P055,Workspace,Public subscription,U027,C,WO6,No qualified equivalent,No enrollment on merely viewing a report,Open,Unverified
+P056,Workspace,Email preferences,U005,B,WO6,No qualified equivalent,Opt-out survives retry,Open,Unverified
+P057,Workspace,Team membership,U005,B,WO6,No qualified equivalent,Revocation blocks later access,Open,Unverified
+P058,Workspace,Client access,U005,B,WO6,No qualified equivalent,Stop access on revocation,Open,Unverified
+P059,Workspace,Public lookup,U006,B,WO6,No qualified equivalent,No private record on public path,Open,Unverified
+P060,Workspace,Feedback,U006,B,WO4,feedback locally,No external send without explicit confirmation,Local analogue,Unverified
+P061,Subscription and privacy,Trial,U016,B,WO6,No qualified equivalent,Cancellation before rollover prevents recurring invoice,Open,Unverified
+P062,Subscription and privacy,Plan comparison,U003,B,WO6,No qualified equivalent,Show separate units and periods,Open,Unverified
+P063,Subscription and privacy,Plan switch,U002,B,WO6,No qualified equivalent,Present timing and credit before confirmation,Open,Unverified
+P064,Subscription and privacy,Payment failure,U016,B,WO6,No qualified equivalent,Resume once per settled invoice,Open,Unverified
+P065,Subscription and privacy,Cancellation,U016,B,WO6,No qualified equivalent,Display cut-off and preserve paid remainder,Open,Unverified
+P066,Subscription and privacy,Data export,U005,B,WO1,backup,No unrelated tenant records exported,Local analogue,Unverified
+P067,Subscription and privacy,Connection revocation,U020,B,WO6,No qualified equivalent,Queued delivery checks authorization again,Open,Unverified
+P068,Subscription and privacy,Instagram data removal,U014,B,WO6,No qualified equivalent,UI distinguishes remote media from erased records,Open,Unverified
+P069,Subscription and privacy,Account erasure,U020,B,WO6,No qualified equivalent,Restored backups honor deletion log,Open,Unverified
+P070,Subscription and privacy,Telemetry preference,U005,B,WO6,No qualified equivalent,Diagnostic uploads off until enabled in local edition,Open,Unverified
+P071,Classic,Slide editor,U018,D,WO7,local slide assembly,Preserve text editability and right-to-left order,Classic deferred,Unverified
+P072,Classic,Instagram carousel,U019,D,WO7,ordered carousel export,Validate crop and order on export,Classic deferred,Unverified
+P073,Classic,Image credits,U017,D,WO7,asset creation,A failed job releases its reservation,Classic deferred,Unverified
+P074,Classic,TikTok schedule,U018,D,WO7,scheduling,No publish without account and explicit approval,Classic deferred,Unverified
+P075,Classic,Publishing preferences,U020,B,WO7,publish settings,Changed consent invalidates a stale approval,Classic deferred,Unverified
+P076,Classic,Connected metrics,U020,B,WO7,post receipts,Late refresh updates the same observation key,Classic deferred,Unverified
+P077,Classic,Mac diagnostic bundle,U020,B,WO7,diagnostics,No upload before confirmation and optional media excluded by default,Classic deferred,Unverified
+P078,Unobserved,Role dialog,U023,F,WO6,Permissioned observation required,Read-only role cannot change membership,Unknown,Unverified
+P079,Unobserved,Filter and sort controls,U023,F,WO1,local filters,Reset restores ordering and matched count,Local analogue,Unverified
+P080,Unobserved,Loading state,U023,F,WO1,loading message,Cancellation cannot be overwritten by a late response,Local analogue,Unverified
+P081,Unobserved,Empty state,U023,F,WO1,blank state,Distinguish unavailable source from zero matches,Local analogue,Unverified
+P082,Unobserved,Error recovery,U023,F,WO1,retry,Retries cannot double-count work,Local analogue,Unverified
+P083,Unobserved,Report export,U023,F,WO1,draft export,Export omits nonselected workspace data,Local analogue,Unverified

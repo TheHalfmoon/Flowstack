@@ -1,0 +1,82 @@
+{
+  "Manifest": {
+    "entries": 136,
+    "different": []
+  },
+  "Seeded evaluation differs in": [
+    "state_ms",
+    "median_ms"
+  ],
+  "33 in cohort": [
+    "Row 33 · Limit 32 records per account, kind and day",
+    1
+  ],
+  "32 in cohort, two writers": [
+    [
+      "committed",
+      "conflict"
+    ],
+    2,
+    true
+  ],
+  "Below exact threshold by one half view": [
+    {
+      "id": "test",
+      "baseline": 100000.5,
+      "views": 300001,
+      "lift": 3.0,
+      "outlier": false
+    },
+    {
+      "id": "test",
+      "baseline": 2251799813685249.5,
+      "views": 6755399441055748,
+      "lift": 3.0,
+      "outlier": true
+    }
+  ],
+  "121-character imported brand sprint": "Use a plain name of 1–120 characters.",
+  "Tool succeeded before initialization": true,
+  "Older stdio connection after replace": {
+    "pinned": 2,
+    "reported": 3,
+    "call": "Collection changed. Refresh before continuing."
+  },
+  "Transcript at and beyond end": [
+    [
+      {
+        "start": 5.9,
+        "end": 6.1,
+        "text": "late"
+      },
+      {
+        "start": 6.1,
+        "end": 6.5,
+        "text": "outside"
+      }
+    ],
+    [
+      [],
+      [],
+      []
+    ]
+  ],
+  "Backup after external replace": {
+    "displayed": 66,
+    "downloaded": 0
+  },
+  "duplicate keys": {
+    "direct": "rejected",
+    "browser": 200,
+    "stored": {
+      "audience": "last"
+    }
+  },
+  "invalid UTF-8": {
+    "direct": "rejected",
+    "browser": 200,
+    "stored": {
+      "audience": "x�x"
+    }
+  }
+}

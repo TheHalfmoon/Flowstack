@@ -1,0 +1,225 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_cpu_count": 12,
+  "gpu_used": false,
+  "seed": 131,
+  "tests": 114,
+  "batch_pairs": 200,
+  "bytes_per_frame": 5184,
+  "methods": {
+    "python": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 99.36600000037288,
+        "min_ms": 88.68030000030558,
+        "process_seconds": 0.890625,
+        "process_cpu_pct": 93.18583334687936,
+        "cpu_sample_seconds": 0.9557514999996783,
+        "cpu_sample_iterations": 9,
+        "peak_python_bytes": 960,
+        "iterations": 9,
+        "throughput_per_sec": 10.063804520623226,
+        "wall_ms": [
+          152.944,
+          93.6755,
+          100.7075,
+          98.9216,
+          112.3315,
+          115.0109,
+          94.1142,
+          88.6803,
+          99.366
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "pairs_per_second": 2012.760904124645
+      },
+      "whole_video": {
+        "median_ms": 168.71179999998276,
+        "min_ms": 152.99830000003567,
+        "process_seconds": 0.09375,
+        "process_cpu_pct": 11.046787711968882,
+        "cpu_sample_seconds": 0.8486629999997604,
+        "cpu_sample_iterations": 5,
+        "peak_python_bytes": 146927,
+        "iterations": 5,
+        "throughput_per_sec": 5.9272676837073766,
+        "wall_ms": [
+          157.3186,
+          171.737,
+          168.7118,
+          152.9983,
+          197.8973
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "frames_per_second": 142.25442440897703,
+        "exact": true
+      },
+      "shots": [
+        0.0,
+        2.0,
+        4.0
+      ]
+    },
+    "c": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 0.8466999997835956,
+        "min_ms": 0.7895999997344916,
+        "process_seconds": 0.640625,
+        "process_cpu_pct": 98.49548861828698,
+        "cpu_sample_seconds": 0.6504105000003619,
+        "cpu_sample_iterations": 883,
+        "peak_python_bytes": 640,
+        "iterations": 9,
+        "throughput_per_sec": 1181.0558642442254,
+        "wall_ms": [
+          0.8634,
+          0.8742,
+          0.9288,
+          0.8227,
+          0.8047,
+          0.8673,
+          0.8467,
+          0.7896,
+          0.8008
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "pairs_per_second": 236211.17284884508
+      },
+      "whole_video": {
+        "median_ms": 166.58730000017385,
+        "min_ms": 160.59020000011515,
+        "process_seconds": 0.015625,
+        "process_cpu_pct": 1.8020386968318518,
+        "cpu_sample_seconds": 0.8670735000014247,
+        "cpu_sample_iterations": 5,
+        "peak_python_bytes": 146826,
+        "iterations": 5,
+        "throughput_per_sec": 6.002858561240601,
+        "wall_ms": [
+          164.2686,
+          166.5873,
+          199.7257,
+          160.5902,
+          175.9017
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "frames_per_second": 144.06860546977444,
+        "exact": true
+      },
+      "shots": [
+        0.0,
+        2.0,
+        4.0
+      ]
+    },
+    "cpp": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 0.6523000001834589,
+        "min_ms": 0.5833999994138139,
+        "process_seconds": 0.65625,
+        "process_cpu_pct": 100.90070309920813,
+        "cpu_sample_seconds": 0.650391899999704,
+        "cpu_sample_iterations": 1178,
+        "peak_python_bytes": 640,
+        "iterations": 9,
+        "throughput_per_sec": 1533.0369457592376,
+        "wall_ms": [
+          0.6604,
+          0.6947,
+          0.7424,
+          0.5905,
+          0.5862,
+          0.5834,
+          0.6523,
+          0.6622,
+          0.6481
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "pairs_per_second": 306607.3891518475
+      },
+      "whole_video": {
+        "median_ms": 169.58789999989676,
+        "min_ms": 158.89580000020942,
+        "process_seconds": 0.078125,
+        "process_cpu_pct": 3.6666775395869253,
+        "cpu_sample_seconds": 2.130675500000507,
+        "cpu_sample_iterations": 5,
+        "peak_python_bytes": 146664,
+        "iterations": 5,
+        "throughput_per_sec": 5.896647107491801,
+        "wall_ms": [
+          210.0343,
+          162.8326,
+          1429.3249,
+          169.5879,
+          158.8958
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "frames_per_second": 141.51953057980322,
+        "exact": true
+      },
+      "shots": [
+        0.0,
+        2.0,
+        4.0
+      ]
+    },
+    "rust": {
+      "exact": true,
+      "kernel": {
+        "median_ms": 1.3114999992467347,
+        "min_ms": 0.7216000003609224,
+        "process_seconds": 0.625,
+        "process_cpu_pct": 96.09753299956486,
+        "cpu_sample_seconds": 0.6503808999996181,
+        "cpu_sample_iterations": 632,
+        "peak_python_bytes": 640,
+        "iterations": 9,
+        "throughput_per_sec": 762.4857038309981,
+        "wall_ms": [
+          1.4962,
+          1.5114,
+          1.4346,
+          1.466,
+          1.205,
+          1.3115,
+          1.0348,
+          0.7216,
+          0.7441
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "pairs_per_second": 152497.14076619962
+      },
+      "whole_video": {
+        "median_ms": 177.83239999971556,
+        "min_ms": 169.375399999808,
+        "process_seconds": 0.0625,
+        "process_cpu_pct": 4.890998043758193,
+        "cpu_sample_seconds": 1.2778577999997651,
+        "cpu_sample_iterations": 5,
+        "peak_python_bytes": 146569,
+        "iterations": 5,
+        "throughput_per_sec": 5.623272249610304,
+        "wall_ms": [
+          169.3754,
+          575.2107,
+          171.8104,
+          183.6289,
+          177.8324
+        ],
+        "process_lifetime_peak_rss_bytes": 29655040,
+        "frames_per_second": 134.9585339906473,
+        "exact": true
+      },
+      "shots": [
+        0.0,
+        2.0,
+        4.0
+      ]
+    }
+  }
+}

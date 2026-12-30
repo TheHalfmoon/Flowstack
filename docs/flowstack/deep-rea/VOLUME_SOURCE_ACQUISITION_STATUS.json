@@ -1,0 +1,51 @@
+{
+  "checked_utc": "2026-12-30",
+  "source": "https://github.com/akibhabad/opencreative",
+  "revision": "651aa480c751cf9e58d8ada0b46e4fae1a3a450e",
+  "grade": "A",
+  "branch": "main",
+  "tags": [],
+  "remote_refs": [
+    "HEAD",
+    "refs/heads/main"
+  ],
+  "commits": [
+    {
+      "sha": "651aa480c751cf9e58d8ada0b46e4fae1a3a450e",
+      "timestamp": "2026-12-29T21:39:41-05:00",
+      "subject": "Clarify the example line"
+    },
+    {
+      "sha": "184e7399e79cd4aa802ba3029571a6efaa747517",
+      "timestamp": "2026-12-29T21:39:31-05:00",
+      "subject": "Remove the image from the README"
+    },
+    {
+      "sha": "4b9e2acd191fc566971ba250d319ce78ce0d86e0",
+      "timestamp": "2026-12-29T21:00:03-05:00",
+      "subject": "OpenCreative 1.0.0"
+    }
+  ],
+  "shallow": false,
+  "files": 15,
+  "bytes": 61449,
+  "integrity": "git fsck --full and 15 source byte comparisons passed",
+  "bundled_tree": "third_party/opencreative",
+  "excluded_from_export": [
+    ".git history",
+    "removed illustration"
+  ],
+  "manifest": "opencreative-files.csv",
+  "source_review": "15/15 files at pin plus historical diff and illustration",
+  "global_status": "open",
+  "unknown_grade": "F",
+  "unknown": [
+    "Other project aliases",
+    "private repositories",
+    "hosted server source",
+    "original evaluator answers",
+    "standalone SDK",
+    "founder master prompt"
+  ],
+  "restrictions": "MIT applies to repository. No use of optional Volume services or market data authorized by that license."
+}

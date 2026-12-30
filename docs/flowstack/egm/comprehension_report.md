@@ -1,0 +1,12 @@
+**What this proposes**
+
+Flowstack would let one analyst import an authorized collection, inspect the evidence behind rankings, and produce an English or Arabic shoot plan for offline review. A local browser interface and a standard-input client would share analysis rules and persistent storage. Separate experiments would assess local media analysis and whether native code improves performance.
+
+**How the existing system works, per this document**
+
+The author found no prior Flowstack implementation or master brief in the workspace. OpenCreative supplies a creative process with four angles but lacks a local analytics store. The document gives no further account of how that process works.
+
+- **Major** — `docs/flowstack/Research-design.md` (lines 19–25, Detailed Implementation Plan), **collection format**. The record description names one metric and an opening. It never explains where questions, objections, dated ad observations, reviews, or source domains enter the collection or how they connect to a record. An analyst cannot prepare an import that supports the promised evidence.
+- **Major** — `docs/flowstack/Research-design.md` (lines 9–11, User experience, and 23–25, Detailed Implementation Plan), **ranking and evidence thresholds**. “Comparable” has no definition beyond account and platform. The rolling history length, buyer-question denominator and smoothing rule, and minimum evidence for four angles are unspecified. Two readers could derive different scores and eligibility decisions from the same records.
+- **Major** — `docs/flowstack/Research-design.md` (lines 5–11, Decision and scope and User experience, and 25, Detailed Implementation Plan), **bilingual plan and OpenCreative angles**. The four named-by-reference angles have no descriptions or source link. It is also unclear whether one export must contain both languages or the analyst chooses a single language per draft. These gaps prevent a reviewer from checking the intended output.
+- **Major** — `docs/flowstack/Research-design.md` (lines 9–11, User experience, and 19–23, Detailed Implementation Plan), **replacement and recovery**. The design tells readers to restore an exported collection, but the only described export is a draft plan. It does not explain how to obtain a restorable collection or which stored notes, outcomes, watch settings, and feedback survive replacement. An analyst cannot tell what to save before confirming.

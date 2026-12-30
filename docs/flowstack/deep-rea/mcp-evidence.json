@@ -1,0 +1,128 @@
+[
+  {
+    "id": "M001",
+    "url": "https://tryvolume.app/terms",
+    "locator": "Acceptable use + Enterprise agreements, 23 Dec 2026",
+    "grade": "B",
+    "finding": "Use restrictions include competing intelligence, ad-library and scraping products. A separate signed enterprise agreement can supersede these terms."
+  },
+  {
+    "id": "M002",
+    "url": "https://tryvolume.app/llms.txt",
+    "locator": "Free Public Agent Endpoint",
+    "grade": "B",
+    "finding": "Four read-only tools are named. HTTP GET and Streamable HTTP JSON-RPC are described. Limits are 15 calls in 10 minutes and 40 daily per IP."
+  },
+  {
+    "id": "M003",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Find what’s working, dated 10 Dec 2026",
+    "grade": "B",
+    "finding": "Search, individual post and ad breakdown, format and hook lookup are separate actions."
+  },
+  {
+    "id": "M004",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Study companies and creators",
+    "grade": "B",
+    "finding": "Four operations cover company comparisons for up to five companies, buyer conversations, company ranking and creator search."
+  },
+  {
+    "id": "M005",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Know what to make next",
+    "grade": "B",
+    "finding": "Six actions cover briefings, watch scopes, memory, production status, event feeds and sending feedback to the provider. Earlier accounts have unspecified additional tools."
+  },
+  {
+    "id": "M006",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "How to connect + Questions + What each plan includes",
+    "grade": "B",
+    "finding": "Remote account-based OAuth is documented for Claude, Claude Code, ChatGPT, Cursor and Codex. Plan prose includes Google ads while some per-tool lists omit them."
+  },
+  {
+    "id": "M007",
+    "url": "https://tryvolume.app/mcp/skill.md",
+    "locator": "Workflow steps 1–3 + preamble",
+    "grade": "B",
+    "finding": "Client guidance requests a short intent, reads context, compares companies and illustrates search fields. Reach rank, variation count and duration are considered together."
+  },
+  {
+    "id": "M008",
+    "url": "https://tryvolume.app/mcp/skill.md",
+    "locator": "Workflow steps 4–6",
+    "grade": "B",
+    "finding": "Guidance calls for close inspection of 2–4 examples, opening timing, source links, contrary examples and confidence labels before making production decisions."
+  },
+  {
+    "id": "M009",
+    "url": "https://tryvolume.app/mcp/setup.md",
+    "locator": "Steps 1–3",
+    "grade": "B",
+    "finding": "Setup discusses client configuration and a two-week search, two close reads, three drafts and recurring Monday email. This is a suggested client routine."
+  },
+  {
+    "id": "M010",
+    "url": "https://tryvolume.app/llms.txt",
+    "locator": "What it does + Pricing + What it does not do",
+    "grade": "B",
+    "finding": "Morning checks and Monday Slack and email summaries are listed. New plans omit older production features."
+  },
+  {
+    "id": "M011",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/references/research-sources.md#L19-L23",
+    "locator": "OpenCreative 651aa48, research-sources lines 19–23",
+    "grade": "A",
+    "finding": "The released client reference gives four public method signatures in shorthand, including query and type filters. It contains no server schema."
+  },
+  {
+    "id": "M012",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L38-L42",
+    "locator": "OpenCreative 651aa48, SKILL lines 38–42",
+    "grade": "A",
+    "finding": "Two client GET examples supply niche and limit=8, plus a client identification header. No response contract follows from the examples."
+  },
+  {
+    "id": "M013",
+    "url": "https://tryvolume.app/terms",
+    "locator": "Trials, billing, and cancellation + Third-party AI clients",
+    "grade": "B",
+    "finding": "Past-due payment pauses MCP access and the customer manages third-party AI client permissions. No application error payload is specified."
+  },
+  {
+    "id": "M014",
+    "url": "https://tryvolume.app/mcp.md",
+    "locator": "Every tool, Questions",
+    "grade": "F",
+    "finding": "Exact wire schemas, response field types, error codes, pagination tokens and legacy tool inventory remain unestablished by reviewed material."
+  },
+  {
+    "id": "M015",
+    "url": "mcp-contracts.json",
+    "locator": "Flowstack local interface proposal, version 0.1.0",
+    "grade": "E",
+    "finding": "The local object envelope, bounded selectors, vocabulary and validation rules are independent engineering choices."
+  },
+  {
+    "id": "M016",
+    "url": "REA-26-integrations.md",
+    "locator": "Local boundary and proposed controls, REA-26 through REA-29",
+    "grade": "E",
+    "finding": "Workspace scoping, revisions, change watermarks, reporting gates and release tests are proposed independent controls."
+  },
+  {
+    "id": "M017",
+    "url": "https://tryvolume.app/mcp/skill.md",
+    "locator": "Opening paragraph, steps 2–4",
+    "grade": "B",
+    "finding": "The playbook mentions nine-frame storyboards, the opening three seconds, account-relative lift, save rate and estimated media value. Frame selection and metric formulas are unspecified."
+  }
+  ,{
+    "id": "M018",
+    "url": "https://github.com/akibhabad/opencreative/blob/651aa480c751cf9e58d8ada0b46e4fae1a3a450e/skills/opencreative/SKILL.md#L43",
+    "locator": "OpenCreative 651aa48, SKILL line 43",
+    "grade": "A",
+    "finding": "The published client suggests 19 niche labels. Server-side enumeration and coverage are unknown."
+  }
+]
