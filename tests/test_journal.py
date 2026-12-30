@@ -38,7 +38,9 @@ class Journal(unittest.TestCase):
         payload=dict(kind="feedback",message="local example")
         review=dict(action="preview",payload=payload)
         token=self.s.request("token")
-        receipt,=self.run_op("review_delivery",command=json.dumps(review))
+        response=self.s.request("call",dict(**token,name="review_delivery",arguments={"command":json.dumps(review)}))
+        self.assertEqual(response["evidence"],[])
+        receipt,=response["items"]
         self.assertEqual(token,self.s.request("token"))
         change=dict(action="confirm",id=receipt["id"],approved=True,payload=payload)
         with self.assertRaises(ValueError):self.run_op("review_delivery",command=json.dumps(change))

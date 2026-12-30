@@ -17,6 +17,8 @@ def execute(args):
         return s.request("restore_file",dict(**s.request("token"),backup=doc,confirm=True))
     s=Store(args.db)
     token=s.request("token")
+    if args.action=="removal":
+        return s.request("removal",dict(**token,scope=args.scope,account=args.account,confirm=args.approve,receipt=args.receipt))
     if args.action=="call":
         a=decode(sys.stdin.buffer.read() if args.arguments=="-" else args.arguments.encode())
         return s.request("call",dict(**token,name=args.name,arguments=a,approve=args.approve,sequence=args.sequence))
@@ -45,6 +47,11 @@ def main():
     ing=sub.add_parser("ingest");ing.add_argument("file");ing.add_argument("--receipt")
     ing.add_argument("--new-history",action="store_true")
     restore=sub.add_parser("restore");restore.add_argument("file");restore.add_argument("--approve",action="store_true")
+    remove=sub.add_parser("removal")
+    remove.add_argument("scope",choices=["workspace","instagram"])
+    remove.add_argument("--account")
+    remove.add_argument("--approve",action="store_true")
+    remove.add_argument("--receipt")
     sub.add_parser("backup").add_argument("file")
     sub.add_parser("state");sub.add_parser("token")
     send=sub.add_parser("postral");send.add_argument("file");send.add_argument("--exe",required=True);send.add_argument("--profile",required=True)

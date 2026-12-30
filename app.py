@@ -108,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
                 f=HERE/files[path]
                 mime={".html":"text/html",".css":"text/css",".js":"application/javascript"}[f.suffix]
                 return self.reply(f.read_bytes(),mime=mime+"; charset=utf-8")
-            if path not in (("/call","/preview","/ingest","/demo") if write else ("/state","/backup")):
+            if path not in (("/call","/preview","/ingest","/demo","/removal") if write else ("/state","/backup")):
                 return self.reply({"error":"Unknown route"},404)
             data=None
             if write:

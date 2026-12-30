@@ -2,7 +2,7 @@
 from contextlib import closing
 import json,sqlite3,uuid
 from urllib.parse import urlsplit
-import ledger,journal
+import ledger,journal,withdrawal
 
 def blank():
     from engine import validate
@@ -18,6 +18,7 @@ class Store:
             c.execute("""CREATE TABLE IF NOT EXISTS write_receipts(
                 request_id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, revision INTEGER UNIQUE NOT NULL)""")
             ledger.init(c)
+            withdrawal.init(c)
             data=validate(dict(rows=demo(),demo=True)) if examples else blank()
             c.execute("INSERT OR IGNORE INTO desk VALUES(1,1,?,?)",(uuid.uuid4().hex,encode(data)))
 
@@ -26,7 +27,7 @@ class Store:
         p={} if payload is None else payload
         require(isinstance(p,dict),"Expected object")
         name=p.get("name");args=p.get("arguments",{})
-        write=route in ("replace","demo","preview","ingest","restore_file")
+        write=route in ("removal","replace","demo","preview","ingest","restore_file")
         if route=="call":
             check(name,args)
             write=mutates(name,args)
@@ -56,6 +57,9 @@ class Store:
             if route not in ("state","backup") or payload is not None:
                 if type(p.get("revision")) is not int or p["revision"]!=rev or p.get("collection",identity)!=identity:
                     raise Conflict("Collection changed. Refresh before continuing.")
+            if route=="removal":
+                require(p.get("collection")==identity,"Explicit profile required")
+                return withdrawal.remove(c,data,identity,rev,p)
             if route=="backup":
                 result=ledger.backup(c,data,rev,identity) if history else data
                 if "journal" in data:result["journal"]=data["journal"]
@@ -92,6 +96,7 @@ class Store:
                 require(p.get("confirm") is True,"Confirm replacement")
                 incoming=p.get("data") if route=="replace" else dict(rows=demo(),demo=True)
                 require(isinstance(incoming,dict),"Invalid replacement")
+                withdrawal.protected(c,incoming)
                 data=validate({k:v for k,v in incoming.items() if k!="journal"})
                 if "journal" in incoming:data["journal"]=journal.validate(incoming["journal"])
                 c.execute("DELETE FROM observations")
@@ -108,6 +113,7 @@ class Store:
                 if route=="ingest":
                     require(p.get("confirm") is True and p.get("receipt")==receipt,"Recheck file and approval")
                 require(isinstance(obj,dict),"Invalid input")
+                withdrawal.protected(c,obj)
                 extra=None
                 if "journal" in obj:
                     require("schema" not in obj or obj["schema"]=="flowstack/backup-2","Journal belongs to a backup")
@@ -141,7 +147,11 @@ class Store:
                     c.rollback()
                     return result
             else:raise ValueError("Unknown route")
-            if identity!=previous_identity:c.execute("DELETE FROM write_receipts")
+            if identity!=previous_identity:
+                c.execute("DELETE FROM write_receipts")
+                c.execute("DELETE FROM active_source")
+                if route in ("ingest","restore_file") and obj.get("schema")=="flowstack/backup-2":
+                    c.execute("INSERT INTO active_source VALUES(?)",(ledger.digest(obj["collection"]),))
             if request_id is not None:
                 c.execute("INSERT INTO write_receipts VALUES(?,?,?)",(request_id,fingerprint,rev+1))
                 c.execute("DELETE FROM write_receipts WHERE revision<=?",(rev+1-1024,))

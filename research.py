@@ -313,10 +313,11 @@ def run(view,name,a):
         require(root,"Set FLOWSTACK_MEDIA to a directory of reviewed media bundles")
         path=Path(root)/(hashlib.sha256(r["id"].encode()).hexdigest()+".json")
         require(path.is_file() and path.stat().st_size<10*1024*1024,"No attached analysis")
-        result=resolve(decode(path.read_bytes()),a.get("revision"),a.get("shot"))
+        bundle=decode(path.read_bytes())
+        result=resolve(bundle,a.get("revision"),a.get("shot"))
         require(result["observation"]==r["id"],"Media belongs to another observation")
         from opening_player import opening_timeline
-        full=resolve(decode(path.read_bytes()),a.get("revision"))
+        full=resolve(bundle,a.get("revision")) if "shot" in a else result
         items=[dict(result,id=r["id"],opening_timeline=opening_timeline(full))]
     elif name.startswith("generate_"):
         result=scenario(view,"ideas",a)
@@ -381,6 +382,6 @@ def run(view,name,a):
         items=items[start:start+size]
         if start+size<meta["total"]:meta["next_offset"]=start+size
     for x in items:
-        if "id" in x:refs.append(x["id"])
+        if "id" in x and name not in ("review_delivery","simulate_delivery"):refs.append(x["id"])
         refs.extend(x.get("ids",[]));refs.extend(x.get("peers",[]))
     return dict(items=items,evidence=list(dict.fromkeys(refs)),as_of=view["as_of"],**meta)
