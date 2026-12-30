@@ -9,3 +9,5 @@
 No operator database or previous conversation is needed to build and test the offline core. An approved Postral executable is needed only to repeat the separate optional interoperability exercise. [Remote policy](AGENTS.md) governs all future work.
 
 Verify tests/support_journey.py on a clean runner. Check both directions, denied clipboard access, local-only preview, removal cancellation, diagnostics opt-out and draft recovery. The earlier 83-row matrix is a historical snapshot. Add subsequent decisions with commit and run IDs.
+
+If a standard hosted runner is unavailable, check the Checkout and profile checks workflow or trigger its workflow_dispatch job. It covers the offline suite. The platform and browser tests still require the Verify Flowstack workflow.

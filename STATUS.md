@@ -24,3 +24,5 @@ The incoming measurements belong to the recorded pre-publication source fingerpr
 ## Support and onboarding follow-up
 
 The branch implements P005–008, P015, P026, P027, P050 and parts of P070 and P077. It adds local guidance, draft setup and confirmation, explicit audience removal and an upload-free diagnostics preview. See tests/support_journey.py and the Actions result for this commit before assigning qualification credit. The original register retains the incoming baseline.
+
+The import PR has merged. The standard GitHub-hosted jobs queued without a runner during a reported Actions incident. The lightweight verification job separately tests a fresh checkout, the profile controls and CLI. Treat both as pending until a successful run on the exact revision.
