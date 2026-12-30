@@ -1,0 +1,26 @@
+{
+    admin off
+    auto_https disable_redirects
+    skip_install_trust
+}
+https://flowstack.localhost:8443 {
+    tls internal
+    request_body {
+        max_size 1MB
+    }
+    header {
+        -Server
+        X-Robots-Tag "noindex, nofollow"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+    reverse_proxy web:8000 {
+        header_up Host flowstack.localhost:8443
+        header_up X-Forwarded-Proto https
+        header_up -Forwarded
+        header_up -X-Forwarded-Host
+        transport http {
+            dial_timeout 4s
+            response_header_timeout 45s
+        }
+    }
+}

@@ -1,0 +1,140 @@
+name: flowstack-preview
+
+x-service: &service
+  image: flowstack-staging:local
+  pull_policy: never
+  init: true
+  user: "10001:10001"
+  read_only: true
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  secrets: [app_password, flow_secret]
+  environment:
+    DJANGO_SETTINGS_MODULE: saas.settings
+    FLOW_ORIGIN: https://flowstack.localhost:8443
+    FLOW_TRUST_EDGE: "1"
+    FLOW_MAIL_SINK: mailpit
+    FLOW_PUBLIC_DATA: "0"
+    FLOW_ERASURE_LOG: /erasures/ledger.jsonl
+    FLOW_STATIC: /srv/static
+    PGHOST: db
+    PGDATABASE: flowstack
+    PGUSER: flowstack
+    PGPORT: "5432"
+  networks: [back]
+  stop_grace_period: 60s
+  volumes:
+    - &journal
+      type: bind
+      source: ${FLOW_ERASURE_DIR:?Set an absolute external directory}
+      target: /erasures
+      bind:
+        create_host_path: false
+    - assets:/srv/static:ro
+
+services:
+  db:
+    image: postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_DB: flowstack
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    secrets: [db_admin, app_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "flowstack"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    networks: [back]
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    environment:
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_MAX_MESSAGES: "100"
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]
+    ports: ["127.0.0.1:8025:8025"]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [back]
+
+  prepare:
+    <<: *service
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["prepare"]
+    volumes:
+      - *journal
+      - assets:/srv/static
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *service
+    command: ["web"]
+    depends_on: &prepared
+      prepare:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "/srv/deploy/stage.py", "web-check"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+    networks: [back, front]
+
+  worker:
+    <<: *service
+    command: ["worker"]
+    depends_on: *prepared
+    restart: "on-failure:3"
+    healthcheck:
+      test: ["CMD", "python", "/srv/deploy/stage.py", "worker-check"]
+      start_period: 40s
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  edge:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports: ["127.0.0.1:8443:8443"]
+    networks: [front]
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    read_only: true
+    tmpfs: [/config, /tmp]
+
+networks:
+  front:
+    internal: true
+  back:
+    internal: true
+
+secrets:
+  flow_secret:
+    file: ${FLOW_SECRETS_DIR:?Set an absolute private directory}/flow_secret
+  app_password:
+    file: ${FLOW_SECRETS_DIR:?Set an absolute private directory}/app_password
+  db_admin:
+    file: ${FLOW_SECRETS_DIR:?Set an absolute private directory}/db_admin
+
+volumes:
+  assets:
+  certificates:
+  pgdata:
