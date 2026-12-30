@@ -1,0 +1,88 @@
+{% extends "saas/base.html" %}{% load static words %}
+{% block title %}{% t "Market explorer" "مستكشف السوق" %} · {{ w.name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'saas/insights.css' %}">{% endblock %}
+{% block content %}
+<div class="wrap insights">
+<div class="between"><a href="/app/{{ w.pk }}/">← <bdi>{{ w.name }}</bdi></a>
+<a href="#channels">{% t "Manage sources" "إدارة المصادر" %}</a></div>
+<header class="stack"><h1>{% t "Market explorer" "مستكشف السوق" %}</h1>
+<p class="lead">{% t "Compare creative choices across the channels you follow. Every result links to a dated observation." "قارن أفكار المحتوى عبر القنوات التي تتابعها. لكل نتيجة مرجع مؤرخ." %}</p></header>
+<div class="band">
+<section class="brief stack">
+<span class="eyebrow">{% t "Your selection" "ضمن اختيارك" %}</span>
+<div class="tally">
+<div><b class="big">{{ page.paginator.count }}</b><span>{% t "Items" "عناصر" %}</span></div>
+<div><b class="big">{{ channels }}</b><span>{% t "Accounts" "حسابات" %}</span></div>
+<div><b class="big">{{ measured }}</b><span>{% t "With baselines" "لها خط أساس" %}</span></div>
+</div>
+{% if emerging %}<h2>{% t "More frequent this week" "أكثر تكراراً هذا الأسبوع" %}</h2>
+{% for name,n,b in emerging %}<span><bdi>{{ name|label }}</bdi> · <bdi>{{ b }} → {{ n }}</bdi></span>{% endfor %}
+<small>{% t "Publication counts in this sample, last seven days versus prior seven. Frequency alone cannot establish popularity." "عدد المنشورات في العينة خلال آخر سبعة أيام مقارنة بالسبعة السابقة. التكرار وحده لا يثبت الرواج." %}</small>
+{% else %}<p>{% t "A weekly increase needs dated publications in both weeks and at least three in the earlier week." "يتطلب قياس الزيادة الأسبوعية منشورات مؤرخة في الأسبوعين وثلاثة منشورات على الأقل في الأسبوع السابق." %}</p>{% endif %}
+</section>
+<section class="stack"><h2>{% t "Most frequent formats" "الأنماط الأكثر تكراراً" %}</h2>
+{% for name,count,percent,refs in motifs %}<div><div class="between"><strong><bdi>{{ name|label }}</bdi></strong><span><bdi>{{ count }} · {{ percent }}%</bdi></span></div>
+<meter value="{{ count }}" max="{{ page.paginator.count }}" aria-label="{{ name }}"></meter></div>
+{% empty %}<p>{% t "No matching evidence. Follow a publication or add content you have permission to analyze." "لا توجد أدلة مطابقة. تابع مصدراً أو أضف محتوى تملك حق تحليله." %}</p>
+<a href="#channels">{% t "View sources" "عرض المصادر" %}</a>{% endfor %}</section>
+</div>
+<nav class="switcher" aria-label="{% t 'Library' 'المكتبة' %}">{% for name,count in navigation %}
+<a href="?tab={{ name }}&amp;q={{ q|urlencode }}#results"{% if name == tab %} aria-current="page"{% endif %}>{{ name|label }} <b>{{ count }}</b></a>
+{% endfor %}</nav>
+<form method="get" class="filterbar" id="results">
+<input type="hidden" name="tab" value="{{ tab }}">
+<label>{% t "Search titles, brands or topics" "بحث بالعنوان أو العلامة أو الموضوع" %}
+<input type="search" name="q" value="{{ q }}" maxlength="96"></label>
+<label>{% t "Sort by" "الترتيب" %}<select name="order">
+<option value="recent">{% t "Published date" "تاريخ النشر" %}</option>
+<option value="seen" {% if order == 'seen' %}selected{% endif %}>{% t "Last observed" "آخر رصد" %}</option>
+<option value="lift" {% if order == 'lift' %}selected{% endif %}>{% t "Views relative to baseline" "المشاهدات مقارنة بخط الأساس" %}</option>
+<option value="span" {% if order == 'span' %}selected{% endif %}>{% t "Longest observed ad span" "أطول فترة رصد للإعلان" %}</option>
+</select></label>
+<button>{% t "Apply" "تطبيق" %}</button><a href="?tab=all">{% t "Reset" "مسح" %}</a>
+</form>
+{% if tab == 'outliers' or tab == 'videos' %}<p class="muted">{% t "Outliers reach 3× the account baseline for this media type and age. Comparisons require at least three earlier publication days." "يتجاوز الأداء الاستثنائي ثلاثة أضعاف خط أساس الحساب لنفس عمر المحتوى ونوعه أو يساويها. تتطلب المقارنة ثلاثة أيام نشر سابقة على الأقل." %}</p>{% endif %}
+{% if tab == 'ads' %}<p class="muted">{% t "Observed span measures the distance between first and last sightings. Continuous delivery, spend and profitability are unknown." "الفترة بين أول وآخر رصد للإعلان. استمرارية العرض والإنفاق والربحية غير معروفة." %}</p>{% endif %}
+<div class="grid">
+{% for e in page %}
+<article class="record"><div class="between"><span class="badge">{{ e.kind|label }}</span><small><bdi>{{ e.provider }}</bdi></small></div>
+<div><strong><bdi>{{ e.account }}</bdi></strong> · <bdi>{{ e.format|label }}</bdi></div>
+<h3 dir="auto">{{ e.title|default:e.account }}</h3>
+{% if e.published_at %}<small>{% t "Published" "نُشر" %} <bdi dir="ltr">{{ e.published_at|slice:":10" }}</bdi></small>{% endif %}
+{% if e.span != None %}<strong class="impact">{% t "Days between observations" "الأيام بين الرصدين" %} · {{ e.span }}</strong>{% endif %}
+{% if e.value != None %}<strong class="impact">{{ e.value }} · {{ e.metric|label }}</strong>{% else %}<small>{% t "No engagement figure supplied" "لا يتوفر رقم للتفاعل" %}</small>{% endif %}
+{% if e.lift != None %}<p><bdi>{{ e.lift|floatformat:2 }}×</bdi> · {% t "baseline" "خط الأساس" %} {{ e.baseline|floatformat:1 }} · {{ e.samples }} {% t "days" "أيام" %}</p>{% endif %}
+{% if tab == "hooks" %}<p>{% t "Opening" "الافتتاحية" %} · {{ e.family|label }}</p>{% endif %}
+{% if e.visual %}<p dir="auto">{{ e.visual }}</p>{% endif %}{% if e.offer %}<p dir="auto">{{ e.offer }}</p>{% endif %}
+{% if e.creator %}<a href="{{ e.creator }}" rel="noreferrer">{{ e.creator_type|label }} ↗</a>{% endif %}
+{% if e.signals %}<details {% if tab == "questions" %}open{% endif %}><summary>{% t "Audience feedback" "آراء الجمهور" %} · {{ e.signals|length }}</summary>
+{% for voice in e.signals|slice:":5" %}<blockquote dir="auto">{{ voice.text }}</blockquote><small>{{ voice.label|label }}</small>{% endfor %}</details>{% endif %}
+<div class="origin"><a href="{{ e.url }}" rel="noreferrer">{% t "Original source" "المصدر" %} ↗</a>
+{% if e.license %}<small> · <bdi>{{ e.author }}</bdi> · <a href="{{ e.license }}" rel="license noreferrer">{% t "License" "الترخيص" %}</a></small>{% endif %}
+{% if e.restricted %}<p class="muted">{% t "Workspace display only" "للعرض داخل مساحة العمل فقط" %}</p>{% endif %}
+<details><summary>{% t "Observation details" "تفاصيل الرصد" %}</summary><code>{{ e.observed_at }}</code><code>{{ e.ref }}</code>
+{% if e.first and e.first != e.ref %}<code>{{ e.first }}</code>{% endif %}
+{% for ref in e.cohort %}<code>{{ ref }}</code>{% endfor %}</details></div></article>
+{% empty %}<p>{% t "No results for these filters." "لا نتائج لهذه المرشحات." %}</p>{% endfor %}
+</div>
+{% if page.has_other_pages %}<nav class="actions">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&amp;tab={{ tab }}&amp;q={{ q|urlencode }}&amp;order={{ order|urlencode }}#results">{% t "Previous" "السابق" %}</a>{% endif %}
+<bdi>{{ page.number }} / {{ page.paginator.num_pages }}</bdi>
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}&amp;tab={{ tab }}&amp;q={{ q|urlencode }}&amp;order={{ order|urlencode }}#results">{% t "Next" "التالي" %}</a>{% endif %}</nav>{% endif %}
+<section id="channels" class="card stack">
+<h2>{% t "Add a source" "إضافة مصدر" %}</h2>
+{% if can_track %}<form method="post" class="stack">{% csrf_token %}
+<label>{% t "Channel" "القناة" %}<select name="provider"><option value="news">{% t "Open publication" "مصدر مفتوح" %}</option>
+{% for code in sources %}<option value="{{ code }}">{{ code|label }}</option>{% endfor %}</select></label>
+<label>{% t "Publication for open feeds" "الناشر للمصادر المفتوحة" %}<select name="feed">{% for host,values in feeds.items %}<option value="{{ host }}">{{ values.0 }}</option>{% endfor %}</select></label>
+<label>{% t "Approved platform target for other channels" "معرّف الهدف المعتمد للقنوات الأخرى" %}
+<input name="target" dir="ltr" maxlength="180"></label>
+<small>{% t "Platform accounts need an operator grant for this workspace and target. Never enter tokens or account passwords." "تحتاج حسابات المنصات إلى تفويض من المشغّل للمساحة والهدف. لا تُدخل رموز الدخول أو كلمات المرور." %}</small>
+<label>{% t "Frequency" "التكرار" %}<select name="interval"><option value="24">{% t "Daily" "يومياً" %}</option><option value="48">{% t "Every two days" "كل يومين" %}</option><option value="168">{% t "Weekly" "أسبوعياً" %}</option></select></label>
+<label><input type="checkbox" name="consent" value="yes" required> {% t "I approve scheduled reads and permitted storage within the workspace allowance." "أوافق على القراءة الدورية والتخزين المصرح به ضمن حدود المساحة." %}</label>
+<div><button>{% t "Schedule checks" "جدولة المتابعة" %}</button></div>
+</form>
+{% elif not enabled %}<p>{% t "Live sources are disabled on this installation." "المصادر الحية غير مفعلة هنا." %}</p>
+{% else %}<p>{% t "Monitoring needs an active plan, room for a source and a monitoring role." "تحتاج المتابعة إلى باقة نشطة ومساحة لمصدر ودور مخوّل." %}</p>{% endif %}
+<a href="/app/{{ w.pk }}/#library">{% t "Add licensed observations" "إضافة مشاهدات مرخصة" %}</a>
+</section></div>
+{% endblock %}

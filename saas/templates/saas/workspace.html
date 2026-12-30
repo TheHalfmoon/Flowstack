@@ -13,6 +13,9 @@
 </header>
 {% if capacity %}<p class="notice">{% t "Over plan capacity. Ask the owner to reduce members or monitored articles." "تجاوزت حدود الباقة. اطلب من المالك تقليل الأعضاء أو المقالات." %}</p>{% endif %}
 {% if review and "view" in perms %}
+<div class="actions"><a class="button" href="market/">{% t "Market explorer" "مستكشف السوق" %} ↗</a>
+<a href="market/?tab=ads">{% t "Ad library" "مكتبة الإعلانات" %}</a><a href="market/?tab=hooks">{% t "Hook library" "مكتبة الافتتاحيات" %}</a>
+<a href="market/?tab=creators">{% t "Creators" "صنّاع المحتوى" %}</a></div>
 <div class="meters">{% for name,count,cap in usage %}<div><span>{{ name|label }}</span>
 <strong><bdi>{{ count }} / {{ cap }}</bdi></strong><meter min="0" max="{{ cap }}" value="{{ count }}" aria-label="{{ name|label }}"></meter></div>{% endfor %}</div>
 <p class="muted">{% t "Research resets daily at midnight UTC. Other counters reset on the first of each month." "يتجدد البحث يومياً عند منتصف الليل بتوقيت غرينتش، وبقية الحدود في أول الشهر." %}</p>
@@ -63,10 +66,11 @@
 <label><input type="checkbox" name="consent" value="yes" required> {% t "Allow scheduled Wikimedia requests for this article." "السماح بطلبات دورية لويكيميديا لهذا المقال." %}</label>
 <button {% if not enabled %}disabled{% endif %}>{% t "Start monitoring" "بدء المتابعة" %}</button></form></div></div>{% endif %}
 <div class="grid">{% for m,d,last in monitors %}<article class="card stack">
-<h3><bdi>{{ m.target }}</bdi></h3>
+<h3><bdi>{{ m.provider|label }} · {{ m.target }}</bdi></h3>
 {% if m.paused %}{% t "Paused" "متوقف" %}{% elif last %}{{ last.outcome|label }} · <bdi dir="ltr">{{ last.acquired|date:"Y-m-d H:i" }} UTC</bdi>{% else %}{% t "Waiting for first check" "بانتظار أول فحص" %}{% endif %}
 {% if d %}<div class="spark" dir="ltr">{{ d.before.value }} → {{ d.after.value }}</div>
 <p><bdi dir="ltr">{{ d.before.day|date:"Y-m-d" }} / {{ d.after.day|date:"Y-m-d" }}</bdi> · <a href="{{ d.after.url }}" rel="noreferrer">Wikimedia ↗</a></p>
+{% elif m.provider != "wikimedia" %}<a href="market/">{% t "Review observations" "مراجعة الرصد" %} ↗</a>
 {% else %}<p>{% t "No current comparison available." "لا تتوفر مقارنة حديثة." %}</p>{% endif %}
 {% if "monitor" in perms %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="stop"><input type="hidden" name="mid" value="{{ m.pk }}"><button class="button secondary">{% t "Stop and remove history" "إيقاف وحذف السجل" %}</button></form>{% endif %}
 </article>{% endfor %}</div></section>
