@@ -1,6 +1,7 @@
 """Flowstack. Run python app.py or python app.py --stdio --db PATH."""
 import argparse,json,mimetypes,os,sqlite3,sys,webbrowser
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from socketserver import TCPServer
 from engine import HERE,TOOLS,Store,Conflict,encode,mutates
 
 from ledger import decode
@@ -125,8 +126,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):self.process(False)
     def do_POST(self):self.process(True)
 
+class LoopbackServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer reverse-resolves the address before we can announce the
+        # port to the desktop host. Our only origin is the numeric loopback.
+        TCPServer.server_bind(self)
+        self.server_name,self.server_port=self.server_address[:2]
+
 def serve(store,port=0):
-    server=ThreadingHTTPServer(("127.0.0.1",port),Handler)
+    server=LoopbackServer(("127.0.0.1",port),Handler)
     server.store=store
     return server
 

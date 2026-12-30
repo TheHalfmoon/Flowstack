@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -87,6 +88,15 @@ class Opening(unittest.TestCase):
                 self.assertEqual(player.read_text("utf8"),html)
 
 
+def wait_for_movie(page, predicate):
+    """Poll a fixed Playwright expression without in-page eval under strict CSP."""
+    deadline=time.monotonic()+30
+    while not page.evaluate(predicate):
+        if time.monotonic()>=deadline:
+            raise AssertionError("Movie condition timed out: "+predicate)
+        page.wait_for_timeout(20)
+
+
 def browser_check():
     """Open the exported file directly with no web server and use actual keyboard events."""
     from playwright.sync_api import sync_playwright
@@ -102,24 +112,24 @@ def browser_check():
                     errors=[]
                     page.on("pageerror",lambda error:errors.append(str(error)))
                     page.goto(player.as_uri())
-                    page.wait_for_function("()=>movie.readyState>=1")
+                    wait_for_movie(page, "()=>movie.readyState>=1")
                     assert page.evaluate("movie.duration")==min(3,seconds)
                     assert page.evaluate("movie.paused && movie.loop && movie.muted")
                     assert page.evaluate("document.body.scrollWidth<=innerWidth")
                     page.locator("#toggle").focus()
                     page.keyboard.press("Enter")
-                    page.wait_for_function("()=>!movie.paused && movie.currentTime>0.1")
+                    wait_for_movie(page, "()=>!movie.paused && movie.currentTime>0.1")
                     page.keyboard.press("Space")
-                    page.wait_for_function("()=>movie.paused")
+                    wait_for_movie(page, "()=>movie.paused")
                     position=page.evaluate("movie.currentTime")
                     page.wait_for_timeout(180)
                     assert page.evaluate("movie.currentTime")==position
                     page.evaluate("movie.currentTime=movie.duration-0.3")
-                    page.wait_for_function("()=>!movie.seeking && movie.currentTime>1.5")
+                    wait_for_movie(page, "()=>!movie.seeking && movie.currentTime>1.5")
                     page.keyboard.press("Space")
-                    page.wait_for_function("()=>!movie.paused && movie.currentTime<1")
+                    wait_for_movie(page, "()=>!movie.paused && movie.currentTime<1")
                     page.locator(".cue").first.press("Enter")
-                    page.wait_for_function("()=>movie.paused && movie.currentTime===0")
+                    wait_for_movie(page, "()=>movie.paused && movie.currentTime===0")
                     page.locator("#repeat").press("Space")
                     assert page.evaluate("!movie.loop")
                     assert not errors,errors
