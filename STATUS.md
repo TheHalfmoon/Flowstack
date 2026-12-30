@@ -1,5 +1,13 @@
 # Engineering status
 
+**Release HOLD.** Active work on work/continuous is based on research revision 160c0a1. The predecessor PRs remain #2, #3 and #4 in that order. The new branch does not dispatch platform jobs on every small push.
+
+- d0dfc17 added independent category and niche IDs, company identity and source deduplication, dated format versions, media subtypes, timezone bins, daily corrections and descriptive momentum.
+- f55050d added durable monthly report citations and local watch receipts. The memory suite passed 51 tests plus 76 dispatcher cases. The current archive is limited to 8 MiB and 500 editions. Tests verified a closed-month backfill, unchanged original content and rejection of a modified backup.
+- [The new public attention check](docs/evidence/attention-freeze.md) is separate from post-level accuracy. No paid service or remote posting is enabled.
+
+## Migration and previous work
+
 [Canonical repository](https://github.com/TheHalfmoon/Flowstack) · [Next work](CONTINUATION.md) · [Evidence](docs/evidence/README.md)
 
 **Release decision remains HOLD.** The application is usable for local evaluation. Complete product qualification is open. The first sanitized revision preserves V1 at [c69e74c](https://github.com/TheHalfmoon/Flowstack/commit/c69e74c30a2934c08ff47204ae67a8dd6b9df78d). V2 extends it without importing private history. See [Master Plan V2](docs/flowstack/Master-Plan-V2.md) and [all 83 criteria](docs/evidence/matrix/qualification.csv).

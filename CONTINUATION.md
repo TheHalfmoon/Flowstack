@@ -1,5 +1,9 @@
 # Continue engineering
 
+Start with the head of work/continuous. Preserve the chain main ← engineering/support ← engineering/capacity ← engineering/research. Inspect existing jobs before requesting another. Use the pinned [public series design](docs/evidence/attention-freeze.md) and keep independent task branches separate until their changes are reviewed and tested together. Record the working tree and all open requirements against the historical 83-component baseline.
+
+## Earlier verification instructions
+
 1. Check the latest GitHub Actions run for the current branch and the [83-component register](docs/evidence/matrix/qualification.csv). Preserve the historical snapshot. Record any new component decisions in the next release evidence.
 2. On a remote branch, run the Python suites and the actual client checks in the CI workflow. Keep public runner inputs synthetic or independently licensed. Verify fresh checkout, application startup, installed behavior and all cited IDs.
 3. Prioritize unresolved local research and export features in FS10. Supply an independent acceptance test and a precise result for each change. The original Deep REA dashboard remains a historical snapshot.
