@@ -17,7 +17,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 from allauth.account.decorators import reauthentication_required
 
 import ledger
-from . import services as svc, jobs, rights
+from . import services as svc, jobs, rights, comparison
 from .models import (Workspace, Membership, Inquiry, Invitation, Monitor, Delivery,
                      Receipt, Observation, Invoice)
 
@@ -223,6 +223,11 @@ def command(request, wid, ctx):
             args = {"product": data["product"], "language": request.LANGUAGE_CODE}
         ctx["result"] = svc.execute(user, wid, data["name"], args, data["key"], "web")
         ctx["raw"] = json.dumps(ctx["result"], ensure_ascii=False, indent=2)
+    elif task == "propose":
+        ws = svc.member(user, wid, "research")
+        svc.authorize(user.pk == ws.owner_id)
+        return download(comparison.propose(ws, data["ref"], data["brand"], data["account"],
+                                           data["when"]+":00Z", request.LANGUAGE_CODE))
     elif task == "portable":
         return download(rights.portable(user, wid))
     else:
@@ -263,6 +268,7 @@ def workspace(request, wid):
     if active and "research" in perms:
         ctx["tools"] = svc.allowed_tools(user, wid, write=True)
     if active and "view" in perms:
+        ctx["comparisons"] = comparison.compare(ws, request.LANGUAGE_CODE)
         ctx.update(observations=Observation.objects.filter(workspace=ws, expires__gt=now())
                     .order_by("-observed")[:25],
                    monitors=[(m, jobs.delta(m), m.scan_set.order_by("-id").first())

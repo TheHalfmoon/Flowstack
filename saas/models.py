@@ -172,5 +172,6 @@ class Switch(m.Model):
         permissions = [("operate", "Manage the service")]
 
 
+from .operations_log import OperatorAction, ServiceCost
 from .commerce import BillingAccount, BillingEvent, Invoice
 from .connections import Connection, PendingConsent

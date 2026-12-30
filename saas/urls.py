@@ -1,7 +1,8 @@
 from django.urls import include, path
-from . import remote, billing, public, views
+from . import remote, billing, public, views, console
 
 urlpatterns = [
+    path("operations/", console.console),
     path("app/", views.home),
     path("app/<uuid:wid>/", views.workspace),
     path("app/<uuid:wid>/delete/", views.destructive),

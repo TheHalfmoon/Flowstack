@@ -1,0 +1,40 @@
+{% extends "saas/base.html" %}{% load words %}
+{% block title %}{% t "Your workspaces" "مساحات العمل" %} · Flowstack{% endblock %}
+{% block content %}
+<section class="wrap section stack">
+<div class="actions"><span class="badge">{{ user.email }}</span><a href="/connections/">{% t "Connected assistants" "المساعدون المتصلون" %}</a><a href="{% url 'account_logout' %}">{% t "Sign out" "تسجيل الخروج" %}</a></div>
+<h1>{% t "Your workspaces" "مساحات العمل" %}</h1>
+<div class="grid">
+{% for item in spaces %}<a class="card stack" href="/app/{{ item.workspace_id }}/">
+<span class="eyebrow">{{ item.role|label }} · {{ item.workspace.state|label }}</span>
+<h2>{{ item.workspace.name }} ↗</h2><bdi>{{ item.workspace.domain }}</bdi></a>{% endfor %}
+{% for invite in invitations %}<div class="card stack">
+<h2>{{ invite.workspace.name }}</h2><p>{{ invite.role|label }} · {{ invite.expires }}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="accept"><input type="hidden" name="token" value="{{ invite.pk }}"><button>{% t "Accept invitation" "قبول الدعوة" %}</button></form></div>{% endfor %}
+</div>
+<div class="grid">
+<section class="card stack"><h2>{% t "Start a workspace" "أنشئ مساحة عمل" %}</h2>
+{% if trial %}<p>{% t "Your first workspace includes three days on Starter. No card or auto-renewal." "جرّب باقة البداية لثلاثة أيام في مساحتك الأولى دون بطاقة أو تجديد تلقائي." %}</p>
+{% else %}<p>{% t "Each additional workspace requires its own subscription. Live checkout is closed." "لكل مساحة إضافية اشتراك مستقل. الدفع الفعلي مغلق." %}</p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="start">
+<label>{% t "Brand or client" "العلامة أو العميل" %}<input required name="name" maxlength="100" autocomplete="organization"></label>
+<label>{% t "Company domain" "نطاق الشركة" %}<input required dir="ltr" name="domain" maxlength="253" placeholder="example.com" value="{{ domain }}"></label>
+<label>{% t "Workspace type" "نوع المساحة" %}<select name="kind">
+<option value="personal">{% t "Personal" "شخصي" %}</option><option value="team">{% t "Team" "فريق" %}</option>
+<option value="agency">{% t "Agency" "وكالة" %}</option><option value="client">{% t "Client" "عميل" %}</option></select></label>
+{% if owners %}<label>{% t "Organization" "المؤسسة" %}<select name="parent"><option value="">{% t "New organization" "مؤسسة جديدة" %}</option>{% for item in owners %}<option value="{{ item.pk }}">{{ item.organization.name }}</option>{% endfor %}</select></label>{% endif %}
+<button>{% if trial %}{% t "Start trial" "ابدأ التجربة" %}{% else %}{% t "Create workspace" "إنشاء مساحة" %}{% endif %}</button></form>
+</section>
+<section class="card stack"><h2>{% t "Account and security" "الحساب والأمان" %}</h2>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="profile"><label>{% t "Display name" "الاسم المعروض" %}<input required name="name" value="{{ user.first_name }}" maxlength="100"></label>
+<button>{% t "Save name" "حفظ الاسم" %}</button></form>
+<div class="actions"><a href="{% url 'account_email' %}">{% t "Email" "البريد" %}</a>
+<a href="{% url 'account_change_password' %}">{% t "Password" "كلمة المرور" %}</a>
+<a href="{% url 'mfa_index' %}">{% t "Multi-factor authentication" "التحقق المتعدد" %}</a>
+<a href="{% url 'usersessions_list' %}">{% t "Devices and sessions" "الأجهزة والجلسات" %}</a></div>
+<form method="post">{% csrf_token %}<input type="hidden" name="task" value="personal"><button class="button secondary">{% t "Export my personal data" "تصدير بياناتي الشخصية" %}</button></form>
+<details><summary>{% t "Delete account" "حذف الحساب" %}</summary><p>{% t "Transfer or delete all workspaces you own first. This is permanent." "انقل ملكية مساحاتك أو احذفها أولاً. الحذف نهائي." %}</p>
+<form method="post" action="/app/delete/">{% csrf_token %}<label>{% t "Enter your email to confirm" "أدخل بريدك للتأكيد" %}<input required name="confirm" type="email"></label>
+<button class="button danger">{% t "Permanently delete account" "حذف الحساب نهائياً" %}</button></form></details>
+</section></div></section>
+{% endblock %}
