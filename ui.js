@@ -211,7 +211,20 @@ async function request(path,body,signal){
  if(!res.ok||x.error)throw Error(x.error||res.status);
  return x
 }
-const call=(name,args)=>request('call',{name,arguments:args,approve:true});
+const writes=new Set(['save_brand','bookmark','remove_bookmark','record_test','save_deck','feedback','outcome','watch','memory']);
+async function call(name,args){
+ const body={name,arguments:args,approve:true};
+ const changing=writes.has(name)&&!(name==='memory'&&args.action==='read')&&!(name==='watch'&&args.action==='list');
+ if(!changing||!globalThis.crypto?.randomUUID)return request('call',body);
+ body.write_id=crypto.randomUUID();
+ body.revision=state.revision;body.collection=state.collection;
+ try{return await request('call',body)}
+ catch(error){
+  // Only a missing or truncated reply is retried, using the same approved envelope.
+  if(!(error instanceof TypeError||error instanceof SyntaxError))throw error;
+  return request('call',body)
+ }
+}
 async function refresh(){
  const next=await request('state');
  if(!Array.isArray(next.rows))throw Error('Invalid collection');

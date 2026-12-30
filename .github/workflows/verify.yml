@@ -68,7 +68,10 @@ jobs:
           "$prefix/flowstack" cli --db "$RUNNER_TEMP/profile.sqlite" state
           python -B installer.py upgrade --prefix "$prefix"
           python -B installer.py verify --prefix "$prefix"
-          if [ "$RUNNER_OS" = macOS ]; then codesign --verify --strict "$prefix/Flowstack.app"; fi
+          if [ "$RUNNER_OS" = macOS ]; then
+            python -B "$GITHUB_WORKSPACE/tests/installed_mac.py" "$prefix/Flowstack.app"
+            python -B installer.py verify --prefix "$prefix"
+          fi
           python -B installer.py remove --prefix "$prefix"
           test -s "$RUNNER_TEMP/profile.sqlite"
       - name: Preserve temporary unsigned engineering artifacts

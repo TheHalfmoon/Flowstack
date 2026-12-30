@@ -9,6 +9,8 @@ final class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDel
     private var control: Pipe?
     private var address: URL?
     private var closing = false
+    private let verifying = CommandLine.arguments.contains("--verify-window")
+    private var checkStarted = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let bar = NSMenu()
@@ -60,6 +62,24 @@ final class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDel
         let output = Pipe()
         child.executableURL = URL(fileURLWithPath:python)
         child.arguments = ["-B","-E","-s","-X","utf8",runtime.path]
+        if verifying {
+            // The verification entry point never opens the operator's default workspace.
+            guard let root = ProcessInfo.processInfo.environment["FLOWSTACK_WINDOW_TEST_ROOT"],
+                  root.hasPrefix("/") else {
+                fail("Specify a new absolute directory for the window check.")
+                return
+            }
+            do {
+                try FileManager.default.createDirectory(atPath:root,withIntermediateDirectories:false,
+                                                        attributes:[.posixPermissions:0o700])
+            } catch {
+                fail("The verification directory must be new and writable.")
+                return
+            }
+            var env = ProcessInfo.processInfo.environment
+            env["LOCALAPPDATA"] = root
+            child.environment = env
+        }
         child.standardInput = input
         child.standardOutput = output
         child.standardError = FileHandle.nullDevice
@@ -91,9 +111,48 @@ final class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDel
         }
     }
 
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        guard verifying, !checkStarted, webView.url == address else { return }
+        checkStarted = true
+        let check = """
+        const ready = async selector => {
+            for (let i=0; i<150; i++) {
+                const el=document.querySelector(selector);
+                if (el && !document.body.hasAttribute('aria-busy')) return el;
+                await new Promise(done=>setTimeout(done,100));
+            }
+            throw Error('Timed out waiting for an application control');
+        };
+        (await ready('#demo')).click();
+        (await ready('dialog[open] #confirm')).click();
+        await ready('#weekly');
+        if(document.documentElement.lang !== 'en')return false;
+        (await ready('#lang')).click();
+        const title=await ready('main h1');
+        if (title.textContent!=='موجزك'||document.documentElement.dir!=='rtl')return false;
+        (await ready('main .focus [data-id="P1-10"]')).click();
+        const source=await ready('dialog[open] a.original');
+        return source.hostname==='studio0.example' && document.querySelectorAll('#side nav button').length===8;
+        """
+        webView.callAsyncJavaScript(check,arguments:[:],in:nil,in:.page) { [weak self] outcome in
+            guard let self = self, !self.closing else { return }
+            if case .success(let value) = outcome, (value as? Bool) == true {
+                print("PASS Flowstack WKWebView profile, English, Arabic, navigation and evidence")
+                NSApp.terminate(nil)
+            } else {
+                self.fail("The installed WKWebView did not complete the bilingual evidence journey.")
+            }
+        }
+    }
+
     private func fail(_ reason:String) {
         guard !closing else { return }
         closing = true
+        if verifying {
+            print("FAIL " + reason)
+            NSApp.terminate(nil)
+            return
+        }
         let alert = NSAlert()
         alert.messageText = "Flowstack"
         alert.informativeText = reason

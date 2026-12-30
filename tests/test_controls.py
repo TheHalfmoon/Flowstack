@@ -34,6 +34,28 @@ class ProfileControls(unittest.TestCase):
         self.assertNotIn("local.brandDraft",self.s.request("state")["settings"]["memory"])
         self.assertTrue(all("draft_brand" not in row for row in self.call("profiles")["items"]))
 
+    def test_lost_write_response(self):
+        import sqlite3,uuid
+        from contextlib import closing
+        token=self.s.request("token")
+        args=dict(**token,write_id=str(uuid.uuid4()),approve=True,name="feedback",arguments={"message":"private test"})
+        self.s.request("call",args)
+        fresh=Store(self.s.file)
+        replay=fresh.request("call",args)
+        self.assertTrue(replay["items"][0]["replayed"])
+        self.assertEqual(fresh.request("version"),token["revision"]+1)
+        self.assertEqual(fresh.request("state")["settings"]["feedback"],["private test"])
+        with self.assertRaises(ValueError):fresh.request("call",dict(args,approve=False))
+        with self.assertRaises(ValueError):fresh.request("call",dict(args,arguments={"message":"different"}))
+        with closing(sqlite3.connect(fresh.file)) as db:
+            receipts=db.execute("SELECT * FROM write_receipts").fetchall()
+        self.assertEqual(len(receipts),1)
+        self.assertNotIn("private test",str(receipts))
+        fresh.request("replace",dict(**fresh.request("token"),data={"rows":[]},confirm=True))
+        with self.assertRaises(ValueError):fresh.request("call",args)
+        with closing(sqlite3.connect(fresh.file)) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM write_receipts").fetchone(),(0,))
+
     def test_forget(self):
         start=self.call("briefing")
         self.call("memory",action="save",key="audience",value="Travel")
