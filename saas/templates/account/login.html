@@ -1,0 +1,13 @@
+{% extends "allauth/layouts/base.html" %}
+{% load words %}
+{% block head_title %}{% t "Sign in" "تسجيل الدخول" %}{% endblock %}
+{% block content %}
+<h1>{% t "Sign in" "تسجيل الدخول" %}</h1>
+<form method="post">
+  {% csrf_token %}{{ redirect_field }}
+  {% include "saas/identity.html" %}
+  <button type="submit">{% t "Sign in" "تسجيل الدخول" %}</button>
+</form>
+<div class="actions"><a href="{% url 'account_reset_password' %}">{% t "Reset password" "إعادة تعيين كلمة المرور" %}</a><a href="{{ signup_url }}">{% t "Create account" "إنشاء حساب" %}</a></div>
+{% if SOCIALACCOUNT_ENABLED %}{% include "socialaccount/snippets/login.html" with page_layout="entrance" %}{% endif %}
+{% endblock %}

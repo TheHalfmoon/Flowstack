@@ -83,7 +83,8 @@ footer{padding-block:1rem 3rem}
 .controls input,.locale input {min-height:0;inline-size:1.15rem;block-size:1.15rem;accent-color:var(--forest);cursor:pointer}
 .locale,.pick {display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;border:1px solid #9aada1;border-radius:.55rem;padding:.52rem .72rem;background:white}
 .locale:has(:checked),.pick:has(:checked) {background:#d8efcb;color:var(--ink);border-color:var(--forest)}
-.languages {display:flex;gap:.5rem}
+.languages {display:flex;gap:.5rem;flex-wrap:wrap}
+.languages .locale {white-space:nowrap;flex:0 0 auto}
 body:has(#english:checked) .arabic,body:has(#arabic:checked) .english {display:none}
 .controls fieldset {display:flex;gap:.5rem;flex-wrap:wrap;padding:.5rem 0;border:0;width:100%;min-width:0;margin:0}
 .controls legend {font-weight:650}

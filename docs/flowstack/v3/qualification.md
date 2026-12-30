@@ -32,6 +32,10 @@ The engineering run used the GitHub source archive, verified against its Git tre
 5. The [Stripe and Paddle adapters](billing.md) exercised signed synthetic fixtures, duplicate and out-of-order events, capacity gates and checkout recovery. There were no configured sandbox credentials in the execution environment. There was no payment, hosted portal visit or accepted provider event. Use [sandbox checks](sandbox.md) in an authorized test environment before making any claim about provider functionality.
 6. Internal administration, cost recording and customer support have independent staff and service permission checks. The installation does not source production cost data. Slack output was captured through an explicitly injected test receiver only.
 
+## Focused browser review
+
+The first 390-pixel preview showed English signup labels on the Arabic page and reordered UTC timestamps. Explicit account templates, localized mail and isolated timestamps address these issues. The repeat browser review used read-only Django responses and controlled records. It checked English and Arabic signup and workspace pages side by side at 390 pixels, Arabic sign-in at desktop width and the language switch on this review board. The browser showed the translated labels, chronological UTC timestamps and two columns of usage counters. The HTTP tests separately check the confirmation message and link in both languages. Screenshots and test records were not persisted. The complete automated device matrix remains pending.
+
 ## Independent product review
 
 A fresh reviewer examined 16152a230ceec71543bcb23acf92150b2d79514e after the ten-persona [design review](egm/consolidated_review_report.md). The reviewer recommended HOLD. Findings are recorded against that snapshot.

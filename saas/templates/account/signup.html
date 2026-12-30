@@ -1,0 +1,13 @@
+{% extends "allauth/layouts/base.html" %}
+{% load words %}
+{% block head_title %}{% t "Create account" "إنشاء حساب" %}{% endblock %}
+{% block content %}
+<h1>{% t "Create account" "إنشاء حساب" %}</h1>
+<form method="post">
+  {% csrf_token %}{{ redirect_field }}
+  {% include "saas/identity.html" %}
+  <button type="submit">{% t "Create account" "إنشاء حساب" %}</button>
+</form>
+<p>{% t "Already registered?" "لديك حساب؟" %} <a href="{{ login_url }}">{% t "Sign in" "تسجيل الدخول" %}</a></p>
+{% if SOCIALACCOUNT_ENABLED %}{% include "socialaccount/snippets/login.html" with page_layout="entrance" %}{% endif %}
+{% endblock %}

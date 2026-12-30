@@ -20,3 +20,7 @@
 .desk .compact button {align-self:end}
 .desk .grid {align-items:start}
 .desk [type=checkbox] {width:1.1rem;min-height:1.1rem;display:inline;vertical-align:middle}
+@media (max-width:38rem) {
+  .desk .meters {grid-template-columns:repeat(2,minmax(0,1fr));padding:1rem;gap:.85rem}
+  .desk .meters strong {font-size:1.28rem}
+}

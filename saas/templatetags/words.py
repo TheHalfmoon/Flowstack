@@ -11,6 +11,8 @@ def t(en, ar):
 
 @register.filter
 def label(value):
+    if value in ("api", "mcp"):
+        return value.upper()
     if get_language() != "ar":
         return str(value).replace("_", " ").capitalize()
     return {
@@ -24,4 +26,26 @@ def label(value):
         "welcome": "ترحيب", "daily": "يومي", "weekly": "أسبوعي", "alert": "تنبيه",
         "payment": "الدفع", "subscription": "الاشتراك", "quota": "حد الاستخدام",
         "personal": "شخصي", "team": "فريق", "agency": "وكالة", "client": "عميل",
+        "changed": "تغيّر", "unchanged": "دون تغيير", "gap": "فجوة", "stale": "قديم",
+        "article": "مقالة", "video": "فيديو", "text": "نص", "image": "صورة",
+        "ad": "إعلان", "carousel": "صور متتابعة", "post": "منشور",
     }.get(value, value)
+
+
+@register.filter
+def account_label(field):
+    return {
+        "email": t("Email address", "البريد الإلكتروني"),
+        "login": t("Email address", "البريد الإلكتروني"),
+        "password": t("Password", "كلمة المرور"),
+        "password1": t("New password", "كلمة المرور الجديدة"),
+        "password2": t("Confirm password", "تأكيد كلمة المرور"),
+        "oldpassword": t("Current password", "كلمة المرور الحالية"),
+        "remember": t("Remember me", "تذكّرني"),
+        "code": t("Verification code", "رمز التحقق"),
+    }.get(field.name, field.label)
+
+
+@register.simple_tag
+def account_input(field):
+    return field.as_widget(attrs={"placeholder": "", "dir": "ltr"})

@@ -7,7 +7,7 @@
 <div class="actions"><a href="/app/">{% t "All workspaces" "كل المساحات" %}</a> / <bdi>{{ w.domain }}</bdi>
 <span class="badge">{{ p.role|label }}</span></div>
 <h1>{{ w.name }}</h1>
-<div class="actions"><b>{{ w.plan|title }}</b> · {{ w.state|label }} · {{ w.until|date:"Y-m-d H:i" }} UTC
+<div class="actions"><b>{{ w.plan|title }}</b> · {{ w.state|label }} · <bdi dir="ltr">{{ w.until|date:"Y-m-d H:i" }} UTC</bdi>
 {% if owner %}<a href="#billing">{% t "Manage plan" "إدارة الباقة" %}</a>{% endif %}</div>
 {% if not active %}<div class="notice">{% t "Research is paused. Owners can still export data and manage billing." "البحث متوقف. يمكن للمالك تصدير البيانات وإدارة الاشتراك." %}</div>{% endif %}
 </header>
@@ -35,7 +35,7 @@
 {% if tools and comparisons %}<form method="post">{% csrf_token %}<input type="hidden" name="key" value="report.{{ key }}"><input type="hidden" name="task" value="report">
 <button class="button secondary">{% t "Export comparisons with citations" "تصدير المقارنات مع المراجع" %}</button></form>{% endif %}
 <div class="pair">{% for card in comparisons %}<article class="card stack">
-<span class="badge">{{ card.kind }} · {{ card.status }}</span><h3>{{ card.title }}</h3>
+<span class="badge">{{ card.kind|label }} · {{ card.status|label }}</span><h3>{{ card.title }}</h3>
 <p>{{ card.before }}</p><p>{{ card.after }}</p><strong>{{ card.reason }}</strong><p>{{ card.idea }}</p>
 {% if card.source %}<a href="{{ card.source }}" rel="noreferrer">{% t "Open source" "عرض المصدر" %} ↗</a>{% endif %}
 <details><summary>{% t "Evidence references" "مراجع الأدلة" %}</summary><code>{{ card.evidence|join:" · " }}</code></details>
@@ -64,9 +64,9 @@
 <button {% if not enabled %}disabled{% endif %}>{% t "Start monitoring" "بدء المتابعة" %}</button></form></div></div>{% endif %}
 <div class="grid">{% for m,d,last in monitors %}<article class="card stack">
 <h3><bdi>{{ m.target }}</bdi></h3>
-{% if m.paused %}{% t "Paused" "متوقف" %}{% elif last %}{{ last.outcome|label }} · {{ last.acquired|date:"Y-m-d H:i" }} UTC{% else %}{% t "Waiting for first check" "بانتظار أول فحص" %}{% endif %}
+{% if m.paused %}{% t "Paused" "متوقف" %}{% elif last %}{{ last.outcome|label }} · <bdi dir="ltr">{{ last.acquired|date:"Y-m-d H:i" }} UTC</bdi>{% else %}{% t "Waiting for first check" "بانتظار أول فحص" %}{% endif %}
 {% if d %}<div class="spark" dir="ltr">{{ d.before.value }} → {{ d.after.value }}</div>
-<p><bdi>{{ d.before.day|date:"Y-m-d" }} / {{ d.after.day|date:"Y-m-d" }}</bdi> · <a href="{{ d.after.url }}" rel="noreferrer">Wikimedia ↗</a></p>
+<p><bdi dir="ltr">{{ d.before.day|date:"Y-m-d" }} / {{ d.after.day|date:"Y-m-d" }}</bdi> · <a href="{{ d.after.url }}" rel="noreferrer">Wikimedia ↗</a></p>
 {% else %}<p>{% t "No current comparison available." "لا تتوفر مقارنة حديثة." %}</p>{% endif %}
 {% if "monitor" in perms %}<form method="post">{% csrf_token %}<input type="hidden" name="task" value="stop"><input type="hidden" name="mid" value="{{ m.pk }}"><button class="button secondary">{% t "Stop and remove history" "إيقاف وحذف السجل" %}</button></form>{% endif %}
 </article>{% endfor %}</div></section>
@@ -78,7 +78,7 @@
 <label><input type="checkbox" name="rights" value="yes" required> {% t "I can share and analyze these records with this workspace." "يحق لي مشاركة هذه السجلات وتحليلها في هذه المساحة." %}</label>
 <button>{% t "Import evidence" "استيراد الأدلة" %}</button></form></details>{% endif %}
 {% for item in observations %}<div class="entry"><a rel="noreferrer" href="{{ item.event.source }}">{{ item.event.brand }} · {{ item.event.hook }}</a>
-<p>{{ item.event.kind }} · <bdi>{{ item.event.observed_at }}</bdi> · {% t "Added" "أضيف في" %} {{ item.acquired|date:"Y-m-d H:i" }} UTC</p>
+<p>{{ item.event.kind|label }} · <bdi>{{ item.event.observed_at }}</bdi> · {% t "Added" "أضيف في" %} <bdi dir="ltr">{{ item.acquired|date:"Y-m-d H:i" }} UTC</bdi></p>
 <code>{{ item.ref }}</code></div>{% empty %}<p class="muted">{% t "No licensed posts or ads in this workspace." "لا توجد منشورات أو إعلانات مرخصة في المساحة." %}</p>{% endfor %}
 </section>
 {% if tools %}<div id="analysis" class="pair"><section class="card stack">
@@ -117,7 +117,7 @@
 <option value="weekly" {% if p.digest == "weekly" %}selected{% endif %}>{% t "Weekly" "أسبوعي" %}</option></select></label>
 <label><input type="checkbox" value="yes" name="alerts" {% if p.alerts %}checked{% endif %}> {% t "Alert me when attention changes" "تنبيهي عند تغير الاهتمام" %}</label>
 <button>{% t "Save delivery preferences" "حفظ تفضيلات الإرسال" %}</button></form>
-{% for d in deliveries %}<div class="entry">{{ d.kind|label }} · {{ d.state|label }} · {{ d.created|date:"Y-m-d H:i" }} UTC</div>{% endfor %}
+{% for d in deliveries %}<div class="entry">{{ d.kind|label }} · {{ d.state|label }} · <bdi dir="ltr">{{ d.created|date:"Y-m-d H:i" }} UTC</bdi></div>{% endfor %}
 </section>
 {% else %}<p class="notice">{% t "Client access is limited to approved reports." "يقتصر وصول العميل على التقارير المعتمدة." %}</p>{% endif %}
 {% if team %}<section class="card stack" id="team"><h2>{% t "Members" "الأعضاء" %} · {{ team|length }} / {{ caps.seats }}</h2>

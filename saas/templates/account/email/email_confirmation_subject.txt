@@ -1,0 +1,1 @@
+{% load words %}{% t "Confirm email" "تأكيد البريد الإلكتروني" %}
