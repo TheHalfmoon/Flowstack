@@ -30,4 +30,6 @@ python -B -m unittest discover -s tests/founder_eval -v
 
 While GitHub reported [runner delays](https://stspg.io/8nth7qgx66br), a no-file check read the GitHub archive in memory and reconciled file hashes with the Git tree. A subset of tests used named in-memory SQLite databases in place of disposable files. It included the scenario, creative, record, profile and research suites plus engine and ledger checks excluding HTTP, process and concurrent writer cases. The dispatcher check used the client fixture arguments, a synthetic sidecar and explicit write permission in an isolated workspace. No transport, installed app, native build or timing result is inferred from these checks.
 
+The date test expects P1-10, P3-10 and P1-09 after selecting Reels from December 27 to 29, 2026. The temporal cache test adds a previous day's data between two decisions. It verifies the precise ID lists and independently expected medians. See [the public dataset check](../../.github/workflows/historical.yml) for the pinned-source comparison. Its output is aggregate evidence only.
+
 A hosted result must identify the commit, run and applicable artifact hash. Inspect the scale summary and compare output digests across five repetitions before reporting performance. Archive retention is one day. Preserve only sanitized measurements in Git.

@@ -50,8 +50,10 @@ final class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDel
     }
 
     private func launch() {
-        let candidates = ["/opt/homebrew/bin/python3", "/usr/local/bin/python3",
+        let testPython = ProcessInfo.processInfo.environment["FLOWSTACK_WINDOW_TEST_PYTHON"]
+        let installed = ["/opt/homebrew/bin/python3", "/usr/local/bin/python3",
                           "/Library/Frameworks/Python.framework/Versions/Current/bin/python3", "/usr/bin/python3"]
+        let candidates = verifying ? testPython.map { [$0] } ?? installed : installed
         guard let python = candidates.first(where: { FileManager.default.isExecutableFile(atPath:$0) }),
               let runtime = Bundle.main.resourceURL?.appendingPathComponent("runtime/mac_host.py") else {
             fail("Install Python 3.11 or newer and reopen Flowstack.")

@@ -145,6 +145,18 @@ class Ledger(unittest.TestCase):
             args={"brands":["Atlas"]}
             self.assertEqual(operate(actual,"compare",args),self.s.request("call",dict(**key,name="compare",arguments=args)))
 
+    def test_prior_day_arrives_between_decisions(self):
+        prior=[dict(x,views=v) for x,v in zip(self.doc["observations"],(100,200,10))]
+        early=dict(self.row,id="early",published_at="2026-12-04T00:00:00Z",observed_at="2026-12-05T00:00:00Z")
+        middle=dict(self.row,id="mid",published_at="2026-12-03T23:55:00Z",observed_at="2026-12-05T01:00:00Z",views=990)
+        late=dict(self.row,id="late",published_at="2026-12-04T02:00:00Z",observed_at="2026-12-05T02:00:00Z")
+        submit(self.s,self.batch(late,early,*prior,middle))
+        rows={x["raw_id"]:x for x in self.s.request("state")["rows"]}
+        self.assertEqual(rows["early"]["peers"],[reference(x) for x in prior])
+        self.assertEqual(rows["early"]["baseline"],100)
+        self.assertEqual(rows["late"]["peers"],[reference(x) for x in prior+[middle]])
+        self.assertEqual(rows["late"]["baseline"],200)
+
     def test_dense_peers(self):
         import ledger
         events=[dict(row,id=f"{day}-{i}") for day,row in enumerate(self.doc["observations"][:2]) for i in range(2000)]

@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as folder, serve(Store(Path(folder)/'test.db'
         page.fill('#filter [name=through]','2026-12-29')
         page.select_option('#filter [name=sort]','date')
         click('#filter button[type=submit]')
-        assert order()==['P1-10','P1-09'],order()
+        assert order()==['P1-10','P3-10','P1-09'],order()
         click('#filter [data-page=library]')
         assert first==order() and page.locator('#results h2').inner_text()==total
         click('#results [data-id="P1-10"]')
