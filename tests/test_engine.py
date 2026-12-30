@@ -9,9 +9,9 @@ class Flow(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.db=Path(tmp.name)/"qa.sqlite"
-        self.s=Store(self.db)
+        self.s=Store(self.db,examples=True)
     def op(self,name,**a):
-        return self.s.request("call",dict(name=name,arguments=a,revision=self.s.request("version")))
+        return self.s.request("call",dict(name=name,arguments=a,approve=True,revision=self.s.request("version")))
     def replace(self,rows):
         return self.s.request("replace",dict(revision=self.s.request("version"),confirm=True,data=dict(rows=rows)))
     def test_ground_truth(self):
@@ -75,7 +75,7 @@ class Flow(unittest.TestCase):
         self.op("watch",action="remove",brand="Northline")
         self.assertFalse(self.op("watch",action="list")["items"])
     def test_stale_session(self):
-        client=Protocol(self.s);rev=self.s.request("version")
+        client=Protocol(self.s,allow_writes=True);client.dispatch(dict(jsonrpc="2.0",id=1,method="initialize"));client.dispatch(dict(jsonrpc="2.0",method="notifications/initialized"));rev=self.s.request("version")
         self.replace([dict(demo()[0],brand="replacement")])
         arg=dict(name="outcome",arguments=dict(format="Comparison",status="win"))
         with self.assertRaises(Conflict):self.s.request("call",dict(**arg,revision=rev))
@@ -105,18 +105,18 @@ class Flow(unittest.TestCase):
                     with urllib.request.urlopen(req,timeout=10) as r:return json.load(r)
                 v=request("/state")
                 for lang in ["en","ar"]:
-                    with urllib.request.urlopen(base+"/weekly-"+lang+"?rev=1") as resp:
+                    with urllib.request.urlopen(base+"/weekly-"+lang+"?rev=1&collection="+v["collection"]) as resp:
                         self.assertIn("attachment",resp.headers["Content-Disposition"])
                         content=resp.read().decode()
                         self.assertIn("P1-10",content)
                         self.assertIn("P1-01",content)
                         self.assertIn(v["collection"],content)
                         self.assertIn('lang="'+lang+'"',content)
-                r=request("/call",dict(revision=v["revision"],name="leaders",arguments={}))
+                r=request("/call",dict(revision=v["revision"],collection=v["collection"],name="leaders",arguments={}))
                 self.assertEqual(r,self.op("leaders"))
                 for path,data,h,code in [("/weekly-en?rev=0",None,{},409),("/unknown",None,{},404),("/state",None,{"Host":"outside.test"},403),
                     ("/call",{},{"Origin":"https://outside.test"},403),("/call",{},{"Content-Type":"text/plain"},415),
-                    ("/demo",dict(revision=10,confirm=True),{},409),("/demo",dict(revision=1),{},400)]:
+                    ("/demo",dict(revision=10,confirm=True),{},409),("/demo",dict(revision=1,collection=v["collection"]),{},400)]:
                     with self.assertRaises(urllib.error.HTTPError) as err:request(path,data,h)
                     self.assertEqual(err.exception.code,code)
                     err.exception.close()
@@ -135,17 +135,18 @@ class Flow(unittest.TestCase):
         messages=[msg("initialize",{"protocolVersion":"2025-06-18"},0),dict(jsonrpc="2.0",method="notifications/initialized"),
           msg("tools/list",{},1),msg("resources/read",dict(uri="flowstack://collection"),2)]
         messages.extend(msg("tools/call",dict(name=n,arguments=a),i+3) for i,(n,a) in enumerate(seq))
-        run=subprocess.run([sys.executable,"-B",str(HERE/"app.py"),"--db",str(self.db),"--stdio"],
+        run=subprocess.run([sys.executable,"-B",str(HERE/"app.py"),"--db",str(self.db),"--stdio","--allow-writes"],
             input=b"".join(json.dumps(m).encode()+b"\n" for m in messages),capture_output=True,check=True,timeout=90)
         responses=[json.loads(s)["result"] for s in run.stdout.splitlines()]
         self.assertEqual(len(responses),len(seq)+3)
-        self.assertEqual(set(t["name"] for t in responses[1]["tools"]),{n for n,a in seq})
+        self.assertEqual(set(t["name"] for t in responses[1]["tools"]),set(SCHEMAS))
+        self.assertTrue({n for n,a in seq}<=set(SCHEMAS))
         self.assertTrue(json.loads(responses[2]["contents"][0]["text"])["demo"])
         known={x["id"] for x in demo()}
         for (n,a),out in zip(seq,responses[3:]):
             self.assertFalse(out["isError"],(n,out))
             r=out["structuredContent"]
-            self.assertEqual(set(r),{"as_of","items","evidence"})
+            self.assertTrue({"as_of","items","evidence"}<=set(r)<={"as_of","items","evidence","total","next_offset"})
             self.assertLessEqual(set(r["evidence"]),known)
             if n in ("post","hook","format","research","briefing"):self.assertIn("P1-10",r["evidence"])
             if n=="watch":self.assertEqual(len(r["items"]),1)

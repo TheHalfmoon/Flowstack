@@ -14,6 +14,8 @@ TOOLS.append(dict(name="sprint",description="Draft an evidence-led shoot plan lo
  "type":"object","additionalProperties":False,"required":["product"],"properties":{
  "product":{"type":"string","minLength":1,"maxLength":60},"language":{"type":"string","enum":["en","ar"]},
  "budget":{"type":"number","minimum":0,"maximum":10000000},"brand":{"type":"string","minLength":1}}},outputSchema=TOOLS[0]["outputSchema"]))
+from operations import catalog,ALIASES,SCENARIOS,PAGED,WRITES
+TOOLS=catalog(TOOLS)
 SCHEMAS={x["name"]:x["inputSchema"] for x in TOOLS}
 MAX_BYTES=4194304
 class Conflict(ValueError):pass
@@ -55,11 +57,22 @@ def validate(data):
         require(all(short(x.get(k,""),2000,True) for k in ("visual","review")),prefix+"Invalid annotation")
         comments=x.get("comments",[])
         require(isinstance(comments,list) and len(comments)<=100 and all(short(s,2000) for s in comments),prefix+"Invalid comments")
-    s={"watch":[],"memory":{},"outcomes":{},"feedback":[]}
+    s={"watch":[],"memory":{},"outcomes":{},"feedback":[],"records":{},"log":[]}
     incoming=data.get("settings",{})
     require(isinstance(incoming,dict) and set(incoming)<=s.keys(),"Invalid settings")
     s.update(incoming)
     for k,v in s.items():
+        if k=="log":
+            require(isinstance(v,list) and len(v)<=2000,"Invalid decision log")
+            for item in v:
+                require(isinstance(item,dict) and set(item)=={"date","format","revision","status"} and
+                        type(item["revision"]) is int and item["revision"]>0 and day(item["date"]) and
+                        short(item["format"],2000) and short(item["status"],2000),"Invalid decision event")
+            continue
+        if k=="records":
+            from research import validate_records
+            validate_records(v)
+            continue
         is_map=k in ("memory","outcomes")
         require(isinstance(v,dict if is_map else list) and len(v)<=500 and all(short(a,2000) for a in v),f"Invalid {k}")
         if is_map:require(all(short(text,2000) for text in v.values()),"Invalid values")
@@ -84,7 +97,7 @@ def label(s):
     if re.search(r"\b(price|cost|buy|order|purchase|available|stock|shipping)\b|سعر|اشتري|اطلب|متوفر|بكم",t):return "purchase"
     return "question" if question(s) else "other"
 def ranked(x):
-    return (x["lift"] is None,-(x["lift"] or 0),-x["views"],x["id"])
+    return (x["lift"] is None,-(x["lift"] or 0),-(x["views"] or 0),x["id"])
 def enrich(rows):
     history=co.defaultdict(lambda:co.deque(maxlen=12))
     bydate=sorted(rows,key=lambda r:(r["date"],r["id"]))
@@ -94,7 +107,9 @@ def enrich(rows):
         for r in group:
             k=tuple(r[f] for f in ("brand","account","platform","kind"))
             past=history[k]
-            baseline=st.median(v[0] for v in past) if len(past)>=3 else None
+            from ledger import exact_median_twice
+            q=exact_median_twice(v[0] for v in past) if len(past)>=3 else None
+            baseline=q/4 if q is not None else None
             peers=[i for _,ids in past for i in ids]
             hook=r["hook"]
             family="question" if question(hook) else "number" if re.search(r"\d",hook) else "direct"
@@ -103,10 +118,10 @@ def enrich(rows):
             end=r.get("last_seen",date)
             output.append({"visual":"","comments":[],"review":"","last_seen":end,**r,"family":family,"baseline":baseline,
                  "lift":round(r["views"]/baseline,4) if baseline else None,"peers":peers,"signals":signals,
-                 "days":1+day(end)-day(date),"outlier":bool(baseline and r["views"]>=3*baseline)})
+                 "days":1+day(end)-day(date),"outlier":bool(q and r["views"]*4>=3*q)})
             today[k].append(r)
         for k,events in today.items():
-            history[k].append((st.median(x["views"] for x in events),[x["id"] for x in events]))
+            history[k].append((exact_median_twice(x["views"] for x in events),[x["id"] for x in events]))
     return sorted(output,key=ranked)
 def groups(rows,fields):
     g=co.defaultdict(list)
@@ -139,8 +154,8 @@ def patterns(rows):
                   families=dict(co.Counter(x["family"] for x in rs)),ids=ids(rs)))
     return sorted(result,key=lambda x:(-x["breadth"],-x["count"],x["format"]))
 
-def state(doc,rev,identity):
-    rs=enrich(doc["rows"]); prefs=doc["settings"]
+def state(doc,rev,identity,projection=None):
+    rs=enrich(doc['rows']) if projection is None else projection; prefs=doc["settings"]
     cutoff=max((x["last_seen"] for x in rs),default=None)
     end=day(cutoff) if cutoff else 0
     audience=prefs["memory"].get("audience","")
@@ -164,16 +179,27 @@ def check(name,args):
     for k,v in args.items():
         field=props[k];kind=field["type"]
         if kind=="string":require(short(v,field.get("maxLength",2048 if k=="hook" else 2000)),f"Invalid {k}")
+        elif kind=="boolean":require(type(v) is bool,"Expected boolean")
         elif kind=="array":require(isinstance(v,list) and 1<=len(v)<=5 and all(short(z) for z in v) and len(set(v))==len(v),"Use 1–5 distinct brands")
         else:require((type(v) is int or kind=="number" and type(v) is float) and field.get("minimum",0)<=v<=field.get("maximum",10**9),"Invalid number")
         if "enum" in field:require(v in field["enum"],f"Unknown {k}")
+    name=ALIASES.get(name,name)
     if name=="watch" and args["action"]!="list":require("brand" in args,"Choose a brand")
     if name=="memory" and args["action"]=="save":require("key" in args and "value" in args,"Specify key and value")
 
 def mutates(name,a):
-    return name in ("outcome","feedback") or name=="memory" and a.get("action")=="save" or name=="watch" and a.get("action") in ("add","remove")
+    name=ALIASES.get(name,name)
+    return name in WRITES-{"watch","memory"} or name=="memory" and a.get("action")=="save" or name=="watch" and a.get("action") in ("add","remove")
 def operate(view,name,a):
     check(name,a);s=view["settings"];rs=view["rows"]
+    name=ALIASES.get(name,name)
+    if name in SCENARIOS:
+        from scenarios import run
+        return run(view,name,a)
+    from research import definitions
+    if name in definitions:
+        from research import run
+        return run(view,name,a)
     for k in ("topic","platform","brand","visual_setup"):
         if k in a and name!="sprint":
             field="visual" if k=="visual_setup" else k
@@ -182,11 +208,13 @@ def operate(view,name,a):
     if name in ("research","leaders","patterns","openers"):
         entity=a.get("entity",{"patterns":"formats","openers":"hooks"}.get(name,"posts"))
         require("min_ad_days" not in a or entity=="ads","Use min_ad_days only for ads")
-        if entity=="ads":rs=sorted([x for x in rs if x["kind"]=="ad" and x["days"]>=a.get("min_ad_days",0)],key=lambda x:(-x["days"],-x["views"],x["id"]))
+        if entity=="ads":rs=sorted([x for x in rs if x["kind"]=="ad" and x["days"]>=a.get("min_ad_days",0)],key=lambda x:(-x["days"],-(x["views"] or 0),x["id"]))
         if entity=="posts":rs=[x for x in rs if x["kind"]!="ad"]
         if name=="leaders":rs=[x for x in rs if x["outlier"]]
         items=patterns(rs) if entity=="formats" else ([{k:x[k] for k in ("id","hook","family","source")} for x in rs] if entity=="hooks" else rs)
-        items=items[:a.get("limit",50)]
+    elif name=="get_evidence":
+        hit=view.get("_archive",{}).get(a["id"])
+        items=[hit] if hit else [r for r in rs if r["id"]==a["id"]]
     elif name in ("post","format","hook"):
         k="id" if name=="post" else name
         items=[x for x in rs if x[k]==a.get("post_id",a.get(name))]
@@ -212,6 +240,8 @@ def operate(view,name,a):
         if a["action"]=="save":s["memory"][a["key"]]=a["value"]
         items=[dict(key=k,value=v) for k,v in s["memory"].items() if "key" not in a or a["key"]==k]
     elif name=="outcome":
+        s.setdefault("log",[]).append(dict(date=str(dt.datetime.now(dt.timezone.utc).date()),
+                 revision=view["revision"]+1,format=a["format"],status=a["status"]))
         s["outcomes"][a["format"]]=a["status"]
         items=[dict(format=a["format"],status=a["status"])]
     elif name=="feedback":
@@ -220,39 +250,18 @@ def operate(view,name,a):
         from creative import sprint
         draft=sprint(rs,**a)
         items=[draft];evidence=[b["source_id"] for b in draft["briefs"] if b["source_id"]]
+    page={}
+    if name in PAGED:
+        start=a.get("offset",0);size=a.get("limit",50)
+        total=len(items)
+        items=items[start:start+size]
+        if start or total>size:
+            page["total"]=total
+            if start+size<total:page["next_offset"]=start+size
     for item in items:
         if "id" in item:evidence.append(item["id"])
         evidence.extend(item.get("ids",[]));evidence.extend(item.get("peers",[]))
-    return dict(items=items,as_of=view["as_of"],evidence=list(dict.fromkeys(evidence)))
+    return dict(items=items,as_of=view["as_of"],evidence=list(dict.fromkeys(evidence)),**page)
 
-class Store:
-    def __init__(self,file):
-        self.file=str(file)
-        with closing(sqlite3.connect(self.file)) as c,c:
-            c.execute("CREATE TABLE IF NOT EXISTS desk(id INTEGER PRIMARY KEY CHECK(id=1), rev INTEGER, identity TEXT, document TEXT)")
-            c.execute("INSERT OR IGNORE INTO desk VALUES(1,1,?,?)",(uuid.uuid4().hex,encode(validate(dict(rows=demo(),demo=True)))))
-    def request(self,route,payload=None):
-        p=payload or {}
-        require(isinstance(p,dict),"Expected object")
-        with closing(sqlite3.connect(self.file,timeout=8)) as c,c:
-            if route in ("call","replace","demo"):c.execute("BEGIN IMMEDIATE")
-            rev,identity,doc=c.execute("SELECT rev,identity,document FROM desk").fetchone()
-            data=json.loads(doc)
-            if route=="state":return state(data,rev,identity)
-            if route=="backup":return data
-            if route=="version":return rev
-            if type(p.get("revision")) is not int or p["revision"]!=rev:raise Conflict("Collection changed. Refresh before continuing.")
-            if route in ("replace","demo"):
-                require(p.get("confirm") is True,"Confirm replacement")
-                data=validate(p.get("data") if route=="replace" else dict(rows=demo(),demo=True))
-                identity=uuid.uuid4().hex
-                result=dict(ok=True)
-            elif route=="call":
-                n=p.get("name");a=p.get("arguments",{})
-                check(n,a)
-                result=operate(state(data,rev,identity),n,a)
-                if not mutates(n,a):return result
-                validate(data)
-            else:raise ValueError("Unknown route")
-            c.execute("UPDATE desk SET rev=rev+1,identity=?,document=? WHERE id=1 AND rev=?",(identity,encode(data),rev))
-            return result
+
+from storage import Store

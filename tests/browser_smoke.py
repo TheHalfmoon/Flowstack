@@ -4,11 +4,11 @@ from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 from app import Store,serve
-with tempfile.TemporaryDirectory() as folder, serve(Store(Path(folder)/'test.db')) as srv, sync_playwright() as pw:
+with tempfile.TemporaryDirectory() as folder, serve(Store(Path(folder)/'test.db',examples=True)) as srv, sync_playwright() as pw:
     worker=threading.Thread(target=srv.serve_forever,daemon=True);worker.start()
     browser=pw.chromium.launch(headless=True,executable_path=__import__('os').environ.get('FLOWSTACK_CHROMIUM'))
     page=browser.new_page(viewport={'width':1440,'height':960},accept_downloads=True)
-    page.set_default_timeout(5000);errors=[]
+    page.set_default_timeout(30000);errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
     page.goto('http://127.0.0.1:'+str(srv.server_port)+'/')

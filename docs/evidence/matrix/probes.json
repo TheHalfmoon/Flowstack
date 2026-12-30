@@ -1,0 +1,418 @@
+{
+  "scope": "Synthetic only. PASS applies to stated assertions, including observed gaps.",
+  "environment": {
+    "python": "3.14.7",
+    "os": "Windows-11-10.0.26300-SP0",
+    "playwright": "1.64.1",
+    "browser": "153.0.8010.12",
+    "ffmpeg": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "inputs": {
+    "app.py": "4da03e17823a6251f8f3b9cb46be723a6d74a284fcbba03c38efe5345e7a5234",
+    "cli.py": "5db35cf6c041c2a272cf78e0c177f86311f8d5afdcc8062eec97c919514ee3fe",
+    "connectors.py": "c5fbdb307b39a959e670c62921a19a41230194170c830f9d126052dadda1eeff",
+    "creative.py": "741a00773f0b132671432370eeed7507887eee5fbb1e2687298b5b5973162713",
+    "desk.css": "caac88349d340a4d0bdf9c2008d120f962bab91d63190133805ca0ff56ce7d4f",
+    "desk.js": "7587405226e11b5ae31236573d5110ad335ad9f561ddb8aff52d60e092866da3",
+    "docs/flowstack/deep-rea/mcp-contracts.json": "99dbb8fef343fa07d3a7e40ebdedf01b2d9cfe777dfc4568bde7bd4c72a7553c",
+    "engine.py": "874bd734d7bc0f81ce4ea7d980da7db25726d3cc93a63d6643cda1ba544e3e21",
+    "index.html": "ebbd6187987c5a5c49d94b09fe799907d2c439e6f192dcf39e57d81e4156ccce",
+    "ledger.py": "ef5c3db0786381c02cf51f4af87dd415016d3e2beb0ef4134e4604c8a1cec404",
+    "media.py": "73b5f582522e941358f5e23953ecb4783905d2de0faa7ffd0032e64334e81888",
+    "operations.py": "e61aee1053eb119629408866934c797bfbcc2be520fbfe74fd6743e5cfc91d44",
+    "postral.py": "eaf93e5ad61ca5e070af8483dc265f2821461624fdc1c9cc421304a559cbb307",
+    "report.py": "01ebfd84ad23ccb32f87ae80ec75f686bbcd0785dafe5d812c27e10a9674ba61",
+    "research.py": "db1352b8c3e9b6aa4b528c49f9f05f18b5c7c69f5d2d46411db6c91e9f3ae295",
+    "sample.py": "e1fb4c82eef4e745e311ed00d0bb47bce7f689061f1eaf71affbf96f76dd3b1f",
+    "scenarios.py": "632431b85bd6f8d94fdf2376257d2ec2e175ab2dcfed57574750f70cbb7cc315",
+    "storage.py": "b8265f85081309476a1da8aa83f47947d3c481550530fff2c3ec5e3d73fc51f2",
+    "studio.css": "aca1ee5ef958546cc46ebcce47b6b6c8ab686c1eef2446e9d50f675f268297cf",
+    "studio.js": "047749da3767e48e26ff54b4f94a13d7b90892445334ddb4864e6126bd9b012e",
+    "style.css": "ef1c77689c7e9e4a261ba156dbb48fe5620b20fb4bcbe8098fac8ae2d5283aa8",
+    "tests/scenario_fixture.py": "8be1773f081a2467ddc7b3921c4f6f69bb5a1ba7a1babaa5ff12462589ae4b96",
+    "transcript.py": "9f09c528d8904806a7999dc8b5e1e1c5868cb1aab003100dca0b02cc4c92cc51",
+    "ui.js": "bd87fc2727408d96a076b9888b5c4e8f16707e8d813b0593e1c87c0ba86190ee"
+  },
+  "probe_sha256": "ac1ba51b323b28dcb7e3c1a2264cd776a5f7b61ec6b57590f1c3e6a82137b5ea",
+  "components": {
+    "P001": [
+      {
+        "assertions": "PASS",
+        "scope": "Tab and Enter, page headings and main focus",
+        "pages": [
+          "home",
+          "library",
+          "trends",
+          "audience",
+          "brands",
+          "studio",
+          "settings",
+          "data"
+        ]
+      }
+    ],
+    "P002": [
+      {
+        "assertions": "PASS",
+        "scope": "Blank rejected and Arabic query trimmed",
+        "blank_requests": 0,
+        "valid_requests": 1,
+        "results": 30
+      }
+    ],
+    "P003": [
+      {
+        "assertions": "PASS",
+        "scope": "Local View and Follow controls",
+        "view_added": 0,
+        "follow_added": 1
+      }
+    ],
+    "P017": [
+      {
+        "assertions": "PASS",
+        "scope": "patterns response and evidence resolution",
+        "count": 3,
+        "breadth": 1,
+        "resolved": 3
+      }
+    ],
+    "P018": [
+      {
+        "assertions": "PASS",
+        "scope": "Rendered opening family and lift. Unknown and zero reference samples unscored",
+        "family": "Question",
+        "lift": "11.08×",
+        "unscored": 2
+      }
+    ],
+    "P019": [
+      {
+        "assertions": "PASS",
+        "scope": "Original URL text, handle, network and timestamp displayed without requests",
+        "new_requests": 0
+      }
+    ],
+    "P021": [
+      {
+        "assertions": "PASS",
+        "scope": "2× view filter versus fixed 3× flag",
+        "filtered_views": 200,
+        "flag": false
+      }
+    ],
+    "P022": [
+      {
+        "assertions": "PASS",
+        "scope": "Breadth ordering only. Single account remains listed",
+        "counts_and_breadth": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      }
+    ],
+    "P025": [
+      {
+        "assertions": "PASS",
+        "scope": "Markdown carries the briefing date and returned reference IDs",
+        "language": "en",
+        "ids": 32
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Markdown carries the briefing date and returned reference IDs",
+        "language": "ar",
+        "ids": 32
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Equal sets of source IDs and fixture dates in HTML and Markdown",
+        "lang": "en",
+        "ids": 32,
+        "dates": [
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-12",
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15"
+        ]
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Equal sets of source IDs and fixture dates in HTML and Markdown",
+        "lang": "ar",
+        "ids": 32,
+        "dates": [
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-12",
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15"
+        ]
+      }
+    ],
+    "P028": [
+      {
+        "assertions": "PASS",
+        "scope": "Inclusive edges of adjacent fortnights",
+        "current_ids": 2,
+        "prior_ids": 2
+      }
+    ],
+    "P030": [
+      {
+        "assertions": "PASS",
+        "scope": "Four 08 UTC publications",
+        "utc_hour": "08",
+        "count": 4
+      }
+    ],
+    "P034": [
+      {
+        "assertions": "PASS",
+        "scope": "Bounded six-second clip, out-of-range transcript rejected",
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      }
+    ],
+    "P035": [
+      {
+        "assertions": "PASS",
+        "scope": "Text-only split with no media annotations",
+        "sentences": 2
+      }
+    ],
+    "P036": [
+      {
+        "assertions": "PASS",
+        "scope": "Silent opening extraction",
+        "source_s": 2,
+        "opening_s": 2.0
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Silent opening extraction",
+        "source_s": 6,
+        "opening_s": 3.0
+      }
+    ],
+    "P042": [
+      {
+        "assertions": "PASS",
+        "scope": "Same handle and raw IDs on two networks",
+        "views_baseline_lift": {
+          "X": [
+            400,
+            50.0,
+            8.0
+          ],
+          "LinkedIn": [
+            400,
+            200.0,
+            2.0
+          ]
+        }
+      }
+    ],
+    "P043": [
+      {
+        "assertions": "PASS",
+        "scope": "Repeated and distinct objections in one post",
+        "counted": 2,
+        "occurrences": 3
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Repeated objection across posts, both source IDs retained",
+        "counted": 2,
+        "occurrences": 4,
+        "posts": 2
+      }
+    ],
+    "P045": [
+      {
+        "assertions": "PASS",
+        "scope": "Smoothed intent order and missing denominator",
+        "scores": [
+          0.66667,
+          0.33333,
+          null
+        ]
+      }
+    ],
+    "P046": [
+      {
+        "assertions": "PASS",
+        "scope": "Four hypotheses with sales caution and explicit evidence status",
+        "lang": "en",
+        "supported": 4
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Four hypotheses with sales caution and explicit evidence status",
+        "lang": "en",
+        "supported": 0
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Four hypotheses with sales caution and explicit evidence status",
+        "lang": "ar",
+        "supported": 4
+      },
+      {
+        "assertions": "PASS",
+        "scope": "Four hypotheses with sales caution and explicit evidence status",
+        "lang": "ar",
+        "supported": 0
+      }
+    ],
+    "P047": [
+      {
+        "assertions": "PASS",
+        "scope": "Same format with and without a below-baseline example",
+        "cited_highs": 4,
+        "weak_views": 50,
+        "control": null
+      }
+    ],
+    "P048": [
+      {
+        "assertions": "PASS",
+        "scope": "Edit, reopen and look up profile in another local file",
+        "profiles": 1,
+        "second_file_hits": 0
+      }
+    ],
+    "P049": [
+      {
+        "assertions": "PASS",
+        "scope": "Post twice, ad once, reopen and resolve both IDs",
+        "saves": 3,
+        "bookmarks": 2
+      }
+    ],
+    "P051": [
+      {
+        "assertions": "PASS",
+        "scope": "Dated status history and latest value after reopening",
+        "events": [
+          {
+            "date": "2026-12-30",
+            "revision": 9,
+            "format": "Walkthrough",
+            "status": "tried"
+          },
+          {
+            "date": "2026-12-30",
+            "revision": 10,
+            "format": "Walkthrough",
+            "status": "won"
+          }
+        ],
+        "current": {
+          "Walkthrough": "won"
+        }
+      }
+    ],
+    "P052": [
+      {
+        "assertions": "PASS",
+        "scope": "Fixed settings ceiling. Two clients share a revision then retry an existing brand",
+        "limit": 500,
+        "persisted": 500
+      }
+    ],
+    "P066": [
+      {
+        "assertions": "PASS",
+        "scope": "Whole file backup, including private fields of selected file",
+        "unrelated_file_hits": 0
+      }
+    ],
+    "P071": [
+      {
+        "assertions": "PASS",
+        "scope": "Reorder mixed-script text by line, reopen and export HTML in Arabic mode",
+        "slides": 3,
+        "order": "reversed",
+        "rtl": true
+      }
+    ],
+    "P083": [
+      {
+        "assertions": "PASS",
+        "scope": "One watched brand, two brands in file, private feedback",
+        "format": "html",
+        "lang": "en",
+        "brief_ids": 29,
+        "printed_ids": 32,
+        "forbidden_hits": 0
+      },
+      {
+        "assertions": "PASS",
+        "scope": "One watched brand, two brands in file, private feedback",
+        "format": "markdown",
+        "lang": "en",
+        "brief_ids": 29,
+        "printed_ids": 32,
+        "forbidden_hits": 0
+      },
+      {
+        "assertions": "PASS",
+        "scope": "One watched brand, two brands in file, private feedback",
+        "format": "html",
+        "lang": "ar",
+        "brief_ids": 29,
+        "printed_ids": 32,
+        "forbidden_hits": 0
+      },
+      {
+        "assertions": "PASS",
+        "scope": "One watched brand, two brands in file, private feedback",
+        "format": "markdown",
+        "lang": "ar",
+        "brief_ids": 29,
+        "printed_ids": 32,
+        "forbidden_hits": 0
+      }
+    ]
+  }
+}

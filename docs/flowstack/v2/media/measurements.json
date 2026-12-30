@@ -1,0 +1,470 @@
+{
+  "dataset": "Google FLEURS, test",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC BY 4.0",
+  "machine": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu_count": 12,
+  "python": "3.12.13",
+  "model": "whisper-tiny",
+  "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+  "runtime": {
+    "ctranslate2": "4.9.5",
+    "faster-whisper": "1.2.1",
+    "numpy": "2.6.0"
+  },
+  "ffmpeg": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "compute": "cpu int8, 2 threads, beam 2",
+  "cohorts": {
+    "ar_eg": {
+      "summary": {
+        "n": 6,
+        "reference_words": 132,
+        "reference_characters": 607,
+        "wer": 0.49242424242424243,
+        "cer": 0.17298187808896212,
+        "seconds": 10.828953300000649,
+        "audio_seconds": 72.14,
+        "rejected_asr": 0,
+        "decision": "DIAGNOSTIC",
+        "start_gap_s_n": 6,
+        "start_gap_s_mae": 0.18000000000000005,
+        "end_gap_s_n": 6,
+        "end_gap_s_mae": 0.8866666666666666
+      },
+      "rows": [
+        {
+          "utterances": [
+            "10019390257075855641.wav"
+          ],
+          "input_sha256": [
+            "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620"
+          ],
+          "seconds": 4.808122200000071,
+          "duration": 8.16,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 0.7800000000000002,
+          "splice_error_s": null,
+          "word_edits": 12,
+          "word_reference": 16,
+          "character_edits": 24,
+          "character_reference": 84
+        },
+        {
+          "utterances": [
+            "10035416633083120372.wav"
+          ],
+          "input_sha256": [
+            "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6"
+          ],
+          "seconds": 1.3348606999988988,
+          "duration": 14.16,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 0.5400000000000009,
+          "splice_error_s": null,
+          "word_edits": 13,
+          "word_reference": 30,
+          "character_edits": 35,
+          "character_reference": 128
+        },
+        {
+          "utterances": [
+            "10080665469720750912.wav"
+          ],
+          "input_sha256": [
+            "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058"
+          ],
+          "seconds": 1.2523694999999861,
+          "duration": 16.02,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 1.5,
+          "splice_error_s": null,
+          "word_edits": 14,
+          "word_reference": 27,
+          "character_edits": 13,
+          "character_reference": 118
+        },
+        {
+          "utterances": [
+            "1021284281927612037.wav"
+          ],
+          "input_sha256": [
+            "4290bcfb2743b45c4979244cb2c960b3c64c90ce6c1a443d76ca41d24de9a77b"
+          ],
+          "seconds": 1.1861860000008164,
+          "duration": 10.7,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 0.5399999999999991,
+          "splice_error_s": null,
+          "word_edits": 7,
+          "word_reference": 18,
+          "character_edits": 9,
+          "character_reference": 96
+        },
+        {
+          "utterances": [
+            "10219273669592698682.wav"
+          ],
+          "input_sha256": [
+            "efe924f7d50f237bf376a7d4a37113dfd993443c652ac81f8fb8af676365f121"
+          ],
+          "seconds": 1.0261472000001959,
+          "duration": 8.34,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 0.9199999999999999,
+          "splice_error_s": null,
+          "word_edits": 5,
+          "word_reference": 12,
+          "character_edits": 5,
+          "character_reference": 62
+        },
+        {
+          "utterances": [
+            "10223562251993082117.wav"
+          ],
+          "input_sha256": [
+            "d39101a09481c7f037891768dc0892d7f433b9860de52ddd678fc1d6a02296e7"
+          ],
+          "seconds": 1.2212677000006806,
+          "duration": 14.76,
+          "rejected_asr": 0,
+          "start_gap_s": 1.0800000000000003,
+          "end_gap_s": 1.0399999999999991,
+          "splice_error_s": null,
+          "word_edits": 14,
+          "word_reference": 29,
+          "character_edits": 19,
+          "character_reference": 119
+        }
+      ]
+    },
+    "en_us": {
+      "summary": {
+        "n": 6,
+        "reference_words": 124,
+        "reference_characters": 591,
+        "wer": 0.16129032258064516,
+        "cer": 0.05922165820642978,
+        "seconds": 6.492445700001554,
+        "audio_seconds": 52.28,
+        "rejected_asr": 1,
+        "decision": "DIAGNOSTIC",
+        "start_gap_s_n": 6,
+        "start_gap_s_mae": 0.0,
+        "end_gap_s_n": 6,
+        "end_gap_s_mae": 0.8933333333333336
+      },
+      "rows": [
+        {
+          "utterances": [
+            "1003119935936341070.wav"
+          ],
+          "input_sha256": [
+            "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012"
+          ],
+          "seconds": 1.0134883999999147,
+          "duration": 10.56,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 1.58,
+          "splice_error_s": null,
+          "word_edits": 1,
+          "word_reference": 19,
+          "character_edits": 1,
+          "character_reference": 81
+        },
+        {
+          "utterances": [
+            "10052240106321793346.wav"
+          ],
+          "input_sha256": [
+            "7603cae3294309ef70d234180cefccc3b13865ee525262228a636069b9b62841"
+          ],
+          "seconds": 1.0518311000014364,
+          "duration": 8.76,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 1.0999999999999996,
+          "splice_error_s": null,
+          "word_edits": 6,
+          "word_reference": 21,
+          "character_edits": 8,
+          "character_reference": 88
+        },
+        {
+          "utterances": [
+            "10167324587744183095.wav"
+          ],
+          "input_sha256": [
+            "260bdd1a15e1d35bcc5d91667516ca3bc659285e10f94872182715bcd7880398"
+          ],
+          "seconds": 1.2063195999999152,
+          "duration": 11.46,
+          "rejected_asr": 1,
+          "start_gap_s": 0.0,
+          "end_gap_s": 0.6800000000000015,
+          "splice_error_s": null,
+          "word_edits": 10,
+          "word_reference": 33,
+          "character_edits": 15,
+          "character_reference": 154
+        },
+        {
+          "utterances": [
+            "10197164397713068203.wav"
+          ],
+          "input_sha256": [
+            "b174be7730f0aab6a26762130b66f2125392b50550645727bd057d8479fb6219"
+          ],
+          "seconds": 1.1425089000003936,
+          "duration": 5.76,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 0.2599999999999998,
+          "splice_error_s": null,
+          "word_edits": 1,
+          "word_reference": 15,
+          "character_edits": 2,
+          "character_reference": 75
+        },
+        {
+          "utterances": [
+            "10233995782544396174.wav"
+          ],
+          "input_sha256": [
+            "bfa2f3fb72a05cbcb7c0000a460435f2d0eedca7c5cc90f01aacc89127df7f63"
+          ],
+          "seconds": 1.0350791999990179,
+          "duration": 4.32,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 0.5000000000000004,
+          "splice_error_s": null,
+          "word_edits": 2,
+          "word_reference": 16,
+          "character_edits": 9,
+          "character_reference": 71
+        },
+        {
+          "utterances": [
+            "10235738076911595987.wav"
+          ],
+          "input_sha256": [
+            "3802ffc3e69c66e0d2e66652015bff0c6b1b8498bfb8670623eb4e34bc9e008d"
+          ],
+          "seconds": 1.0432185000008758,
+          "duration": 11.42,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 1.2400000000000002,
+          "splice_error_s": null,
+          "word_edits": 0,
+          "word_reference": 20,
+          "character_edits": 0,
+          "character_reference": 122
+        }
+      ]
+    },
+    "mixed_splice": {
+      "summary": {
+        "n": 6,
+        "reference_words": 256,
+        "reference_characters": 1198,
+        "wer": 0.703125,
+        "cer": 0.48497495826377296,
+        "seconds": 17.176468300003762,
+        "audio_seconds": 124.42,
+        "rejected_asr": 0,
+        "decision": "DIAGNOSTIC",
+        "start_gap_s_n": 6,
+        "start_gap_s_mae": 4.596666666666667,
+        "end_gap_s_n": 6,
+        "end_gap_s_mae": 3.3033333333333332,
+        "splice_error_s_n": 4,
+        "splice_error_s_mae": 0.38499999999999956
+      },
+      "rows": [
+        {
+          "utterances": [
+            "1003119935936341070.wav",
+            "10019390257075855641.wav"
+          ],
+          "input_sha256": [
+            "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012",
+            "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620"
+          ],
+          "seconds": 7.961030000000392,
+          "duration": 18.72,
+          "rejected_asr": 0,
+          "start_gap_s": 10.0,
+          "end_gap_s": 0.7799999999999976,
+          "splice_error_s": -0.5600000000000005,
+          "word_edits": 33,
+          "word_reference": 35,
+          "character_edits": 104,
+          "character_reference": 165
+        },
+        {
+          "utterances": [
+            "10035416633083120372.wav",
+            "10052240106321793346.wav"
+          ],
+          "input_sha256": [
+            "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+            "7603cae3294309ef70d234180cefccc3b13865ee525262228a636069b9b62841"
+          ],
+          "seconds": 1.8754007999996247,
+          "duration": 22.92,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 9.020000000000001,
+          "splice_error_s": null,
+          "word_edits": 34,
+          "word_reference": 51,
+          "character_edits": 112,
+          "character_reference": 216
+        },
+        {
+          "utterances": [
+            "10167324587744183095.wav",
+            "10080665469720750912.wav"
+          ],
+          "input_sha256": [
+            "260bdd1a15e1d35bcc5d91667516ca3bc659285e10f94872182715bcd7880398",
+            "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058"
+          ],
+          "seconds": 2.288760400000683,
+          "duration": 27.48,
+          "rejected_asr": 0,
+          "start_gap_s": 12.259999999999998,
+          "end_gap_s": 1.6400000000000006,
+          "splice_error_s": 0.7999999999999972,
+          "word_edits": 52,
+          "word_reference": 60,
+          "character_edits": 176,
+          "character_reference": 272
+        },
+        {
+          "utterances": [
+            "1021284281927612037.wav",
+            "10197164397713068203.wav"
+          ],
+          "input_sha256": [
+            "4290bcfb2743b45c4979244cb2c960b3c64c90ce6c1a443d76ca41d24de9a77b",
+            "b174be7730f0aab6a26762130b66f2125392b50550645727bd057d8479fb6219"
+          ],
+          "seconds": 1.669390300001396,
+          "duration": 16.46,
+          "rejected_asr": 0,
+          "start_gap_s": 0.0,
+          "end_gap_s": 6.260000000000002,
+          "splice_error_s": null,
+          "word_edits": 22,
+          "word_reference": 33,
+          "character_edits": 84,
+          "character_reference": 171
+        },
+        {
+          "utterances": [
+            "10233995782544396174.wav",
+            "10219273669592698682.wav"
+          ],
+          "input_sha256": [
+            "bfa2f3fb72a05cbcb7c0000a460435f2d0eedca7c5cc90f01aacc89127df7f63",
+            "efe924f7d50f237bf376a7d4a37113dfd993443c652ac81f8fb8af676365f121"
+          ],
+          "seconds": 1.5547249000010197,
+          "duration": 12.66,
+          "rejected_asr": 0,
+          "start_gap_s": 4.340000000000001,
+          "end_gap_s": 0.9399999999999995,
+          "splice_error_s": 0.020000000000000462,
+          "word_edits": 25,
+          "word_reference": 28,
+          "character_edits": 83,
+          "character_reference": 133
+        },
+        {
+          "utterances": [
+            "10223562251993082117.wav",
+            "10235738076911595987.wav"
+          ],
+          "input_sha256": [
+            "d39101a09481c7f037891768dc0892d7f433b9860de52ddd678fc1d6a02296e7",
+            "3802ffc3e69c66e0d2e66652015bff0c6b1b8498bfb8670623eb4e34bc9e008d"
+          ],
+          "seconds": 1.8271619000006467,
+          "duration": 26.18,
+          "rejected_asr": 0,
+          "start_gap_s": 0.9800000000000002,
+          "end_gap_s": 1.1799999999999997,
+          "splice_error_s": 0.16000000000000014,
+          "word_edits": 14,
+          "word_reference": 49,
+          "character_edits": 22,
+          "character_reference": 241
+        }
+      ]
+    },
+    "saudi_dialect": {
+      "summary": {
+        "n": 0,
+        "wer": null,
+        "cer": null,
+        "decision": "INCONCLUSIVE"
+      },
+      "rows": []
+    },
+    "mixed_natural": {
+      "summary": {
+        "n": 0,
+        "wer": null,
+        "cer": null,
+        "decision": "INCONCLUSIVE"
+      },
+      "rows": []
+    }
+  },
+  "synthetic_ocr": {
+    "seconds": 1.8682903000008082,
+    "opening_s": 3.0,
+    "clip_sha256": "cb3011ec336aff2e3706a4e8a26675945be99dde5199f0c79efe6ace86911f9d",
+    "cut_error_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ocr": [
+      "Start with a clean cup",
+      "أضف الماء",
+      "Check the lid"
+    ],
+    "tesseract": "tesseract v5.4.0.20240606",
+    "errors": [
+      {
+        "word_edits": 0,
+        "word_reference": 5,
+        "character_edits": 0,
+        "character_reference": 18
+      },
+      {
+        "word_edits": 0,
+        "word_reference": 2,
+        "character_edits": 0,
+        "character_reference": 8
+      },
+      {
+        "word_edits": 0,
+        "word_reference": 3,
+        "character_edits": 0,
+        "character_reference": 11
+      }
+    ]
+  },
+  "process_lifetime_peak_rss_bytes_excluding_children": 366956544
+}

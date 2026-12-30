@@ -1,0 +1,25 @@
+{
+  "artifact": "Flowstack-Windows-x64.zip",
+  "sha256": "cf2bb61b2b151324d0bb75e0191efd4ec6a86bf7e3618fdb70b1b2870d27b4fe",
+  "revision": "881c38857a6b93819cc9b86604dfdca357f74eaf",
+  "host": "Windows-11-10.0.26300-SP0",
+  "profile": "disposable Windows profile with no Python or user tools on PATH",
+  "rendering": "bundled desktop host with installed Edge headless and external DNS disabled",
+  "clean": {
+    "launch_to_exit_seconds": 11.528,
+    "revision": 1
+  },
+  "restart": {
+    "launch_to_exit_seconds": 3.239,
+    "revision": 2
+  },
+  "upgrade_same_build": {
+    "launch_to_exit_seconds": 51.745,
+    "revision": 2
+  },
+  "upgraded_from": "e46fee1-packaging-trial",
+  "restore": "35 observations, Arabic result equal, new identity",
+  "mcp": "read-only stdio agrees with CLI",
+  "unmanaged_file": "upgrade refused",
+  "uninstall": "removed binaries, preserved database and backup"
+}

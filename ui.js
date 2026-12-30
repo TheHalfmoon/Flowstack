@@ -53,7 +53,7 @@ function render(){
  chrome();
  const titles={home:T('Your briefing','موجزك'),library:T('Evidence library','مكتبة الأدلة'),trends:T('Topic trends','اتجاهات المواضيع'),audience:T('Audience signals','إشارات الجمهور'),brands:T('Brand watch','متابعة العلامات'),studio:T('Creative studio','استوديو الإبداع'),settings:T('Workspace memory','ذاكرة مساحة العمل'),data:T('Data & backup','البيانات والنسخ الاحتياطي')};
  main.innerHTML=`<div class="heading"><div><div class="eyebrow">${T('Snapshot','لقطة بتاريخ')} · ${b(state.as_of)}</div><h1>${titles[page]}</h1></div>${page==='studio'?goBtn('data',icon('data')+T('Data','البيانات')):goBtn('studio',icon('studio')+T('New sprint','خطة جديدة'),'primary')}</div>`+
- ({home,library,trends,audience,brands,studio,settings,data})[page]();
+ (state.total>state.rows.length?hint(T('Showing the first 5,000. The research tools search all records.','أول ٥٠٠٠ سجل. تبحث الأدوات في جميع السجلات.')):'')+({home,library,trends,audience,brands,studio,settings,data})[page]()+deskPanel(page);
 }
 function navigate(k,f={}){
  dialog.close(); page=k; filters=f; offset=0; render(); main.focus({preventScroll:true}); window.scrollTo(0,0);
@@ -73,7 +73,7 @@ function chart(r){
  ${series.map((x,i)=>{const h=100*x.views/max;return `<rect rx="2" x="${8+i*w}" y="${115-h}" width="${w*.72}" height="${h}" fill="${x===r?'#bbf49f':'#9895fc'}"><title>${x.date} · ${fmt(x.views)}</title></rect>`}).join('')}</svg>`
 }
 function home(){
- if(!state.rows.length)return empty(T('Import an authorized export to start.','استورد بيانات مصرحًا بها للبدء.')+goBtn('data',nav().data));
+ if(!state.rows.length)return welcome();
  const briefs=state.briefing.filter(x=>rowsById.has(x.id)), lead=briefs[0], r=lead&&rowsById.get(lead.id);
  const focus=r?`<section class="focus"><div class="row"><small>${icon('trends')}${T('In focus','تحت المجهر')}</small>${lift(r)}</div>
  <div class="pair"><div><p>${b(r.brand)} · ${b(r.platform)}</p><h2>${b(r.hook)}</h2>
@@ -81,7 +81,7 @@ function home(){
  <div>${chart(r)}<div class="row"><span>${T('Prior views','المشاهدات السابقة')}</span><strong>${fmt(r.views)} ${T('views','مشاهدة')}</strong></div></div></div></section>`:
  empty(T('No briefing yet. A lift score needs at least three matching earlier dates and a positive baseline.','لا يوجد موجز بعد. يتطلب قياس الأداء ثلاثة تواريخ سابقة مطابقة على الأقل وخط أساس موجبًا.'));
  const sorted=state.rows.filter(x=>x.lift!=null).sort((x,y)=>y.lift-x.lift);
- return focus+`<div class="row" style="margin:12px 0 18px"><small>${T('Weekly snapshot · local data','لقطة أسبوعية · بيانات محلية')}</small><a id="weekly" style="color:#4936bb;font-weight:600" href="/weekly-${ar?'ar':'en'}?rev=${state.revision}" download>${T('Download briefing','تنزيل الموجز')}</a></div><div class="columns"><div>${wrap(T('Top lifts','أعلى أداء'),listing(sorted.slice(0,6)),searchBtn())}</div>
+ return focus+`<div class="row" style="margin:12px 0 18px"><small>${T('Weekly snapshot · local data','لقطة أسبوعية · بيانات محلية')}</small><a id="weekly" style="color:#4936bb;font-weight:600" href="/weekly-${ar?'ar':'en'}?rev=${state.revision}&collection=${state.collection}" download>${T('Download briefing','تنزيل الموجز')}</a></div><div class="columns"><div>${wrap(T('Top lifts','أعلى أداء'),listing(sorted.slice(0,6)),searchBtn())}</div>
  <div>${wrap(T('Topic activity','نشاط المواضيع'),trendBars(3),goBtn('trends',icon('next'),'plain'))}
  ${wrap(T('Next tests','تجارب مقترحة'),(lead?hint(ar&&lead.action==='Change only the opening. Hold the audience and format fixed.'?'غيّر الافتتاحية فقط وثبّت الجمهور والقالب.':b(lead.action)):'')+(briefs.slice(0,3).map(x=>detailBtn(x.id,'<strong>'+b(x.brand)+' · '+b(rowsById.get(x.id).format)+'</strong>'+b(x.hook)+(x.action===lead.action?'':hint(b(x.action))),'note')).join('')||empty()))}</div></div>`
 }
@@ -144,7 +144,7 @@ function settings(){
  wrap(T('Private notes','ملاحظات محلية'),`<form id="feedback"><textarea name="message" required maxlength="2000" aria-label="${T('Note','ملاحظة')}"></textarea>${save}</form>`+s.feedback.map(x=>'<p>'+b(x)+'</p>').join(''))
 }
 function studio(){
- return wrap(T('Plan a creative test','تخطيط تجربة إبداعية'),`<form id="sprint" class="fields">
+ return scenarioStudio()+wrap(T('Plan a creative test','تخطيط تجربة إبداعية'),`<form id="sprint" class="fields">
  <label>${T('Product','المنتج')}<input name="product" required maxlength="60" value="${esc(form.product)}"></label>
  ${select('brand',T('Brand','العلامة'),unique(state.rows,'brand'),form.brand,T('All brands','كل العلامات'))}
  ${select('language',T('Script language','لغة النص'),[['en','English'],['ar','العربية']],form.language||T('en','ar'))}
@@ -163,10 +163,10 @@ function output(x){
 function data(){
  return wrap(T('Local snapshot','لقطة محلية'),hint(b(state.collection)+' · '+fmt(state.rows.length)+' '+T('records','سجل'))+
  btn('id="backup"',icon('save')+T('Download backup','تنزيل نسخة احتياطية'),'primary'))+
- wrap(T('Import or restore','استيراد أو استعادة'),hint(T('JSON object with a rows array and optional settings. Up to 5,000 records and 4 MiB of row data. Back up first. Replacement clears existing observations, settings and drafts.','ملف JSON يتضمن rows وإعدادات اختيارية. حتى ٥٠٠٠ سجل و٤ ميبيبايت. احفظ نسخة أولًا. الاستبدال يمحو السجلات والإعدادات والمسودات الحالية.'))+
- `<form id="import"><label>${T('Choose JSON','اختر ملف JSON')}<input id="file" type="file" accept=".json,application/json" required></label>
+ wrap(T('Import or restore','استيراد أو استعادة'),hint(T('Add Flowstack 2 JSON or CSV observations, or restore a backup. Up to 32 MiB. Legacy JSON replaces the workspace. Back up first.','أضف مشاهدات JSON أو CSV أو استعد نسخة احتياطية حتى ٣٢ ميبيبايت. الملفات القديمة تستبدل البيانات. احتفظ بنسخة أولًا.'))+
+ `<form id="import"><label>${T('Choose JSON or CSV','اختر ملف JSON أو CSV')}<input id="file" type="file" accept=".json,.csv,application/json,text/csv" required></label>
  <label class="check"><input id="rights" type="checkbox" required>${T('I have the right to use all records and comments in this file.','أملك حق استخدام جميع السجلات والتعليقات في هذا الملف.')}</label>
- <button id="replace" type="submit">${T('Review replacement','مراجعة الاستبدال')}</button></form>`)+
+ <button id="replace" type="submit">${T('Review file','مراجعة الملف')}</button></form>`)+
  wrap(T('Reset to demo','استعادة التجربة'),btn('id="demo"',T('Load fictional data','تحميل بيانات خيالية')))
 }
 function modal(title,body){
@@ -174,17 +174,24 @@ function modal(title,body){
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
 }
-function details(id){
+async function details(id){
+ if(!rowsById.has(id)){
+   const item=(await call('get_evidence',{id})).items[0];
+   if(!item)throw Error(T('Evidence unavailable','الدليل غير متاح'));
+   rowsById.set(id,item);
+ }
  const r=rowsById.get(id);
- if(!r)return;
+
  modal(b(r.hook),`<p>${b(r.brand)} · ${b(r.account)} · ${b(r.platform)} · ${b(r.kind)}</p>
  <p>${b(r.id)} · ${r.date} — ${r.last_seen} · ${fmt(r.days)} ${T('days','يوم')}</p>
  <p>${b(r.topic)} · ${b(r.format)} · ${token(r.family)} · ${b(r.visual)}</p>
  <div class="row"><strong>${fmt(r.views)} ${T('views','مشاهدة')}</strong>${T('Baseline','خط الأساس')} ${fmt(r.baseline)}${lift(r)}</div>
  ${hint(T('Lift compares views to the median of daily medians for the same brand, account, platform and type. It needs 3–12 prior dates and a positive baseline.','يقارن الأداء المشاهدات بوسيط القيم اليومية الوسيطة للعلامة والحساب والمنصة والنوع نفسه. يتطلب ٣ إلى ١٢ تاريخًا سابقًا وخط أساس موجبًا.'))}
- <code dir="ltr">${esc(r.source)}</code>
+ <code dir="ltr">${esc(r.url||r.source)}</code>
+ ${r.raw_id?hint(b(r.raw_id)+' · '+b(r.observed_at)+' · '+T('Matched age in days','العمر بالأيام')+' '+fmt(r.age_day)):''}
+ ${btn('data-mark="'+esc(r.id)+'"',icon('pin')+T('Save evidence','حفظ الدليل'))}
  ${r.signals.map(x=>signal(x,r)).join('')}
- <h3>${T('Earlier observations','السجلات السابقة')}</h3>${listing(r.peers.map(id=>rowsById.get(id)).filter(Boolean))}`)
+ <h3>${T('Earlier observations','السجلات السابقة')}</h3>${listing(r.peers.map(id=>rowsById.get(id)).filter(Boolean))+r.peers.filter(id=>!rowsById.has(id)).map(id=>detailBtn(id,b(id))).join("")}`)
 }
 let replacement;
 function confirmReplace(doc){
@@ -196,12 +203,12 @@ function download(doc,name){
  const a=document.createElement('a');a.href=url;a.download='flowstack-'+name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 async function request(path,body){
- const res=await fetch('/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:state.revision,...body})}:{cache:'no-store'});
+ const res=await fetch('/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:state.revision,collection:state.collection,...body})}:{cache:'no-store'});
  const x=await res.json();
  if(!res.ok||x.error)throw Error(x.error||res.status);
  return x
 }
-const call=(name,args)=>request('call',{name,arguments:args});
+const call=(name,args)=>request('call',{name,arguments:args,approve:true});
 async function refresh(){
  const next=await request('state');
  if(!Array.isArray(next.rows))throw Error('Invalid collection');
@@ -227,8 +234,9 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('button[type=button]');if(!target)return;
  run(async()=>{
  const d=target.dataset;
+ if(d.mark){await call('bookmark',{id:d.mark});dialog.close();return saved()}
  if(d.page)return navigate(d.page);
- if(d.id)return details(d.id);
+ if(d.id)return await details(d.id);
  if(d.topic)return navigate('library',{topic:d.topic});
  if(d.account)return navigate('library',{q:d.account,platform:d.platform});
  if(d.brand)return navigate('library',{brand:d.brand});
@@ -240,10 +248,10 @@ document.addEventListener('click',e=>{
  case 'close':case 'cancel':dialog.close();break;
  case 'refresh':await refresh();break;
  case 'exportDraft':download(draft,'sprint');break;
- case 'backup':download(await request('backup'),'backup');break;
+ case 'backup':download(await request('backup?rev='+state.revision+'&collection='+state.collection),'backup');break;
  case 'demo':confirmReplace(null);break;
  case 'confirm':
- await request(replacement?'replace':'demo',replacement?{confirm:true,data:replacement}:{confirm:true});
+ await request(replacement?'ingest':'demo',replacement?{confirm:true,...replacement}:{confirm:true});
  dialog.close();replacement=null;await saved();navigate('home');break;
  }
  })
@@ -254,9 +262,20 @@ document.addEventListener('submit',e=>{
  const fd=new FormData(e.target), args=Object.fromEntries(fd), key=e.target.id;
  if(key==='filter'){filters=args;offset=0;$('#results').innerHTML=results();return}
  if(key==='import'){
- const doc=JSON.parse(await $('#file').files[0].text());
- if(!Array.isArray(doc?.rows))throw Error(T('Expected an object with a rows array.','يلزم ملف يحتوي على مصفوفة rows.'));
- if($('#rights').checked)confirmReplace(doc);return
+ const file=$('#file').files[0];
+ if(file.size>33554432)throw Error(T('File exceeds 32 MiB','الملف أكبر من ٣٢ ميبيبايت'));
+ let raw='',bytes=new Uint8Array(await file.arrayBuffer());
+ for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));
+ const payload={bytes:btoa(raw),format:file.name.toLowerCase().endsWith('.csv')?'csv':'json',new_history:state.mode==='legacy'};
+ const plan=await request('preview',payload);
+ const append=plan.mode==='append'&&!payload.new_history;
+ replacement={...payload,receipt:plan.receipt};
+ modal(append?T('Add observations','إضافة مشاهدات'):T('Replace workspace?','استبدال مساحة العمل؟'),
+  hint([T('Accepted','مقبول'),fmt(plan.accepted),T('Repeated','مكرر'),fmt(plan.duplicates),T('Rejected','مرفوض'),fmt(plan.rejected.length)].join(' · '))+
+  (append?'':hint(T('This replaces the entire current workspace. Save your backup first.','سيتم استبدال مساحة العمل بالكامل. احفظ نسخة احتياطية أولًا.')))+
+  plan.rejected.slice(0,20).map(x=>hint(fmt(x.row)+' · '+b(x.reason))).join('')+
+  btn('id="cancel"',T('Cancel','إلغاء'))+' '+(append&&!plan.accepted?'':btn('id="confirm"',append?T('Import approved rows','استيراد السجلات المقبولة'):T('Replace workspace','استبدال مساحة العمل'),append?'primary':'danger')));
+ return
  }
  if(key==='compare'){
  const brands=fd.getAll('brands');

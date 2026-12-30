@@ -1,0 +1,57 @@
+{
+  "candidate": {
+    "f1": 0.9795918367346939,
+    "false_alarm_ids": [],
+    "false_positive_rate": 0.0,
+    "fn": 1,
+    "fp": 0,
+    "missed_ids": [
+      "EX-72-24"
+    ],
+    "n": 200,
+    "precision": 1.0,
+    "recall": 0.96,
+    "tn": 175,
+    "tp": 24,
+    "weighted_cost": 1
+  },
+  "comparator": {
+    "f1": 0.9361702127659575,
+    "false_alarm_ids": [],
+    "false_positive_rate": 0.0,
+    "fn": 3,
+    "fp": 0,
+    "missed_ids": [
+      "EX-152-24",
+      "EX-176-24",
+      "EX-72-24"
+    ],
+    "n": 200,
+    "precision": 1.0,
+    "recall": 0.88,
+    "tn": 175,
+    "tp": 22,
+    "weighted_cost": 3
+  },
+  "eligible": 200,
+  "exclusions": {
+    "development": 4800
+  },
+  "heldout_from": "2026-01-25",
+  "negatives": 175,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "positives": 25,
+  "product_accuracy": "INCONCLUSIVE",
+  "python": "3.14.7",
+  "seed": 7301,
+  "sha256": {
+    "candidate.csv": "106e1f3cb40c1213f5fabca63ea76d6643f68e776740f4e19479e427c08e025a",
+    "comparator.csv": "53b0ec6294351c2a3c8f7aedb3383815aaa21311b7044a29eafa9087dc69db07",
+    "exclusions.csv": "5ea28e8d21caf23b759fa71e59c8c12696492f9c6a60146eb5ab43e7b6ff8d79",
+    "labels.csv": "17fa0746810f562e94ecb99dd81630ccf910e1824086df2741ffb6779bada0a4"
+  },
+  "source_rows": 5000,
+  "support_met": false,
+  "target": "planted positives on final day",
+  "test": "V1 seeded regression"
+}

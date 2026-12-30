@@ -262,7 +262,7 @@ def sprint(rows, product, language='en', budget=0, brand=None):
         raise ValueError("Budget must be a number between 0 and 10000000.")
     product = _name(product, 60)
     if brand is not None:
-        brand = _name(brand, 120)
+        brand = _name(brand, 128)
     lang = int(language == 'ar')
     options, scenes, spoken = _candidates(rows, product, brand, lang)
     references = _references(options, lang)

@@ -1,0 +1,32 @@
+{
+  "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "source": {
+    "engine.py": "54e9743e1dcc792a539f30738b97b84021fbe7067c15672b7b621a28904ff3f0",
+    "operations.py": "e61aee1053eb119629408866934c797bfbcc2be520fbfe74fd6743e5cfc91d44",
+    "research.py": "7be34abe1ed9d286597737c40201c31f2abc97335c7226cd72aea16705470a5e",
+    "ledger.py": "3ea8b46e0278991422b6140ab87d3baaf9b96b0f115d519f756b22be456bbfb0",
+    "storage.py": "ca9fe3fe7f6df4de3e2160d425df071c249dff2d4cc75bb512bd62154e4010b5",
+    "media.py": "73b5f582522e941358f5e23953ecb4783905d2de0faa7ffd0032e64334e81888",
+    "sample.py": "e1fb4c82eef4e745e311ed00d0bb47bce7f689061f1eaf71affbf96f76dd3b1f",
+    "mcp-contracts.json": "99dbb8fef343fa07d3a7e40ebdedf01b2d9cfe777dfc4568bde7bd4c72a7553c"
+  },
+  "buffers": {
+    "python": {
+      "byte_pairs": 7,
+      "rejected_unequal_lengths": 7
+    },
+    "c": {
+      "byte_pairs": 7,
+      "rejected_unequal_lengths": 7
+    },
+    "cpp": {
+      "byte_pairs": 7,
+      "rejected_unequal_lengths": 7
+    },
+    "rust": {
+      "byte_pairs": 7,
+      "rejected_unequal_lengths": 7
+    }
+  }
+}

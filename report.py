@@ -2,6 +2,18 @@
 from html import escape
 from datetime import date,datetime,timezone,timedelta
 from collections import Counter
+def publication_window(view):
+    if not view["rows"]:return [],[]
+    end=date.fromisoformat(view["as_of"])
+    watch=view["settings"]["watch"]
+    today=[];prior=[]
+    for x in view["rows"]:
+        if watch and x["brand"] not in watch:continue
+        age=(end-date.fromisoformat(x["date"])).days
+        if 0<=age<7:today.append(x)
+        if 7<=age<14:prior.append(x)
+    return today,prior
+
 def render(view,lang="en"):
     if lang not in ("en","ar"):raise ValueError("Select en or ar")
     ar=lang=="ar"
@@ -26,14 +38,9 @@ summary{{cursor:pointer;color:#4938b7}}li{{padding:3px}}@media print{{body{{marg
     if not view["rows"]:return head+"<p>"+t("No data in this collection.","لا توجد بيانات في هذه المجموعة.")+"</p></html>"
     end=date.fromisoformat(cutoff)
     watch=view["settings"]["watch"]
-    records={x["id"]:x for x in view["rows"]}
-    today=[];prior=[]
-    for x in view["rows"]:
-        if watch and x["brand"] not in watch:continue
-        age=(end-date.fromisoformat(x["date"])).days
-        if 0<=age<7:today.append(x)
-        if 7<=age<14:prior.append(x)
-    body=[head,f'<h2>{txt(end-timedelta(days=6))} — {txt(end)}</h2>',
+    records={**view.get("_archive",{}),**{x["id"]:x for x in view["rows"]}}
+    today,prior=publication_window(view)
+    body=[head,f'<h2>{txt(date.fromordinal(max(1,end.toordinal()-6)))} — {txt(end)}</h2>',
         '<p>'+t("Watch scope","نطاق الرصد")+' · '+(', '.join(map(txt,watch)) if watch else t("All imported brands. Follow a brand to narrow this report.","كل العلامات المستوردة. تابع علامة لتخصيص الموجز."))+'</p>',
         '<p>'+t("Counts reflect imported publication dates only. A missing observation does not prove inactivity. No live refresh or sales data.","تعتمد الأعداد على تواريخ النشر المستوردة فقط. غياب السجل لا يثبت توقف النشاط. لا توجد بيانات مبيعات أو تحديث مباشر.")+'</p>']
     labels=[t("Brand","العلامة"),t("Last 7 days","آخر ٧ أيام"),t("Prior 7 days","الأيام السبعة السابقة"),t("Change","التغيّر")]
@@ -65,5 +72,6 @@ if __name__=="__main__":
     p.add_argument("--db",required=True);p.add_argument("--out",required=True);p.add_argument("--language",choices=["en","ar"],default="en")
     args=p.parse_args()
     if not Path(args.db).is_file():p.error("Select an existing Flowstack database")
-    result=render(Store(args.db).request("state"),args.language)
+    store=Store(args.db)
+    result=render(store.request("report",store.request("token")),args.language)
     with open(args.out,"x",encoding="utf8") as file:file.write(result)
