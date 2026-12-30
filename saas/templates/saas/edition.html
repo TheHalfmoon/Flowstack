@@ -1,0 +1,34 @@
+{% load words %}
+<div class="wrap insights">
+<header class="between"><div><span class="eyebrow">{% t "Field report" "دراسة ميدانية" %} · {{ as_of|slice:":10" }}</span>
+<h1>MedScale</h1></div>
+<div class="actions"><span class="badge">{{ total }} {% t "public sources" "مصدراً عاماً" %}</span>
+{% if not offline %}<a href="/demo/medscale/full/">{% t "Full report" "التقرير الكامل" %}</a>
+<a href="/app/?domain=medscale.si" class="button">{% t "Open workspace" "افتح مساحة العمل" %}</a>{% endif %}</div></header>
+<div class="edition">
+<nav class="toc" aria-label="{% t 'Report sections' 'أقسام التقرير' %}">
+{% for section in navigation %}
+<a href="{% if current %}/demo/medscale/{{ section.id }}/{% else %}#{{ lang }}-{{ section.id }}{% endif %}"{% if section.id == current.id %} aria-current="page"{% endif %}><b>{{ section.position }}</b>{{ section.name }}</a>
+{% endfor %}
+</nav>
+<div class="stack">{% for part in parts %}
+<section class="stack" id="{{ lang }}-{{ part.id }}">
+<header class="stack brief">
+<span class="eyebrow">{{ part.position }} / 12 · {{ part.name }}</span>
+<h2>{{ part.title }}</h2><p>{{ part.summary }}</p></header>
+<div class="grid">{% for card in part.items %}
+<article class="record" data-kind="{{ card.quality }}"><span class="badge">{{ card.kind }}</span>
+<h3>{{ card.title }}</h3><p>{{ card.body }}</p>
+{% if card.url %}<a href="{{ card.url }}" rel="noreferrer">{% t "Visit account" "عرض الحساب" %} ↗</a>{% endif %}
+{% if card.draft %}<details><summary>{% t "Review draft" "مراجعة المسودة" %}</summary>
+<blockquote>{{ card.draft }}</blockquote><p><small>{% t "Threads is illustrative. Verify the destination and obtain approval before any publication." "الوجهة افتراضية. تحقق من الحساب واحصل على موافقة قبل أي نشر." %}</small></p>
+<a download href="{% if offline %}medscale/drafts/day-{{ card.day|stringformat:'02d' }}-{{ lang }}.json{% else %}/demo/medscale/draft/{{ lang }}/{{ card.day }}/{% endif %}">{% t "Download pending Postral draft" "تنزيل مسودة بوسترال المعلّقة" %} ↓</a></details>{% endif %}
+<details class="origin"><summary>{% t "Sources" "المصادر" %} · {% for s in card.evidence %}<bdi>{{ s.id }}</bdi> {% endfor %}</summary>
+{% for s in card.evidence %}<div class="source"><a href="{{ s.url }}" rel="noreferrer"><bdi>{{ s.id }}</bdi> · {{ s.name }} ↗</a>
+{% if s.published_at %}<small>{% t "Published" "النشر" %} <bdi dir="ltr">{{ s.published_at }}</bdi></small>{% endif %}
+<small>{% t "Checked" "التحقق" %} <bdi dir="ltr">{{ s.accessed_at }}</bdi></small></div>{% endfor %}</details>
+</article>{% endfor %}</div>
+</section>{% endfor %}
+{% if current and current.id != "calendar" %}<div class="actions"><a href="/demo/medscale/calendar/">{% t "View seven-day calendar" "عرض تقويم الأيام السبعة" %} ↗</a></div>{% endif %}
+<p class="muted">{% t "This edition contains public evidence and proposed tests. Engagement, customer adoption and advertising performance remain unverified." "يجمع التقرير أدلة عامة وتجارب مقترحة. لم نتحقق من التفاعل أو تبنّي العملاء أو أداء الإعلانات." %}</p>
+</div></div></div>

@@ -1,6 +1,7 @@
 {% extends "saas/base.html" %}{% load words %}
 {% block title %}{% t "Your workspaces" "مساحات العمل" %} · Flowstack{% endblock %}
 {% block content %}
+{% if domain == "medscale.si" %}<div class="wrap notice"><a href="/demo/medscale/">{% if ar %}تصفح دراسة ميدسكيل{% else %}Explore the MedScale research edition{% endif %}</a></div>{% endif %}
 <section class="wrap section stack">
 <div class="actions"><span class="badge">{{ user.email }}</span><a href="/connections/">{% t "Connected assistants" "المساعدون المتصلون" %}</a><a href="{% url 'account_logout' %}">{% t "Sign out" "تسجيل الخروج" %}</a></div>
 <h1>{% t "Your workspaces" "مساحات العمل" %}</h1>
