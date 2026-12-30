@@ -13,3 +13,5 @@ Verify tests/support_journey.py on a clean runner. Check both directions, denied
 If a standard hosted runner is unavailable, check the Checkout and profile checks workflow or trigger its workflow_dispatch job. It covers the offline suite. The platform and browser tests still require the Verify Flowstack workflow.
 
 Retest support controls and sprint downloads after every privacy change. On narrow screens use the top Help button. Review a resumed and renamed draft, cancel removal twice, and check the workspace identity after final removal.
+
+Review the Million-row qualification log and short-lived million.json artifact. Preserve sanitized p50, p95, peak memory, DB size and input and output sizes with the tested SHA. Verify the full ordered endpoint result on the standard 100k job as well. Large comparison responses still include evidence IDs twice by contract. A large speedup without matching evidence is a failed result.

@@ -111,11 +111,11 @@ def ingest(c,doc,table=False):
             x=normalize(r,table)
             ver=doc["sequences"][i] if restoring else seq
             require(type(ver) is int and 0<ver<2**63,"Invalid sequence")
-            item=item_key(x); ref=reference(x); event=dumps(x)
+            item=item_key(x); ref="o_"+digest([item,x["observed_at"]]); event=dumps(x)
             facts=digest([x[k] for k in ("kind","brand","published_at","url")])
             old=c.execute("SELECT facts FROM observations WHERE item=? LIMIT 1",(item,)).fetchone()
             require(not old or facts==old[0],"Conflicting post facts")
-            prev=c.execute("SELECT event FROM observations WHERE ref=?",(ref,)).fetchone()
+            prev=c.execute("SELECT event FROM observations WHERE ref=?",(ref,)).fetchone() if old else None
             if prev:
                 require(prev[0]==event and not restoring,"Conflicting or repeated backup observation")
                 dupes+=1
@@ -134,6 +134,25 @@ def events(c,sequence=None,cutoff=None):
                            (sequence if sequence is not None else 2**63-1,(cutoff+"T23:59:59Z") if cutoff else "Z")):
         yield json.loads(text)
 
+def ordered_events(c,sequence=None,cutoff=None):
+    """Replay using SQLite's sorter without retaining a second decoded collection."""
+    import sqlite3
+    try:
+        c.execute("SELECT json_extract('{}', '$.id')")
+    except sqlite3.OperationalError:
+        for x in sorted(events(c,sequence,cutoff),key=chronology):
+            yield x,item_key(x),reference(x)
+        return
+    bounds=(sequence if sequence is not None else 2**63-1, cutoff+"T23:59:59Z" if cutoff else "Z")
+    query="""SELECT event,item,ref FROM observations WHERE seq<=? AND observed<=?
+             ORDER BY observed, json_extract(event,'$.platform') COLLATE BINARY,
+             json_extract(event,'$.account') COLLATE BINARY, json_extract(event,'$.id') COLLATE BINARY"""
+    for text,item,ref in c.execute(query,bounds):
+        yield json.loads(text),item,ref
+
+def chronology(x):
+    return x["observed_at"],x["platform"],x["account"],x["id"]
+
 def backup(c,data,rev,identity):
     obs=[];sequences=[]
     for event,seq in c.execute("SELECT event,seq FROM observations ORDER BY rowid"):
@@ -145,13 +164,13 @@ def exact_median_twice(values):
     n=len(a)
     return a[n//2]+a[(n-1)//2]
 
-def project(events,archive=None):
+def project(events,archive=None,*,ordered=False):
     """Chronological replay. The first measurement in each elapsed day enters history once."""
     from engine import ranked,question,label
     histories=defaultdict(dict); latest={};first={};seen=set()
-    ordered=sorted(events,key=lambda r:(r["observed_at"],r["platform"],r["account"],r["id"]))
-    for x in ordered:
-        item=item_key(x); ref=reference(x)
+    stream=events if ordered else ((r,item_key(r),reference(r)) for r in sorted(events,key=chronology))
+    cached={}
+    for x,item,ref in stream:
         at=x["observed_at"]
         first_date,first_id=first.setdefault(item,(at[:10],ref))
         start=x["published_at"]
@@ -160,8 +179,15 @@ def project(events,archive=None):
         key=tuple(x[k] for k in ("platform","brand","account","kind"))+(age,)
         days=histories[key]
         prior=sorted(d for d in days if d<pub)[-12:]
-        peers=[pid for d in prior for pid,_ in days[d]]
-        denom=exact_median_twice(exact_median_twice(v for _,v in days[d]) for d in prior) if len(prior)>=3 else None
+        # Within a dense publication day, evidence is identical until a prior day changes.
+        # Keep one snapshot per cohort. A late append changes its (date,length) signature.
+        signature=tuple((d,len(days[d])) for d in prior)
+        if key in cached and cached[key][0]==signature:
+            _,peers,denom=cached[key]
+        else:
+            peers=[pid for d in prior for pid,_ in days[d]]
+            denom=exact_median_twice(exact_median_twice(v for _,v in days[d]) for d in prior) if len(prior)>=3 else None
+            cached[key]=(signature,peers,denom)
         v=x["views"]; hook=x["hook"]
         sig=[dict(text=s,label=label(s),source="comment") for s in x.get("comments",[])]
         if x.get("review"):sig.append(dict(text=x["review"],label=label(x["review"]),source="review"))

@@ -28,3 +28,7 @@ The branch implements P005–008, P015, P026, P027, P050 and parts of P070 and P
 The import PR has merged. The standard GitHub-hosted jobs queued without a runner during a reported Actions incident. The lightweight verification job separately tests a fresh checkout, the profile controls and CLI. Treat both as pending until a successful run on the exact revision.
 
 Independent review caught a canceled preview being counted as a write and a test clicking behind the dialog. The fix checks the unchanged collection token, scopes modal controls, parses client configuration and tests the clipboard fallback. A renamed wizard draft is consumed on confirmation and unrelated memory is excluded from sprint downloads. A 23-test in-memory compatibility subset passed during the runner delay. File lifecycle, concurrency, browser and hosted gates remain separate.
+
+## Capacity follow-up
+
+FS02 and FS09 now stream chronologically sorted events from SQLite with a deterministic fallback. Dense cohorts share equal prior-day evidence, and comparison avoids constructing unrelated dashboard data. The in-memory subset passed 25 tests including equal-timestamp replay, a 4,000-row dense cohort and exact compare results across two import sequences. Public-runner verification is outstanding. [Million-row qualification](.github/workflows/scale.yml) records five fresh processes, resource limits and stable result digests. Historical 100k numbers do not measure this change.

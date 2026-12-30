@@ -43,13 +43,16 @@ class Store:
             if route=="backup":return ledger.backup(c,data,rev,identity) if history else data
             if route in ("state","call","report"):
                 if route=="call" and write:require(p.get("approve") is True,"Explicit approval required")
-                archive={}
+                archive=None if route=="state" or (route=="call" and name=="compare") else {}
                 sequence=p.get("sequence")
                 if sequence is not None:require(type(sequence) is int and sequence>0 and not write and history,"Invalid replay")
                 cutoff=args.get("through") if name=="history" else args.get("as_of")
                 if cutoff is not None:day(cutoff)
-                rows=ledger.project(ledger.events(c,sequence,cutoff),archive) if history else None
+                rows=ledger.project(ledger.ordered_events(c,sequence,cutoff),archive,ordered=True) if history else None
                 if cutoff and not history:data["rows"]=[x for x in data["rows"] if x["date"]<=cutoff and x.get("last_seen",x["date"])<=cutoff]
+                if history and route=="call" and name=="compare":
+                    view=dict(settings=data["settings"],rows=rows,as_of=max((x["last_seen"] for x in rows),default="unknown"))
+                    return operate(view,name,args)
                 v=state(data,rev,identity,rows)
                 v["total"]=len(v["rows"])
                 v["mode"]="history" if history else "legacy" if data["rows"] else "empty"
