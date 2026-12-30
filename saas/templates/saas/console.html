@@ -1,0 +1,198 @@
+{% extends "saas/base.html" %}
+{% block title %}{% if ar %}إدارة الخدمة{% else %}Service operations{% endif %}{% endblock %}
+{% block content %}
+<section class="wrap section stack" dir="{% if ar %}rtl{% else %}ltr{% endif %}">
+  <header>
+    <p class="eyebrow">{% if ar %}للمشغلين فقط{% else %}Restricted to operators{% endif %}</p>
+    <h1>{% if ar %}إدارة الخدمة{% else %}Service operations{% endif %}</h1>
+    <p class="muted">{{ as_of|date:"Y-m-d H:i" }} UTC</p>
+  </header>
+  <nav class="actions" aria-label="{% if ar %}أقسام الإدارة{% else %}Operations sections{% endif %}">
+    <a class="button{% if tab != 'overview' %} secondary{% endif %}" href="?tab=overview">{% if ar %}نظرة عامة{% else %}Overview{% endif %}</a>
+    <a class="button{% if tab != 'customers' %} secondary{% endif %}" href="?tab=customers">{% if ar %}العملاء{% else %}Customers{% endif %}</a>
+    <a class="button{% if tab != 'organizations' %} secondary{% endif %}" href="?tab=organizations">{% if ar %}المؤسسات{% else %}Organizations{% endif %}</a>
+    <a class="button{% if tab != 'subscriptions' %} secondary{% endif %}" href="?tab=subscriptions">{% if ar %}الاشتراكات{% else %}Subscriptions{% endif %}</a>
+    <a class="button{% if tab != 'support' %} secondary{% endif %}" href="?tab=support">{% if ar %}الدعم{% else %}Support{% endif %}</a>
+    <a class="button{% if tab != 'history' %} secondary{% endif %}" href="?tab=history">{% if ar %}سجل التغييرات{% else %}Audit history{% endif %}</a>
+  </nav>
+  {% if tab == "overview" %}
+    <div class="grid">
+      <article class="card">
+        <h2>{% if ar %}التحول من التجربة إلى الدفع{% else %}Trial conversion{% endif %}</h2>
+        <strong>{% if converted.size %}{{ converted.pct }}%{% else %}—{% endif %}</strong>
+        <p>{{ converted.count }} / {{ converted.size }}</p>
+        <p class="muted">{% if ar %}من بدأوا تجربة وأنشأوا مساحة دفعت لاحقًا، من جميع أصحاب التجارب.{% else %}Trial users who created a workspace with a positive paid invoice, across all trials.{% endif %}</p>
+      </article>
+      <article class="card">
+        <h2>{% if ar %}الاحتفاظ بالمساحات المدفوعة{% else %}Paid retention{% endif %}</h2>
+        <strong>{% if retained.size %}{{ retained.pct }}%{% else %}—{% endif %}</strong>
+        <p>{{ retained.count }} / {{ retained.size }}</p>
+        <p class="muted">{% if ar %}المساحات التي ما زال اشتراكها ساريًا من بين من دفعوا قبل ٣٠ يومًا أو أكثر، بما فيها الإلغاءات المجدولة.{% else %}Still in term, including scheduled cancellations, among workspaces that paid at least 30 days ago.{% endif %}</p>
+      </article>
+      <article class="card">
+        <h2>{% if ar %}الإلغاء التراكمي{% else %}Cumulative churn{% endif %}</h2>
+        <strong>{% if lost.size %}{{ lost.pct }}%{% else %}—{% endif %}</strong>
+        <p>{{ lost.count }} / {{ lost.size }}</p>
+        <p class="muted">{% if ar %}المساحات الملغاة حاليًا من المجموعة نفسها. تبقى الحالات المتأخرة والمعلقة منفصلة.{% else %}Currently canceled in the same paid cohort. Past-due and suspended accounts stay separate.{% endif %}</p>
+      </article>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h2>{% if ar %}الفواتير المدفوعة هذا الشهر{% else %}Paid invoices this month{% endif %}</h2>
+        {% for group in revenue %}
+          <p><strong>{{ group.total }} {{ group.currency|upper }}</strong> · {{ group.documents }} {% if ar %}فاتورة{% else %}documents{% endif %}</p>
+        {% empty %}<p>{% if ar %}لا توجد مدفوعات مسجلة{% else %}No payments recorded{% endif %}</p>{% endfor %}
+        <p class="muted">{% if ar %}بيانات اختبار بالوحدة الصغرى للعملة، وقد تشمل الضريبة. لم تُخصم الرسوم أو المبالغ المستردة.{% else %}Sandbox gross totals in minor units, possibly including tax. Fees and refunds are excluded.{% endif %}</p>
+      </article>
+      <article class="card">
+        <h2>{% if ar %}الاستخدام هذا الشهر{% else %}Usage this month{% endif %}</h2>
+        {% for group in usage %}
+          <p>{{ group.surface|upper }} · {{ group.calls }} {% if ar %}عملية مكتملة في {{ group.spaces }} مساحة{% else %}settled operations across {{ group.spaces }} workspaces{% endif %}</p>
+        {% empty %}<p>{% if ar %}لا توجد عمليات مكتملة{% else %}No settled operations{% endif %}</p>{% endfor %}
+        <a href="?tab=support">{{ open_tickets }} {% if ar %}طلب دعم مفتوح{% else %}open inquiries{% endif %}</a>
+      </article>
+    </div>
+    <h2>{% if ar %}سلامة الخدمة وحداثة البيانات{% else %}Service health and data freshness{% endif %}</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>{% if ar %}أحدث بيانات صالحة{% else %}Latest unexpired data{% endif %}</h3>
+        <p>{% if ar %}وقت الرصد{% else %}Observed{% endif %} · {{ latest.observed|date:"Y-m-d H:i"|default:"—" }}</p>
+        <p>{% if ar %}وقت الاستلام{% else %}Acquired{% endif %} · {{ latest.acquired|date:"Y-m-d H:i"|default:"—" }}</p>
+        <h3>{% if ar %}فحوص آخر ٢٤ ساعة{% else %}Scans in 24 hours{% endif %}</h3>
+        {% for item in scan_counts %}<p>{{ item.outcome }} · {{ item.count }}</p>{% empty %}—{% endfor %}
+      </article>
+      <article class="card">
+        <h3>{% if ar %}قوائم الانتظار{% else %}Queue health{% endif %}</h3>
+        <p>{{ due }} {% if ar %}فحص مستحق، منها {{ late }} متأخر أكثر من ساعة{% else %}checks due, {{ late }} over an hour late{% endif %}</p>
+        <p>{{ stuck }} {% if ar %}حجز غير مكتمل منذ أكثر من خمس دقائق{% else %}reservations unsettled for over five minutes{% endif %}</p>
+        <p>{% if ar %}التسليمات المعلقة {{ pending }} والفاشلة {{ failed_mail }}{% else %}Deliveries pending {{ pending }} · failed {{ failed_mail }}{% endif %}</p>
+      </article>
+      <article class="card">
+        <h3>{% if ar %}أكثر عشر مهام تعثرًا{% else %}Top ten failing monitors{% endif %}</h3>
+        {% for item in failed %}
+          <p>#{{ item.pk }} · {{ item.provider }} · {{ item.failures }} {% if ar %}إخفاقات{% else %}failures{% endif %}</p>
+        {% empty %}<p>{% if ar %}لم تُسجّل إخفاقات حالية{% else %}No current monitor failures recorded{% endif %}</p>{% endfor %}
+      </article>
+    </div>
+    <h2>{% if ar %}تكاليف الخدمة بالدولار{% else %}Service costs in USD{% endif %}</h2>
+    <p class="muted">{% if ar %}أدخل مجموع الشهر منذ {{ month }} بالدولار. يحل المبلغ محل الإدخال السابق. الحقل الفارغ يعني أن التكلفة غير معروفة.{% else %}Enter a reconciled total since {{ month }}. Each entry replaces the previous month-to-date amount. Blank means unknown.{% endif %}</p>
+    <div class="grid">
+      {% for key, cost, updated in costs %}
+      <form method="post" class="card stack">
+        {% csrf_token %}
+        <input type="hidden" name="target" value="{{ key }}">
+        <input type="hidden" name="month" value="{{ month }}">
+        <label>{% if key == "provider" %}{% if ar %}مزودو البيانات{% else %}Data providers{% endif %}{% elif key == "ai" %}{% if ar %}الذكاء الاصطناعي{% else %}AI inference{% endif %}{% else %}{% if ar %}البنية التحتية{% else %}Infrastructure{% endif %}{% endif %}
+          <input required name="usd" type="number" min="0" step="0.01" value="{% if cost != None %}{{ cost|floatformat:'2u' }}{% endif %}">
+        </label>
+        <small>{{ updated|date:"Y-m-d H:i"|default:"—" }}</small>
+        <label>{% if ar %}سبب التحديث{% else %}Reason for change{% endif %}<input required name="reason" minlength="5" maxlength="240"></label>
+        <button class="button secondary" name="action" value="cost">{% if ar %}حفظ المبلغ{% else %}Save total{% endif %}</button>
+      </form>
+      {% endfor %}
+    </div>
+    <h2>{% if ar %}التحكم في الخدمة{% else %}Service controls{% endif %}</h2>
+    <div class="grid">
+      {% for key, paused in flags %}
+      <form method="post" class="card stack">
+        {% csrf_token %}
+        <input type="hidden" name="target" value="{{ key }}">
+        <h3>{% if key == "pause_data" %}{% if ar %}جمع البيانات{% else %}Data acquisition{% endif %}{% else %}{% if ar %}التسجيل الجديد{% else %}New registrations{% endif %}{% endif %}</h3>
+        <span class="badge">{% if paused %}{% if ar %}متوقف{% else %}Paused{% endif %}{% else %}{% if ar %}مسموح{% else %}Allowed{% endif %}{% endif %}</span>
+        <label>{% if ar %}السبب{% else %}Reason{% endif %}<input required name="reason" minlength="5" maxlength="240"></label>
+        {% if paused %}<button class="button" name="action" value="resume">{% if ar %}استئناف{% else %}Resume{% endif %}</button>
+        {% else %}<button class="button danger" name="action" value="pause">{% if ar %}إيقاف مؤقت{% else %}Pause{% endif %}</button>{% endif %}
+      </form>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% if tab == "customers" or tab == "organizations" or tab == "subscriptions" %}
+      <form class="actions" method="get">
+        <input type="hidden" name="tab" value="{{ tab }}">
+        <label>{% if ar %}البحث بالاسم{% else %}Search by name{% endif %}<input type="search" name="q" value="{{ term }}" maxlength="80"></label>
+        <button class="button secondary">{% if ar %}بحث{% else %}Search{% endif %}</button>
+      </form>
+    {% endif %}
+    <p class="muted">{{ page.paginator.count }} {% if ar %}نتيجة{% else %}results{% endif %}</p>
+    {% if tab == "subscriptions" %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>{% if ar %}المؤسسة والمساحة{% else %}Organization and workspace{% endif %}</th>
+          <th>{% if ar %}المالك{% else %}Owner ID{% endif %}</th>
+          <th>{% if ar %}الخطة{% else %}Plan{% endif %}</th>
+          <th>{% if ar %}الحالة{% else %}Status{% endif %}</th>
+          <th>{% if ar %}نهاية الفترة{% else %}Term ends{% endif %}</th>
+          <th>{% if ar %}عمليات الشهر{% else %}Monthly operations{% endif %}</th>
+        </tr></thead>
+        <tbody>
+          {% for item in page %}
+          <tr>
+            <td><bdi>{{ item.organization.name }}</bdi> / <bdi>{{ item.name }}</bdi></td>
+            <td>#{{ item.owner_id }}</td>
+            <td>{{ item.plan }} · {{ item.billing.interval|default:"—" }} · {{ item.billing.provider|default:"—" }}</td>
+            <td>{{ item.state }}{% if item.until <= as_of %} · {% if ar %}انتهت الفترة{% else %}term elapsed{% endif %}{% endif %}</td>
+            <td>{{ item.until|date:"Y-m-d H:i" }}</td>
+            <td>{{ item.calls }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% elif tab == "history" %}
+      <h2>{% if ar %}قرارات المشغلين{% else %}Operator changes{% endif %}</h2>
+      <p class="muted">{% if ar %}تُعرض تغييرات التكلفة بالسنت.{% else %}Cost changes are shown in USD cents.{% endif %}</p>
+      {% for item in page %}
+        <article class="card">
+          <p>{{ item.created|date:"Y-m-d H:i" }} · #{{ item.actor_id }} · {{ item.action }} · {{ item.target }}</p>
+          <p><bdi>{{ item.before|default:"—" }}</bdi> → <bdi>{{ item.after }}</bdi></p>
+          <p><bdi>{{ item.reason }}</bdi></p>
+        </article>
+      {% endfor %}
+      <h2>{% if ar %}آخر ٢٠ حدثًا في المساحات{% else %}Latest 20 workspace events{% endif %}</h2>
+      {% for item in audit %}
+      <p>{{ item.time|date:"Y-m-d H:i" }} · {{ item.workspace_id }} · #{{ item.actor_id|default:"—" }} · {{ item.action }}</p>
+      {% endfor %}
+    {% else %}
+      <div class="grid">
+        {% for item in page %}
+          <form class="card stack" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="target" value="{{ item.pk }}">
+            {% if tab == "customers" %}
+              <h3><bdi>{{ item.username }}</bdi> · #{{ item.pk }}</h3>
+              <p>{{ item.spaces }} {% if ar %}مساحة مملوكة{% else %}owned workspaces{% endif %}</p>
+              <p class="muted">{% if ar %}التعليق يمنع الدخول ولا يلغي الاشتراك.{% else %}Suspension blocks sign-in. Billing continues.{% endif %}</p>
+            {% elif tab == "organizations" %}
+              <h3><bdi>{{ item.name }}</bdi> · {{ item.spaces }} {% if ar %}مساحة{% else %}workspaces{% endif %}</h3>
+              <label>{% if ar %}اسم المؤسسة الجديد{% else %}New organization name{% endif %}<input name="name" required maxlength="100"></label>
+            {% else %}
+              <h3>#{{ item.pk }} · {{ item.kind }} · {{ item.created|date:"Y-m-d" }}</h3>
+              <details><summary>{% if ar %}عرض طلب الدعم{% else %}Read inquiry{% endif %}</summary>
+                <p><bdi>{{ item.email }}</bdi> · <bdi>{{ item.domain }}</bdi></p>
+                <p><bdi>{{ item.message }}</bdi></p>
+              </details>
+            {% endif %}
+            <label>{% if ar %}السبب دون بيانات خاصة{% else %}Reason without private details{% endif %}<input name="reason" required minlength="5" maxlength="240"></label>
+            {% if tab == "customers" %}
+              {% if item.is_active %}<button class="button danger" name="action" value="suspend">{% if ar %}تعليق الدخول{% else %}Suspend sign-in{% endif %}</button>
+              {% else %}<button class="button secondary" name="action" value="restore">{% if ar %}استعادة الدخول{% else %}Restore sign-in{% endif %}</button>{% endif %}
+            {% elif tab == "organizations" %}
+              <button class="button secondary" name="action" value="rename">{% if ar %}تغيير الاسم{% else %}Rename{% endif %}</button>
+            {% elif item.closed %}
+              <button class="button secondary" name="action" value="reopen">{% if ar %}إعادة الفتح{% else %}Reopen{% endif %}</button>
+            {% else %}
+              <button class="button secondary" name="action" value="close">{% if ar %}إغلاق الطلب{% else %}Close inquiry{% endif %}</button>
+            {% endif %}
+          </form>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <nav class="actions" aria-label="{% if ar %}الصفحات{% else %}Pages{% endif %}">
+      {% if page.has_previous %}<a href="?tab={{ tab }}&amp;q={{ term|urlencode }}&amp;page={{ page.previous_page_number }}">{% if ar %}السابق{% else %}Previous{% endif %}</a>{% endif %}
+      <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?tab={{ tab }}&amp;q={{ term|urlencode }}&amp;page={{ page.next_page_number }}">{% if ar %}التالي{% else %}Next{% endif %}</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}
