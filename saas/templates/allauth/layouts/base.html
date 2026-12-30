@@ -1,0 +1,22 @@
+{% extends "saas/base.html" %}
+{% block title %}{% block head_title %}{% endblock %} · Flowstack{% endblock %}
+{% block head %}{% block extra_head %}{% endblock %}{% endblock %}
+{% block main %}
+<section class="wrap section">
+  <div class="card account stack">
+    <div class="eyebrow">{% if request.LANGUAGE_CODE == "ar" %}حساب Flowstack{% else %}Flowstack account{% endif %}</div>
+    {% block body %}{% block content %}{% endblock %}{% endblock %}
+    {% if user.is_authenticated %}
+      <nav class="actions" aria-label="{% if request.LANGUAGE_CODE == 'ar' %}الحساب{% else %}Account{% endif %}">
+        <a href="/app/">{% if request.LANGUAGE_CODE == "ar" %}مساحة العمل{% else %}Workspace{% endif %}</a>
+        {% url 'account_email' as emails %}{% if emails %}<a href="{{ emails }}">{% if request.LANGUAGE_CODE == "ar" %}البريد{% else %}Email{% endif %}</a>{% endif %}
+        {% url 'account_change_password' as password %}{% if password %}<a href="{{ password }}">{% if request.LANGUAGE_CODE == "ar" %}كلمة المرور{% else %}Password{% endif %}</a>{% endif %}
+        {% url 'mfa_index' as mfa %}{% if mfa %}<a href="{{ mfa }}">{% if request.LANGUAGE_CODE == "ar" %}التحقق المتعدد{% else %}MFA{% endif %}</a>{% endif %}
+        {% url 'usersessions_list' as sessions %}{% if sessions %}<a href="{{ sessions }}">{% if request.LANGUAGE_CODE == "ar" %}الجلسات{% else %}Sessions{% endif %}</a>{% endif %}
+        {% url 'account_logout' as logout %}{% if logout %}<a href="{{ logout }}">{% if request.LANGUAGE_CODE == "ar" %}خروج{% else %}Log out{% endif %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+{% block extra_body %}{% endblock %}
+{% endblock %}
