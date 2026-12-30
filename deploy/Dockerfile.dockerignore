@@ -1,5 +1,7 @@
 **
 !/*.py
+!tools/__init__.py
+!tools/economics.py
 !docs/flowstack/deep-rea/mcp-contracts.json
 !third_party/opencreative/LICENSE
 app.py

@@ -226,7 +226,9 @@ def deliver(pk):
                 recipient__user__is_active=True, recipient__user__email=p.user.email)
             if report:
                 active = active.filter(recipient__generation=d.generation)
-                if not available(ws) or over_capacity(ws) or letter(p, d.kind) != (title, body):
+                current = Workspace.objects.filter(pk=ws.pk).first()
+                if (not active.exists() or not current or not available(current) or
+                        over_capacity(current) or not verified(p.user) or letter(p, d.kind) != (title, body)):
                     active.update(state="suppressed")
                     return
             if not active.exists():

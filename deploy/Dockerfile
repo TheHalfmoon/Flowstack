@@ -9,6 +9,7 @@ RUN python -m pip install --no-cache-dir --only-binary=:all: -r /srv/requirement
     && install -d -m 0755 -o 10001 -g 10001 /srv/static
 COPY docs/flowstack/deep-rea/mcp-contracts.json /srv/docs/flowstack/deep-rea/mcp-contracts.json
 COPY third_party/opencreative/LICENSE /srv/third_party/opencreative/LICENSE
+COPY tools/__init__.py tools/economics.py /srv/tools/
 COPY *.py /srv/
 COPY saas/ /srv/saas/
 COPY deploy/stage.py /srv/deploy/stage.py
