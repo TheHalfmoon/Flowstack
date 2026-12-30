@@ -24,5 +24,5 @@ sudo -- /usr/bin/unshare --net -- /bin/bash -euc '
         /usr/bin/env -i PATH=/usr/bin:/bin HOME="$3" TMPDIR="$3" LANG=C.UTF-8 \
         LD_LIBRARY_PATH="$5" DJANGO_SETTINGS_MODULE=saas.test_settings \
         FLOW_TEST_CODEX=1 FLOW_CODEX_BIN="$3/bin/codex" \
-        "$4" -B -m django test saas.test_codex --verbosity 2
+        "$4" -B -m django test saas.test_codex.CodexTest.test_codex_streamable_http --verbosity 2
 ' _ "$(id -u)" "$(id -g)" "$scratch" "$(command -v python)" "${LD_LIBRARY_PATH:-}"

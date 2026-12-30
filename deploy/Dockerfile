@@ -12,6 +12,7 @@ COPY third_party/opencreative/LICENSE /srv/third_party/opencreative/LICENSE
 COPY tools/__init__.py tools/economics.py /srv/tools/
 COPY *.py /srv/
 COPY saas/ /srv/saas/
+RUN test -s /srv/saas/medscale.json
 COPY deploy/stage.py /srv/deploy/stage.py
 USER 10001:10001
 ENTRYPOINT ["python", "/srv/deploy/stage.py"]

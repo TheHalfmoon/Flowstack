@@ -12,7 +12,6 @@ from datetime import timedelta
 from pathlib import Path
 from queue import Empty, Queue
 from threading import Thread
-from unittest import skipUnless
 
 from django.conf import settings
 from django.test import LiveServerTestCase, SimpleTestCase, override_settings
@@ -158,8 +157,14 @@ tool_timeout_sec = 15
                     process.wait()
 
 
-@skipUnless(os.environ.get("FLOW_TEST_CODEX") == "1" and settings.TEST,
-            "Requires the isolated GitHub runner in tools/verify_codex.sh")
+def load_tests(loader, tests, pattern):
+    # The app-server test has its own mandatory, loopback-only workflow job.
+    if os.environ.get("FLOW_TEST_CODEX") == "1":
+        return tests
+    return loader.loadTestsFromTestCase(InventoryTest)
+
+
+
 @override_settings(MEDIA_URL="https://unused.invalid/media/",
                    MIDDLEWARE=[__name__ + ".record_http", *settings.MIDDLEWARE])
 class CodexTest(LiveServerTestCase):
@@ -168,6 +173,7 @@ class CodexTest(LiveServerTestCase):
 
     def test_codex_streamable_http(self):
         import httpx
+        self.assertTrue(settings.TEST and os.environ.get("FLOW_TEST_CODEX") == "1")
         self.assertEqual(sys.platform, "linux")
         self.assertNotEqual(os.getuid(), 0)
         self.assertEqual({name for _, name in socket.if_nameindex()}, {"lo"})

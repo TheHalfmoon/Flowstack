@@ -9,6 +9,7 @@ cli.py
 !saas/
 !saas/**/*.py
 !saas/requirements.txt
+!saas/medscale.json
 !saas/templates/**
 !saas/static/**
 saas/**/test_*.py
