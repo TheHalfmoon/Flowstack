@@ -1,0 +1,128 @@
+{
+  "decision": "INCONCLUSIVE for social posts and language quality",
+  "split_date": "2024-10-19",
+  "through": "2025-12-31",
+  "label_end": "2026-01-01",
+  "source": "Wikimedia Analytics CC0 1.0",
+  "retrieved": "2026-12-30",
+  "cohorts": {
+    "en": {
+      "series": [
+        {
+          "title": "Coffee",
+          "threshold": 4205,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "61721ae8edd60852291d5b090671153f3faa19c66b6fb18f3dace03232ba4396"
+        },
+        {
+          "title": "Dubai",
+          "threshold": 11306,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "97fe74628af8f73c4cc61ba1dc500348bfdb8085f5966d9e07317fc33774aaea"
+        },
+        {
+          "title": "Saudi_Arabia",
+          "threshold": 19040,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "dc49aceab34b8729f875f5635dff582a29cbb78bd55e695a5cbd075d404f626c"
+        },
+        {
+          "title": "Artificial_intelligence",
+          "threshold": 23229,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "9f14803a3b01dde253a43f7f9d364ce9838799618f621a1c3bd18af7d5242d9b"
+        }
+      ],
+      "candidate": {
+        "tp": 2,
+        "tn": 1746,
+        "fp": 1,
+        "fn": 7,
+        "n": 1756,
+        "precision": 0.6666666666666666,
+        "recall": 0.2222222222222222,
+        "false_positive_rate": 0.0005724098454493417,
+        "weighted_cost": 9
+      },
+      "comparator": {
+        "tp": 1,
+        "tn": 1747,
+        "fp": 0,
+        "fn": 8,
+        "n": 1756,
+        "precision": 1,
+        "recall": 0.1111111111111111,
+        "false_positive_rate": 0,
+        "weighted_cost": 8
+      },
+      "diagnostic": "inconclusive"
+    },
+    "ar": {
+      "series": [
+        {
+          "title": "قهوة",
+          "threshold": 490,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "1f80f19e4a42e6e49af6a29d1e38b7c915c5f702b2828ea3abc068e8133ef810"
+        },
+        {
+          "title": "دبي",
+          "threshold": 727,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "4504f153cc5651f387cf62eb04a52e980e61a61546a61518c2137dd0c0f6d3a0"
+        },
+        {
+          "title": "السعودية",
+          "threshold": 5698,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "17de7a3dc5da215452d4df8cdd1761be185e3bf67064e66902d26bdf21a2fc2e"
+        },
+        {
+          "title": "ذكاء_اصطناعي",
+          "threshold": 2095,
+          "days": 1462,
+          "eligible": 439,
+          "excluded": {},
+          "sha256": "869e6c3055504c278b4e3032e9bd932d155b0855c5e3198ef001acfe8e7ce39c"
+        }
+      ],
+      "candidate": {
+        "tp": 0,
+        "tn": 1755,
+        "fp": 1,
+        "fn": 0,
+        "n": 1756,
+        "precision": 0,
+        "recall": null,
+        "false_positive_rate": 0.0005694760820045558,
+        "weighted_cost": 2
+      },
+      "comparator": {
+        "tp": 0,
+        "tn": 1755,
+        "fp": 1,
+        "fn": 0,
+        "n": 1756,
+        "precision": 0,
+        "recall": null,
+        "false_positive_rate": 0.0005694760820045558,
+        "weighted_cost": 2
+      },
+      "diagnostic": "inconclusive"
+    }
+  }
+}
