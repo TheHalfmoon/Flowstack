@@ -87,6 +87,15 @@ class Notice:
     invoice: tuple = ()
 
 
+@dataclass(frozen=True)
+class RefundNotice:
+    event_id: str
+    kind: str
+    occurred: datetime
+    remote: str
+    correlation: str
+
+
 class Gateway:
     def __init__(self):
         self.key = os.getenv(f"FLOW_{self.name}_KEY", "")
@@ -197,6 +206,10 @@ class Stripe(Gateway):
                 and not event.get("account") and not event.get("context"))
         kind, data = event["type"], event["data"]["object"]
         checkout_id, invoice = "", ()
+        if kind in ("refund.created", "refund.updated", "refund.failed"):
+            require(data["object"] == "refund")
+            return RefundNotice(identifier(event["id"], "evt_"), kind, timestamp(event["created"]),
+                                identifier(data["id"], "re_"), data["metadata"].get("flow_refund", ""))
         if kind == "checkout.session.completed":
             require(data["mode"] == "subscription")
             checkout_id = identifier(data["id"], "cs_test_")
@@ -358,6 +371,12 @@ class Paddle(Gateway):
         event = json.loads(raw)
         kind, data = event["event_type"], event["data"]
         checkout_id, invoice = "", ()
+        if kind in ("adjustment.created", "adjustment.updated"):
+            if data["action"] != "refund":
+                return None
+            return RefundNotice(identifier(event["event_id"], "evt_"), kind,
+                                timestamp(event["occurred_at"]), identifier(data["id"], "adj_"),
+                                data["reason"].removeprefix("Requested refund "))
         if kind in {"transaction.completed", "transaction.payment_failed"}:
             paid = kind == "transaction.completed"
             txn = identifier(data["id"], "txn_")
@@ -636,7 +655,10 @@ def webhook(request, provider):
         raw = request.body
         require(0 < len(raw) <= 512 * 1024)
         notice = api.verify(raw, request.headers)
-        if notice is not None:
+        if isinstance(notice, RefundNotice):
+            from .refunds import reconcile_refund
+            reconcile_refund(provider, api, notice, hashlib.sha256(raw).hexdigest())
+        elif notice is not None:
             reconcile(provider, api, notice, hashlib.sha256(raw).hexdigest())
         return HttpResponse(status=204)
     return respond(process)

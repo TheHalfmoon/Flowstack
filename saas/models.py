@@ -185,5 +185,5 @@ class Switch(m.Model):
 
 
 from .operations_log import OperatorAction, ServiceCost
-from .commerce import BillingAccount, BillingEvent, Invoice
+from .commerce import BillingAccount, BillingEvent, Invoice, Refund
 from .connections import Connection, PendingConsent
