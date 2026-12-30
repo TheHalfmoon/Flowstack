@@ -6,7 +6,11 @@
 {% if not offline %}<a href="/demo/medscale/full/">{% t "Full report" "التقرير الكامل" %}</a>
 <a href="/app/?domain=medscale.si" class="button">{% t "Open workspace" "افتح مساحة العمل" %}</a>{% endif %}</div></header>
 <div class="edition">
-<nav class="toc" aria-label="{% t 'Report sections' 'أقسام التقرير' %}">
+<details class="mobile-nav"><summary>{% t "Report sections" "أقسام التقرير" %} · <bdi dir="ltr">{{ current.position|default:"01" }} / 12</bdi></summary>
+<nav class="toc">{% for s in navigation %}
+<a href="{% if current %}/demo/medscale/{{ s.id }}/{% else %}#{{ lang }}-{{ s.id }}{% endif %}"{% if s.id == current.id %} aria-current="page"{% endif %}>{{ s.name }}</a>
+{% endfor %}</nav></details>
+<nav class="toc desktop-nav" aria-label="{% t 'Report sections' 'أقسام التقرير' %}">
 {% for section in navigation %}
 <a href="{% if current %}/demo/medscale/{{ section.id }}/{% else %}#{{ lang }}-{{ section.id }}{% endif %}"{% if section.id == current.id %} aria-current="page"{% endif %}><b>{{ section.position }}</b>{{ section.name }}</a>
 {% endfor %}
@@ -14,7 +18,7 @@
 <div class="stack">{% for part in parts %}
 <section class="stack" id="{{ lang }}-{{ part.id }}">
 <header class="stack brief">
-<span class="eyebrow">{{ part.position }} / 12 · {{ part.name }}</span>
+<span class="eyebrow"><bdi dir="ltr">{{ part.position }} / 12</bdi> · {{ part.name }}</span>
 <h2>{{ part.title }}</h2><p>{{ part.summary }}</p></header>
 <div class="grid">{% for card in part.items %}
 <article class="record" data-kind="{{ card.quality }}"><span class="badge">{{ card.kind }}</span>

@@ -2,11 +2,13 @@
 {% block title %}{% t "Market explorer" "مستكشف السوق" %} · {{ w.name }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'saas/insights.css' %}">{% endblock %}
 {% block content %}
-<div class="wrap insights">
+<div class="wrap insights explorer">
 <div class="between"><a href="/app/{{ w.pk }}/">← <bdi>{{ w.name }}</bdi></a>
 <a href="#channels">{% t "Manage sources" "إدارة المصادر" %}</a></div>
 <header class="stack"><h1>{% t "Market explorer" "مستكشف السوق" %}</h1>
 <p class="lead">{% t "Compare creative choices across the channels you follow. Every result links to a dated observation." "قارن أفكار المحتوى عبر القنوات التي تتابعها. لكل نتيجة مرجع مؤرخ." %}</p></header>
+<details class="analysis">
+<summary><bdi>{{ page.paginator.count }}</bdi> {% t "items" "عنصر" %} · {{ channels }} {% t "accounts" "حسابات" %} · {{ measured }} {% t "with baselines" "لها خط أساس" %} <span>{% t "Compare formats and weekly changes" "قارن الأنماط والتغير الأسبوعي" %}</span></summary>
 <div class="band">
 <section class="brief stack">
 <span class="eyebrow">{% t "Your selection" "ضمن اختيارك" %}</span>
@@ -25,7 +27,7 @@
 <meter value="{{ count }}" max="{{ page.paginator.count }}" aria-label="{{ name }}"></meter></div>
 {% empty %}<p>{% t "No matching evidence. Follow a publication or add content you have permission to analyze." "لا توجد أدلة مطابقة. تابع مصدراً أو أضف محتوى تملك حق تحليله." %}</p>
 <a href="#channels">{% t "View sources" "عرض المصادر" %}</a>{% endfor %}</section>
-</div>
+</div></details>
 <nav class="switcher" aria-label="{% t 'Library' 'المكتبة' %}">{% for name,count in navigation %}
 <a href="?tab={{ name }}&amp;q={{ q|urlencode }}#results"{% if name == tab %} aria-current="page"{% endif %}>{{ name|label }} <b>{{ count }}</b></a>
 {% endfor %}</nav>
@@ -47,8 +49,8 @@
 {% for e in page %}
 <article class="record"><div class="between"><span class="badge">{{ e.kind|label }}</span><small><bdi>{{ e.provider }}</bdi></small></div>
 <div><strong><bdi>{{ e.account }}</bdi></strong> · <bdi>{{ e.format|label }}</bdi></div>
-<h3 dir="auto">{{ e.title|default:e.account }}</h3>
-{% if e.published_at %}<small>{% t "Published" "نُشر" %} <bdi dir="ltr">{{ e.published_at|slice:":10" }}</bdi></small>{% endif %}
+<h3 dir="auto"><a href="{{ e.url }}" rel="noreferrer">{{ e.title|default:e.account }} ↗</a></h3>
+{% if e.published_at %}<small>{% t "Published" "نُشر" %} <bdi dir="ltr">{{ e.published_at|slice:":10" }}</bdi></small>{% else %}<small>{% t "Observed" "رُصد" %} <bdi dir="ltr">{{ e.observed_at|slice:":10" }}</bdi></small>{% endif %}
 {% if e.span != None %}<strong class="impact">{% t "Days between observations" "الأيام بين الرصدين" %} · {{ e.span }}</strong>{% endif %}
 {% if e.value != None %}<strong class="impact">{{ e.value }} · {{ e.metric|label }}</strong>{% else %}<small>{% t "No engagement figure supplied" "لا يتوفر رقم للتفاعل" %}</small>{% endif %}
 {% if e.lift != None %}<p><bdi>{{ e.lift|floatformat:2 }}×</bdi> · {% t "baseline" "خط الأساس" %} {{ e.baseline|floatformat:1 }} · {{ e.samples }} {% t "days" "أيام" %}</p>{% endif %}

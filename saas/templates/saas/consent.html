@@ -1,6 +1,10 @@
 {% extends "saas/base.html" %}
 {% block title %}{% if request.LANGUAGE_CODE == "ar" %}اتصالات المساعدين{% else %}Assistant connections{% endif %}{% endblock %}
 {% block content %}
+<div class="wrap section stack"><div class="actions">
+<a href="/app/">{% if request.LANGUAGE_CODE == "ar" %}مساحات العمل{% else %}Workspaces{% endif %}</a>
+<span class="badge">MCP</span></div>
+<section class="card stack">
 {% with language=request.LANGUAGE_CODE %}
 {% if application %}
 <h1>{% if language == "ar" %}السماح بالوصول إلى{% else %}Grant access to{% endif %} <bdi>{{ application.name|default:application.client_id }}</bdi>?</h1>
@@ -24,7 +28,7 @@
 {% else %}
 <h1>{% if language == "ar" %}اتصالات المساعدين{% else %}Assistant connections{% endif %}</h1>
 <p>{% if language == "ar" %}أضف هذا العنوان في إعدادات MCP للمساعد المسجل ثم سجل الدخول واختر مساحة عمل.{% else %}Add this URL in the registered assistant’s MCP settings, then sign in and select a workspace.{% endif %}</p>
-<p><code dir="ltr">{{ resource }}</code></p>
+<p dir="ltr"><code dir="ltr">{{ resource }}</code></p>
 {% for item in connections %}
 <article>
   <h2><bdi>{{ item.application.name|default:item.application.client_id }}</bdi> · <bdi>{{ item.membership.workspace.name }}</bdi></h2>
@@ -39,4 +43,5 @@
 {% endfor %}
 {% endif %}
 {% endwith %}
+</section></div>
 {% endblock %}

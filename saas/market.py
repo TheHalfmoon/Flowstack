@@ -22,7 +22,7 @@ def compiled(ws):
         # A span between two observations does not prove uninterrupted ad delivery.
         distance = (datetime.fromisoformat(x["last_seen"]) - datetime.fromisoformat(x["first_seen"])).days
         yield dict(kind=x["kind"], title=x["hook"], provider=x["platform"], account=x["account"],
-                   brand=x["brand"], format=x["format"], published_at=day, observed_at=x["observed_at"],
+                   brand=x["brand"], topic=x.get("topic"), format=x["format"], published_at=day, observed_at=x["observed_at"],
                    url=x["url"], source=x["source"], ref=x["id"], family=x["family"],
                    metric="views", value=x["views"], baseline=x["baseline"], lift=x["lift"],
                    outlier=x["outlier"], samples=x["prior_days"], cohort=x["peers"],
@@ -52,7 +52,7 @@ def research(ws, tab, query, order):
     if tab not in categories:
         raise ValueError("category")
     matches = [e for e in entries if query.casefold() in " ".join(str(e.get(k) or "") for k in
-               ("title", "brand", "provider", "account", "format", "offer", "family", "signals")).casefold()]
+               ("title", "brand", "topic", "provider", "account", "format", "offer", "family", "signals")).casefold()]
     rows = [e for e in matches if categories[tab](e)]
     def sortkey(e):
         observed = datetime.fromisoformat(e["observed_at"]).timestamp()

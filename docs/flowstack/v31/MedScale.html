@@ -231,6 +231,39 @@ pre { overflow-x: auto; max-width: 100% }
 @media(max-height:680px){.edition .toc{position:static}}
 @media print{.edition{display:block}.edition .toc{display:none}.edition .brief:after{display:none}.edition .brief {min-height:0}}
 
+.explorer {padding-block:1.6rem;gap:1.1rem}
+.explorer header.stack {gap:.3rem}
+.explorer h1 {font-size:clamp(1.92rem,4.3vw,3rem)}
+.explorer .lead {font-size:1rem;max-inline-size:95ch}
+.explorer .analysis {background:var(--ink);border-radius:1rem;color:white}
+.analysis>summary {padding:1rem 1.2rem;color:white}
+.analysis>summary span {color:var(--lime);margin-inline-start:1rem}
+.analysis .band {padding:0 1.2rem 1.4rem}
+.analysis .brief {padding:.8rem 0}
+.explorer .record {gap:.58rem}
+.explorer .record h3 a {text-decoration:none;color:var(--ink)}
+.explorer .record h3 a:hover {text-decoration:underline}
+.explorer .analysis a {color:var(--lime)}
+.mobile-nav {display:none}
+@media(max-width:52rem){
+  .mobile-nav {display:block;border-block:1px solid var(--line);padding-block:.2rem}
+  .mobile-nav>summary {min-height:44px}
+  .edition .desktop-nav {display:none}
+  .insights {gap:1rem;padding-block:1.4rem}
+  .analysis>summary span {display:block;margin-inline-start:0;font-size:.9rem}
+  .edition .brief {gap:.55rem}
+  .edition .record {gap:.7rem}
+}
+@media(max-width:31rem){
+  .insights .switcher {flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-block:.2rem}
+  .switcher a {scroll-snap-align:start;white-space:nowrap}
+  .filterbar {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.55rem}
+  .filterbar label {min-width:0}
+  .filterbar label:first-child,.filterbar label:first-of-type {grid-column:1/-1}
+  .explorer .lead {font-size:.9rem}
+}
+@media print {.edition .mobile-nav{display:none}}
+
 #english:checked ~ #ar,#arabic:checked ~ #en {display:none}
 body{display:block}.mast-row {padding-block:1rem}
 body>input{position:absolute;inset-inline-start:-200vw}
@@ -247,7 +280,33 @@ body>input{position:absolute;inset-inline-start:-200vw}
 <div class="actions"><span class="badge">25 public sources</span>
 </div></header>
 <div class="edition">
-<nav class="toc" aria-label="Report sections">
+<details class="mobile-nav"><summary>Report sections · <bdi dir="ltr">01 / 12</bdi></summary>
+<nav class="toc">
+<a href="#en-product">Product</a>
+
+<a href="#en-competitors">Competitors</a>
+
+<a href="#en-relevance">Positioning</a>
+
+<a href="#en-accounts">Accounts</a>
+
+<a href="#en-marketing">Content</a>
+
+<a href="#en-patterns">Patterns</a>
+
+<a href="#en-questions">Questions</a>
+
+<a href="#en-opportunities">Opportunities</a>
+
+<a href="#en-ads">Ad concepts</a>
+
+<a href="#en-calendar">Calendar</a>
+
+<a href="#en-report">Recommendation</a>
+
+<a href="#en-postral">Postral drafts</a>
+</nav></details>
+<nav class="toc desktop-nav" aria-label="Report sections">
 
 <a href="#en-product"><b>01</b>Product</a>
 
@@ -277,7 +336,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 <div class="stack">
 <section class="stack" id="en-product">
 <header class="stack brief">
-<span class="eyebrow">01 / 12 · Product</span>
+<span class="eyebrow"><bdi dir="ltr">01 / 12</bdi> · Product</span>
 <h2>One synthetic record, one visible result</h2><p>Lead the next MedScale demonstration with a researcher tracing a field through a synthetic FHIR record. Show the result before asking for a download.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">Observed</span>
@@ -322,7 +381,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-competitors">
 <header class="stack brief">
-<span class="eyebrow">02 / 12 · Competitors</span>
+<span class="eyebrow"><bdi dir="ltr">02 / 12</bdi> · Competitors</span>
 <h2>Four alternatives at the point of choice</h2><p>These products overlap with a task or a budget decision. None of the reviewed pages establishes a feature-for-feature substitute.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">Observed</span>
@@ -370,7 +429,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-relevance">
 <header class="stack brief">
-<span class="eyebrow">03 / 12 · Positioning</span>
+<span class="eyebrow"><bdi dir="ltr">03 / 12</bdi> · Positioning</span>
 <h2>Where MedScale can earn attention</h2><p>Choose a comparison by the evaluator’s immediate job. Avoid unsupported superiority claims.</p></header>
 <div class="grid">
 <article class="record" data-kind="inference"><span class="badge">Interpretation</span>
@@ -426,7 +485,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-accounts">
 <header class="stack brief">
-<span class="eyebrow">04 / 12 · Accounts</span>
+<span class="eyebrow"><bdi dir="ltr">04 / 12</bdi> · Accounts</span>
 <h2>Where the projects invite conversation</h2><p>Links below were observed on official project pages. Account ownership, recent posting and platform performance were not independently verified.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">Observed</span>
@@ -494,7 +553,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-marketing">
 <header class="stack brief">
-<span class="eyebrow">05 / 12 · Content</span>
+<span class="eyebrow"><bdi dir="ltr">05 / 12</bdi> · Content</span>
 <h2>Six dated messages, three different promises</h2><p>Two MedScale announcements and four competitor articles show how the offer was framed. The sample cannot rank reach, conversions or paid ad longevity.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">Observed</span>
@@ -535,7 +594,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-patterns">
 <header class="stack brief">
-<span class="eyebrow">06 / 12 · Patterns</span>
+<span class="eyebrow"><bdi dir="ltr">06 / 12</bdi> · Patterns</span>
 <h2>What repeats across the sample</h2><p>Each pattern has at least two source examples. These are editorial observations. A performance claim would require exposure and outcome data.</p></header>
 <div class="grid">
 <article class="record" data-kind="inference"><span class="badge">Interpretation</span>
@@ -582,7 +641,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-questions">
 <header class="stack brief">
-<span class="eyebrow">07 / 12 · Questions</span>
+<span class="eyebrow"><bdi dir="ltr">07 / 12</bdi> · Questions</span>
 <h2>Questions an evaluator may ask</h2><p>The first three come from MedScale’s own FAQ. The last two paraphrase public 3D Slicer questions. None establishes a complaint by a paying MedScale customer.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">Observed</span>
@@ -643,7 +702,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-opportunities">
 <header class="stack brief">
-<span class="eyebrow">08 / 12 · Opportunities</span>
+<span class="eyebrow"><bdi dir="ltr">08 / 12</bdi> · Opportunities</span>
 <h2>Five ideas to test in priority order</h2><p>Start with the lowest-friction task. Each idea has a proposed success measure, with no assumed baseline.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">Proposal</span>
@@ -708,7 +767,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-ads">
 <header class="stack brief">
-<span class="eyebrow">09 / 12 · Ad concepts</span>
+<span class="eyebrow"><bdi dir="ltr">09 / 12</bdi> · Ad concepts</span>
 <h2>Three advertising concepts for review</h2><p>Each concept is a proposed test for a research audience. Nothing has been placed, budgeted or measured. Keep the synthetic-use boundary on the opening frame.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">Proposal</span>
@@ -747,7 +806,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-calendar">
 <header class="stack brief">
-<span class="eyebrow">10 / 12 · Calendar</span>
+<span class="eyebrow"><bdi dir="ltr">10 / 12</bdi> · Calendar</span>
 <h2>Seven days of content, ready for review</h2><p>Start on any approved date. Prepare both language versions separately. All production, review and scheduling remain pending.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">Proposal</span>
@@ -846,7 +905,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-report">
 <header class="stack brief">
-<span class="eyebrow">11 / 12 · Recommendation</span>
+<span class="eyebrow"><bdi dir="ltr">11 / 12</bdi> · Recommendation</span>
 <h2>Decision for the next review</h2><p>Prioritize a small, verifiable learning outcome. Reserve broader claims and paid distribution until the evidence supports them.</p></header>
 <div class="grid">
 <article class="record" data-kind="inference"><span class="badge">Interpretation</span>
@@ -914,7 +973,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="en-postral">
 <header class="stack brief">
-<span class="eyebrow">12 / 12 · Postral drafts</span>
+<span class="eyebrow"><bdi dir="ltr">12 / 12</bdi> · Postral drafts</span>
 <h2>Fourteen pending draft proposals</h2><p>One English and one Arabic proposal per day. Each file cites its primary source. Calendar entries contain the supporting evidence.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">Proposal</span>
@@ -950,7 +1009,33 @@ body>input{position:absolute;inset-inline-start:-200vw}
 <div class="actions"><span class="badge">25 مصدراً عاماً</span>
 </div></header>
 <div class="edition">
-<nav class="toc" aria-label="أقسام التقرير">
+<details class="mobile-nav"><summary>أقسام التقرير · <bdi dir="ltr">01 / 12</bdi></summary>
+<nav class="toc">
+<a href="#ar-product">المنتج</a>
+
+<a href="#ar-competitors">المنافسون</a>
+
+<a href="#ar-relevance">التموضع</a>
+
+<a href="#ar-accounts">الحسابات</a>
+
+<a href="#ar-marketing">المحتوى</a>
+
+<a href="#ar-patterns">الأنماط</a>
+
+<a href="#ar-questions">الأسئلة</a>
+
+<a href="#ar-opportunities">الفرص</a>
+
+<a href="#ar-ads">أفكار الإعلانات</a>
+
+<a href="#ar-calendar">التقويم</a>
+
+<a href="#ar-report">التوصية</a>
+
+<a href="#ar-postral">مسودات بوسترال</a>
+</nav></details>
+<nav class="toc desktop-nav" aria-label="أقسام التقرير">
 
 <a href="#ar-product"><b>01</b>المنتج</a>
 
@@ -980,7 +1065,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 <div class="stack">
 <section class="stack" id="ar-product">
 <header class="stack brief">
-<span class="eyebrow">01 / 12 · المنتج</span>
+<span class="eyebrow"><bdi dir="ltr">01 / 12</bdi> · المنتج</span>
 <h2>سجل مصطنع واحد ونتيجة يراها الباحث</h2><p>ابدأ العرض المقبل بتتبّع حقل في سجل FHIR مصطنع. دع الباحث يرى النتيجة قبل دعوته إلى التنزيل.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">مرصود</span>
@@ -1025,7 +1110,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-competitors">
 <header class="stack brief">
-<span class="eyebrow">02 / 12 · المنافسون</span>
+<span class="eyebrow"><bdi dir="ltr">02 / 12</bdi> · المنافسون</span>
 <h2>أربعة بدائل عند اختيار أداة</h2><p>تتقاطع هذه المنتجات مع مهمة أو قرار شراء. لم تثبت الصفحات التي راجعناها وجود بديل مطابق في كل الوظائف.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">مرصود</span>
@@ -1073,7 +1158,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-relevance">
 <header class="stack brief">
-<span class="eyebrow">03 / 12 · التموضع</span>
+<span class="eyebrow"><bdi dir="ltr">03 / 12</bdi> · التموضع</span>
 <h2>أين يمكن لميدسكيل جذب الاهتمام؟</h2><p>اختر المقارنة وفق المهمة التي يريد المقيّم إنجازها. تجنّب ادعاءات التفوق التي لا يدعمها دليل.</p></header>
 <div class="grid">
 <article class="record" data-kind="inference"><span class="badge">استنتاج</span>
@@ -1129,7 +1214,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-accounts">
 <header class="stack brief">
-<span class="eyebrow">04 / 12 · الحسابات</span>
+<span class="eyebrow"><bdi dir="ltr">04 / 12</bdi> · الحسابات</span>
 <h2>أين تدعو المشاريع إلى الحوار؟</h2><p>ظهرت الروابط التالية في صفحات المشاريع الرسمية. لم نتحقق بصورة مستقلة من ملكية الحسابات أو حداثة النشر أو أداء المنصات.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">مرصود</span>
@@ -1197,7 +1282,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-marketing">
 <header class="stack brief">
-<span class="eyebrow">05 / 12 · المحتوى</span>
+<span class="eyebrow"><bdi dir="ltr">05 / 12</bdi> · المحتوى</span>
 <h2>ست رسائل مؤرخة وثلاثة وعود مختلفة</h2><p>يوضح إعلانان لميدسكيل وأربع مقالات للمنافسين كيف عُرضت المنتجات. لا تسمح العينة بترتيب الوصول أو التحويلات أو مدة عرض الإعلانات المدفوعة.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">مرصود</span>
@@ -1238,7 +1323,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-patterns">
 <header class="stack brief">
-<span class="eyebrow">06 / 12 · الأنماط</span>
+<span class="eyebrow"><bdi dir="ltr">06 / 12</bdi> · الأنماط</span>
 <h2>ما الذي يتكرر في العينة؟</h2><p>لكل نمط مثالان موثّقان على الأقل. هذه ملاحظات تحريرية، ويحتاج أي حكم على الأداء إلى بيانات التعرّض والنتائج.</p></header>
 <div class="grid">
 <article class="record" data-kind="inference"><span class="badge">استنتاج</span>
@@ -1285,7 +1370,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-questions">
 <header class="stack brief">
-<span class="eyebrow">07 / 12 · الأسئلة</span>
+<span class="eyebrow"><bdi dir="ltr">07 / 12</bdi> · الأسئلة</span>
 <h2>أسئلة قد يطرحها المقيّم</h2><p>الأسئلة الثلاثة الأولى مستندة إلى صفحة ميدسكيل، والأخيران يعيدان صياغة سؤالين علنيين في مجتمع سلايسر. لا يثبت أي منها شكوى من عميل يدفع لميدسكيل.</p></header>
 <div class="grid">
 <article class="record" data-kind="observed"><span class="badge">مرصود</span>
@@ -1346,7 +1431,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-opportunities">
 <header class="stack brief">
-<span class="eyebrow">08 / 12 · الفرص</span>
+<span class="eyebrow"><bdi dir="ltr">08 / 12</bdi> · الفرص</span>
 <h2>خمس فرص للاختبار حسب الأولوية</h2><p>ابدأ بأسهل مهمة. لكل فكرة مقياس نجاح مقترح من دون افتراض نتائج سابقة.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">مقترح</span>
@@ -1411,7 +1496,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-ads">
 <header class="stack brief">
-<span class="eyebrow">09 / 12 · أفكار الإعلانات</span>
+<span class="eyebrow"><bdi dir="ltr">09 / 12</bdi> · أفكار الإعلانات</span>
 <h2>ثلاثة تصورات إعلانية للمراجعة</h2><p>كل تصور اختبار مقترح لجمهور البحث. لم تُحجز إعلانات أو ميزانيات ولم يُقَس أي أداء. أظهر قيد استخدام البيانات المصطنعة على اللقطة الأولى.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">مقترح</span>
@@ -1450,7 +1535,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-calendar">
 <header class="stack brief">
-<span class="eyebrow">10 / 12 · التقويم</span>
+<span class="eyebrow"><bdi dir="ltr">10 / 12</bdi> · التقويم</span>
 <h2>أسبوع محتوى جاهز للمراجعة</h2><p>ابدأ في تاريخ يحظى بالموافقة. جهّز كل نسخة لغوية على حدة. لا تزال مراحل الإنتاج والمراجعة والجدولة معلّقة.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">مقترح</span>
@@ -1549,7 +1634,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-report">
 <header class="stack brief">
-<span class="eyebrow">11 / 12 · التوصية</span>
+<span class="eyebrow"><bdi dir="ltr">11 / 12</bdi> · التوصية</span>
 <h2>قرار المراجعة المقبلة</h2><p>أعطِ الأولوية لنتيجة تعليمية صغيرة يمكن التحقق منها. أجّل التعميمات والتوزيع المدفوع حتى تتوافر الأدلة اللازمة.</p></header>
 <div class="grid">
 <article class="record" data-kind="inference"><span class="badge">استنتاج</span>
@@ -1617,7 +1702,7 @@ body>input{position:absolute;inset-inline-start:-200vw}
 </section>
 <section class="stack" id="ar-postral">
 <header class="stack brief">
-<span class="eyebrow">12 / 12 · مسودات بوسترال</span>
+<span class="eyebrow"><bdi dir="ltr">12 / 12</bdi> · مسودات بوسترال</span>
 <h2>أربع عشرة مسودة بانتظار الموافقة</h2><p>لكل يوم مقترح بالعربية وآخر بالإنجليزية. يذكر كل ملف مصدره الأساسي وتعرض الخطة اليومية الأدلة الداعمة.</p></header>
 <div class="grid">
 <article class="record" data-kind="proposal"><span class="badge">مقترح</span>

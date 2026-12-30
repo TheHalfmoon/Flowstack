@@ -30,6 +30,7 @@ class MarketTests(TestCase):
                     self.assertEqual(r.context["page"][0]["span"], 5)
                 if tab=="outliers":
                     self.assertGreaterEqual(r.context["page"][0]["lift"], 3)
+            self.assertEqual(self.client.get(self.path, {"q":"Travel mug"}).context["page"].paginator.count, 34)
             self.assertEqual(self.client.get(self.path, {"q":"كوب"}).context["page"].paginator.count, 30)
         self.client.force_login(identity("outsider"))
         self.assertEqual(self.client.get(self.path).status_code, 403)
