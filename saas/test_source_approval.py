@@ -63,7 +63,7 @@ class SourceApprovalTests(TestCase):
         self.assertIn(row["url"], message.body)
         self.assertIn(Signal.objects.get().ref, message.body)
         m.refresh_from_db()
-        m.due = now()
+        m.due = now() - timedelta(hours=1)
         m.save()
         with patch.object(channels, "collect", return_value=[dict(row, title="A revised title")]):
             self.assertEqual(jobs.scan(m.pk), "ok")
