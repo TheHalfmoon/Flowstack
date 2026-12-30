@@ -59,9 +59,12 @@ def validate(data):
         require(isinstance(comments,list) and len(comments)<=100 and all(short(s,2000) for s in comments),prefix+"Invalid comments")
     s={"watch":[],"memory":{},"outcomes":{},"feedback":[],"records":{},"log":[]}
     incoming=data.get("settings",{})
-    require(isinstance(incoming,dict) and set(incoming)<=s.keys(),"Invalid settings")
+    require(isinstance(incoming,dict) and set(incoming)<=s.keys()|{"watch_limit"},"Invalid settings")
     s.update(incoming)
     for k,v in s.items():
+        if k=="watch_limit":
+            require(type(v) is int and 1<=v<=500,"Watch limit must be between 1 and 500")
+            continue
         if k=="log":
             require(isinstance(v,list) and len(v)<=2000,"Invalid decision log")
             for item in v:
@@ -79,6 +82,7 @@ def validate(data):
     require(len(encode(s).encode())<=524288,"Settings exceed 512 KiB")
     require(type(data.get("demo",False)) is bool,"Invalid demo flag")
     s["watch"]=sorted(set(s["watch"]))
+    require(len(s["watch"])<=s.get("watch_limit",500),"Watch limit reached")
     return dict(rows=rows,settings=s,demo=data.get("demo",False) or any(urlsplit(x['source']).hostname.endswith(".example") for x in rows))
 
 def norm(s):
@@ -131,9 +135,16 @@ def ids(rows):return [r["id"] for r in rows]
 def creators(rows):
     output=[]
     for (a,p),rs in groups(rows,["account","platform"]).items():
-        count=sum(len(x["comments"]) for x in rs)
-        purchases=sum(s["label"]=="purchase" and s["source"]=="comment" for x in rs for s in x["signals"])
+        unique={}
+        for x in rs:
+            for s in x["signals"]:
+                if s["source"]!="comment":continue
+                key=(x["id"]," ".join(norm(s["text"]).split()))
+                if key[1]:unique[key]=unique.get(key,False) or s["label"]=="purchase"
+        count=len(unique)
+        purchases=sum(unique.values())
         output.append(dict(account=a,platform=p,comments=count,purchase=purchases,measure="comment_purchase_intent",confirmed_sales=None,
+                 raw_comments=sum(len(x["comments"]) for x in rs),unit="distinct wording per post",
                  score=round((1+purchases)/(2+count),5) if count else None,ids=ids(rs)))
     return sorted(output,key=lambda x:(-(x["score"] or 0),x["account"],x["platform"]))
 def trends(rows,end):
@@ -234,7 +245,9 @@ def operate(view,name,a):
         items.sort(key=lambda x:x["last_seen"],reverse=True)
     elif name=="watch":
         watch=set(s["watch"])
-        if a["action"]=="add":watch.add(a["brand"])
+        if a["action"]=="add":
+            require(a["brand"] in watch or len(watch)<s.get("watch_limit",500),"Watch limit reached")
+            watch.add(a["brand"])
         elif a["action"]=="remove":watch.discard(a["brand"])
         s["watch"]=sorted(watch);items=[dict(brand=b) for b in s["watch"]]
     elif name=="memory":

@@ -8,6 +8,9 @@ MAX_UPLOAD = 32 * 1024 * 1024
 REQUIRED = set("platform account id brand kind hook topic format published_at observed_at views source url".split())
 COUNTS = {"views","likes","shares","replies","saves","impressions","clicks"}
 OPTIONAL = (COUNTS-{"views"}) | {"visual","review","comments","caption","landing","cta","offer","product","text","audio","language","campaign","active"}
+DIMENSIONS={"brand_id","category_id","niche_id","category","niche","canonical_id","media_type",
+            "format_id","format_version","attribution","google_status"}
+OPTIONAL |= DIMENSIONS | {"retired","attribution_source"}
 STAMP = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:Z|[+-](?:0\d|1\d|2[0-3]):[0-5]\d)")
 
 def require(ok,reason):
@@ -45,12 +48,26 @@ def normalize(raw,table=False):
                 require(isinstance(x[k],str) and re.fullmatch("[0-9]{1,16}",x[k]),"Invalid "+k)
                 x[k]=int(x[k])
         if x["published_at"]=="":x["published_at"]=None
-        for k in {"comments","active"} & x.keys():x[k]=decode(x[k].encode())
+        for k in {"comments","active","retired"} & x.keys():x[k]=decode(x[k].encode())
     require(x["kind"] in ("video","image","carousel","ad","text"),"Invalid kind")
     ad=x["kind"]=="ad"
-    for k in x.keys()-COUNTS-{"observed_at","published_at","comments","active"}:
+    for k in x.keys()-COUNTS-{"observed_at","published_at","comments","active","retired"}:
         require(plain(x[k],128 if k in ("id","platform","account","brand","topic","format","language","campaign") else 2048),"Invalid "+k)
-    for k in ("url","source","landing"):
+    for k in DIMENSIONS & x.keys():require(plain(x[k],128),"Invalid "+k)
+    for k in ("category","niche"):
+        require(k+"_id" not in x or k in x,"Missing "+k+" label")
+    require(("format_id" in x)==("format_version" in x),"Use a versioned format ID")
+    if "retired" in x:require(type(x["retired"]) is bool and "format_id" in x,"Invalid retirement")
+    if "attribution" in x:
+        require(x["attribution"] in ("official","partner","uncertain"),"Invalid attribution")
+        if x["attribution"]=="official":require("attribution_source" in x,"Cite attribution")
+    if "media_type" in x:
+        allowed={"carousel":{"carousel"},"photo_sequence":{"image","carousel"},"reel":{"video"}}
+        require(x["kind"] in allowed.get(x["media_type"],set()),"Contradictory media type")
+    if "google_status" in x:
+        require(ad and x["platform"].casefold() in ("google","google ads")
+                and x["google_status"] in ("ENABLED","PAUSED","REMOVED"),"Invalid Google status")
+    for k in ("url","source","landing","attribution_source"):
         if k not in x:continue
         u=urlsplit(x[k])
         require(u.scheme=="https" and u.hostname and u.port!=0 and "@" not in u.netloc and not re.search(r"[\s\\]",x[k]),"Use plain HTTPS "+k)
@@ -112,7 +129,9 @@ def ingest(c,doc,table=False):
             ver=doc["sequences"][i] if restoring else seq
             require(type(ver) is int and 0<ver<2**63,"Invalid sequence")
             item=item_key(x); ref="o_"+digest([item,x["observed_at"]]); event=dumps(x)
-            facts=digest([x[k] for k in ("kind","brand","published_at","url")])
+            stable=[x[k] for k in ("kind","brand","published_at","url")]
+            if "brand_id" in x:stable.append(x["brand_id"])
+            facts=digest(stable)
             old=c.execute("SELECT facts FROM observations WHERE item=? LIMIT 1",(item,)).fetchone()
             require(not old or facts==old[0],"Conflicting post facts")
             prev=c.execute("SELECT event FROM observations WHERE ref=?",(ref,)).fetchone() if old else None
@@ -176,7 +195,7 @@ def project(events,archive=None,*,ordered=False):
         start=x["published_at"]
         pub=start[:10] if start else first_date
         age=(dt.datetime.fromisoformat(at.replace("Z","+00:00"))-dt.datetime.fromisoformat(start.replace("Z","+00:00"))).days if start else None
-        key=tuple(x[k] for k in ("platform","brand","account","kind"))+(age,)
+        key=tuple(x[k] for k in ("platform","brand","account","kind"))+(age,x.get("brand_id"))
         days=histories[key]
         prior=sorted(d for d in days if d<pub)[-12:]
         # Within a dense publication day, evidence is identical until a prior day changes.

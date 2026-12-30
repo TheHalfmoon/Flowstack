@@ -26,6 +26,23 @@ add("market","Find matches across evidence, accounts, URLs and customer words",
     {**SCOPE,"q":string(500),"offer":string(2048),"metric":enum("views","likes"),"kind":enum("ad","video","text","image","carousel"),"since":DAY,"through":DAY,
      "sort":enum("lift","views","date","velocity","days"),"minimum_lift":{"type":"number","minimum":0,"maximum":100000}},"",True)
 add("index","Rank categories, companies, products, hooks and formats",dict(**SCOPE,min_accounts=POS,group=enum("offer","topic","brand","format","family","product","platform","account","month","hour","kind")),"group",True)
+from discovery import MODES
+add("explore","Explore stable IDs, sources, formats, hooks, hours, daily metrics and 30-day view totals",
+    dict(mode=enum(*MODES),brand_id=ID,account=ID,platform=ID,topic=ID,as_of=DAY,
+         zone=enum("UTC","America/New_York","Asia/Riyadh")),"mode",True)
+add("watch_limit","Set this profile's local watch capacity. Existing targets cannot be evicted.",
+    dict(limit=dict(type="integer",minimum=1,maximum=500)),"limit")
+add("public_lookup","Explore four capped fictional public examples without using the profile as a source",
+    dict(method=enum("get_whats_working","get_working_formats","get_brand_snapshot","get_hook_examples"),
+         brand=ID,niche=ID,platform=ID,query=ID,type=ID,limit=POS),"method")
+add("research_ads","Compare a single ad provider with dated status evidence and failed scans",
+    dict(provider=enum("google","meta"),language=LANG,brand=ID,account=ID,q=string(500),as_of=DAY,
+         failed_scans=dict(type="array",items=DAY,minItems=1,maxItems=5,uniqueItems=True)),"provider",True)
+add("review_delivery","Preview an offline delivery exercise. Use JSON action preview, view or status",dict(command=string(8000)),"command")
+add("simulate_delivery","Record an explicitly approved simulation locally, with no external delivery",dict(command=string(8000)),"command")
+add("archive_month","Seal a profile-wide monthly report or return the identical edition",dict(month=string(7),language=LANG),"month")
+add("report_editions","List archived months or open an immutable citation",dict(month=string(7),citation=ID,language=LANG),"",True)
+add("watch_alerts","Acknowledge up to 100 new local watch matches once",{})
 add("history","Compare equal adjacent periods of published posts",dict(**SCOPE,niche=ID,format=ID,through=DAY,days=dict(type="integer",minimum=1,maximum=365)),"through")
 add("timeline","Chronological observations for an example",dict(id=ID),"id",True)
 add("discover_competitors","Order brands by topic overlap",dict(brand=ID),"brand",True)
@@ -169,6 +186,24 @@ def run(view,name,a):
                 if not hit:continue
                 item.update(hook=hit["hook"],source=hit["source"])
             items.append(item)
+    elif name=="watch_limit":
+        watches=view["settings"]["watch"]
+        require(len(watches)<=a["limit"],"Remove targets before lowering the watch limit")
+        view["settings"]["watch_limit"]=a["limit"]
+        items=[dict(limit=a["limit"],used=len(watches))]
+    elif name=="public_lookup":
+        from provider_live import lookup
+        reply=lookup(a["method"],{k:v for k,v in a.items() if k!="method"})
+        return dict(items=[reply],evidence=[],as_of=reply["as_of"])
+    elif name=="research_ads":
+        from ad_research import analyze
+        return analyze(archive.values() if archive else rows,a)
+    elif name in ("archive_month","report_editions","watch_alerts","review_delivery","simulate_delivery"):
+        import journal
+        items=journal.execute(view,name,a)
+    elif name=="explore":
+        from discovery import explore
+        items=explore(view,rows,a)
     elif name=="market":
         since=day(a.get("since","0001-01-01"));end=day(a.get("through","9999-12-31"))
         require(since<=end,"Reversed dates")
@@ -292,9 +327,12 @@ def run(view,name,a):
         require(root,"Set FLOWSTACK_MEDIA to a directory of reviewed media bundles")
         path=Path(root)/(hashlib.sha256(r["id"].encode()).hexdigest()+".json")
         require(path.is_file() and path.stat().st_size<10*1024*1024,"No attached analysis")
-        result=resolve(decode(path.read_bytes()),a.get("revision"),a.get("shot"))
+        bundle=decode(path.read_bytes())
+        result=resolve(bundle,a.get("revision"),a.get("shot"))
         require(result["observation"]==r["id"],"Media belongs to another observation")
-        items=[dict(result,id=r["id"])]
+        from opening_player import opening_timeline
+        full=resolve(bundle,a.get("revision")) if "shot" in a else result
+        items=[dict(result,id=r["id"],opening_timeline=opening_timeline(full))]
     elif name.startswith("generate_"):
         result=scenario(view,"ideas",a)
         plan=result["items"][0]
@@ -303,15 +341,13 @@ def run(view,name,a):
         plan["hypothesis"]=tr("Change only the opening and compare completion rates.","غيّر الافتتاحية فقط وقارن معدلات الإكمال.")
         plan["metric"]="completed_views / starts"
         if name=="generate_campaign":
-            plan["variants"]=[dict(opening=c["opening"],test_day=c["shoot_on"]) for c in plan["concepts"][:2]]
+            from campaign_lab import plan_pair
+            plan_pair(plan,tr)
         else:plan["concepts"]=plan["concepts"][:1]
         return result
     elif name=="compare_campaigns":
-        tests=[x for x in saved("record_test") if "campaign" not in a or x["campaign"]==a["campaign"]]
-        for (c,m,v),g in groups(tests,["campaign","metric","variant"]).items():
-            trials=sum(x["trials"] for x in g);y=sum(x["successes"] for x in g)
-            items.append(dict(campaign=c,metric=m,variant=v,successes=y,trials=trials,rate=round(y/trials,6),ids=ids(g)))
-        items.sort(key=lambda x:(x["campaign"],x["metric"],-x["rate"],x["variant"]))
+        from campaign_lab import results
+        items=results([x for x in saved("record_test") if "campaign" not in a or x["campaign"]==a["campaign"]])
     elif name=="export_report":
         if "only_brand" in a:
             brand=a["only_brand"]
@@ -358,6 +394,6 @@ def run(view,name,a):
         items=items[start:start+size]
         if start+size<meta["total"]:meta["next_offset"]=start+size
     for x in items:
-        if "id" in x:refs.append(x["id"])
+        if "id" in x and name not in ("review_delivery","simulate_delivery"):refs.append(x["id"])
         refs.extend(x.get("ids",[]));refs.extend(x.get("peers",[]))
     return dict(items=items,evidence=list(dict.fromkeys(refs)),as_of=view["as_of"],**meta)

@@ -36,10 +36,13 @@ class ResearchFilters(unittest.TestCase):
         self.assertEqual([(x["rank"],x["value"],x["accounts"]) for x in self.call("index",group="format",min_accounts=3)],[(1,"Across",3)])
         self.assertEqual(len(self.call("market",topic=rows[0]["topic"])),7)
         self.assertEqual([x["count"] for x in self.call("index",group="offer")],[4,3])
+        both={x["brand"]:x for x in self.call("compare_competitors",brands=["Atlas","Nova"])}
+        self.assertEqual(set(both),{"Atlas","Nova"})
         for b,offer,n in [("Atlas","Local",4),("Nova","Digital",3)]:
             hits=self.call("market",offer=offer)
             self.assertEqual(len(hits),n)
-            info,=self.call("compare_competitors",brands=[b])
+            info=both[b]
+            self.assertEqual({(x["raw_id"],x["hook"]) for x in hits},{(x["id"],x["hook"]) for x in rows if x["offer"]==offer})
             self.assertEqual({(x["id"],x["account"],x["date"]) for x in hits},
                              {(x["id"],x["account"],x["date"]) for x in info["sources"]})
             self.assertEqual(set(info["ids"]),{x["id"] for x in hits})

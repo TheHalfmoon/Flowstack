@@ -1,5 +1,34 @@
 # Engineering status
 
+**Release HOLD.** [Current component review](docs/evidence/matrix/current.md) · [CSV](docs/evidence/matrix/current.csv) · [Execution record](docs/evidence/continuous.md) · [External dependencies](docs/evidence/external.md)
+
+The implementation on work/continuous was independently checked at [0e4deb4f2](https://github.com/TheHalfmoon/Flowstack/tree/0e4deb4f2000032ceadadd405293f66a7ae6b158). The recorded run passed 145 memory-only checks, including 81 operations compared across three in-process interfaces. The 83-row review retains 15 historical results separately, credits 25 additional narrow local criteria and records 29 partial and 14 absent product capabilities. Historical checks and test-only services do not constitute present-day product qualification.
+
+|Work order|Progress following the research branch|Remaining evidence|
+|---|---|---|
+|FS02|Source and taxonomy identifiers, corrected observations, profile limits, durable editions, lineage-aware withdrawal|Large imports, concurrent writers and cross-database erasure policy|
+|FS03|Independent dated English and Arabic attention series, frozen holdout and error counts|Insufficient positives and no independent social-spike labels|
+|FS04|Bounded muted opening player with time-linked captions and keyboard interaction|Browser video and natural Saudi and mixed-speech cohorts|
+|FS05|Provider-separated ad timelines, duplicate-aware creator intent, weekly and monthly research, controlled creative comparisons|Human and installed bilingual interaction checks|
+|FS06|81 local tools, explicit write paths, offline example reader and host-bound membership controls|Real SDK and transport replay, trusted host integration and client-specific consent|
+|FS07|Carousel PNG crop review, opt-in diagnostics, local withdrawal and desktop package tests|Unsigned build artifacts from this source, native file panels and installed verification|
+|FS08|Daily public attention corpus, optional host-bound reader and local Postral proposal checks|Live social permissions, freshness and real disposable-profile Postral replay|
+|FS09|C, C++ and Rust daily scoring, differential generator, revision-bound report checks and 1M job|Compiled correctness and four-scale measured comparison|
+|FS10|Updated all 83 component assessments, including isolated policy, membership and delivery logic|All gaps in the current matrix remain explicit|
+|FS11|Single verification workflow for the successor PR, plus independent in-memory verification|Hosted and device gates, ordered review, final tree and separate distribution approval|
+
+The predecessor chain remains main ← engineering/support ← engineering/capacity ← engineering/research ← work/continuous. Use [Actions](https://github.com/TheHalfmoon/Flowstack/actions) for exact status. Delayed assignments affected all seven retained predecessor and base runs during the [reported incident](https://stspg.io/8nth7qgx66br). Checks on #2 and #3 also included canceled runs that contributed to a failure summary. The retained runs were queued and no reviews were recorded at inspection. Never count queued, skipped or canceled runs as passes.
+
+## Earlier checkpoints
+
+**Release HOLD.** Active work on work/continuous is based on research revision 160c0a1. The predecessor PRs remain #2, #3 and #4 in that order. The new branch does not dispatch platform jobs on every small push.
+
+- d0dfc17 added independent category and niche IDs, company identity and source deduplication, dated format versions, media subtypes, timezone bins, daily corrections and descriptive momentum.
+- f55050d added durable monthly report citations and local watch receipts. The memory suite passed 51 tests plus 76 dispatcher cases. The current archive is limited to 8 MiB and 500 editions. Tests verified a closed-month backfill, unchanged original content and rejection of a modified backup.
+- [The new public attention check](docs/evidence/attention-freeze.md) is separate from post-level accuracy. No paid service or remote posting is enabled.
+
+## Migration and previous work
+
 [Canonical repository](https://github.com/TheHalfmoon/Flowstack) · [Next work](CONTINUATION.md) · [Evidence](docs/evidence/README.md)
 
 **Release decision remains HOLD.** The application is usable for local evaluation. Complete product qualification is open. The first sanitized revision preserves V1 at [c69e74c](https://github.com/TheHalfmoon/Flowstack/commit/c69e74c30a2934c08ff47204ae67a8dd6b9df78d). V2 extends it without importing private history. See [Master Plan V2](docs/flowstack/Master-Plan-V2.md) and [all 83 criteria](docs/evidence/matrix/qualification.csv).

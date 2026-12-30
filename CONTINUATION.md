@@ -1,5 +1,19 @@
 # Continue engineering
 
+Read [current status](STATUS.md), [83 findings](docs/evidence/matrix/current.csv), [execution details](docs/evidence/continuous.md) and [external dependencies](docs/evidence/external.md). The active product source is [0e4deb4f2](https://github.com/TheHalfmoon/Flowstack/tree/0e4deb4f2000032ceadadd405293f66a7ae6b158). Documentation and qualification instrumentation follow that implementation. No local checkout or operator data is required to resume.
+
+1. Inspect [PR 2](https://github.com/TheHalfmoon/Flowstack/pull/2), [PR 3](https://github.com/TheHalfmoon/Flowstack/pull/3), [PR 4](https://github.com/TheHalfmoon/Flowstack/pull/4) and the successor from work/continuous. Use the head and merge SHA of each run. Await successful required checks and reviews before integrating in order. Revalidate after each base change. Preserve history without force pushes.
+2. Inspect the hosted platform, acceptance, historical replay and two distinct scale experiments already requested. Preserve the small aggregate results and hashes before the one-day artifacts expire. Never interpret historical or uncompiled cases as performance of the current native implementation. Avoid duplicate dispatches.
+3. Reproduce the component gate with python -B tools/check_public.py. Run python -B -m unittest discover -s tests -v, the founder evaluator suite, then the dedicated SDK, CLI, browser, FFmpeg and installed workflows. Verify the full merged public archive against the final commit. Keep browser and hardware evidence separate from in-process results.
+4. Review provisional benchmark adoption and output limits with measured peak process bytes, exact result hashes and full path p95. Exercise cancellation, RTL, native file open/save, concurrent caps at two and five hundred, data retention and authorized restore across the installed clients.
+5. Keep the local-only work separate from authenticated services. Preserve the original evaluation rules for real social outcomes and ASR. Use only approved independent labels. The public attention series did not meet the positive-count minimum. No release, commercial activation, message, posting or payment is authorized.
+
+## Prior work
+
+Start with the head of work/continuous. Preserve the chain main ← engineering/support ← engineering/capacity ← engineering/research. Inspect existing jobs before requesting another. Use the pinned [public series design](docs/evidence/attention-freeze.md) and keep independent task branches separate until their changes are reviewed and tested together. Record the working tree and all open requirements against the historical 83-component baseline.
+
+## Earlier verification instructions
+
 1. Check the latest GitHub Actions run for the current branch and the [83-component register](docs/evidence/matrix/qualification.csv). Preserve the historical snapshot. Record any new component decisions in the next release evidence.
 2. On a remote branch, run the Python suites and the actual client checks in the CI workflow. Keep public runner inputs synthetic or independently licensed. Verify fresh checkout, application startup, installed behavior and all cited IDs.
 3. Prioritize unresolved local research and export features in FS10. Supply an independent acceptance test and a precise result for each change. The original Deep REA dashboard remains a historical snapshot.

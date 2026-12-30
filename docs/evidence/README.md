@@ -1,5 +1,7 @@
 # Evidence index
 
+[Current 83-component matrix](matrix/current.md) · [CSV](matrix/current.csv) · [Continuous engineering evidence](continuous.md) · [External dependencies](external.md)
+
 The [FS00–FS11 summary](../../STATUS.md) references the [original work orders](../flowstack/v2/input/Plan.md). [Component decisions](matrix/README.md) include a gap and action per item. [Machine-readable record](release.json) identifies the historical build, checks and commands. The incoming snapshot identifiers refer to the original private staging process. They are trace labels and are not GitHub checkout instructions.
 
 - [Architecture and controls](../flowstack/Master-Plan-V2.md), [V1 review](../flowstack/egm/consolidated_review_report.md), [V2 review](../flowstack/v2/egm/consolidated_review_report.md)

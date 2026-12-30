@@ -10,8 +10,6 @@ from app import serve
 from operations import ALIASES
 from scenario_fixture import dataset
 from test_media import _record
-from mcp import ClientSession,StdioServerParameters
-from mcp.client.stdio import stdio_client
 
 def seed(path):
     s=Store(path)
@@ -30,9 +28,12 @@ def cases(row,ad):
               watch=dict(action="add",**brand),memory=dict(action="save",key="audience",value="Travel"),
               outcome=dict(format="Comparison",status="tested"),feedback=dict(message="local note"),snapshot=brand,
               sprint=product,get_evidence=hit,save_brand=dict(**brand,product="Cup",audience="Travel"),bookmark=hit,
-              remove_bookmark=hit,market=dict(q="هل",limit=3),index=dict(group="hour"),history=dict(through="2026-12-16"),
+              remove_bookmark=hit,review_delivery=dict(command='{"action":"preview","payload":{"kind":"feedback","message":"Desk test"}}'),
+              simulate_delivery=dict(command='{"action":"preference","account":"test","stream":"weekly","enabled":true,"approved":true}'),
+              archive_month=dict(month="2026-12"),report_editions=dict(month="2026-12"),explore=dict(mode="reach"),market=dict(q="هل",limit=3),index=dict(group="hour"),history=dict(through="2026-12-16"),
               timeline=dict(id=ad),discover_competitors=brand,compare_competitors=two,creator_fit=dict(query="Travel"),
-              analyze_ad=dict(id=ad),explain_recommendation=hit,breakdown=hit,analyze_video=dict(**hit,shot=2),
+              watch_limit=dict(limit=42),public_lookup=dict(method="get_brand_snapshot",brand="Sage",limit=99),
+              research_ads=dict(provider="meta",language="ar"),analyze_ad=dict(id=ad),explain_recommendation=hit,breakdown=hit,analyze_video=dict(**hit,shot=2),
               generate_creative_brief=product,generate_content_calendar=product,generate_campaign=product,
               record_test=dict(**hit,campaign="Mugs",variant="A",hypothesis="Open quickly",metric="click",successes=2,trials=10,date="2026-12-10"),
               save_template=dict(title="Demo",pattern="Try {{product}} for {{audience}}"),
@@ -46,13 +47,21 @@ def facts(name,r):
     items=r["items"]
     assert items,(name,r)
     x=items[0]
+    if name in ("archive_month","report_editions"):assert x["number"]==1 and x["count"]>=30
+    if name=="watch_alerts":assert x["brand"]=="Atlas"
+    if name=="explore":assert x["days"]==30 and x["measured"]>=1
     if name=="market":assert r["total"]==31 and len(items)==3 and r["next_offset"]==3
     if name=="history":assert sum(i["count"] for i in items)>0
     if name=="compare_campaigns":assert x["rate"]==0.2
     if name=="fill_template":assert x["text"]=="Try Coffee for Students"
     if name=="save_deck":assert len(x["slides"].splitlines())==2
     if name=="analyze_comments":assert any(z["text"]=="كم السعر؟" for q in items for z in q["quotes"])
-    if name=="analyze_video":assert x["spoken"]==["cup"]
+    if name=="analyze_video":assert x["spoken"]==["cup"] and x["opening_timeline"]["duration"]==3
+    if name in ("review_delivery","simulate_delivery"):assert x["simulated"] is True
+    if name=="watch_limit":assert x["limit"]==42
+    if name=="public_lookup":
+        assert x["status"]=="synthetic" and len(x["items"])==8 and not r["evidence"] and all(z["brand"]=="Sage" for z in x["items"])
+    if name=="research_ads":assert x["provider"]=="meta" and x["profitability"] is None and len(x["evidence"])>=1
     if name=="analyze_ad":assert x["days"]==6 and x["profitability"] is None
     if name=="discover_competitors":assert x["brand"]=="Nova"
     if name=="timeline":assert len(items)==2
@@ -67,6 +76,8 @@ def facts(name,r):
     return r
 
 async def check(tmp,installed):
+    from mcp import ClientSession,StdioServerParameters
+    from mcp.client.stdio import stdio_client
     one=seed(tmp/"m.db");two=seed(tmp/"a.db");three=seed(tmp/"c.db")
     rows=one.request("state")["rows"];leader=rows[0]
     ad=next(x for x in rows if x["raw_id"]=="bounded")
