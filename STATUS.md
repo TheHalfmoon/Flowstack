@@ -46,3 +46,9 @@ FS10 report exports now derive their HTML and Markdown totals from one calculati
 For FS06, approved UI writes to the local call route now carry a UUID. A single retry after a lost reply can acknowledge the original transaction without applying it again. A changed request and a missing approval are rejected. The service retains only UUID, request fingerprint and commit revision within the most recent 1,024 profile revisions. Clearing or replacing the profile clears receipts. This does not provide delivery guarantees for an external service.
 
 For FS07 and FS11, tests/installed_mac.py launches the actual installed WKWebView app with a new temporary profile. It checks example loading, English, Arabic RTL, navigation, a cited record and SQLite integrity after exit. Native execution and release signing remain open. The in-memory subset passed 32 tests including a simulated lost response and a reopened store. The Actions job must independently exercise disk persistence, concurrency and the browser.
+
+## Creative research and handoff
+
+FS05, FS06 and FS10 add editable opening templates, guarded substitution and UTF-8 downloads. Text analysis retains exact source ranges in Unicode code points. The audience view distinguishes estimated intent, unknown sales and unscored creators. The wording dialog pairs quotes with unsent reply suggestions. The local contract has 72 operations including aliases. The in-memory suite passed 43 checks and all 72 cases reached the protocol dispatcher with the expected fixture results. These use memory SQLite and a synthetic media attachment. Actual SDK stdio, HTTP, CLI and browser transport agreement on this change still require hosted tests.
+
+See [post-migration checks](docs/evidence/follow-up.md) for specific checks, limitations and the review order. Historical measurements and the original 83-row register remain unchanged.

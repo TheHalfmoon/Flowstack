@@ -47,6 +47,9 @@ def verify(root,artifacts):
             form("history",days=7,through="2026-12-16")
             assert p.locator("#deskResults article").count()==2
             nav("studio")
+            form("save_template",title="Coffee",pattern="{{product}} for {{audience}}")
+            with p.expect_download() as dl:form("fill_template",product="Coffee",audience="مسافرون")
+            assert dl.value.path().read_text(encoding="utf8")=="Coffee for مسافرون"
             form("record_test",campaign="Holiday",variant="A",metric="clicks",hypothesis="Shorter",successes=2,trials=10,date="2026-12-16")
             p.select_option('[data-task=save_deck] [name=direction]','rtl')
             form("save_deck",title="تجربة",slides="<strong>one</strong>\ntwo")

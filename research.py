@@ -31,7 +31,7 @@ add("timeline","Chronological observations for an example",dict(id=ID),"id",True
 add("discover_competitors","Order brands by topic overlap",dict(brand=ID),"brand",True)
 add("compare_competitors","Compare scale and prior-relative views",dict(brands=dict(type="array",items=ID,minItems=1,maxItems=5,uniqueItems=True)),"brands")
 add("creator_fit","Compare creator relevance and observed buying questions",dict(**SCOPE,query=string(256)),"query",True)
-add("analyze_comments","Group typed comments and reviews with exact quotes",dict(**SCOPE,id=ID),"",True)
+add("analyze_comments","Group typed comments and reviews with exact quotes",dict(**SCOPE,id=ID,language=LANG),"",True)
 add("detect_trends","Compare recent and prior topic activity",SCOPE,"",True)
 add("analyze_ad","Inspect an ad and compare related creative",dict(id=ID),"id")
 add("explain_recommendation","Reconstruct a baseline and identify counterexamples",dict(id=ID),"id")
@@ -43,10 +43,28 @@ add("record_test","Store one variant’s controlled test result",dict(id=ID,camp
     "id campaign variant hypothesis metric successes trials date")
 add("get_campaign_results","Retrieve observed test outcomes",dict(campaign=ID),"",True)
 add("compare_campaigns","Compare weighted rates per metric and variant",dict(campaign=ID),"",True)
+add("save_template","Save an editable opening with named slots",dict(title=ID,pattern=string(1000)),"title pattern")
+add("fill_template","Render a complete local opening",dict(title=ID,product=ID,audience=ID,topic=ID),"title")
 add("save_deck","Save a locally editable text carousel",dict(title=ID,slides=string(2000),id=ID,direction=enum("rtl","ltr")),"id title slides")
 add("decks","List saved slide decks with attribution",{})
 add("export_report","Produce a weekly report in Markdown or HTML",dict(language=LANG,format=enum("markdown","html"),only_brand=ID))
 add("create_postral_draft","Prepare a pending proposal for operator transfer",dict(id=ID,postral_brand=string(100),account=enum("x","threads"),body=string(2000)),"id postral_brand account body")
+
+def slots(pattern):
+    names=re.findall(r"\{\{(product|audience|topic)\}\}",pattern)
+    rest=re.sub(r"\{\{(product|audience|topic)\}\}","",pattern)
+    require(names and "{" not in rest and "}" not in rest,"Use {{product}}, {{audience}} or {{topic}}")
+    return sorted(set(names))
+
+def text_spans(text):
+    # Exact Unicode scalar offsets into the original text. No automatic truth judgment.
+    spans=[]
+    for hit in re.finditer(r"[^\n\r.!?؟]+[.!?؟]*|[.!?؟]+",text):
+        piece=hit.group().strip()
+        if piece:
+            start=hit.start()+len(hit.group())-len(hit.group().lstrip())
+            spans.append(dict(start=start,end=start+len(piece),text=piece))
+    return spans
 
 def validate_records(records):
     from engine import check,day
@@ -54,18 +72,19 @@ def validate_records(records):
     for key,row in records.items():
         require(isinstance(row,dict) and isinstance(key,str),"Invalid record")
         name=key.split("/",1)[0]
-        require(name in ("save_brand","bookmark","save_deck","record_test"),"Invalid record type")
+        require(name in ("save_brand","bookmark","save_deck","record_test","save_template"),"Invalid record type")
         check(name,row)
         require(key==record_key(name,row),"Invalid record identity")
         if name=="record_test":
             day(row["date"]);require(row["successes"]<=row["trials"],"Successes exceed trials")
+        if name=="save_template":slots(row["pattern"])
         if name=="save_deck":require(2<=len([s for s in row["slides"].splitlines() if s.strip()])<=12,"Use 2 to 12 nonempty slides")
         if name=="save_brand" and "website" in row:
             from urllib.parse import urlsplit
             host=urlsplit(row["website"])
             require(host.scheme=="https" and host.hostname and "@" not in host.netloc,"Use an HTTPS website")
 def record_key(name,row):
-    keys={"save_brand":["brand"],"bookmark":["id"],"save_deck":["title"],"record_test":["campaign","metric","variant","date","id"]}
+    keys={"save_brand":["brand"],"bookmark":["id"],"save_deck":["title"],"save_template":["title"],"record_test":["campaign","metric","variant","date","id"]}
     return name+"/"+digest([row[k] for k in keys[name]])
 
 def summary(rows):
@@ -116,7 +135,7 @@ def run(view,name,a):
     lang=a.get("language","en")
     tr=lambda en,ar:ar if lang=="ar" else en
     items=[];refs=[];meta={}
-    if name in ("save_brand","bookmark","save_deck","record_test"):
+    if name in ("save_brand","bookmark","save_deck","record_test","save_template"):
         key=record_key(name,a)
         if name=="record_test":require(key not in prefs or prefs[key]==a,"Use a distinct test or date")
         if name=="save_brand":
@@ -130,6 +149,15 @@ def run(view,name,a):
                     view["settings"]["memory"].pop("local.brandDraft")
             if "handle" in a:require(re.fullmatch(r"@?[\w.-]+",a["handle"]),"Check handle")
         prefs[key]=dict(a);items=[a]
+    elif name=="fill_template":
+        template=prefs.get(record_key("save_template",a))
+        require(template is not None,"Unknown template")
+        body=template["pattern"]
+        for key in slots(body):
+            require(key in a and all(c not in a[key] for c in "{}"),"Unresolved variable "+key)
+            body=body.replace("{{"+key+"}}",a[key])
+        require("{" not in body and "}" not in body,"Unresolved template")
+        items=[dict(title=a["title"],text=body)]
     elif name=="remove_bookmark":
         items=[dict(removed=prefs.pop(record_key("bookmark",a),None) is not None)]
     elif name in ("saved","profiles","decks","get_campaign_results"):
@@ -224,7 +252,12 @@ def run(view,name,a):
             unique={}
             for msg in v:
                 unique.setdefault((msg["source"]," ".join(norm(msg["text"]).split())),msg)
-            items.append(dict(label=k,count=len(unique),occurrences=len(v),quotes=list(unique.values())[:20],
+            quotes=list(unique.values())[:20]
+            reply={"purchase":tr("Which size or option are you looking for?","ما المقاس أو الخيار الذي تريده؟"),
+                   "objection":tr("What would make this work better for you?","ما الذي قد يجعل هذا الخيار أنسب لك؟"),
+                   "question":tr("Which detail would you like us to demonstrate?","أي تفصيل تريد أن نوضحه عمليًا؟")}.get(k,tr("Thank you for sharing your experience.","شكرًا لمشاركة تجربتك."))
+            items.append(dict(label=k,count=len(unique),occurrences=len(v),quotes=quotes,
+                              suggestions=[dict(quote_index=i,draft=reply) for i in range(len(quotes))],
                               ids=list(dict.fromkeys(msg["id"] for msg in v))))
     elif name=="detect_trends":
         items=trends(rows,day(view["as_of"])) if rows else []
@@ -245,7 +278,10 @@ def run(view,name,a):
     elif name=="breakdown":
         text=r.get("text") or r.get("caption") or r["hook"]
         parts=[s.strip() for s in re.split(r"(?<=[؟.!?])\s+|\n+",text) if s.strip()]
-        items=[dict(id=r["id"],opening=parts[0],body=parts[1:],visual=r["visual"],audio=r.get("audio"),
+        spans=text_spans(text)
+        items=[dict(id=r["id"],opening=parts[0],body=parts[1:],spans=spans,offset_unit="unicode_codepoint",
+                    text_field="text" if r.get("text") else "caption" if r.get("caption") else "hook",
+                    visual=None if r["kind"]=="text" else r["visual"],audio=None if r["kind"]=="text" else r.get("audio"),
                     cta=r.get("cta"),family=r["family"],format=r["format"],
                     prompts=[tr("What changes when you try","ما الذي يتغيّر عندما تجرّب")+" "+r["topic"]+tr("?","؟"),
                              tr("See the difference in","شاهد الفرق في")+" "+r["topic"]])]

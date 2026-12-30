@@ -37,7 +37,13 @@ function deskPanel(k){
  }
  if(k==='studio'&&state.rows.length){
   const tests=recordList('record_test'),decks=recordList('save_deck');
-  return wrap(T('Creative tests','الاختبارات الإبداعية'),formDesk('record_test',idChoice()+field('campaign','Campaign','الحملة')+field('variant','Variant','النسخة')+field('hypothesis','Hypothesis','الفرضية','text',500)+field('metric','Metric','المقياس')+field('successes','Successes','النجاحات','number')+field('trials','Trials','المحاولات','number')+field('date','Date','التاريخ','date',10,true,state.as_of),T('Log result','سجّل النتيجة'))+
+  const templates=recordList('save_template');
+  return wrap(T('Opening templates','قوالب الافتتاحية'),
+   hint(T('Use one or more slots. For example, Try {{product}} for {{audience}}. The third slot is {{topic}}.','استخدم متغيرًا أو أكثر. مثال، جرّب {{product}} مع {{audience}}. المتغير الثالث هو {{topic}}.'))+
+   formDesk('save_template',field('title','Template name','اسم القالب')+'<label>'+T('Opening','الافتتاحية')+'<textarea required name="pattern" dir="auto" maxlength="1000"></textarea></label>',T('Save template','حفظ القالب'))+
+   templates.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+b(x.pattern)+btn('data-desk="edit-template" data-pos="'+i+'"',T('Edit','تحرير'))+'</article>').join('')+
+   (templates.length?formDesk('fill_template',select('title',T('Template','القالب'),templates.map(x=>x.title))+field('product','Product','المنتج','text',128,false)+field('audience','Audience','الجمهور','text',128,false)+field('topic','Topic','الموضوع','text',128,false),T('Download opening','تنزيل الافتتاحية')):''))+
+  wrap(T('Creative tests','الاختبارات الإبداعية'),formDesk('record_test',idChoice()+field('campaign','Campaign','الحملة')+field('variant','Variant','النسخة')+field('hypothesis','Hypothesis','الفرضية','text',500)+field('metric','Metric','المقياس')+field('successes','Successes','النجاحات','number')+field('trials','Trials','المحاولات','number')+field('date','Date','التاريخ','date',10,true,state.as_of),T('Log result','سجّل النتيجة'))+
    tests.map(t=>'<article>'+detailBtn(t.id,b(t.campaign)+' · '+b(t.variant))+' '+b(t.metric)+' · '+fmt(t.successes)+' / '+fmt(t.trials)+' · '+fmt(100*t.successes/t.trials)+'%'+hint(b(t.hypothesis)+' · '+b(t.date))+'</article>').join(''))+
   wrap(T('Carousel editor','محرّر الشرائح'),formDesk('save_deck',idChoice()+field('title','Deck title','عنوان المجموعة')+select('direction',T('Reading direction','اتجاه القراءة'),[['rtl',T('Right to left','من اليمين إلى اليسار')],['ltr',T('Left to right','من اليسار إلى اليمين')]],T('ltr','rtl'))+'<label>'+T('One slide per line, 2–12 slides','شريحة في كل سطر من ٢ إلى ١٢')+'<textarea required rows="3" maxlength="2000" name="slides"></textarea></label>',T('Save slides','حفظ الشرائح'))+
    decks.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+btn('data-desk="deck" data-pos="'+i+'"',T('Edit','تحرير'))+btn('data-desk="slides" data-pos="'+i+'"',T('Open slideshow','فتح الشرائح'))+'</article>').join(''))+
@@ -90,6 +96,7 @@ document.addEventListener('submit',e=>{
    if(args.q)args.q=args.q.trim();return deskSearch({...args,limit:12})
   }
   const x=await call(op,args);
+  if(op==='fill_template')return textFile(x.items[0].text,'text/plain;charset=utf-8','Flowstack-opening.txt');
   if(op==='create_postral_draft')return download(x.items[0],'postral-pending');
   if(op==='index'||op==='history'){
    $('#deskResults').innerHTML=x.items.map(g=>'<article><div class="row"><strong>'+b(g.value==='unknown'?T('Unknown','غير معروف'):g.value??(g.period==='current'?T('Current','الحالية'):T('Previous','السابقة')))+'</strong>'+fmt(g.count)+' '+T('examples','مثال')+'</div>'+hint(T('Median views','وسيط المشاهدات')+' · '+fmt(g.median_views)+' · '+T('Median lift','وسيط الأداء')+' · '+fmt(g.median_lift))+hint((g.rank?'#'+fmt(g.rank)+' · ':'')+fmt(g.accounts)+' '+T('accounts','حسابات')+' · '+fmt(g.outliers)+' '+T('standouts','منشورات متفوقة')+(g.formats!=null?' · '+fmt(g.formats)+' '+T('formats','قوالب'):''))+(g.coverage?coverageDetails(g):'')+(g.ids.length?detailBtn(g.ids[0],T('See evidence','عرض الدليل')):'')+'</article>').join('')||empty();
@@ -113,6 +120,17 @@ document.addEventListener('click',e=>{
  if(d.desk==='unmark'){await call('remove_bookmark',{id:d.ref});return saved()}
  if(d.desk==='retry')return deskSearch(retryQuery);
  if(d.desk==='more')return deskSearch({...deskQuery,offset:Number(d.at)});
+ if(d.desk==='wording'){
+  const args={id:d.ref,language:T('en','ar')},post=(await call('breakdown',args)).items[0];
+  const groups=(await call('analyze_comments',args)).items;
+  const spans=post.spans.map(s=>'<li>'+b(s.text)+' <small dir="ltr">['+s.start+', '+s.end+')</small></li>').join('');
+  const pairs=groups.map(g=>g.quotes.map((q,i)=>'<article class="desk-grid"><div><strong>'+T('Original quote','النص الأصلي')+'</strong><p>'+b(q.text)+'</p><small>'+token(q.source)+' · '+b(q.id)+'</small></div><div><strong>'+T('Suggested reply · unsent','رد مقترح · لم يُرسل')+'</strong><p>'+b(g.suggestions[i].draft)+'</p></div></article>').join('')).join('');
+  return modal(T('Wording and replies','النص والردود'),hint(T('Source character ranges. End positions are excluded.','مواضع النص الأصلي. موضع النهاية غير مشمول.'))+'<ol>'+spans+'</ol>'+pairs)
+ }
+ if(d.desk==='edit-template'){
+  const el=$('[data-task="save_template"]'),row=recordList('save_template')[d.pos];
+  el.elements.title.value=row.title;el.elements.pattern.value=row.pattern;el.elements.pattern.focus();return
+ }
  if(d.desk==='deck'||d.desk==='profile'){
   const op=d.desk==='deck'?'save_deck':'save_brand',el=$('[data-task="'+op+'"]'),row=recordList(op)[d.pos];
   el.reset();for(const [key,value] of Object.entries(row))el.elements.namedItem(key).value=value;

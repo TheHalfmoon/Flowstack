@@ -133,7 +133,7 @@ def creators(rows):
     for (a,p),rs in groups(rows,["account","platform"]).items():
         count=sum(len(x["comments"]) for x in rs)
         purchases=sum(s["label"]=="purchase" and s["source"]=="comment" for x in rs for s in x["signals"])
-        output.append(dict(account=a,platform=p,comments=count,purchase=purchases,
+        output.append(dict(account=a,platform=p,comments=count,purchase=purchases,measure="comment_purchase_intent",confirmed_sales=None,
                  score=round((1+purchases)/(2+count),5) if count else None,ids=ids(rs)))
     return sorted(output,key=lambda x:(-(x["score"] or 0),x["account"],x["platform"]))
 def trends(rows,end):

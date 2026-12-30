@@ -44,6 +44,37 @@ class ResearchFilters(unittest.TestCase):
                              {(x["id"],x["account"],x["date"]) for x in info["sources"]})
             self.assertEqual(set(info["ids"]),{x["id"] for x in hits})
 
+    def test_text_and_quotes(self):
+        raw="  ٣ أيام.\n  Two sizes!  "
+        row=dict(self.rows[0],kind="text",text=raw.strip(),comments=["  How much?  ".strip()])
+        self.load([row])
+        key=self.db.request("state")["rows"][0]["id"]
+        post,=self.call("breakdown",id=key)
+        self.assertEqual([row["text"][s["start"]:s["end"]] for s in post["spans"]],["٣ أيام.","Two sizes!"])
+        self.assertIsNone(post["visual"])
+        self.assertIsNone(post["audio"])
+        group,=self.call("analyze_comments",id=key,language="ar")
+        self.assertEqual(group["quotes"],[{"text":"How much?","source":"comment","id":key}])
+        self.assertEqual(set(group["suggestions"][0]),{"draft","quote_index"})
+        self.assertIn("؟",group["suggestions"][0]["draft"])
+        creator,=self.call("creators")
+        self.assertEqual(creator["measure"],"comment_purchase_intent")
+        self.assertIsNone(creator["confirmed_sales"])
+
+    def test_templates(self):
+        def put(pattern):
+            return self.db.request("call",dict(**self.db.request("token"),approve=True,name="save_template",
+                                               arguments=dict(title="One",pattern=pattern)))
+        with self.assertRaises(ValueError):put("{{bad}}")
+        put("{{product}} for {{audience}}")
+        with self.assertRaises(ValueError):self.call("fill_template",title="One",product="Tea")
+        with self.assertRaises(ValueError):self.call("fill_template",title="One",product="Tea",audience="{{topic}}")
+        result,=self.call("fill_template",title="One",product="Tea",audience="مسافرون")
+        self.assertEqual(result["text"],"Tea for مسافرون")
+        put("{{audience}}؟")
+        edited,=self.call("fill_template",title="One",audience="مسافرون")
+        self.assertEqual(edited["text"],"مسافرون؟")
+
     def test_windows(self):
         rows=[dict(r,topic="كوب",views=400 if i==4 else 100) for i,r in enumerate(self.rows)]
         self.load(rows+[dict(rows[4],id="other",topic="كوب شاي",account="other")])

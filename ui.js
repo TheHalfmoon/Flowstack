@@ -125,7 +125,7 @@ function audience(){
  hint(T('Keyword estimates. Check the original wording.','تقديرات بالكلمات المفتاحية. راجع النص الأصلي.'))+
  (signals.slice(offset,offset+20).map(([x,r])=>signal(x,r)).join('')||empty())+
  (offset?btn('data-move="-20"',T('Previous','السابق')):'')+(offset+20<signals.length?btn('data-move="20"',T('Next','التالي')):''))+'</div><div>'+
- wrap(T('Creator signals','إشارات صناع المحتوى'),hint(T('Purchase signals / comments · smoothed score','إشارات الشراء / التعليقات · المؤشر المعدل'))+ (state.creators.map(x=>btn('data-account="'+esc(x.account)+'" data-platform="'+esc(x.platform)+'"',b(x.account)+' · '+b(x.platform)+'<strong>'+fmt(x.purchase)+' / '+fmt(x.comments)+' · '+fmt(x.score)+'</strong>','note')).join('')||empty()))+'</div></div>'
+ wrap(T('Creator signals','إشارات صناع المحتوى'),hint(T('Estimated intent from comments. Sales are unknown.','نية شراء تقديرية من التعليقات. لا تتوفر بيانات المبيعات.'))+ (state.creators.map(x=>btn('data-account="'+esc(x.account)+'" data-platform="'+esc(x.platform)+'"',b(x.account)+' · '+b(x.platform)+'<strong>'+fmt(x.purchase)+' / '+fmt(x.comments)+' · '+(x.score==null?T('Unscored','بلا تقييم'):fmt(x.score))+'</strong>','note')).join('')||empty()))+'</div></div>'
 }
 function brands(){
  const watch=state.settings.watch;
@@ -193,6 +193,7 @@ async function details(id){
  <code dir="ltr">${esc(r.url||r.source)}</code>
  ${r.raw_id?hint(b(r.raw_id)+' · '+b(r.observed_at)+' · '+T('Matched age in days','العمر بالأيام')+' '+fmt(r.age_day)):''}
  ${btn('data-mark="'+esc(r.id)+'"',icon('pin')+T('Save evidence','حفظ الدليل'))}
+ ${r.signals.length||r.kind==='text'?btn('data-desk="wording" data-ref="'+esc(r.id)+'"',T('Inspect wording and replies','راجع النص والردود')):''}
  ${r.signals.map(x=>signal(x,r)).join('')}
  <h3>${T('Earlier observations','السجلات السابقة')}</h3>${listing(r.peers.map(id=>rowsById.get(id)).filter(Boolean))+r.peers.filter(id=>!rowsById.has(id)).map(id=>detailBtn(id,b(id))).join("")}`)
 }
@@ -211,7 +212,7 @@ async function request(path,body,signal){
  if(!res.ok||x.error)throw Error(x.error||res.status);
  return x
 }
-const writes=new Set(['save_brand','bookmark','remove_bookmark','record_test','save_deck','feedback','outcome','watch','memory']);
+const writes=new Set(['save_template','save_brand','bookmark','remove_bookmark','record_test','save_deck','feedback','outcome','watch','memory']);
 async function call(name,args){
  const body={name,arguments:args,approve:true};
  const changing=writes.has(name)&&!(name==='memory'&&args.action==='read')&&!(name==='watch'&&args.action==='list');
