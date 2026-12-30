@@ -23,15 +23,15 @@ add("bookmark","Save one observation",dict(id=ID,note=string(500)),"id")
 add("remove_bookmark","Remove a saved observation",dict(id=ID),"id")
 add("saved","Saved observations and notes",{},"",True)
 add("market","Find matches across evidence, accounts, URLs and customer words",
-    {**SCOPE,"q":string(500),"kind":enum("ad","video","text","image","carousel"),"since":DAY,"through":DAY,
+    {**SCOPE,"q":string(500),"offer":string(2048),"metric":enum("views","likes"),"kind":enum("ad","video","text","image","carousel"),"since":DAY,"through":DAY,
      "sort":enum("lift","views","date","velocity","days"),"minimum_lift":{"type":"number","minimum":0,"maximum":100000}},"",True)
-add("index","Rank categories, companies, products, hooks and formats",dict(**SCOPE,group=enum("topic","brand","format","family","product","platform","account","month","hour","kind")),"group",True)
-add("history","Compare equal adjacent periods of published posts",dict(**SCOPE,through=DAY,days=dict(type="integer",minimum=1,maximum=365)),"through")
+add("index","Rank categories, companies, products, hooks and formats",dict(**SCOPE,min_accounts=POS,group=enum("offer","topic","brand","format","family","product","platform","account","month","hour","kind")),"group",True)
+add("history","Compare equal adjacent periods of published posts",dict(**SCOPE,niche=ID,format=ID,through=DAY,days=dict(type="integer",minimum=1,maximum=365)),"through")
 add("timeline","Chronological observations for an example",dict(id=ID),"id",True)
 add("discover_competitors","Order brands by topic overlap",dict(brand=ID),"brand",True)
 add("compare_competitors","Compare scale and prior-relative views",dict(brands=dict(type="array",items=ID,minItems=1,maxItems=5,uniqueItems=True)),"brands")
 add("creator_fit","Compare creator relevance and observed buying questions",dict(**SCOPE,query=string(256)),"query",True)
-add("analyze_comments","Group typed comments and reviews with exact quotes",dict(**SCOPE,id=ID),"",True)
+add("analyze_comments","Group typed comments and reviews with exact quotes",dict(**SCOPE,id=ID,language=LANG),"",True)
 add("detect_trends","Compare recent and prior topic activity",SCOPE,"",True)
 add("analyze_ad","Inspect an ad and compare related creative",dict(id=ID),"id")
 add("explain_recommendation","Reconstruct a baseline and identify counterexamples",dict(id=ID),"id")
@@ -43,10 +43,28 @@ add("record_test","Store one variant’s controlled test result",dict(id=ID,camp
     "id campaign variant hypothesis metric successes trials date")
 add("get_campaign_results","Retrieve observed test outcomes",dict(campaign=ID),"",True)
 add("compare_campaigns","Compare weighted rates per metric and variant",dict(campaign=ID),"",True)
-add("save_deck","Save a locally editable text carousel",dict(title=ID,slides=string(2000),id=ID),"id title slides")
+add("save_template","Save an editable opening with named slots",dict(title=ID,pattern=string(1000)),"title pattern")
+add("fill_template","Render a complete local opening",dict(title=ID,product=ID,audience=ID,topic=ID),"title")
+add("save_deck","Save a locally editable text carousel",dict(title=ID,slides=string(2000),id=ID,direction=enum("rtl","ltr")),"id title slides")
 add("decks","List saved slide decks with attribution",{})
-add("export_report","Produce a weekly report in Markdown or HTML",dict(language=LANG,format=enum("markdown","html")))
+add("export_report","Produce a weekly report in Markdown or HTML",dict(language=LANG,format=enum("markdown","html"),only_brand=ID))
 add("create_postral_draft","Prepare a pending proposal for operator transfer",dict(id=ID,postral_brand=string(100),account=enum("x","threads"),body=string(2000)),"id postral_brand account body")
+
+def slots(pattern):
+    names=re.findall(r"\{\{(product|audience|topic)\}\}",pattern)
+    rest=re.sub(r"\{\{(product|audience|topic)\}\}","",pattern)
+    require(names and "{" not in rest and "}" not in rest,"Use {{product}}, {{audience}} or {{topic}}")
+    return sorted(set(names))
+
+def text_spans(text):
+    # Exact Unicode scalar offsets into the original text. No automatic truth judgment.
+    spans=[]
+    for hit in re.finditer(r"[^\n\r.!?؟]+[.!?؟]*|[.!?؟]+",text):
+        piece=hit.group().strip()
+        if piece:
+            start=hit.start()+len(hit.group())-len(hit.group().lstrip())
+            spans.append(dict(start=start,end=start+len(piece),text=piece))
+    return spans
 
 def validate_records(records):
     from engine import check,day
@@ -54,18 +72,19 @@ def validate_records(records):
     for key,row in records.items():
         require(isinstance(row,dict) and isinstance(key,str),"Invalid record")
         name=key.split("/",1)[0]
-        require(name in ("save_brand","bookmark","save_deck","record_test"),"Invalid record type")
+        require(name in ("save_brand","bookmark","save_deck","record_test","save_template"),"Invalid record type")
         check(name,row)
         require(key==record_key(name,row),"Invalid record identity")
         if name=="record_test":
             day(row["date"]);require(row["successes"]<=row["trials"],"Successes exceed trials")
+        if name=="save_template":slots(row["pattern"])
         if name=="save_deck":require(2<=len([s for s in row["slides"].splitlines() if s.strip()])<=12,"Use 2 to 12 nonempty slides")
         if name=="save_brand" and "website" in row:
             from urllib.parse import urlsplit
             host=urlsplit(row["website"])
             require(host.scheme=="https" and host.hostname and "@" not in host.netloc,"Use an HTTPS website")
 def record_key(name,row):
-    keys={"save_brand":["brand"],"bookmark":["id"],"save_deck":["title"],"record_test":["campaign","metric","variant","date","id"]}
+    keys={"save_brand":["brand"],"bookmark":["id"],"save_deck":["title"],"save_template":["title"],"record_test":["campaign","metric","variant","date","id"]}
     return name+"/"+digest([row[k] for k in keys[name]])
 
 def summary(rows):
@@ -74,6 +93,29 @@ def summary(rows):
     return dict(count=len(rows),measured=len(v),median_views=median(v) if v else None,scored=len(lifts),
                 median_lift=median(lifts) if lifts else None,outliers=sum(r["outlier"] for r in rows),
                 ids=[r["id"] for r in rows])
+
+def sources(rows):
+    return [dict(id=x["id"],account=x["account"],platform=x["platform"],source=x["source"],
+                 date=x["date"],published_at=x.get("published_at"),observed_at=x.get("observed_at"),
+                 date_basis="published" if x.get("published_at") else "first_seen" if x.get("raw_id") else "legacy")
+            for x in rows]
+
+def measure(x,metric,find):
+    from ledger import exact_median_twice
+    if metric=="views":
+        return x["views"],x.get("baseline_quarters"),x["peers"]
+    # Likes are compared only within the same carousel cohort and at the same age.
+    # Unknown counts never become zero. Retain every contributing observation ID.
+    if x["kind"]!="carousel":return None,None,[]
+    by_day=defaultdict(list)
+    refs=[]
+    for ref in x["peers"]:
+        row=find(ref)
+        if row is not None and row.get("likes") is not None:
+            by_day[row["date"]].append(row["likes"])
+            refs.append(ref)
+    denom=exact_median_twice(exact_median_twice(g) for g in by_day.values()) if len(by_day)>=3 else None
+    return x.get("likes"),denom,refs
 
 def run(view,name,a):
     from engine import day,match,norm,groups,creators,relevance,trends,ids
@@ -93,7 +135,7 @@ def run(view,name,a):
     lang=a.get("language","en")
     tr=lambda en,ar:ar if lang=="ar" else en
     items=[];refs=[];meta={}
-    if name in ("save_brand","bookmark","save_deck","record_test"):
+    if name in ("save_brand","bookmark","save_deck","record_test","save_template"):
         key=record_key(name,a)
         if name=="record_test":require(key not in prefs or prefs[key]==a,"Use a distinct test or date")
         if name=="save_brand":
@@ -107,6 +149,15 @@ def run(view,name,a):
                     view["settings"]["memory"].pop("local.brandDraft")
             if "handle" in a:require(re.fullmatch(r"@?[\w.-]+",a["handle"]),"Check handle")
         prefs[key]=dict(a);items=[a]
+    elif name=="fill_template":
+        template=prefs.get(record_key("save_template",a))
+        require(template is not None,"Unknown template")
+        body=template["pattern"]
+        for key in slots(body):
+            require(key in a and all(c not in a[key] for c in "{}"),"Unresolved variable "+key)
+            body=body.replace("{{"+key+"}}",a[key])
+        require("{" not in body and "}" not in body,"Unresolved template")
+        items=[dict(title=a["title"],text=body)]
     elif name=="remove_bookmark":
         items=[dict(removed=prefs.pop(record_key("bookmark",a),None) is not None)]
     elif name in ("saved","profiles","decks","get_campaign_results"):
@@ -121,14 +172,27 @@ def run(view,name,a):
     elif name=="market":
         since=day(a.get("since","0001-01-01"));end=day(a.get("through","9999-12-31"))
         require(since<=end,"Reversed dates")
+        metric=a.get("metric","views")
+        from fractions import Fraction
+        threshold=Fraction(str(a["minimum_lift"])) if "minimum_lift" in a else None
+        if metric=="likes":require(a.get("kind","carousel")=="carousel","Likes require carousels")
         for x in rows:
             if "kind" in a and x["kind"]!=a["kind"]:continue
-            if "minimum_lift" in a and (x["lift"] is None or x["lift"]<a["minimum_lift"]):continue
+            if "offer" in a and x.get("offer")!=a["offer"]:continue
+            if metric=="likes" and x["kind"]!="carousel":continue
             if not since<=day(x["date"])<=end:continue
             fields="brand account platform id raw_id format hook text caption topic visual source url review product offer".split()
             if "q" in a and not match(" ".join([str(x.get(k,"")) for k in fields]+x["comments"]),a["q"]):continue
+            if threshold is not None or "metric" in a:
+                value,denom,peers=measure(x,metric,find)
+                scored=value is not None and bool(denom)
+                if threshold is not None and (not scored or 4*value*threshold.denominator<denom*threshold.numerator):continue
+                if "metric" in a:
+                    x=dict(x,metric=metric,metric_value=value,metric_baseline=denom/4 if denom is not None else None,
+                           metric_lift=round(4*value/denom,4) if scored else None,metric_peers=peers)
             items.append(x)
         key=a.get("sort","lift")
+        if key=="lift" and "metric" in a:key="metric_lift"
         items.sort(key=lambda x:x["id"])
         items.sort(key=lambda x:(x.get(key) is not None,x.get(key)),reverse=True)
     elif name=="index":
@@ -137,13 +201,25 @@ def run(view,name,a):
             k=a["group"]
             v=x["date"][:7] if k=="month" else (x.get("published_at") or "")[11:13] if k=="hour" else x.get(k)
             buckets[v or "unknown"].append(x)
-        items=[dict(value=v,**summary(g)) for v,g in buckets.items()]
-        items.sort(key=lambda x:(-x["count"],x["value"]))
+        items=[dict(value=v,accounts=len({(x["platform"],x["account"]) for x in g}),**summary(g)) for v,g in buckets.items()]
+        if "min_accounts" in a:
+            items=[x for x in items if x["accounts"]>=a["min_accounts"]]
+            items.sort(key=lambda x:(-x["accounts"],-x["count"],x["value"]))
+        else:items.sort(key=lambda x:(-x["count"],x["value"]))
+        for i,item in enumerate(items,1):item["rank"]=i
     elif name=="history":
         end=day(a["through"]);span=a.get("days",7)
+        require(end>=2*span,"Date range predates calendar")
+        rows=[x for x in rows if ("niche" not in a or x["topic"]==a["niche"]) and ("format" not in a or x["format"]==a["format"])]
         for index in (0,1):
             window=[x for x in rows if index*span<=end-day(x["date"])<(index+1)*span and x["last_seen"]<=a["through"]]
-            items.append(dict(period="current" if not index else "previous",days=span,**summary(window)))
+            last=end-index*span
+            dates=[str(dt.date.fromordinal(i)) for i in range(last-span+1,last+1)]
+            observed=Counter(x["date"] for x in window)
+            coverage=[dict(date=d,count=observed[d],coverage="partial" if observed[d] else "unknown") for d in dates]
+            items.append(dict(period="current" if not index else "previous",days=span,start=dates[0],end=dates[-1],
+                              accounts=len({(x["platform"],x["account"]) for x in window}),
+                              formats=len({x["format"] for x in window}),coverage=coverage,**summary(window)))
     elif name=="timeline":
         group=[x for x in archive.values() if x["item_id"]==r.get("item_id")] or [r]
         items=sorted(group,key=lambda x:x.get("observed_at",x["date"]))
@@ -156,7 +232,10 @@ def run(view,name,a):
                 items.append(dict(brand=b,topics=sorted(common),ids=ids([x for x in rs+base if norm(x["topic"]) in common])))
         items.sort(key=lambda x:(-len(x["topics"]),x["brand"]))
     elif name=="compare_competitors":
-        items=[dict(brand=b,**summary([x for x in rows if x["brand"]==b])) for b in a["brands"]]
+        for b in a["brands"]:
+            group=[x for x in rows if x["brand"]==b]
+            items.append(dict(brand=b,posts=len(group),accounts=len({(x["platform"],x["account"]) for x in group}),
+                              ads=sum(x["kind"]=="ad" for x in group),sources=sources(group),**summary(group)))
     elif name=="creator_fit":
         for (owner,p),g in groups(rows,["account","platform"]).items():
             x=creators(g)[0]
@@ -173,7 +252,12 @@ def run(view,name,a):
             unique={}
             for msg in v:
                 unique.setdefault((msg["source"]," ".join(norm(msg["text"]).split())),msg)
-            items.append(dict(label=k,count=len(unique),occurrences=len(v),quotes=list(unique.values())[:20],
+            quotes=list(unique.values())[:20]
+            reply={"purchase":tr("Which size or option are you looking for?","ما المقاس أو الخيار الذي تريده؟"),
+                   "objection":tr("What would make this work better for you?","ما الذي قد يجعل هذا الخيار أنسب لك؟"),
+                   "question":tr("Which detail would you like us to demonstrate?","أي تفصيل تريد أن نوضحه عمليًا؟")}.get(k,tr("Thank you for sharing your experience.","شكرًا لمشاركة تجربتك."))
+            items.append(dict(label=k,count=len(unique),occurrences=len(v),quotes=quotes,
+                              suggestions=[dict(quote_index=i,draft=reply) for i in range(len(quotes))],
                               ids=list(dict.fromkeys(msg["id"] for msg in v))))
     elif name=="detect_trends":
         items=trends(rows,day(view["as_of"])) if rows else []
@@ -194,7 +278,10 @@ def run(view,name,a):
     elif name=="breakdown":
         text=r.get("text") or r.get("caption") or r["hook"]
         parts=[s.strip() for s in re.split(r"(?<=[؟.!?])\s+|\n+",text) if s.strip()]
-        items=[dict(id=r["id"],opening=parts[0],body=parts[1:],visual=r["visual"],audio=r.get("audio"),
+        spans=text_spans(text)
+        items=[dict(id=r["id"],opening=parts[0],body=parts[1:],spans=spans,offset_unit="unicode_codepoint",
+                    text_field="text" if r.get("text") else "caption" if r.get("caption") else "hook",
+                    visual=None if r["kind"]=="text" else r["visual"],audio=None if r["kind"]=="text" else r.get("audio"),
                     cta=r.get("cta"),family=r["family"],format=r["format"],
                     prompts=[tr("What changes when you try","ما الذي يتغيّر عندما تجرّب")+" "+r["topic"]+tr("?","؟"),
                              tr("See the difference in","شاهد الفرق في")+" "+r["topic"]])]
@@ -226,6 +313,13 @@ def run(view,name,a):
             items.append(dict(campaign=c,metric=m,variant=v,successes=y,trials=trials,rate=round(y/trials,6),ids=ids(g)))
         items.sort(key=lambda x:(x["campaign"],x["metric"],-x["rate"],x["variant"]))
     elif name=="export_report":
+        if "only_brand" in a:
+            brand=a["only_brand"]
+            watch=view["settings"]["watch"]
+            require(not watch or brand in watch,"Brand outside watch scope")
+            require(any(x["brand"]==brand for x in rows),"Unknown report brand")
+            view=dict(view,settings=dict(view["settings"],watch=[brand]),
+                      briefing=[x for x in view["briefing"] if x["brand"]==brand])
         for item in view["briefing"]:refs.extend([item["id"],*item["peers"]])
         from report import publication_window
         now,previous=publication_window(view)
@@ -237,6 +331,11 @@ def run(view,name,a):
             def literal(v):return re.sub(r"([\\\x60*\[\]()#|!])",r"\\\1",html.escape(" ".join(str(v).split())))
             lines=["# "+tr("Weekly brief","موجز الأسبوع")+" · "+view["as_of"],""]
             if view["demo"]:lines.extend([tr("Fictional examples","أمثلة خيالية"),""])
+            from report import totals
+            labels,summary_rows=totals(view,tr)
+            def table(row):return "| "+" | ".join(literal(col) for col in row)+" |"
+            lines.extend([table(labels),"| --- | --- | --- | --- |",*map(table,summary_rows),"",
+                tr("A dash means data or a valid comparison is missing.","الشرطة تعني غياب بيانات أو تعذر المقارنة."),""])
             for b in view["briefing"]:
                 src=find(b["id"])
                 lines.extend(["## "+literal(b["brand"])+" · "+str(b["lift"])+"×","",literal(b["hook"]),"",

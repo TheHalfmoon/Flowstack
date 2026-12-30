@@ -15,6 +15,8 @@ class Store:
         with closing(sqlite3.connect(self.file,timeout=15)) as c,c:
             c.execute("BEGIN IMMEDIATE")
             c.execute("CREATE TABLE IF NOT EXISTS desk(id INTEGER PRIMARY KEY CHECK(id=1), rev INTEGER, identity TEXT, document TEXT)")
+            c.execute("""CREATE TABLE IF NOT EXISTS write_receipts(
+                request_id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, revision INTEGER UNIQUE NOT NULL)""")
             ledger.init(c)
             data=validate(dict(rows=demo(),demo=True)) if examples else blank()
             c.execute("INSERT OR IGNORE INTO desk VALUES(1,1,?,?)",(uuid.uuid4().hex,encode(data)))
@@ -33,6 +35,20 @@ class Store:
             rev,identity,doc=c.execute("SELECT rev,identity,document FROM desk").fetchone()
             if route=="version":return rev
             if route=="token":return dict(collection=identity,revision=rev)
+            previous_identity=identity
+            request_id=p.get("write_id")
+            if request_id is not None:
+                require(route=="call" and write and p.get("approve") is True,"An approved write is required")
+                require(isinstance(request_id,str) and len(request_id)==36 and str(uuid.UUID(request_id))==request_id,
+                        "Expected a canonical UUID")
+                require(type(p.get("revision")) is int and p.get("collection")==identity and "sequence" not in p,
+                        "Expected the original workspace and revision")
+                fingerprint=ledger.digest([identity,p["revision"],name,args])
+                receipt=c.execute("SELECT fingerprint,revision FROM write_receipts WHERE request_id=?",(request_id,)).fetchone()
+                if receipt:
+                    if receipt[0]!=fingerprint:raise Conflict("This write ID was already used with other arguments.")
+                    # A receipt acknowledges the original commit without replaying private values.
+                    return {"items":[{"replayed":True,"committed_revision":receipt[1]}],"evidence":[],"as_of":"unknown"}
             data=json.loads(doc)
             data["settings"].setdefault("records",{})
             data["settings"].setdefault("log",[])
@@ -108,5 +124,9 @@ class Store:
                     c.rollback()
                     return result
             else:raise ValueError("Unknown route")
+            if identity!=previous_identity:c.execute("DELETE FROM write_receipts")
+            if request_id is not None:
+                c.execute("INSERT INTO write_receipts VALUES(?,?,?)",(request_id,fingerprint,rev+1))
+                c.execute("DELETE FROM write_receipts WHERE revision<=?",(rev+1-1024,))
             c.execute("UPDATE desk SET rev=rev+1,identity=?,document=? WHERE id=1 AND rev=?",(identity,encode(data),rev))
             return result

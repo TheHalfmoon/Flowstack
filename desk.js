@@ -18,7 +18,9 @@ function idChoice(){
 }
 function deskPanel(k){
  if(k==='settings')return wrap(T('Local controls','إعدادات محلية'),helpControls()+(state.settings.memory.audience?btn('data-help="forget"',T('Forget audience','نسيان الجمهور')):''))+wrap(T('Decision history','سجلّ القرارات'),[...(state.settings.log||[])].reverse().map(x=>'<article>'+b(x.date)+' · '+b(x.format)+' · '+b(x.status)+'</article>').join('')||hint(T('Save a format decision to begin.','سجّل قرارًا بشأن قالب للبدء.')));
- if(k==='home'&&state.rows.length)return wrap(T('Share a brief','مشاركة الموجز'),hint(T('Markdown includes source links and the comparison IDs. Review before sharing.','يحتوي التقرير على روابط المصادر ومعرّفات المقارنة. راجعه قبل المشاركة.'))+btn('data-desk="markdown"',icon('save')+T('Save Markdown','حفظ Markdown')));
+ if(k==='home'&&state.rows.length)return wrap(T('Share a brief','مشاركة الموجز'),hint(T('Markdown includes source links and the comparison IDs. Review before sharing.','يحتوي التقرير على روابط المصادر ومعرّفات المقارنة. راجعه قبل المشاركة.'))+select('reportBrand',T('Share scope','نطاق المشاركة'),state.settings.watch.length?state.settings.watch:unique(state.rows,'brand'),'',T('Current watch scope','نطاق المتابعة الحالي'))+
+ hint(T('Includes accounts, dated counts, source links, hooks, views and comparison records. Private notes and settings are excluded.','يشمل الحسابات والأعداد المؤرخة والروابط والافتتاحيات والمشاهدات وسجلات المقارنة. تُستبعد الملاحظات والإعدادات الخاصة.'))+
+ '<div class="help-tools">'+btn('data-desk="reviewReport"',T('Preview report','معاينة التقرير'))+btn('data-desk="markdown"',icon('save')+T('Save Markdown','حفظ Markdown'))+btn('data-desk="html"',T('Save HTML','حفظ HTML'))+'</div>');
  if(k==='data')return wrap(T('File format','تنسيق الملف'),hint(T('Use one row per observation with the original ID, UTC timestamp and a source you may use. Use empty publication and views only for ad sightings.','استخدم صفًا لكل مشاهدة مع المعرف الأصلي وتوقيت عالمي ومصدر مرخص. يمكن ترك وقت النشر والمشاهدات فارغين لرصد الإعلانات فقط.'))+btn('data-desk="csv"',icon('save')+T('CSV template','نموذج CSV'))+hint(T('Offline by default. No telemetry or automatic posting.','يعمل محليًا بشكل افتراضي. لا يرسل بيانات استخدام ولا ينشر تلقائيًا.')));
  if(k==='brands'){
   const profiles=recordList('save_brand');
@@ -27,43 +29,77 @@ function deskPanel(k){
  }
  if(k==='library'){
   return wrap(T('Saved evidence','الأدلة المحفوظة'),recordList('bookmark').map(x=>'<div class="row">'+detailBtn(x.id,b(rowsById.get(x.id)?.hook||x.id))+btn('data-desk="unmark" data-ref="'+esc(x.id)+'"',T('Remove','إزالة'))+'</div>').join('')||hint(T('Open an example to save it here.','افتح مثالًا لحفظه هنا.')))+
-  wrap(T('Across the full history','البحث في السجل الكامل'),formDesk('market',field('q','Keyword, link or account','كلمة أو رابط أو حساب','text',500,true)+select('sort',T('Order','ترتيب'),[['lift',T('Lift','الأداء')],['velocity',T('Views per hour','مشاهدات في الساعة')],['date',T('Latest','الأحدث')],['days',T('Days observed','أيام الرصد')]]),T('Search','بحث'))+'<div id="deskResults"></div>')
+  wrap(T('Across the full history','البحث في السجل الكامل'),formDesk('market',field('q','Keyword, link or account','كلمة أو رابط أو حساب','text',500,false)+field('offer','Exact offer','العرض المطابق','text',2048,false)+select('metric',T('Metric','المقياس'),[['views',T('Views','المشاهدات')],['likes',T('Carousel likes','إعجابات الشرائح')]])+'<label>'+T('Minimum multiple','الحد الأدنى للمضاعف')+'<input name="minimum_lift" type="number" min="0" max="100000" step="any" placeholder="2.0"></label>'+select('sort',T('Order','ترتيب'),[['lift',T('Lift','الأداء')],['velocity',T('Views per hour','مشاهدات في الساعة')],['date',T('Latest','الأحدث')],['days',T('Days observed','أيام الرصد')]]),T('Search','بحث'))+'<div id="searchState" role="status"></div><div id="deskResults"></div>')
  }
  if(k==='trends'){
-  return wrap(T('Explore patterns','استكشف الأنماط'),formDesk('index',select('group',T('Group by','تجميع حسب'),[['topic',T('Topic','الموضوع')],['product',T('Product','المنتج')],['hour',T('UTC hour','الساعة العالمية')],['month',T('Month','الشهر')],['family',T('Opening','الافتتاحية')],['format',T('Format','النمط')],['platform',T('Platform','المنصة')],['account',T('Account','الحساب')]]),T('Compare','قارن'))+
-  formDesk('history',field('through','Ending on','حتى تاريخ','date',10,true,state.as_of)+field('days','Days in each period','أيام كل فترة','number',3,true,'7'),T('Compare periods','قارن الفترتين'))+'<div id="deskResults" role="status"></div>')
+  return wrap(T('Explore patterns','استكشف الأنماط'),formDesk('index',select('group',T('Group by','تجميع حسب'),[['topic',T('Topic','الموضوع')],['offer',T('Offer','العرض')],['product',T('Product','المنتج')],['hour',T('UTC hour','الساعة العالمية')],['month',T('Month','الشهر')],['family',T('Opening','الافتتاحية')],['format',T('Format','النمط')],['platform',T('Platform','المنصة')],['account',T('Account','الحساب')]])+select('min_accounts',T('Account breadth','عدد الحسابات'),[['',T('All · by count','الكل · حسب العدد')],['3',T('3+ · by accounts, then count','٣ فأكثر · حسب الحسابات ثم العدد')]]),T('Compare','قارن'))+
+  formDesk('history',field('niche','Exact topic','الموضوع المطابق','text',128,false)+field('format','Exact format','القالب المطابق','text',128,false)+field('through','Ending on','حتى تاريخ','date',10,true,state.as_of)+field('days','Days in each period','أيام كل فترة','number',3,true,'7'),T('Compare periods','قارن الفترتين'))+'<div id="deskResults" role="status"></div>')
  }
  if(k==='studio'&&state.rows.length){
   const tests=recordList('record_test'),decks=recordList('save_deck');
-  return wrap(T('Creative tests','الاختبارات الإبداعية'),formDesk('record_test',idChoice()+field('campaign','Campaign','الحملة')+field('variant','Variant','النسخة')+field('hypothesis','Hypothesis','الفرضية','text',500)+field('metric','Metric','المقياس')+field('successes','Successes','النجاحات','number')+field('trials','Trials','المحاولات','number')+field('date','Date','التاريخ','date',10,true,state.as_of),T('Log result','سجّل النتيجة'))+
+  const templates=recordList('save_template');
+  return wrap(T('Opening templates','قوالب الافتتاحية'),
+   hint(T('Use one or more slots. For example, Try {{product}} for {{audience}}. The third slot is {{topic}}.','استخدم متغيرًا أو أكثر. مثال، جرّب {{product}} مع {{audience}}. المتغير الثالث هو {{topic}}.'))+
+   formDesk('save_template',field('title','Template name','اسم القالب')+'<label>'+T('Opening','الافتتاحية')+'<textarea required name="pattern" dir="auto" maxlength="1000"></textarea></label>',T('Save template','حفظ القالب'))+
+   templates.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+b(x.pattern)+btn('data-desk="edit-template" data-pos="'+i+'"',T('Edit','تحرير'))+'</article>').join('')+
+   (templates.length?formDesk('fill_template',select('title',T('Template','القالب'),templates.map(x=>x.title))+field('product','Product','المنتج','text',128,false)+field('audience','Audience','الجمهور','text',128,false)+field('topic','Topic','الموضوع','text',128,false),T('Download opening','تنزيل الافتتاحية')):''))+
+  wrap(T('Creative tests','الاختبارات الإبداعية'),formDesk('record_test',idChoice()+field('campaign','Campaign','الحملة')+field('variant','Variant','النسخة')+field('hypothesis','Hypothesis','الفرضية','text',500)+field('metric','Metric','المقياس')+field('successes','Successes','النجاحات','number')+field('trials','Trials','المحاولات','number')+field('date','Date','التاريخ','date',10,true,state.as_of),T('Log result','سجّل النتيجة'))+
    tests.map(t=>'<article>'+detailBtn(t.id,b(t.campaign)+' · '+b(t.variant))+' '+b(t.metric)+' · '+fmt(t.successes)+' / '+fmt(t.trials)+' · '+fmt(100*t.successes/t.trials)+'%'+hint(b(t.hypothesis)+' · '+b(t.date))+'</article>').join(''))+
-  wrap(T('Carousel editor','محرّر الشرائح'),formDesk('save_deck',idChoice()+field('title','Deck title','عنوان المجموعة')+'<label>'+T('One slide per line, 2–12 slides','شريحة في كل سطر من ٢ إلى ١٢')+'<textarea required rows="3" maxlength="2000" name="slides"></textarea></label>',T('Save slides','حفظ الشرائح'))+
+  wrap(T('Carousel editor','محرّر الشرائح'),formDesk('save_deck',idChoice()+field('title','Deck title','عنوان المجموعة')+select('direction',T('Reading direction','اتجاه القراءة'),[['rtl',T('Right to left','من اليمين إلى اليسار')],['ltr',T('Left to right','من اليسار إلى اليمين')]],T('ltr','rtl'))+'<label>'+T('One slide per line, 2–12 slides','شريحة في كل سطر من ٢ إلى ١٢')+'<textarea required rows="3" maxlength="2000" name="slides"></textarea></label>',T('Save slides','حفظ الشرائح'))+
    decks.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+btn('data-desk="deck" data-pos="'+i+'"',T('Edit','تحرير'))+btn('data-desk="slides" data-pos="'+i+'"',T('Open slideshow','فتح الشرائح'))+'</article>').join(''))+
   wrap(T('Postral draft','مسودة Postral'),hint(T('Downloads a pending proposal. Only a local operator can transfer it.','تنزيل مقترح بانتظار الاعتماد. نقله يتطلب موافقة محلية.'))+
   formDesk('create_postral_draft',idChoice()+field('postral_brand','Postral brand ID','معرّف العلامة في Postral','text',100)+select('account',T('Target','الوجهة'),['x','threads'])+'<label>'+T('Draft','المسودة')+'<textarea name="body" maxlength="2000" required></textarea></label>',T('Download proposal','تنزيل المقترح')))
  }
  return ''
 }
-let deskQuery;
+function coverageDetails(g){
+ return '<details class="coverage"><summary>'+b(g.start)+' — '+b(g.end)+' · '+T('Coverage','التغطية')+'</summary>'+
+ hint(T('Imported counts only. No day is assumed complete.','أعداد مستوردة فقط. لا نفترض اكتمال أي يوم.'))+
+ '<ol>'+g.coverage.map(x=>'<li>'+b(x.date)+' · '+fmt(x.count)+' · '+(x.coverage==='partial'?T('Partial','جزئي'):T('Unknown','غير معروف'))+'</li>').join('')+'</ol></details>'
+}
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-task=save_deck] select[name=direction]'))e.target.form.elements.slides.dir=e.target.value
+});
+let deskQuery,retryQuery;
 async function deskSearch(query){
- const x=await call('market',query);deskQuery=query;
+ const status=$('#searchState'),results=$('#deskResults');
+ const control=new AbortController();
+ status.innerHTML=T('Searching the local collection…','جارٍ البحث في المجموعة المحلية…')+btn('id="cancelSearch"',T('Cancel','إلغاء'));
+ const cancelled=new Promise(resolve=>{
+  $('#cancelSearch').onclick=e=>{e.stopPropagation();resolve(null);control.abort()}
+ });
+ let x;
+ try{
+  x=await Promise.race([request('call',{name:'market',arguments:query,approve:false},control.signal),cancelled])
+ }catch(err){
+  if(!control.signal.aborted){
+   retryQuery=query;
+   status.innerHTML=T('Source unavailable. Previous results are unchanged.','المصدر غير متاح. لم تتغير النتائج السابقة.')+btn('data-desk="retry"',T('Retry','إعادة المحاولة'))+btn('id="refresh"',T('Refresh','تحديث'));
+   return
+  }
+ }
+ if(!x||control.signal.aborted){status.textContent=T('Search canceled.','أُلغي البحث.');return}
+ deskQuery=query;status.textContent='';
  for(const r of x.items)rowsById.set(r.id,r);
- $('#deskResults').innerHTML=hint(fmt(x.total)+' '+T('matches','نتيجة'))+listing(x.items)+(x.next_offset?btn('data-desk="more" data-at="'+x.next_offset+'"',T('Next page','التالي')):'')
+ const label=query.metric==='likes'?T('Carousel likes','إعجابات الشرائح'):T('Views','المشاهدات');
+ const cards=x.items.map(r=>listing([{...r,lift:r.metric_lift}])+hint(label+' · '+fmt(r.metric_value)+' / '+fmt(r.metric_baseline))).join('');
+ results.innerHTML=hint(fmt(x.total)+' '+T('matches','نتيجة')+' · '+label)+(cards||empty(T('No matching observations.','لا توجد مشاهدات مطابقة.')+goBtn('library',T('Clear','مسح'))))+(x.next_offset?btn('data-desk="more" data-at="'+x.next_offset+'"',T('Next page','التالي')):'')
 }
 document.addEventListener('submit',e=>{
  const op=e.target.dataset.task;if(!op)return;
  e.preventDefault();e.stopImmediatePropagation();
  run(async()=>{
   const args=Object.fromEntries([...new FormData(e.target)].filter(([k,v])=>v.trim()));
-  for(const k of ['days','trials','successes'])if(k in args)args[k]=Number(args[k]);
+  for(const k of ['days','trials','successes','min_accounts','minimum_lift'])if(k in args)args[k]=Number(args[k]);
   if(op==='market'){
-   if(!args.q){$('#deskResults').innerHTML=empty(T('Enter a search term.','أدخل كلمة للبحث.'));return}
-   return deskSearch({...args,q:args.q.trim(),limit:12})
+   if(!args.q&&!args.offer&&args.minimum_lift==null){$('#deskResults').innerHTML=empty(T('Enter a search term.','أدخل كلمة للبحث.'));return}
+   if(args.q)args.q=args.q.trim();return deskSearch({...args,limit:12})
   }
   const x=await call(op,args);
+  if(op==='fill_template')return textFile(x.items[0].text,'text/plain;charset=utf-8','Flowstack-opening.txt');
   if(op==='create_postral_draft')return download(x.items[0],'postral-pending');
   if(op==='index'||op==='history'){
-   $('#deskResults').innerHTML=x.items.map(g=>'<article><div class="row"><strong>'+b(g.value==='unknown'?T('Unknown','غير معروف'):g.value??(g.period==='current'?T('Current','الحالية'):T('Previous','السابقة')))+'</strong>'+fmt(g.count)+' '+T('examples','مثال')+'</div>'+hint(T('Median views','وسيط المشاهدات')+' · '+fmt(g.median_views)+' · '+T('Median lift','وسيط الأداء')+' · '+fmt(g.median_lift))+(g.ids.length?detailBtn(g.ids[0],T('See evidence','عرض الدليل')):'')+'</article>').join('')||empty();
+   $('#deskResults').innerHTML=x.items.map(g=>'<article><div class="row"><strong>'+b(g.value==='unknown'?T('Unknown','غير معروف'):g.value??(g.period==='current'?T('Current','الحالية'):T('Previous','السابقة')))+'</strong>'+fmt(g.count)+' '+T('examples','مثال')+'</div>'+hint(T('Median views','وسيط المشاهدات')+' · '+fmt(g.median_views)+' · '+T('Median lift','وسيط الأداء')+' · '+fmt(g.median_lift))+hint((g.rank?'#'+fmt(g.rank)+' · ':'')+fmt(g.accounts)+' '+T('accounts','حسابات')+' · '+fmt(g.outliers)+' '+T('standouts','منشورات متفوقة')+(g.formats!=null?' · '+fmt(g.formats)+' '+T('formats','قوالب'):''))+(g.coverage?coverageDetails(g):'')+(g.ids.length?detailBtn(g.ids[0],T('See evidence','عرض الدليل')):'')+'</article>').join('')||empty();
    return
   }
   await saved()
@@ -73,21 +109,39 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-desk]');if(!target)return;e.stopImmediatePropagation();
  run(async()=>{
  const d=target.dataset;
- if(d.desk==='markdown'){
-  const result=await call('export_report',{language:T('en','ar'),format:'markdown'});return textFile(result.items[0].body,'text/markdown','Flowstack-'+state.as_of+'.md')
+ if(['markdown','html','reviewReport'].includes(d.desk)){
+  const brand=$('[name=reportBrand]').value,html=d.desk==='html';
+  const result=await call('export_report',{language:T('en','ar'),format:html?'html':'markdown',...(brand?{only_brand:brand}:{})});
+  const body=result.items[0].body;
+  if(d.desk==='reviewReport')return modal(T('Review before sharing','راجع قبل المشاركة'),hint(fmt(result.evidence.length)+' '+T('source records','سجل مصدر'))+'<pre dir="auto">'+esc(body)+'</pre>');
+  return textFile(body,html?'text/html':'text/markdown','Flowstack-'+state.as_of+(html?'.html':'.md'))
  }
  if(d.desk==='csv')return textFile('platform,account,id,brand,kind,hook,topic,format,published_at,observed_at,views,source,url\r\n','text/csv','Flowstack.csv');
  if(d.desk==='unmark'){await call('remove_bookmark',{id:d.ref});return saved()}
+ if(d.desk==='retry')return deskSearch(retryQuery);
  if(d.desk==='more')return deskSearch({...deskQuery,offset:Number(d.at)});
+ if(d.desk==='wording'){
+  const args={id:d.ref,language:T('en','ar')},post=(await call('breakdown',args)).items[0];
+  const groups=(await call('analyze_comments',args)).items;
+  const spans=post.spans.map(s=>'<li>'+b(s.text)+' <small dir="ltr">['+s.start+', '+s.end+')</small></li>').join('');
+  const pairs=groups.map(g=>g.quotes.map((q,i)=>'<article class="desk-grid"><div><strong>'+T('Original quote','النص الأصلي')+'</strong><p>'+b(q.text)+'</p><small>'+token(q.source)+' · '+b(q.id)+'</small></div><div><strong>'+T('Suggested reply · unsent','رد مقترح · لم يُرسل')+'</strong><p>'+b(g.suggestions[i].draft)+'</p></div></article>').join('')).join('');
+  return modal(T('Wording and replies','النص والردود'),hint(T('Source character ranges. End positions are excluded.','مواضع النص الأصلي. موضع النهاية غير مشمول.'))+'<ol>'+spans+'</ol>'+pairs)
+ }
+ if(d.desk==='edit-template'){
+  const el=$('[data-task="save_template"]'),row=recordList('save_template')[d.pos];
+  el.elements.title.value=row.title;el.elements.pattern.value=row.pattern;el.elements.pattern.focus();return
+ }
  if(d.desk==='deck'||d.desk==='profile'){
   const op=d.desk==='deck'?'save_deck':'save_brand',el=$('[data-task="'+op+'"]'),row=recordList(op)[d.pos];
   el.reset();for(const [key,value] of Object.entries(row))el.elements.namedItem(key).value=value;
+  if(op==='save_deck')el.elements.slides.dir=el.elements.direction.value;
   el.querySelector('input').focus();return
  }
  if(d.desk==='slides'){
   const row=recordList('save_deck')[d.pos],src=(await call('get_evidence',{id:row.id})).items[0];
+  const direction=row.direction||T('ltr','rtl');
   const slides=row.slides.split('\n').filter(s=>s.trim()).map(s=>'<section><h1>'+b(s)+'</h1><small>'+b(src.source)+'</small></section>').join('');
-  textFile('<!doctype html><html lang="'+T('en','ar')+'" dir="'+T('ltr','rtl')+'"><meta charset="utf-8"><title>'+esc(row.title)+'</title><style>body{margin:0;background:#191535;color:#fff;font:4vmin system-ui}section{box-sizing:border-box;padding:11vw;display:grid;align-content:center;min-height:100vh;overflow-wrap:anywhere;break-after:page}section:nth-child(even){background:#5242d5}small{font-size:2vmin;color:#cff8ac}</style>'+slides+'</html>','text/html','Flowstack-slides.html')
+  textFile('<!doctype html><html lang="'+(direction==='rtl'?'ar':'en')+'" dir="'+direction+'"><meta charset="utf-8"><title>'+esc(row.title)+'</title><style>body{margin:0;background:#191535;color:#fff;font:4vmin system-ui}section{box-sizing:border-box;padding:11vw;display:grid;align-content:center;min-height:100vh;overflow-wrap:anywhere;break-after:page}section:nth-child(even){background:#5242d5}small{font-size:2vmin;color:#cff8ac}</style>'+slides+'</html>','text/html','Flowstack-slides.html')
  }
  })
 },true);

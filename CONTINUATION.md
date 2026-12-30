@@ -15,3 +15,15 @@ If a standard hosted runner is unavailable, check the Checkout and profile check
 Retest support controls and sprint downloads after every privacy change. On narrow screens use the top Help button. Review a resumed and renamed draft, cancel removal twice, and check the workspace identity after final removal.
 
 Review the Million-row qualification log and short-lived million.json artifact. Preserve sanitized p50, p95, peak memory, DB size and input and output sizes with the tested SHA. Verify the full ordered endpoint result on the standard 100k job as well. Large comparison responses still include evidence IDs twice by contract. A large speedup without matching evidence is a failed result.
+
+Check source dates and account IDs with compare_competitors, filter market by exact offer, and compare history windows with a niche or format. The default market metric is views. For metric=likes inspect metric_value, metric_baseline, metric_lift and metric_peers. Original views lift and outlier remain unchanged. Keep unknown and partially observed dates separate and disclose that publication counts reflect only the loaded source.
+
+Use tests/browser_smoke.py to verify a delayed search on the actual page. After Cancel, the previous list must survive the late success. Confirm retry on service failure, zero matches, the inclusive date filter and exact reset of initial ordering. Compare both languages and the narrow layout. A passing isolated JavaScript check is insufficient evidence for browser or native compatibility.
+
+Run the desk browser smoke test for the new report scope and saved reading direction. Check an English interface exporting an RTL deck, an escaped hook and one selected brand. A filtered report narrows the current briefing and counts. It does not recalculate recommendations for an unselected brand.
+
+Review the newest Verify Flowstack push, not a duplicate same-repository PR event skipped by design. Check macOS launch and shutdown, codesign verification and the receipt replay after a simulated network loss. The macOS --verify-window entry point requires FLOWSTACK_WINDOW_TEST_ROOT to name a new absolute directory. Run tests/installed_mac.py against the app for automatic cleanup. Keep every commercial signing and distribution step separate.
+
+Review [the branch sequence and evidence](docs/evidence/follow-up.md). Retest all 72 operations, including save_template and fill_template, through real transports. Launch the bilingual studio and confirm clipping, reading order and file content. Note any observed differences on the new source. No publication or external delivery is implied by a local download.
+
+For FS03 and FS08, inspect the Public archive replay run. It uses the pinned US chart v115 with one authorized refresh. If the provider rejects or throttles the download, retain that status and honor the waiting interval. Do not substitute a different file or relabel retention as spike detection. Only aggregate results belong in evidence.

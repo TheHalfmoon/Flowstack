@@ -1,0 +1,42 @@
+name: Public archive replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [engineering/research]
+    paths: ['.github/workflows/historical.yml']
+permissions:
+  contents: read
+concurrency:
+  group: public-archive-replay
+  cancel-in-progress: false
+jobs:
+  chart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Validate the frozen evaluator
+        run: python -B -m unittest discover -s tests/founder_eval -v
+      - name: Reproduce public v115 metrics, local import and bilingual exports
+        run: |
+          python -B connectors.py refresh --cache "$RUNNER_TEMP/chart" --approve
+          python -B tests/recheck_data.py "$RUNNER_TEMP/chart" "$RUNNER_TEMP/replay.json"
+          python -B -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['four_weekly_exports_checked']; print(d['chart']['candidate'])" "$RUNNER_TEMP/replay.json"
+      - name: Withdraw the chart cache
+        if: always()
+        run: python -B connectors.py delete --cache "$RUNNER_TEMP/chart" --approve
+      - name: Keep aggregate evidence only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-replay-${{ github.sha }}
+          path: ${{ runner.temp }}/replay.json
+          if-no-files-found: error
+          retention-days: 1

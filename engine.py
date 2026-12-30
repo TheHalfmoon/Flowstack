@@ -116,7 +116,7 @@ def enrich(rows):
             signals=[dict(text=s,label=label(s),source="comment") for s in r.get("comments",[])]
             if r.get("review"):signals.append(dict(text=r["review"],label=label(r["review"]),source="review"))
             end=r.get("last_seen",date)
-            output.append({"visual":"","comments":[],"review":"","last_seen":end,**r,"family":family,"baseline":baseline,
+            output.append({"visual":"","comments":[],"review":"","last_seen":end,**r,"family":family,"baseline":baseline,"baseline_quarters":q,
                  "lift":round(r["views"]/baseline,4) if baseline else None,"peers":peers,"signals":signals,
                  "days":1+day(end)-day(date),"outlier":bool(q and r["views"]*4>=3*q)})
             today[k].append(r)
@@ -133,7 +133,7 @@ def creators(rows):
     for (a,p),rs in groups(rows,["account","platform"]).items():
         count=sum(len(x["comments"]) for x in rs)
         purchases=sum(s["label"]=="purchase" and s["source"]=="comment" for x in rs for s in x["signals"])
-        output.append(dict(account=a,platform=p,comments=count,purchase=purchases,
+        output.append(dict(account=a,platform=p,comments=count,purchase=purchases,measure="comment_purchase_intent",confirmed_sales=None,
                  score=round((1+purchases)/(2+count),5) if count else None,ids=ids(rs)))
     return sorted(output,key=lambda x:(-(x["score"] or 0),x["account"],x["platform"]))
 def trends(rows,end):
@@ -212,7 +212,7 @@ def operate(view,name,a):
         if entity=="ads":rs=sorted([x for x in rs if x["kind"]=="ad" and x["days"]>=a.get("min_ad_days",0)],key=lambda x:(-x["days"],-(x["views"] or 0),x["id"]))
         if entity=="posts":rs=[x for x in rs if x["kind"]!="ad"]
         if name=="leaders":rs=[x for x in rs if x["outlier"]]
-        items=patterns(rs) if entity=="formats" else ([{k:x[k] for k in ("id","hook","family","source")} for x in rs] if entity=="hooks" else rs)
+        items=patterns(rs) if entity=="formats" else ([{k:x[k] for k in ("id","hook","family","source","lift","baseline")} for x in rs] if entity=="hooks" else rs)
     elif name=="get_evidence":
         hit=view.get("_archive",{}).get(a["id"])
         items=[hit] if hit else [r for r in rs if r["id"]==a["id"]]

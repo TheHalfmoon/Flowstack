@@ -32,3 +32,25 @@ Independent review caught a canceled preview being counted as a write and a test
 ## Capacity follow-up
 
 FS02 and FS09 now stream chronologically sorted events from SQLite with a deterministic fallback. Dense cohorts share equal prior-day evidence, and comparison avoids constructing unrelated dashboard data. The in-memory subset passed 25 tests including equal-timestamp replay, a 4,000-row dense cohort and exact compare results across two import sequences. Public-runner verification is outstanding. [Million-row qualification](.github/workflows/scale.yml) records five fresh processes, resource limits and stable result digests. Historical 100k numbers do not measure this change.
+
+## Research follow-up
+
+FS03 and FS10 add exact minimum lift, a separate carousel likes measure, offer filtering and grouping, source metadata on both sides of a comparison, and breadth-qualified rankings. History reports exact niche cohorts with per-day coverage. The 28-test memory-only subset includes boundary, ranking, attribution and window checks. These changes do not revise the frozen 3× model, supply unseen labels or establish live data coverage.
+
+The bilingual library now supports date boundaries and reset. Full-history search shows its metric and denominator, permits cancellation, preserves prior results after failure, and separates empty collections, no matches and unavailable service. The Trends panel adds cohort totals, coverage and an account threshold. Source links require an explicit click. The comparison includes account and date per ID. Isolated JavaScript checks passed for both directions, date bounds, reset, cancellation, failed searches and zero matches. Playwright coverage is in tests/browser_smoke.py. The [Actions incident](https://stspg.io/8nth7qgx66br) has delayed hosted results.
+
+FS10 report exports now derive their HTML and Markdown totals from one calculation. Both formats support a single brand within the watch scope. The preview discloses shared fields. Slide direction can be saved independently of the interface language. The in-memory suite passed 31 checks including markup escaping, single-brand exclusion under a mixed watchlist, private-note exclusion and direction validation. Browser and packaged reruns remain pending.
+
+## Delivery and recovery
+
+For FS06, approved UI writes to the local call route now carry a UUID. A single retry after a lost reply can acknowledge the original transaction without applying it again. A changed request and a missing approval are rejected. The service retains only UUID, request fingerprint and commit revision within the most recent 1,024 profile revisions. Clearing or replacing the profile clears receipts. This does not provide delivery guarantees for an external service.
+
+For FS07 and FS11, tests/installed_mac.py launches the actual installed WKWebView app with a new temporary profile. It checks example loading, English, Arabic RTL, navigation, a cited record and SQLite integrity after exit. Native execution and release signing remain open. The in-memory subset passed 32 tests including a simulated lost response and a reopened store. The Actions job must independently exercise disk persistence, concurrency and the browser.
+
+## Creative research and handoff
+
+FS05, FS06 and FS10 add editable opening templates, guarded substitution and UTF-8 downloads. Text analysis retains exact source ranges in Unicode code points. The audience view distinguishes estimated intent, unknown sales and unscored creators. The wording dialog pairs quotes with unsent reply suggestions. The local contract has 72 operations including aliases. The in-memory suite passed 43 checks and all 72 cases reached the protocol dispatcher with the expected fixture results. These use memory SQLite and a synthetic media attachment. Actual SDK stdio, HTTP, CLI and browser transport agreement on this change still require hosted tests.
+
+See [post-migration checks](docs/evidence/follow-up.md) for specific checks, limitations and the review order. Historical measurements and the original 83-row register remain unchanged.
+
+Independent review verified the scope of the replay change and corrected the expected three-record date range. The 44-test in-memory subset includes two decisions straddling a late prior-day observation. Their citation counts differ by one and their baselines are 100 and 200. The 72 dispatcher fixtures also passed. [Public archive replay](.github/workflows/historical.yml) independently checks the pinned CC0 source against saved chart and synthetic tables, imports 2,839 records and checks four exports on a public runner. Only an actual successful run counts as reproduction.

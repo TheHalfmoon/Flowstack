@@ -35,6 +35,8 @@ def cases(row,ad):
               analyze_ad=dict(id=ad),explain_recommendation=hit,breakdown=hit,analyze_video=dict(**hit,shot=2),
               generate_creative_brief=product,generate_content_calendar=product,generate_campaign=product,
               record_test=dict(**hit,campaign="Mugs",variant="A",hypothesis="Open quickly",metric="click",successes=2,trials=10,date="2026-12-10"),
+              save_template=dict(title="Demo",pattern="Try {{product}} for {{audience}}"),
+              fill_template=dict(title="Demo",product="Coffee",audience="Students"),
               save_deck=dict(**hit,title="Mug",slides="أولاً\nثانياً"),export_report=dict(language="ar"),
               create_postral_draft=dict(**hit,postral_brand="test",account="threads",body="تجربة"))
     order=[t["name"] for t in TOOLS if t["name"]!="remove_bookmark"]+["remove_bookmark"]
@@ -47,6 +49,7 @@ def facts(name,r):
     if name=="market":assert r["total"]==31 and len(items)==3 and r["next_offset"]==3
     if name=="history":assert sum(i["count"] for i in items)>0
     if name=="compare_campaigns":assert x["rate"]==0.2
+    if name=="fill_template":assert x["text"]=="Try Coffee for Students"
     if name=="save_deck":assert len(x["slides"].splitlines())==2
     if name=="analyze_comments":assert any(z["text"]=="كم السعر؟" for q in items for z in q["quotes"])
     if name=="analyze_video":assert x["spoken"]==["cup"]

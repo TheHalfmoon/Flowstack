@@ -47,13 +47,25 @@ def verify(root,artifacts):
             form("history",days=7,through="2026-12-16")
             assert p.locator("#deskResults article").count()==2
             nav("studio")
+            form("save_template",title="Coffee",pattern="{{product}} for {{audience}}")
+            with p.expect_download() as dl:form("fill_template",product="Coffee",audience="مسافرون")
+            assert dl.value.path().read_text(encoding="utf8")=="Coffee for مسافرون"
             form("record_test",campaign="Holiday",variant="A",metric="clicks",hypothesis="Shorter",successes=2,trials=10,date="2026-12-16")
+            p.select_option('[data-task=save_deck] [name=direction]','rtl')
             form("save_deck",title="تجربة",slides="<strong>one</strong>\ntwo")
             with p.expect_download() as dl:click('[data-desk="slides"]')
-            assert "&lt;strong&gt;" in dl.value.path().read_text(encoding="utf8")
+            contents=dl.value.path().read_text(encoding="utf8")
+            assert "&lt;strong&gt;" in contents and 'dir="rtl"' in contents
+            click('[data-desk="deck"]')
+            assert p.locator('[data-task=save_deck] textarea').get_attribute('dir')=='rtl'
             with p.expect_download() as dl:form("create_postral_draft",postral_brand="demo",body="Test")
             assert json.loads(dl.value.path().read_bytes())["approval"]=="pending"
             nav("home")
+            p.select_option('[name=reportBrand]',"Atlas")
+            click('[data-desk="reviewReport"]')
+            p.wait_for_selector("dialog[open] pre")
+            assert "| Atlas |" in p.locator("dialog pre").inner_text()
+            click("#close")
             with p.expect_download() as dl:click('[data-desk="markdown"]')
             assert "Weekly brief" in dl.value.path().read_text(encoding="utf8")
             click("#lang")

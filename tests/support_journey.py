@@ -74,7 +74,24 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
             assert "local.brandDraft" not in settings["memory"]
             click('#side [data-page=settings]')
             page.fill("#memory textarea","Coffee")
+            # Discard one completed server reply. Both attempts must use the same write ID.
+            before=store.request("version")
+            page.evaluate("""() => {
+              const send=window.fetch; window.receipts=[];
+              window.fetch=async (url,options)=>{
+                const r=await send(url,options);
+                if(url==='/call'){
+                    window.receipts.push(JSON.parse(options.body).write_id);
+                    if(window.receipts.length===1)throw new TypeError('reply lost');
+                    window.fetch=send
+                }
+                return r
+              }
+            }""")
             click("#memory [type=submit]")
+            ids=page.evaluate("window.receipts")
+            assert len(ids)==2 and ids[0] and ids[0]==ids[1]
+            assert store.request("version")==before+1
             assert store.request("state")["settings"]["memory"]["audience"]=="Coffee"
             action("forget")
             assert "audience" not in store.request("state")["settings"]["memory"]

@@ -11,3 +11,16 @@ code,.plain{overflow-wrap:anywhere} .focus .white{margin-inline-end:10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .help-tools{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}#setup-form{display:grid;gap:14px}dialog details{padding-block:14px}dialog summary{font-weight:650;cursor:pointer}.warning{background:#fff2da;color:#713d04;padding:10px;border-radius:8px}dialog pre{white-space:pre-wrap}footer .plain{margin-top:12px;padding:0;font-size:13px}
+
+body[aria-busy] #cancelSearch{pointer-events:auto;opacity:1}
+#searchState:not(:empty){display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:16px}
+.source-list,.coverage{padding-block:12px;overflow-wrap:anywhere}
+.source-list summary,.coverage summary{cursor:pointer;color:#4938b7;font-weight:600}
+.source-list button{display:block;width:100%;text-align:start;overflow-wrap:anywhere;font-size:14px}
+.coverage ol{max-height:16rem;overflow:auto}
+.original{color:#4938b7;display:inline-block;margin-bottom:8px}
+#top button.compact{font-size:14px}
+
+dialog .desk-grid>div{overflow-wrap:anywhere;min-width:0}
+dialog .desk-grid>div+div{padding:14px;border-radius:10px;background:var(--paper)}
+dialog .desk-grid p{white-space:pre-wrap}
