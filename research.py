@@ -26,6 +26,10 @@ add("market","Find matches across evidence, accounts, URLs and customer words",
     {**SCOPE,"q":string(500),"offer":string(2048),"metric":enum("views","likes"),"kind":enum("ad","video","text","image","carousel"),"since":DAY,"through":DAY,
      "sort":enum("lift","views","date","velocity","days"),"minimum_lift":{"type":"number","minimum":0,"maximum":100000}},"",True)
 add("index","Rank categories, companies, products, hooks and formats",dict(**SCOPE,min_accounts=POS,group=enum("offer","topic","brand","format","family","product","platform","account","month","hour","kind")),"group",True)
+from discovery import MODES
+add("explore","Explore stable IDs, sources, formats, hooks, hours, daily metrics and 30-day view totals",
+    dict(mode=enum(*MODES),brand_id=ID,account=ID,platform=ID,topic=ID,as_of=DAY,
+         zone=enum("UTC","America/New_York","Asia/Riyadh")),"mode",True)
 add("history","Compare equal adjacent periods of published posts",dict(**SCOPE,niche=ID,format=ID,through=DAY,days=dict(type="integer",minimum=1,maximum=365)),"through")
 add("timeline","Chronological observations for an example",dict(id=ID),"id",True)
 add("discover_competitors","Order brands by topic overlap",dict(brand=ID),"brand",True)
@@ -169,6 +173,9 @@ def run(view,name,a):
                 if not hit:continue
                 item.update(hook=hit["hook"],source=hit["source"])
             items.append(item)
+    elif name=="explore":
+        from discovery import explore
+        items=explore(view,rows,a)
     elif name=="market":
         since=day(a.get("since","0001-01-01"));end=day(a.get("through","9999-12-31"))
         require(since<=end,"Reversed dates")
