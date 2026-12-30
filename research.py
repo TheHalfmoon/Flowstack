@@ -17,7 +17,7 @@ def add(name,desc,fields,must="",paged=False):
     definitions[name]=(desc,fields,must.split())
     if paged:PAGED.add(name)
 
-add("save_brand","Save a brand profile and target audience",dict(brand=ID,product=ID,audience=string(500),voice=string(500),website=string(500)),"brand product audience")
+add("save_brand","Save a brand profile and target audience",dict(brand=ID,product=ID,audience=string(500),voice=string(500),website=string(500),handle=ID,draft_brand=ID),"brand product audience")
 add("profiles","List local brand profiles",dict(brand=ID))
 add("bookmark","Save one observation",dict(id=ID,note=string(500)),"id")
 add("remove_bookmark","Remove a saved observation",dict(id=ID),"id")
@@ -96,6 +96,16 @@ def run(view,name,a):
     if name in ("save_brand","bookmark","save_deck","record_test"):
         key=record_key(name,a)
         if name=="record_test":require(key not in prefs or prefs[key]==a,"Use a distinct test or date")
+        if name=="save_brand":
+            a=dict(a)
+            original=a.pop("draft_brand",a["brand"])
+            draft=view["settings"]["memory"].get("local.brandDraft")
+            if draft:
+                try:previous=json.loads(draft)
+                except (ValueError,RecursionError):previous=None
+                if isinstance(previous,dict) and previous.get("brand")==original:
+                    view["settings"]["memory"].pop("local.brandDraft")
+            if "handle" in a:require(re.fullmatch(r"@?[\w.-]+",a["handle"]),"Check handle")
         prefs[key]=dict(a);items=[a]
     elif name=="remove_bookmark":
         items=[dict(removed=prefs.pop(record_key("bookmark",a),None) is not None)]

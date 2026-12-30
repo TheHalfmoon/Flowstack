@@ -20,3 +20,11 @@
 |FS11|Windows installed retest and isolated Linux under WSL2|Remote runner evidence, physical targets, macOS and release gates|
 
 The incoming measurements belong to the recorded pre-publication source fingerprints. Public CI status must be checked for the exact public SHA. A green CI run alone cannot establish complete commercial parity.
+
+## Support and onboarding follow-up
+
+The branch implements P005–008, P015, P026, P027, P050 and parts of P070 and P077. It adds local guidance, draft setup and confirmation, explicit audience removal and an upload-free diagnostics preview. See tests/support_journey.py and the Actions result for this commit before assigning qualification credit. The original register retains the incoming baseline.
+
+The import PR has merged. The standard GitHub-hosted jobs queued without a runner during a reported Actions incident. The lightweight verification job separately tests a fresh checkout, the profile controls and CLI. Treat both as pending until a successful run on the exact revision.
+
+Independent review caught a canceled preview being counted as a write and a test clicking behind the dialog. The fix checks the unchanged collection token, scopes modal controls, parses client configuration and tests the clipboard fallback. A renamed wizard draft is consumed on confirmation and unrelated memory is excluded from sprint downloads. A 23-test in-memory compatibility subset passed during the runner delay. File lifecycle, concurrency, browser and hosted gates remain separate.

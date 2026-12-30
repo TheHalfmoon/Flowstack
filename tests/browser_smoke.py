@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory() as folder, serve(Store(Path(folder)/'test.db'
         page.wait_for_selector('#exportDraft')
         with page.expect_download() as dl:click('#exportDraft')
         draft=Path(dl.value.path()).read_text(encoding='utf8')
+        assert 'memory' not in json.loads(draft)
         print('draft bytes',len(draft),draft[:115])
         page.screenshot(path=folder+'/draft.png')
         click('#lang')

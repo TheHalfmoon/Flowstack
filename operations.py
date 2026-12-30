@@ -14,6 +14,9 @@ DAY=string(10)
 PAGE={"offset":dict(type="integer",minimum=0,maximum=100000000),"limit":dict(type="integer",minimum=1,maximum=100)}
 def catalog(tools):
     base={x["name"]:x for x in tools}
+    memory=base["memory"]["inputSchema"]
+    memory["properties"]["action"]["enum"].append("delete")
+    memory["allOf"]=[{"if":{"properties":{"action":{"const":"delete"}}},"then":{"required":["key"]}}]
     for name,desc in SCENARIOS.items():
         base[name]=tool(name,desc,dict(language=LANG,brand=string(),product=string(60),as_of=DAY),[],tools)
     base["get_evidence"]=tool("get_evidence","Resolve an observation including archived history",{"id":string()},["id"],tools)

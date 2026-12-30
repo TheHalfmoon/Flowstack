@@ -45,8 +45,8 @@ function chrome(){
  const names=nav();
  document.title=names[page]+' · Flowstack';
  $('#side').innerHTML=`<div class="brand" dir="ltr">${mark}Flowstack</div><nav>${Object.keys(names).map((k,i)=>(i===0||i===5||i===6?`<small>${i===0?T('Research','البحث'):i===5?T('Create','الإنتاج'):T('Workspace','مساحة العمل')}</small>`:'')+btn('data-page="'+k+'"'+(page===k?' aria-current="page"':''),icon(k)+names[k],'nav')).join('')}</nav>
- <footer><div class="online">${T('Local workspace','مساحة عمل محلية')}</div>${fmt(state.rows.length)} ${T('observations','سجلًا')}</footer>`;
- $('#top').innerHTML=`<div class="brand compact" dir="ltr">${mark}Flowstack</div><div class="crumb">${icon(page)}${names[page]}</div>
+ <footer><div class="online">${T('Local workspace','مساحة عمل محلية')}</div>${fmt(state.rows.length)} ${T('observations','سجلًا')}<div>${btn('data-help="home"',T('Help & privacy','المساعدة والخصوصية'),'plain')}</div></footer>`;
+ $('#top').innerHTML=`<div class="brand compact" dir="ltr">${mark}Flowstack</div>${btn('data-help="home"',T('Help','مساعدة'),'compact plain')}<div class="crumb">${icon(page)}${names[page]}</div>
  <div class="actions">${warn()}${btn('id="lang" lang="'+T('ar','en')+'"',icon('globe')+T('العربية','English'),'plain')}</div>`;
 }
 function render(){
@@ -212,7 +212,7 @@ const call=(name,args)=>request('call',{name,arguments:args,approve:true});
 async function refresh(){
  const next=await request('state');
  if(!Array.isArray(next.rows))throw Error('Invalid collection');
- if(next.collection!==state?.collection){draft=null;form={};comparison=null}
+ if(next.collection!==state?.collection){deskErrors=0;draft=null;form={};comparison=null}
  state=next;rowsById=new Map(state.rows.map(r=>[r.id,r]));render()
 }
 let dismiss;
@@ -221,6 +221,7 @@ async function run(fn){
  pending=true;document.body.setAttribute('aria-busy','true');$('#alert').textContent='';$('#toast').textContent='';
  if($('#modalError'))$('#modalError').textContent='';
  try{await fn()}catch(e){
+ if(state?.settings?.memory?.['local.diagnostics']==='on')deskErrors++;
  const msg=T('Could not finish. ','تعذر الإكمال. ')+e.message;
  if(!state)main.innerHTML=empty(esc(msg)+btn('id="refresh"',T('Retry','إعادة المحاولة')));
  else if(dialog.open)$('#modalError').textContent=msg;
@@ -288,7 +289,7 @@ document.addEventListener('submit',e=>{
  if(!Array.isArray(response.items)||!Array.isArray(response.evidence)||!Array.isArray(x?.schedule)||!Array.isArray(x.briefs)||!x.briefs.every(b=>Array.isArray(b.hooks)&&Array.isArray(b.script)))throw Error(T('Incomplete draft','مسودة غير مكتملة'));
  const ids=new Set(response.evidence);
  for(const id of response.evidence)for(const peer of rowsById.get(id)?.peers||[])ids.add(peer);
- draft={response,collection:state.collection,revision:state.revision,demo:state.demo,memory:state.settings.memory,rows:state.rows.filter(r=>ids.has(r.id))};
+ draft={response,collection:state.collection,revision:state.revision,demo:state.demo,rows:state.rows.filter(r=>ids.has(r.id))};
  form=args;render();$('#exportDraft').focus();return
  }
  if(key==='memory')Object.assign(args,{action:'save',key:'audience'});

@@ -9,3 +9,5 @@ code,.plain{overflow-wrap:anywhere} .focus .white{margin-inline-end:10px}
 .desk-form:has(textarea){grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 @media(max-width:550px){.desk-grid,.desk-form{grid-template-columns:1fr}.focus button{margin-block:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.help-tools{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}#setup-form{display:grid;gap:14px}dialog details{padding-block:14px}dialog summary{font-weight:650;cursor:pointer}.warning{background:#fff2da;color:#713d04;padding:10px;border-radius:8px}dialog pre{white-space:pre-wrap}footer .plain{margin-top:12px;padding:0;font-size:13px}
