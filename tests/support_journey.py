@@ -36,7 +36,11 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
             page.goto(base);ready()
             for language in ("en","ar"):
                 if language=="ar":click("#lang")
-                open_help();action("guides")
+                page.route("**/*.mp4",lambda route:route.abort())
+                open_help();action("tour")
+                assert "3.2×" in page.locator("#walkthrough").inner_text()
+                assert store.request("token")==original and not writes
+                action("home");action("guides")
                 assert page.locator("[data-guide=current] .warning").count()==0
                 assert page.locator("[data-guide=archive] .warning").count()==1
                 click("#close");open_help();action("agent")
@@ -60,6 +64,7 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
             assert page.locator("#applyRemoval").is_visible()
             action("privacy");click("#close")
             assert writes==[base+"removal"] and not external
+            writes.clear()
             assert original==store.request("token")
             open_help();action("setup");advance()
             assert page.locator("#modalError").inner_text() and not writes
@@ -104,6 +109,22 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
             open_help();action("privacy");action("diagnostics");action("diagnostics");click("#close")
             page.reload();ready()
             assert Store(store.file).request("state")["settings"]["memory"]["local.diagnostics"]=="off"
+            click('[data-page=brands]')
+            before=store.request("token")
+            who=page.locator('button[data-brand]').first.get_attribute("data-brand")
+            click('button[data-brand]')
+            assert page.locator("#results").is_visible() and store.request("token")==before
+            click('[data-page=brands]');click('button[data-watch]')
+            assert store.request("state")["settings"]["watch"]==[who]
+            assert store.request("version")==before["revision"]+1
+            click('[data-page=library]')
+            click('[data-task=public_lookup] [type=submit]')
+            assert page.locator("#examples article").count()==8
+            click('[data-page=studio]')
+            page.fill('[data-task=generate_campaign] [name=product]',"قهوة")
+            click('[data-task=generate_campaign] [type=submit]')
+            assert page.locator("#exportTest").is_visible()
+            click("#close")
             open_help();action("privacy");action("clear");click("#confirm")
             final=store.request("state")
             assert not final["rows"] and not errors and not external,(errors,external)

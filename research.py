@@ -341,15 +341,13 @@ def run(view,name,a):
         plan["hypothesis"]=tr("Change only the opening and compare completion rates.","غيّر الافتتاحية فقط وقارن معدلات الإكمال.")
         plan["metric"]="completed_views / starts"
         if name=="generate_campaign":
-            plan["variants"]=[dict(opening=c["opening"],test_day=c["shoot_on"]) for c in plan["concepts"][:2]]
+            from campaign_lab import plan_pair
+            plan_pair(plan,tr)
         else:plan["concepts"]=plan["concepts"][:1]
         return result
     elif name=="compare_campaigns":
-        tests=[x for x in saved("record_test") if "campaign" not in a or x["campaign"]==a["campaign"]]
-        for (c,m,v),g in groups(tests,["campaign","metric","variant"]).items():
-            trials=sum(x["trials"] for x in g);y=sum(x["successes"] for x in g)
-            items.append(dict(campaign=c,metric=m,variant=v,successes=y,trials=trials,rate=round(y/trials,6),ids=ids(g)))
-        items.sort(key=lambda x:(x["campaign"],x["metric"],-x["rate"],x["variant"]))
+        from campaign_lab import results
+        items=results([x for x in saved("record_test") if "campaign" not in a or x["campaign"]==a["campaign"]])
     elif name=="export_report":
         if "only_brand" in a:
             brand=a["only_brand"]

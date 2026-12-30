@@ -94,6 +94,8 @@ function deskPanel(k){
    formDesk('save_template',field('title','Template name','اسم القالب')+'<label>'+T('Opening','الافتتاحية')+'<textarea required name="pattern" dir="auto" maxlength="1000"></textarea></label>',T('Save template','حفظ القالب'))+
    templates.map((x,i)=>'<article class="row"><strong>'+b(x.title)+'</strong>'+b(x.pattern)+btn('data-desk="edit-template" data-pos="'+i+'"',T('Edit','تحرير'))+'</article>').join('')+
    (templates.length?formDesk('fill_template',select('title',T('Template','القالب'),templates.map(x=>x.title))+field('product','Product','المنتج','text',128,false)+field('audience','Audience','الجمهور','text',128,false)+field('topic','Topic','الموضوع','text',128,false),T('Download opening','تنزيل الافتتاحية')):''))+
+  wrap(T('Compare two openings','قارن افتتاحيتين'),formDesk('generate_campaign',field('product','Product','المنتج','text',60)+field('brand','Brand · optional','العلامة · اختياري','text',128,false),T('Plan an A/B test','خطط لاختبار نسختين'))+
+   (tests.length?formDesk('compare_campaigns',select('campaign',T('Recorded campaign','حملة مسجّلة'),[...new Set(tests.map(t=>t.campaign))]),T('Review results','راجع النتائج')):''))+
   wrap(T('Creative tests','الاختبارات الإبداعية'),formDesk('record_test',idChoice()+field('campaign','Campaign','الحملة')+field('variant','Variant','النسخة')+field('hypothesis','Hypothesis','الفرضية','text',500)+field('metric','Metric','المقياس')+field('successes','Successes','النجاحات','number')+field('trials','Trials','المحاولات','number')+field('date','Date','التاريخ','date',10,true,state.as_of),T('Log result','سجّل النتيجة'))+
    tests.map(t=>'<article>'+detailBtn(t.id,b(t.campaign)+' · '+b(t.variant))+' '+b(t.metric)+' · '+fmt(t.successes)+' / '+fmt(t.trials)+' · '+fmt(100*t.successes/t.trials)+'%'+hint(b(t.hypothesis)+' · '+b(t.date))+'</article>').join(''))+
   wrap(T('Carousel editor','محرّر الشرائح'),formDesk('save_deck',idChoice()+field('title','Deck title','عنوان المجموعة')+select('direction',T('Reading direction','اتجاه القراءة'),[['rtl',T('Right to left','من اليمين إلى اليسار')],['ltr',T('Left to right','من اليسار إلى اليمين')]],T('ltr','rtl'))+'<label>'+T('One slide per line, 2–12 slides','شريحة في كل سطر من ٢ إلى ١٢')+'<textarea required rows="3" maxlength="2000" name="slides"></textarea></label>',T('Save slides','حفظ الشرائح'))+
@@ -142,6 +144,22 @@ document.addEventListener('submit',e=>{
  run(async()=>{
   const args=Object.fromEntries([...new FormData(e.target)].filter(([k,v])=>v.trim()));
   for(const k of ['days','trials','successes','min_accounts','minimum_lift'])if(k in args)args[k]=Number(args[k]);
+  if(op==='generate_campaign'){
+   const result=await call(op,{...args,language:T('en','ar')}),plan=result.items[0];
+   modal(T('Change only the opening','غيّر الافتتاحية فقط'),hint(b(plan.method))+
+    (plan.review_required?hint(T('Review the sources before use. Evidence is incomplete, older or undated.','راجع المصادر قبل الاستخدام. الأدلة ناقصة أو قديمة أو غير مؤرخة.')):'')+
+    plan.variants.map(v=>'<article><strong>'+v.variant+' · '+b(v.opening)+'</strong>'+hint(b(v.opening_visual))+(v.source_id?detailBtn(v.source_id,b(v.source_id),'link'):hint(T('Untested hypothesis','فرضية غير مختبرة')))+'</article>').join('')+
+    '<h3>'+T('Shared script','النص المشترك')+'</h3>'+plan.common_script.map(z=>'<p>'+b(z.time)+' · '+b(z.line)+'</p>').join('')+
+    hint(T('Compare completed views per start','قارن المشاهدات المكتملة لكل بدء')+' · '+b(plan.variants[0].test_day||T('Choose a date','اختر تاريخًا')))+hint(b(plan.caution))+btn('id="exportTest"',T('Save test plan','حفظ خطة الاختبار')));
+   $('#exportTest').onclick=()=>download(result,'campaign');return
+  }
+  if(op==='compare_campaigns'){
+   const r=await call(op,{...args,limit:100});
+   modal(b(args.campaign),hint(T('95% Wilson intervals assume independent, non-overlapping binary trials. Check dates and hypotheses before comparing. These are descriptive results.','تفترض فترات ويلسون بنسبة ٩٥٪ محاولات ثنائية مستقلة وغير متداخلة. تحقق من التواريخ والفرضيات قبل المقارنة. النتائج وصفية.'))+
+   r.items.map(v=>'<article><strong>'+b(v.variant)+' · '+b(v.metric)+' · '+fmt(v.rate*100)+'%</strong>'+hint(b(v.hypothesis)+' · '+b(v.start)+' – '+b(v.end))+
+    '<p>'+fmt(v.successes)+' / '+fmt(v.trials)+' · '+v.wilson95.map(x=>fmt(100*x)+'%').join(' – ')+'</p>'+v.ids.map(id=>detailBtn(id,b(id),'link')).join('')+'</article>').join('')+
+   (r.next_offset?hint(T('First 100 groups shown. Use compare_campaigns with offset for more.','تظهر أول ١٠٠ مجموعة. استخدم أداة المقارنة مع الإزاحة للمزيد.')):''));return
+  }
   if(op==='public_lookup'){
    const x=(await call(op,{method:args.method,...(args.method==='get_brand_snapshot'?{brand:args.exampleBrand}:{})})).items[0];
    $('#examples').innerHTML=hint(T('Fictional examples','أمثلة خيالية')+' · '+b(x.as_of))+
@@ -256,6 +274,7 @@ document.addEventListener('click',e=>{
 function helpControls(){
  return '<div class="help-tools">'+
  btn('data-help="setup"',T('Set up a brand','إعداد علامة'))+
+ btn('data-help="tour"',T('Try an example','جرّب مثالًا'))+
  btn('data-help="guides"',T('Guides','الأدلة'))+
  btn('data-help="agent"',T('Connect an assistant','ربط مساعد'))+
  btn('data-help="privacy"',T('Privacy & removal','الخصوصية والحذف'))+'</div>'
@@ -263,6 +282,14 @@ function helpControls(){
 function showHelp(view){
  if(view==='home')return modal(T('Help & privacy','المساعدة والخصوصية'),
   hint(T('This workspace lives in one database on this device. Export a backup from Data & backup before changing it.','مساحة العمل محفوظة في قاعدة بيانات على هذا الجهاز. احفظ نسخة من صفحة البيانات قبل تعديلها.'))+helpControls());
+ if(view==='tour')return modal(T('A post in context','منشور في سياقه'),
+  hint(T('Fictional example · This walkthrough leaves your collection unchanged.','مثال خيالي · لا يغيّر هذا الشرح مجموعتك.'))+
+  '<article id="walkthrough"><h3>'+T('One cup, two lids. Which fits your commute?','كوب واحد وغطاءان. أيهما يناسب تنقلك؟')+'</h3>'+
+  '<p>'+T('The account’s previous three daily medians were 800, 1,000 and 1,200 views. Their median is 1,000.','كانت القيم الوسيطة اليومية السابقة للحساب ٨٠٠ و١٠٠٠ و١٢٠٠ مشاهدة. وسيطها ١٠٠٠.')+'</p>'+
+  '<p dir="ltr"><strong>3,200 ÷ 1,000 = 3.2×</strong></p>'+
+  '<p>'+T('This post clears the 3× threshold. Open the source and check how old the measurements are. A spike alone says nothing about sales.','يتجاوز المنشور عتبة ثلاثة أضعاف. افتح المصدر وتحقق من عمر القياسات. لا تثبت القفزة تحقيق مبيعات.')+'</p>'+
+  '<p>'+T('To test the question, keep the footage fixed and compare two openings using completion rate.','لاختبار السؤال، ثبّت المشاهد وقارن افتتاحيتين باستخدام معدل الإكمال.')+'</p></article>'+
+  btn('data-help="home"',T('Back to help','العودة للمساعدة')));
  if(view==='guides')return modal(T('Guides','الأدلة'),
   '<details open data-guide="current"><summary>'+T('Compare posts of the same age','مقارنة المنشورات في العمر نفسه')+'</summary>'+
   hint(T('Import observations with both timestamps. In Creative studio choose Last three posts, select the brand and date, then inspect the earlier records. A comparison needs three prior publication dates in the same age group.','أضف وقت النشر ووقت الرصد. في الاستوديو اختر آخر ثلاثة منشورات وحدد العلامة والتاريخ ثم راجع السجلات. يلزم وجود ثلاثة تواريخ نشر سابقة ضمن الفئة العمرية نفسها.'))+'</details>'+

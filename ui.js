@@ -125,7 +125,7 @@ function audience(){
  hint(T('Keyword estimates. Check the original wording.','تقديرات بالكلمات المفتاحية. راجع النص الأصلي.'))+
  (signals.slice(offset,offset+20).map(([x,r])=>signal(x,r)).join('')||empty())+
  (offset?btn('data-move="-20"',T('Previous','السابق')):'')+(offset+20<signals.length?btn('data-move="20"',T('Next','التالي')):''))+'</div><div>'+
- wrap(T('Creator signals','إشارات صناع المحتوى'),hint(T('Estimated intent from comments. Sales are unknown.','نية شراء تقديرية من التعليقات. لا تتوفر بيانات المبيعات.'))+ (state.creators.map(x=>btn('data-account="'+esc(x.account)+'" data-platform="'+esc(x.platform)+'"',b(x.account)+' · '+b(x.platform)+'<strong>'+fmt(x.purchase)+' / '+fmt(x.comments)+' · '+(x.score==null?T('Unscored','بلا تقييم'):fmt(x.score))+'</strong>','note')).join('')||empty()))+'</div></div>'
+ wrap(T('Creator signals','إشارات صناع المحتوى'),hint(T('Intent signals / distinct comments per post · Sales are unknown.','إشارات النية / التعليقات المختلفة لكل منشور · المبيعات غير معروفة.'))+ (state.creators.map(x=>btn('data-account="'+esc(x.account)+'" data-platform="'+esc(x.platform)+'"',b(x.account)+' · '+b(x.platform)+'<strong>'+fmt(x.purchase)+' / '+fmt(x.comments)+' · '+fmt(x.raw_comments)+' '+T('raw','قبل الدمج')+' · '+(x.score==null?T('Unscored','بلا تقييم'):fmt(x.score))+'</strong>','note')).join('')||empty()))+'</div></div>'
 }
 function brands(){
  const watch=state.settings.watch;
