@@ -7,3 +7,5 @@
 5. Validate native desktop behavior on actual targets and try a larger controlled benchmark only on free remote capacity. Record package digests and dependencies. Never mark an external dependency accepted solely on the strength of a fixture.
 
 No operator database or previous conversation is needed to build and test the offline core. An approved Postral executable is needed only to repeat the separate optional interoperability exercise. [Remote policy](AGENTS.md) governs all future work.
+
+Verify tests/support_journey.py on a clean runner. Check both directions, denied clipboard access, local-only preview, removal cancellation, diagnostics opt-out and draft recovery. The earlier 83-row matrix is a historical snapshot. Add subsequent decisions with commit and run IDs.

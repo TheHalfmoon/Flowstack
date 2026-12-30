@@ -106,6 +106,7 @@ jobs:
           node docs/flowstack/deep-rea/check-concept.cjs
           python -B tests/acceptance.py "$RUNNER_TEMP/results/founder"
           python -B tests/desk_smoke.py "$RUNNER_TEMP/results/desk"
+          python -B tests/support_journey.py
           python -B tests/browser_smoke.py
           python -B tests/dashboard_smoke.py
           python -B tests/clients.py "$RUNNER_TEMP/results/clients.json"

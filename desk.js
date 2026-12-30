@@ -17,13 +17,13 @@ function idChoice(){
  return '<label>'+T('Example','المثال')+'<select name="id" required>'+options(state.rows.map(x=>[x.id,x.brand+' · '+x.hook.slice(0,70)]))+'</select></label>'
 }
 function deskPanel(k){
- if(k==='settings')return wrap(T('Decision history','سجلّ القرارات'),[...(state.settings.log||[])].reverse().map(x=>'<article>'+b(x.date)+' · '+b(x.format)+' · '+b(x.status)+'</article>').join('')||hint(T('Save a format decision to begin.','سجّل قرارًا بشأن قالب للبدء.')));
+ if(k==='settings')return wrap(T('Local controls','إعدادات محلية'),helpControls()+(state.settings.memory.audience?btn('data-help="forget"',T('Forget audience','نسيان الجمهور')):''))+wrap(T('Decision history','سجلّ القرارات'),[...(state.settings.log||[])].reverse().map(x=>'<article>'+b(x.date)+' · '+b(x.format)+' · '+b(x.status)+'</article>').join('')||hint(T('Save a format decision to begin.','سجّل قرارًا بشأن قالب للبدء.')));
  if(k==='home'&&state.rows.length)return wrap(T('Share a brief','مشاركة الموجز'),hint(T('Markdown includes source links and the comparison IDs. Review before sharing.','يحتوي التقرير على روابط المصادر ومعرّفات المقارنة. راجعه قبل المشاركة.'))+btn('data-desk="markdown"',icon('save')+T('Save Markdown','حفظ Markdown')));
  if(k==='data')return wrap(T('File format','تنسيق الملف'),hint(T('Use one row per observation with the original ID, UTC timestamp and a source you may use. Use empty publication and views only for ad sightings.','استخدم صفًا لكل مشاهدة مع المعرف الأصلي وتوقيت عالمي ومصدر مرخص. يمكن ترك وقت النشر والمشاهدات فارغين لرصد الإعلانات فقط.'))+btn('data-desk="csv"',icon('save')+T('CSV template','نموذج CSV'))+hint(T('Offline by default. No telemetry or automatic posting.','يعمل محليًا بشكل افتراضي. لا يرسل بيانات استخدام ولا ينشر تلقائيًا.')));
  if(k==='brands'){
   const profiles=recordList('save_brand');
-  return wrap(T('Brand profiles','ملفات العلامات'),profiles.map((x,i)=>'<article><div class="row"><strong>'+b(x.brand)+' · '+b(x.product)+'</strong>'+btn('data-desk="profile" data-pos="'+i+'"',T('Edit','تحرير'))+'</div>'+hint(b(x.audience)+' · '+b(x.voice))+'</article>').join('')+
-   formDesk('save_brand',field('brand','Brand','العلامة')+field('product','Product','المنتج')+field('audience','Audience','الجمهور','text',500)+field('voice','Tone of voice','نبرة الخطاب','text',500,false)+field('website','Website (optional)','الموقع (اختياري)','url',500,false),T('Save profile','حفظ الملف')))
+  return wrap(T('Brand profiles','ملفات العلامات'),btn('data-help="setup"',T('Guided setup','إعداد خطوة بخطوة'))+profiles.map((x,i)=>'<article><div class="row"><strong>'+b(x.brand)+' · '+b(x.product)+'</strong>'+btn('data-desk="profile" data-pos="'+i+'"',T('Edit','تحرير'))+'</div>'+hint(b(x.audience)+' · '+b(x.voice))+'</article>').join('')+
+   formDesk('save_brand',field('brand','Brand','العلامة')+field('product','Product','المنتج')+field('audience','Audience','الجمهور','text',500)+field('voice','Tone of voice','نبرة الخطاب','text',500,false)+field('handle','Handle','الحساب','text',128,false)+field('website','Website (optional)','الموقع (اختياري)','url',500,false),T('Save profile','حفظ الملف')))
  }
  if(k==='library'){
   return wrap(T('Saved evidence','الأدلة المحفوظة'),recordList('bookmark').map(x=>'<div class="row">'+detailBtn(x.id,b(rowsById.get(x.id)?.hook||x.id))+btn('data-desk="unmark" data-ref="'+esc(x.id)+'"',T('Remove','إزالة'))+'</div>').join('')||hint(T('Open an example to save it here.','افتح مثالًا لحفظه هنا.')))+
@@ -91,3 +91,112 @@ document.addEventListener('click',e=>{
  }
  })
 },true);
+
+
+// This pane is entirely local. It never looks up a domain, handle or agent host.
+function helpControls(){
+ return '<div class="help-tools">'+
+ btn('data-help="setup"',T('Set up a brand','إعداد علامة'))+
+ btn('data-help="guides"',T('Guides','الأدلة'))+
+ btn('data-help="agent"',T('Connect an assistant','ربط مساعد'))+
+ btn('data-help="privacy"',T('Privacy & removal','الخصوصية والحذف'))+'</div>'
+}
+function showHelp(view){
+ if(view==='home')return modal(T('Help & privacy','المساعدة والخصوصية'),
+  hint(T('This workspace lives in one database on this device. Export a backup from Data & backup before changing it.','مساحة العمل محفوظة في قاعدة بيانات على هذا الجهاز. احفظ نسخة من صفحة البيانات قبل تعديلها.'))+helpControls());
+ if(view==='guides')return modal(T('Guides','الأدلة'),
+  '<details open data-guide="current"><summary>'+T('Compare posts of the same age','مقارنة المنشورات في العمر نفسه')+'</summary>'+
+  hint(T('Import observations with both timestamps. In Creative studio choose Last three posts, select the brand and date, then inspect the earlier records. A comparison needs three prior publication dates in the same age group.','أضف وقت النشر ووقت الرصد. في الاستوديو اختر آخر ثلاثة منشورات وحدد العلامة والتاريخ ثم راجع السجلات. يلزم وجود ثلاثة تواريخ نشر سابقة ضمن الفئة العمرية نفسها.'))+'</details>'+
+  '<details data-guide="archive"><summary>'+T('Publication-day charts','مخططات يوم النشر')+'</summary><p class="warning">'+T('Archived guide · Only for legacy imports without measurement times.','دليل مؤرشف · للملفات القديمة دون أوقات قياس فقط.')+'</p>'+
+  hint(T('Compare publication dates in Trends. Do not treat these results as first-day views.','قارن تواريخ النشر في الاتجاهات. لا تعتبر هذه الأرقام مشاهدات اليوم الأول.'))+'</details>');
+ if(view==='agent'){
+  modal(T('Connect an assistant','ربط مساعد'),hint(T('Choose the client. Replace the two path placeholders on its host. Connections start read-only. No records or account details are included.','اختر التطبيق واستبدل المسارين على جهازه. الاتصال للقراءة فقط ولا يتضمن أي سجلات أو معلومات حساب.'))+
+   '<label>'+T('Client','التطبيق')+'<select id="agent-client"><option>Claude Desktop</option><option>Cursor</option><option>Codex</option></select></label>'+
+   '<label>'+T('Local configuration','إعداد محلي')+'<textarea id="agent-config" rows="8" dir="ltr" readonly></textarea></label>'+
+   btn('data-help="copy"',T('Copy configuration','نسخ الإعداد'))+'<div role="status" id="agent-status"></div>');
+  const show=()=>{
+   const args=['-B','/absolute/Flowstack/app.py','--stdio','--db','/absolute/workspace.db'];
+   $('#agent-config').value=$('#agent-client').value==='Codex'?'[mcp_servers.flowstack]\ncommand = "python"\nargs = '+JSON.stringify(args):JSON.stringify({mcpServers:{flowstack:{command:'python',args}}},null,2);
+   $('#agent-status').textContent=''
+  };$('#agent-client').onchange=show;return show()
+ }
+ if(view==='privacy'){
+  const enabled=state.settings.memory['local.diagnostics']==='on';
+  return modal(T('Privacy & removal','الخصوصية والحذف'),
+   hint(T('There are no diagnostic uploads. Optional counts are kept only in this window and cleared on close.','لا نرسل بيانات تشخيصية. الأعداد الاختيارية تبقى في هذه النافذة وتُمحى عند إغلاقها.'))+
+   btn('data-help="diagnostics" aria-pressed="'+enabled+'"',enabled?T('Stop counting errors','إيقاف عدّ الأخطاء'):T('Count local errors','عدّ الأخطاء محليًا'))+
+   btn('data-help="preview"',T('Review diagnostic summary','مراجعة ملخص التشخيص'))+
+   '<h3>'+T('Remove local records','حذف السجلات المحلية')+'</h3>'+
+   hint(T('This clears observations and settings in this workspace. Separate backups, exported files, media and provider caches remain. For device disposal, also remove those files under your operating system’s data policy.','يمسح هذا الإجراء سجلات وإعدادات هذه المساحة. تبقى النسخ المنفصلة والملفات والوسائط والبيانات المؤقتة. احذفها وفق سياسة جهازك عند التخلص منه.'))+
+   btn('data-help="clear"',T('Review removal','مراجعة الحذف'),'danger'))
+ }
+ if(view==='preview'){
+  const s=JSON.stringify({schema:1,language:T('en','ar'),mode:state.mode,errors:state.settings.memory['local.diagnostics']==='on'?deskErrors:null,media:[]},null,2);
+  modal(T('Local preview','معاينة محلية'),'<pre dir="ltr">'+esc(s)+'</pre>'+btn('data-help="summary"',T('Save locally','حفظ محلي'))+btn('data-help="privacy"',T('Cancel','إلغاء')));
+  return
+ }
+ if(view==='setup'){
+  let v={};
+  try{const raw=JSON.parse(state.settings.memory['local.brandDraft']||'{}');if(raw&&typeof raw==='object')v=raw}catch{}
+  profileWizard(v,1)
+ }
+}
+function profileWizard(v,step){
+ const title=T('Brand setup','إعداد العلامة')+' · '+step+' / 3';
+ const input=(k,en,arLabel,n=128)=>field(k,en,arLabel,'text',n,false,v[k]||'');
+ const summary=['brand','product','audience','website','handle'].map((k,i)=>v[k]?'<p><strong>'+T(['Brand','Product','Audience','Website','Handle'][i],['العلامة','المنتج','الجمهور','الموقع','الحساب'][i])+'</strong> · '+b(v[k])+'</p>':'').join('');
+ const body=step===1?input('brand','Brand name','اسم العلامة')+input('website','Domain (optional)','النطاق (اختياري)',500)+input('handle','Handle (optional)','الحساب (اختياري)'):
+ step===2?input('product','Product','المنتج')+input('audience','Audience to confirm','الجمهور المقترح',500):summary+hint(T('Local preview only. Nothing has been fetched. Confirm to replace the profile of the same name.','معاينة محلية فقط. لم نتصل بالموقع. التأكيد يستبدل ملف العلامة بالاسم نفسه.'));
+ modal(title,'<form id="setup-form">'+body+'<div class="help-tools">'+(step>1?btn('data-help="previous"',T('Back','رجوع')):'')+
+  btn('data-help="draft"',T('Save draft','حفظ المسودة'))+
+  '<button type="submit" class="primary">'+(step===3?T('Confirm profile','تأكيد الملف'):T('Continue','متابعة'))+'</button></div></form>');
+ const el=$('#setup-form');
+ const move=async action=>{
+  for(const [key,val] of new FormData(el)){if(val.trim())v[key]=val.trim();else delete v[key]}
+  if(action==='previous')return profileWizard(v,step-1);
+  if(!v.brand)throw Error(T('Enter a brand name.','أدخل اسم العلامة.'));
+  if(action==='draft'){
+   await call('memory',{action:'save',key:'local.brandDraft',value:JSON.stringify(v)});dialog.close();return saved()
+  }
+  if(step===1&&v.website){
+   let u;try{u=new URL(v.website.includes('://')?v.website:'https://'+v.website)}catch{}
+   if(!u||u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/'||!u.hostname.includes('.'))throw Error(T('Enter a plain domain.','أدخل نطاقًا فقط.'));
+   v.website=u.origin
+  }
+  if(step===1&&v.handle&&!/^@?[\p{L}\p{N}_.-]+$/u.test(v.handle))throw Error(T('Check the handle.','تحقق من الحساب.'));
+  if(step===2&&(!v.product||!v.audience))throw Error(T('Confirm the product and audience.','أكّد المنتج والجمهور.'));
+  if(step<3)return profileWizard(v,step+1);
+  await call('save_brand',v);dialog.close();await saved()
+ };
+ el.onsubmit=e=>{e.preventDefault();e.stopPropagation();run(()=>move('next'))};
+ el.onclick=e=>{const target=e.target.closest('[data-help]');if(target){e.stopPropagation();run(()=>move(target.dataset.help))}}
+}
+let deskErrors=0;
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button[data-help]');if(!t)return;
+ e.stopImmediatePropagation();
+ run(async()=>{
+  const action=t.dataset.help;
+  if(action==='clear'){
+   const payload={bytes:btoa('{"rows":[]}'),format:'json'};
+   const plan=await request('preview',payload);
+   replacement={...payload,receipt:plan.receipt};
+   return modal(T('Clear this workspace?','مسح مساحة العمل؟'),hint(T('This removes all records and preferences from this profile. It cannot be undone here.','سيتم حذف كل السجلات والتفضيلات من هذا الملف. لا يمكن التراجع هنا.'))+
+     btn('id="cancel"',T('Cancel','إلغاء'))+btn('id="confirm"',T('Clear workspace','مسح مساحة العمل'),'danger'))
+  }
+  if(action==='diagnostics'){
+   const enabled=state.settings.memory['local.diagnostics']==='on';
+   await call('memory',{action:'save',key:'local.diagnostics',value:enabled?'off':'on'});
+   deskErrors=0;await refresh();return showHelp('privacy')
+  }
+  if(action==='forget'){await call('memory',{action:'delete',key:'audience'});return saved()}
+  if(action==='summary')return textFile(dialog.querySelector('pre').textContent,'application/json','Flowstack-diagnostics.json');
+  if(action==='copy'){
+   const config=$('#agent-config');config.focus();config.select();
+   try{await navigator.clipboard.writeText(config.value);$('#agent-status').textContent=T('Copied','تم النسخ')}
+   catch{$('#agent-status').textContent=T('Copy the selected text manually.','انسخ النص المحدد يدويًا.')}
+   return
+  }
+  showHelp(action)
+ })
+});

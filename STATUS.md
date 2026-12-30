@@ -20,3 +20,7 @@
 |FS11|Windows installed retest and isolated Linux under WSL2|Remote runner evidence, physical targets, macOS and release gates|
 
 The incoming measurements belong to the recorded pre-publication source fingerprints. Public CI status must be checked for the exact public SHA. A green CI run alone cannot establish complete commercial parity.
+
+## Support and onboarding follow-up
+
+The branch implements P005–008, P015, P026, P027, P050 and parts of P070 and P077. It adds local guidance, draft setup and confirmation, explicit audience removal and an upload-free diagnostics preview. See tests/support_journey.py and the Actions result for this commit before assigning qualification credit. The original register retains the incoming baseline.

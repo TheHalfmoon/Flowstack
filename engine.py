@@ -185,11 +185,12 @@ def check(name,args):
         if "enum" in field:require(v in field["enum"],f"Unknown {k}")
     name=ALIASES.get(name,name)
     if name=="watch" and args["action"]!="list":require("brand" in args,"Choose a brand")
+    if name=="memory" and args["action"]=="delete":require("key" in args,"Choose one memory key")
     if name=="memory" and args["action"]=="save":require("key" in args and "value" in args,"Specify key and value")
 
 def mutates(name,a):
     name=ALIASES.get(name,name)
-    return name in WRITES-{"watch","memory"} or name=="memory" and a.get("action")=="save" or name=="watch" and a.get("action") in ("add","remove")
+    return name in WRITES-{"watch","memory"} or name=="memory" and a.get("action") in ("save","delete") or name=="watch" and a.get("action") in ("add","remove")
 def operate(view,name,a):
     check(name,a);s=view["settings"];rs=view["rows"]
     name=ALIASES.get(name,name)
@@ -237,6 +238,7 @@ def operate(view,name,a):
         elif a["action"]=="remove":watch.discard(a["brand"])
         s["watch"]=sorted(watch);items=[dict(brand=b) for b in s["watch"]]
     elif name=="memory":
+        if a["action"]=="delete":s["memory"].pop(a["key"],None)
         if a["action"]=="save":s["memory"][a["key"]]=a["value"]
         items=[dict(key=k,value=v) for k,v in s["memory"].items() if "key" not in a or a["key"]==k]
     elif name=="outcome":
