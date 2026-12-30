@@ -27,11 +27,11 @@ function deskPanel(k){
  }
  if(k==='library'){
   return wrap(T('Saved evidence','الأدلة المحفوظة'),recordList('bookmark').map(x=>'<div class="row">'+detailBtn(x.id,b(rowsById.get(x.id)?.hook||x.id))+btn('data-desk="unmark" data-ref="'+esc(x.id)+'"',T('Remove','إزالة'))+'</div>').join('')||hint(T('Open an example to save it here.','افتح مثالًا لحفظه هنا.')))+
-  wrap(T('Across the full history','البحث في السجل الكامل'),formDesk('market',field('q','Keyword, link or account','كلمة أو رابط أو حساب','text',500,true)+select('sort',T('Order','ترتيب'),[['lift',T('Lift','الأداء')],['velocity',T('Views per hour','مشاهدات في الساعة')],['date',T('Latest','الأحدث')],['days',T('Days observed','أيام الرصد')]]),T('Search','بحث'))+'<div id="deskResults"></div>')
+  wrap(T('Across the full history','البحث في السجل الكامل'),formDesk('market',field('q','Keyword, link or account','كلمة أو رابط أو حساب','text',500,false)+field('offer','Exact offer','العرض المطابق','text',2048,false)+select('metric',T('Metric','المقياس'),[['views',T('Views','المشاهدات')],['likes',T('Carousel likes','إعجابات الشرائح')]])+'<label>'+T('Minimum multiple','الحد الأدنى للمضاعف')+'<input name="minimum_lift" type="number" min="0" max="100000" step="any" placeholder="2.0"></label>'+select('sort',T('Order','ترتيب'),[['lift',T('Lift','الأداء')],['velocity',T('Views per hour','مشاهدات في الساعة')],['date',T('Latest','الأحدث')],['days',T('Days observed','أيام الرصد')]]),T('Search','بحث'))+'<div id="searchState" role="status"></div><div id="deskResults"></div>')
  }
  if(k==='trends'){
-  return wrap(T('Explore patterns','استكشف الأنماط'),formDesk('index',select('group',T('Group by','تجميع حسب'),[['topic',T('Topic','الموضوع')],['product',T('Product','المنتج')],['hour',T('UTC hour','الساعة العالمية')],['month',T('Month','الشهر')],['family',T('Opening','الافتتاحية')],['format',T('Format','النمط')],['platform',T('Platform','المنصة')],['account',T('Account','الحساب')]]),T('Compare','قارن'))+
-  formDesk('history',field('through','Ending on','حتى تاريخ','date',10,true,state.as_of)+field('days','Days in each period','أيام كل فترة','number',3,true,'7'),T('Compare periods','قارن الفترتين'))+'<div id="deskResults" role="status"></div>')
+  return wrap(T('Explore patterns','استكشف الأنماط'),formDesk('index',select('group',T('Group by','تجميع حسب'),[['topic',T('Topic','الموضوع')],['offer',T('Offer','العرض')],['product',T('Product','المنتج')],['hour',T('UTC hour','الساعة العالمية')],['month',T('Month','الشهر')],['family',T('Opening','الافتتاحية')],['format',T('Format','النمط')],['platform',T('Platform','المنصة')],['account',T('Account','الحساب')]])+select('min_accounts',T('Account breadth','عدد الحسابات'),[['',T('All · by count','الكل · حسب العدد')],['3',T('3+ · by accounts, then count','٣ فأكثر · حسب الحسابات ثم العدد')]]),T('Compare','قارن'))+
+  formDesk('history',field('niche','Exact topic','الموضوع المطابق','text',128,false)+field('format','Exact format','القالب المطابق','text',128,false)+field('through','Ending on','حتى تاريخ','date',10,true,state.as_of)+field('days','Days in each period','أيام كل فترة','number',3,true,'7'),T('Compare periods','قارن الفترتين'))+'<div id="deskResults" role="status"></div>')
  }
  if(k==='studio'&&state.rows.length){
   const tests=recordList('record_test'),decks=recordList('save_deck');
@@ -44,26 +44,50 @@ function deskPanel(k){
  }
  return ''
 }
-let deskQuery;
+function coverageDetails(g){
+ return '<details class="coverage"><summary>'+b(g.start)+' — '+b(g.end)+' · '+T('Coverage','التغطية')+'</summary>'+
+ hint(T('Imported counts only. No day is assumed complete.','أعداد مستوردة فقط. لا نفترض اكتمال أي يوم.'))+
+ '<ol>'+g.coverage.map(x=>'<li>'+b(x.date)+' · '+fmt(x.count)+' · '+(x.coverage==='partial'?T('Partial','جزئي'):T('Unknown','غير معروف'))+'</li>').join('')+'</ol></details>'
+}
+let deskQuery,retryQuery;
 async function deskSearch(query){
- const x=await call('market',query);deskQuery=query;
+ const status=$('#searchState'),results=$('#deskResults');
+ const control=new AbortController();
+ status.innerHTML=T('Searching the local collection…','جارٍ البحث في المجموعة المحلية…')+btn('id="cancelSearch"',T('Cancel','إلغاء'));
+ const cancelled=new Promise(resolve=>{
+  $('#cancelSearch').onclick=e=>{e.stopPropagation();resolve(null);control.abort()}
+ });
+ let x;
+ try{
+  x=await Promise.race([request('call',{name:'market',arguments:query,approve:false},control.signal),cancelled])
+ }catch(err){
+  if(!control.signal.aborted){
+   retryQuery=query;
+   status.innerHTML=T('Source unavailable. Previous results are unchanged.','المصدر غير متاح. لم تتغير النتائج السابقة.')+btn('data-desk="retry"',T('Retry','إعادة المحاولة'))+btn('id="refresh"',T('Refresh','تحديث'));
+   return
+  }
+ }
+ if(!x||control.signal.aborted){status.textContent=T('Search canceled.','أُلغي البحث.');return}
+ deskQuery=query;status.textContent='';
  for(const r of x.items)rowsById.set(r.id,r);
- $('#deskResults').innerHTML=hint(fmt(x.total)+' '+T('matches','نتيجة'))+listing(x.items)+(x.next_offset?btn('data-desk="more" data-at="'+x.next_offset+'"',T('Next page','التالي')):'')
+ const label=query.metric==='likes'?T('Carousel likes','إعجابات الشرائح'):T('Views','المشاهدات');
+ const cards=x.items.map(r=>listing([{...r,lift:r.metric_lift}])+hint(label+' · '+fmt(r.metric_value)+' / '+fmt(r.metric_baseline))).join('');
+ results.innerHTML=hint(fmt(x.total)+' '+T('matches','نتيجة')+' · '+label)+(cards||empty(T('No matching observations.','لا توجد مشاهدات مطابقة.')+goBtn('library',T('Clear','مسح'))))+(x.next_offset?btn('data-desk="more" data-at="'+x.next_offset+'"',T('Next page','التالي')):'')
 }
 document.addEventListener('submit',e=>{
  const op=e.target.dataset.task;if(!op)return;
  e.preventDefault();e.stopImmediatePropagation();
  run(async()=>{
   const args=Object.fromEntries([...new FormData(e.target)].filter(([k,v])=>v.trim()));
-  for(const k of ['days','trials','successes'])if(k in args)args[k]=Number(args[k]);
+  for(const k of ['days','trials','successes','min_accounts','minimum_lift'])if(k in args)args[k]=Number(args[k]);
   if(op==='market'){
-   if(!args.q){$('#deskResults').innerHTML=empty(T('Enter a search term.','أدخل كلمة للبحث.'));return}
-   return deskSearch({...args,q:args.q.trim(),limit:12})
+   if(!args.q&&!args.offer&&args.minimum_lift==null){$('#deskResults').innerHTML=empty(T('Enter a search term.','أدخل كلمة للبحث.'));return}
+   if(args.q)args.q=args.q.trim();return deskSearch({...args,limit:12})
   }
   const x=await call(op,args);
   if(op==='create_postral_draft')return download(x.items[0],'postral-pending');
   if(op==='index'||op==='history'){
-   $('#deskResults').innerHTML=x.items.map(g=>'<article><div class="row"><strong>'+b(g.value==='unknown'?T('Unknown','غير معروف'):g.value??(g.period==='current'?T('Current','الحالية'):T('Previous','السابقة')))+'</strong>'+fmt(g.count)+' '+T('examples','مثال')+'</div>'+hint(T('Median views','وسيط المشاهدات')+' · '+fmt(g.median_views)+' · '+T('Median lift','وسيط الأداء')+' · '+fmt(g.median_lift))+(g.ids.length?detailBtn(g.ids[0],T('See evidence','عرض الدليل')):'')+'</article>').join('')||empty();
+   $('#deskResults').innerHTML=x.items.map(g=>'<article><div class="row"><strong>'+b(g.value==='unknown'?T('Unknown','غير معروف'):g.value??(g.period==='current'?T('Current','الحالية'):T('Previous','السابقة')))+'</strong>'+fmt(g.count)+' '+T('examples','مثال')+'</div>'+hint(T('Median views','وسيط المشاهدات')+' · '+fmt(g.median_views)+' · '+T('Median lift','وسيط الأداء')+' · '+fmt(g.median_lift))+hint((g.rank?'#'+fmt(g.rank)+' · ':'')+fmt(g.accounts)+' '+T('accounts','حسابات')+' · '+fmt(g.outliers)+' '+T('standouts','منشورات متفوقة')+(g.formats!=null?' · '+fmt(g.formats)+' '+T('formats','قوالب'):''))+(g.coverage?coverageDetails(g):'')+(g.ids.length?detailBtn(g.ids[0],T('See evidence','عرض الدليل')):'')+'</article>').join('')||empty();
    return
   }
   await saved()
@@ -78,6 +102,7 @@ document.addEventListener('click',e=>{
  }
  if(d.desk==='csv')return textFile('platform,account,id,brand,kind,hook,topic,format,published_at,observed_at,views,source,url\r\n','text/csv','Flowstack.csv');
  if(d.desk==='unmark'){await call('remove_bookmark',{id:d.ref});return saved()}
+ if(d.desk==='retry')return deskSearch(retryQuery);
  if(d.desk==='more')return deskSearch({...deskQuery,offset:Number(d.at)});
  if(d.desk==='deck'||d.desk==='profile'){
   const op=d.desk==='deck'?'save_deck':'save_brand',el=$('[data-task="'+op+'"]'),row=recordList(op)[d.pos];

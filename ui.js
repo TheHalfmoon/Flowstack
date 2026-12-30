@@ -63,7 +63,7 @@ function lift(r){
  return r.lift==null?'<span class="muted">'+T('Unscored','بلا تقييم')+'</span>':`<span dir="ltr" class="lift ${r.lift<1?'down':''}">${fmt(r.lift)}×</span>`
 }
 function listing(rows){
- return rows.map(r=>detailBtn(r.id,`<span class="avatar">${b(r.brand.slice(0,1))}</span><span class="grow"><strong>${b(r.hook)}</strong><span class="meta">${b(r.brand)} · ${b(r.platform)} · ${b(r.format)} · ${r.date}</span></span><span class="views">${fmt(r.views)}<span class="meta">${T('views','مشاهدة')}</span></span>${lift(r)}${icon('next')}`,'item')).join('')||empty()
+ return rows.map(r=>detailBtn(r.id,`<span class="avatar">${b(r.brand.slice(0,1))}</span><span class="grow"><strong>${b(r.hook)}</strong><span class="meta">${b(r.brand)} · ${b(r.platform)} · ${b(r.format)} · ${r.date}</span></span><span class="views">${fmt(r.metric==='likes'?r.metric_value:r.views)}<span class="meta">${r.metric==='likes'?T('likes','إعجاب'):T('views','مشاهدة')}</span></span>${lift(r)}${icon('next')}`,'item')).join('')||empty()
 }
 function chart(r){
  const series=[...r.peers.map(id=>rowsById.get(id)).filter(Boolean).sort((x,y)=>x.date.localeCompare(y.date)),r];
@@ -91,6 +91,7 @@ function library(){
  <label class="wide">${T('Search hooks, topics, accounts or IDs','ابحث في الافتتاحيات والمواضيع والحسابات والمعرّفات')}<input name="q" type="search" value="${esc(filters.q)}"></label>
  ${choose('kind',T('Type','النوع'))}${choose('brand',T('Brand','العلامة'))}${choose('platform',T('Platform','المنصة'))}
  ${choose('format',T('Format','القالب'))}${choose('visual',T('Visual setup','التصوير'))}${choose('topic',T('Topic','الموضوع'))}
+ ${field('since','Published from','بداية النشر','date',10,false,filters.since)}${field('through','Published through','نهاية النشر','date',10,false,filters.through)}
  <label>${T('Min. ad days','أقل مدة للإعلان')}<input type="number" name="days" min="0" value="${esc(filters.days)}"></label>
  ${select('sort',T('Sort by','ترتيب حسب'),[['auto',T('Automatic','تلقائي')],['days',T('Observed ad days','أيام رصد الإعلان')],['lift',T('Lift','الأداء')],['views',T('Views','المشاهدات')],['date',T('Newest','الأحدث')]],filters.sort)}
  ${submit(icon('search')+T('Search','بحث'))}${goBtn('library',T('Clear','مسح'))}</form></section><section id="results">${results()}</section>`
@@ -98,10 +99,10 @@ function library(){
 function results(){
  const fold=v=>v.toLowerCase().normalize('NFKD').replace(/[\p{Mn}ـ]/gu,'').replace(/ى/g,'ي').trim();
  const q=fold(filters.q||''), key=!filters.sort||filters.sort==='auto'?(filters.kind==='ad'||filters.days?'days':'lift'):filters.sort;
- const rows=state.rows.filter(r=>['kind','brand','platform','format','visual','topic'].every(k=>!filters[k]||r[k]===filters[k])&&(!filters.days||r.kind==='ad'&&r.days>=Number(filters.days))&&(!q||[r.id,r.account,r.hook,r.topic,r.family].some(v=>fold(v).includes(q))));
+ const rows=state.rows.filter(r=>['kind','brand','platform','format','visual','topic'].every(k=>!filters[k]||r[k]===filters[k])&&(!filters.since||r.date>=filters.since)&&(!filters.through||r.date<=filters.through)&&(!filters.days||r.kind==='ad'&&r.days>=Number(filters.days))&&(!q||[r.id,r.account,r.hook,r.topic,r.family].some(v=>fold(v).includes(q))));
  rows.sort((x,y)=>key==='date'?y.date.localeCompare(x.date):key==='days'?((y.kind==='ad'?y.days:0)-(x.kind==='ad'?x.days:0)||y.views-x.views||(x.id<y.id?-1:x.id>y.id?1:0)):(y[key]??-1)-(x[key]??-1));
  const pager=`<div class="actions">${offset?btn('data-move="-20"',T('Previous','السابق')):''}${offset+20<rows.length?btn('data-move="20"',T('Next','التالي')):''}</div>`;
- return `<div class="row"><h2>${fmt(rows.length)} ${T('results','نتيجة')}</h2>${pager}</div>${listing(rows.slice(offset,offset+20))}${pager}`
+ return `<div class="row"><h2>${fmt(rows.length)} ${T('results','نتيجة')}</h2>${pager}</div>${state.total?listing(rows.slice(offset,offset+20)):empty(T('No observations imported yet.','لم تُستورد مشاهدات بعد.')+goBtn('data',T('Import','استيراد')))}${pager}`
 }
 
 function trendBars(limit){
@@ -132,7 +133,7 @@ function brands(){
  return wrap(T('Watchlist','قائمة المتابعة'),hint(T('Following a brand limits the briefing to watched brands. Select up to five brands to compare.','عند متابعة علامة يقتصر الموجز على العلامات المتابعة. اختر حتى خمس علامات للمقارنة.'))+
  '<form id="compare">'+names.map(n=>`<div class="row line"><label class="check"><input type="checkbox" name="brands" value="${esc(n)}" ${comparison?.args.includes(n)?'checked':''}>${b(n)}</label><div class="actions">
  ${btn('data-brand="'+esc(n)+'"',T('View','عرض'),'link')}${btn('data-watch="'+esc(n)+'"',icon('pin')+(watch.includes(n)?T('Unfollow','إلغاء المتابعة'):T('Follow','متابعة')),watch.includes(n)?'selected':'')}</div></div>`).join('')+(names.length?submit(T('Compare','مقارنة')):empty())+'</form>')+
- (comparison?wrap(T('Comparison','المقارنة'),comparison.items.map(x=>`<div class="row line"><strong>${b(x.brand)}</strong>${fmt(x.posts)} ${T('records','سجل')} · ${fmt(x.accounts)} ${T('accounts','حساب')} · ${fmt(x.ads)} ${T('ads','إعلان')}</div>`).join('')||empty()):'')
+ (comparison?wrap(T('Comparison','المقارنة'),comparison.items.map(x=>`<div class="row line"><strong>${b(x.brand)}</strong>${fmt(x.posts)} ${T('records','سجل')} · ${fmt(x.accounts)} ${T('accounts','حساب')} · ${fmt(x.ads)} ${T('ads','إعلان')}</div><details class="source-list"><summary>${T('Sources','المصادر')} · ${fmt(x.sources.length)}</summary>${x.sources.map(z=>detailBtn(z.id,[z.account,z.platform,z.date,z.id].map(b).join(' · '),'plain')).join('')}</details>`).join('')||empty()):'')
 }
 function settings(){
  const s=state.settings, save=submit(T('Save','حفظ'));
@@ -187,6 +188,8 @@ async function details(id){
  <p>${b(r.topic)} · ${b(r.format)} · ${token(r.family)} · ${b(r.visual)}</p>
  <div class="row"><strong>${fmt(r.views)} ${T('views','مشاهدة')}</strong>${T('Baseline','خط الأساس')} ${fmt(r.baseline)}${lift(r)}</div>
  ${hint(T('Lift compares views to the median of daily medians for the same brand, account, platform and type. It needs 3–12 prior dates and a positive baseline.','يقارن الأداء المشاهدات بوسيط القيم اليومية الوسيطة للعلامة والحساب والمنصة والنوع نفسه. يتطلب ٣ إلى ١٢ تاريخًا سابقًا وخط أساس موجبًا.'))}
+ <p>${b(r.platform)} · ${r.observed_at?T('Observed','وقت الرصد')+' '+b(r.observed_at):T('Legacy record · measurement time unknown','سجل سابق · وقت القياس غير معروف')}</p>
+ <a class="original" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="${esc(r.url||r.source)}">${r.url?T('Original post','المنشور الأصلي'):T('Source','المصدر')} · ${b(r.platform)} ↗</a>
  <code dir="ltr">${esc(r.url||r.source)}</code>
  ${r.raw_id?hint(b(r.raw_id)+' · '+b(r.observed_at)+' · '+T('Matched age in days','العمر بالأيام')+' '+fmt(r.age_day)):''}
  ${btn('data-mark="'+esc(r.id)+'"',icon('pin')+T('Save evidence','حفظ الدليل'))}
@@ -202,8 +205,8 @@ function download(doc,name){
  const url=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='flowstack-'+name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
-async function request(path,body){
- const res=await fetch('/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:state.revision,collection:state.collection,...body})}:{cache:'no-store'});
+async function request(path,body,signal){
+ const res=await fetch('/'+path,body?{signal,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:state.revision,collection:state.collection,...body})}:{cache:'no-store'});
  const x=await res.json();
  if(!res.ok||x.error)throw Error(x.error||res.status);
  return x
@@ -261,7 +264,9 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  run(async()=>{
  const fd=new FormData(e.target), args=Object.fromEntries(fd), key=e.target.id;
- if(key==='filter'){filters=args;offset=0;$('#results').innerHTML=results();return}
+ if(key==='filter'){
+ if(args.since&&args.through&&args.through<args.since)throw Error(T('Choose an end date on or after the start.','اختر تاريخ نهاية يوافق البداية أو يليها.'));
+ filters=args;offset=0;$('#results').innerHTML=results();return}
  if(key==='import'){
  const file=$('#file').files[0];
  if(file.size>33554432)throw Error(T('File exceeds 32 MiB','الملف أكبر من ٣٢ ميبيبايت'));
@@ -280,7 +285,7 @@ document.addEventListener('submit',e=>{
  }
  if(key==='compare'){
  const brands=fd.getAll('brands');
- const response=await call('compare',{brands});
+ const response=await call('compare_competitors',{brands});
  comparison={items:response.items,args:brands};render();return
  }
  if(key==='sprint'){

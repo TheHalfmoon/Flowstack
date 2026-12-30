@@ -21,10 +21,65 @@ with tempfile.TemporaryDirectory() as folder, serve(Store(Path(folder)/'test.db'
         assert page.locator('.focus .white').evaluate("el=>getComputedStyle(el).color")!='rgb(255, 255, 255)'
         click('.focus .white');page.wait_for_selector('dialog[open]');click('#close')
         click('[data-page=library]')
+        def order():
+            return page.locator('#results [data-id]').evaluate_all('els=>els.map(x=>x.dataset.id)')
+        first=order()
+        total=page.locator('#results h2').inner_text()
+        assert len(first)==20 and '66' in total
+        click('#results [data-move="20"]')
+        assert first!=order()
+        page.select_option('#filter select[name=platform]','Reels')
+        page.fill('#filter [name=since]','2026-12-27')
+        page.fill('#filter [name=through]','2026-12-29')
+        page.select_option('#filter [name=sort]','date')
+        click('#filter button[type=submit]')
+        assert order()==['P1-10','P1-09'],order()
+        click('#filter [data-page=library]')
+        assert first==order() and page.locator('#results h2').inner_text()==total
+        click('#results [data-id="P1-10"]')
+        assert page.locator('dialog a.original').get_attribute('href')=='https://studio0.example/maya/9'
+        click('#close')
         page.select_option('select[name=kind]','ad')
         click('#filter button[type=submit]')
         print('ads',page.locator('#results [data-id]').evaluate_all('els=>els.map(x=>x.dataset.id)'))
         assert page.locator('#results [data-id]').first.get_attribute('data-id')=='AD-1'
+        # Hold a real response after receipt so cancellation races a late success.
+        def search():
+            click('[data-task=market] [type=submit]')
+        page.fill('[data-task=market] [name=q]','Coffee')
+        search()
+        page.wait_for_selector('#deskResults [data-id]')
+        previous=page.locator('#deskResults').inner_html()
+        page.evaluate("""() => {
+          window.originalFetch=window.fetch
+          window.fetch=async (...args)=>{
+            const r=await originalFetch(...args)
+            window.received=(window.received||0)+1
+            return await new Promise(resolve=>window.resumeSearch=()=>resolve(r))
+          }
+        }""")
+        page.fill('[data-task=market] [name=q]','Travel')
+        search()
+        page.wait_for_function("window.received===1")
+        click('#cancelSearch')
+        page.wait_for_selector('body:not([aria-busy])')
+        page.evaluate('window.resumeSearch()')
+        page.evaluate('() => new Promise(resolve => requestAnimationFrame(()=>resolve(true)))')
+        assert page.evaluate("window.received")==1
+        assert 'canceled' in page.locator('#searchState').inner_text()
+        assert page.locator('#deskResults').inner_html()==previous
+        page.evaluate("() => {window.fetch=()=>Promise.reject(new Error('offline'))}")
+        search()
+        page.wait_for_selector('[data-desk=retry]')
+        assert page.locator('#deskResults').inner_html()==previous
+        page.evaluate("() => {window.fetch=window.originalFetch}")
+        click('[data-desk=retry]')
+        page.wait_for_selector('body:not([aria-busy])')
+        assert page.locator('#deskResults').inner_html()!=previous
+        page.fill('[data-task=market] [name=q]','no-occurrence-fixture')
+        search()
+        click('#deskResults [data-page=library]')
+        assert order()==first
         for name in ['library','audience','trends','brands','settings','studio']:
             click('[data-page='+name+']')
             print(name,page.locator('body').inner_text()[:110])
