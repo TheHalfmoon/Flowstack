@@ -61,6 +61,7 @@ jobs:
           python -m unittest deploy.test_stage
           python -m unittest discover -s tests -p 'test_economics*.py'
           python docs/flowstack/v3/dashboard/sync.py
+          python docs/flowstack/v31/dashboard/sync.py
       - name: Exercise HTTP, real database contention, browser and SDK
         env:
           FLOW_TEST_BROWSER: "1"

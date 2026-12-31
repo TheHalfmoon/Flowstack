@@ -1,0 +1,164 @@
+{
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 14:20:56) [GCC 13.3.0]",
+  "processor": "x86_64",
+  "logical_cpus": 4,
+  "ram_bytes": 16464277504,
+  "sqlite": "3.45.1",
+  "batch_size": 10000,
+  "source_sha256": {
+    "engine.py": "46046972123b309a7fb89fb36cb86111189222fb5e72324f07d62aa9f194cf41",
+    "operations.py": "6f33a911402687d261dae8291389e5f3466838095147cd3f2bcb66b557660149",
+    "research.py": "86ddc29e5774954a7c78db71656880c5e8dedf9154530ff3f54d7208cd740e19",
+    "ledger.py": "99836d073078b0f8c9da40e55fe439c49349bb84cf80ab61b82fa18e5717065e",
+    "storage.py": "c69376b662b5f4721f1f98e7412481ad8bc4ae22b8dae169be2f9faf48b43ea1",
+    "media.py": "73b5f582522e941358f5e23953ecb4783905d2de0faa7ffd0032e64334e81888",
+    "sample.py": "e1fb4c82eef4e745e311ed00d0bb47bce7f689061f1eaf71affbf96f76dd3b1f",
+    "mcp-contracts.json": "99dbb8fef343fa07d3a7e40ebdedf01b2d9cfe777dfc4568bde7bd4c72a7553c"
+  },
+  "sizes": {
+    "1000000": {
+      "trials": [
+        {
+          "cold_start_ms": 57.73698600000898,
+          "preview_ms": 70551.36491599922,
+          "commit_ms": 67686.70475100067,
+          "ingest_ms": 138722.3830470001,
+          "compare_ms": 51666.39815199983,
+          "end_to_end_ms": 190446.51818499994,
+          "ingest_rows_per_sec": 7208.642023264501,
+          "end_to_end_rows_per_sec": 5250.817969948912,
+          "input_bytes": 331393020,
+          "db_bytes": 794603520,
+          "output_bytes": 138000187,
+          "peak_process_bytes": 3748413440,
+          "output_sha256": "50c55396ee330d170af79fb2a660e494dec280fff6b66945ee412a2393e0a497"
+        },
+        {
+          "cold_start_ms": 58.124414000076285,
+          "preview_ms": 70547.70656399932,
+          "commit_ms": 67513.37030200011,
+          "ingest_ms": 138476.88642699996,
+          "compare_ms": 50342.09779000003,
+          "end_to_end_ms": 188877.10863100007,
+          "ingest_rows_per_sec": 7221.4217534936,
+          "end_to_end_rows_per_sec": 5294.447840969712,
+          "input_bytes": 331393020,
+          "db_bytes": 794603520,
+          "output_bytes": 138000187,
+          "peak_process_bytes": 3748438016,
+          "output_sha256": "50c55396ee330d170af79fb2a660e494dec280fff6b66945ee412a2393e0a497"
+        },
+        {
+          "cold_start_ms": 57.68798000008246,
+          "preview_ms": 69855.18482799921,
+          "commit_ms": 66920.86563800262,
+          "ingest_ms": 137186.76570599995,
+          "compare_ms": 50508.50120700011,
+          "end_to_end_ms": 187752.95489300016,
+          "ingest_rows_per_sec": 7289.332865701231,
+          "end_to_end_rows_per_sec": 5326.147865794693,
+          "input_bytes": 331393020,
+          "db_bytes": 794603520,
+          "output_bytes": 138000187,
+          "peak_process_bytes": 3748249600,
+          "output_sha256": "50c55396ee330d170af79fb2a660e494dec280fff6b66945ee412a2393e0a497"
+        },
+        {
+          "cold_start_ms": 57.23066099994867,
+          "preview_ms": 69243.42687799913,
+          "commit_ms": 66643.5735520015,
+          "ingest_ms": 136294.07117799995,
+          "compare_ms": 49311.17697200011,
+          "end_to_end_ms": 185662.47881100004,
+          "ingest_rows_per_sec": 7337.076303884126,
+          "end_to_end_rows_per_sec": 5386.117897402286,
+          "input_bytes": 331393020,
+          "db_bytes": 794603520,
+          "output_bytes": 138000187,
+          "peak_process_bytes": 3735764992,
+          "output_sha256": "50c55396ee330d170af79fb2a660e494dec280fff6b66945ee412a2393e0a497"
+        },
+        {
+          "cold_start_ms": 57.21160200005215,
+          "preview_ms": 68535.97950499966,
+          "commit_ms": 65670.97494100017,
+          "ingest_ms": 134610.81866099994,
+          "compare_ms": 49126.44362499987,
+          "end_to_end_ms": 183794.47388799986,
+          "ingest_rows_per_sec": 7428.823403253877,
+          "end_to_end_rows_per_sec": 5440.85999348042,
+          "input_bytes": 331393020,
+          "db_bytes": 794603520,
+          "output_bytes": 138000187,
+          "peak_process_bytes": 3735576576,
+          "output_sha256": "50c55396ee330d170af79fb2a660e494dec280fff6b66945ee412a2393e0a497"
+        }
+      ],
+      "summary": {
+        "cold_start_ms": {
+          "p50": 57.68798000008246,
+          "p95": 58.124414000076285
+        },
+        "preview_ms": {
+          "p50": 69855.18482799921,
+          "p95": 70551.36491599922
+        },
+        "commit_ms": {
+          "p50": 66920.86563800262,
+          "p95": 67686.70475100067
+        },
+        "ingest_ms": {
+          "p50": 137186.76570599995,
+          "p95": 138722.3830470001
+        },
+        "compare_ms": {
+          "p50": 50342.09779000003,
+          "p95": 51666.39815199983
+        },
+        "end_to_end_ms": {
+          "p50": 187752.95489300016,
+          "p95": 190446.51818499994
+        },
+        "ingest_rows_per_sec": {
+          "p50": 7289.332865701231,
+          "p95": 7428.823403253877
+        },
+        "end_to_end_rows_per_sec": {
+          "p50": 5326.147865794693,
+          "p95": 5440.85999348042
+        },
+        "input_bytes": {
+          "p50": 331393020,
+          "p95": 331393020
+        },
+        "db_bytes": {
+          "p50": 794603520,
+          "p95": 794603520
+        },
+        "output_bytes": {
+          "p50": 138000187,
+          "p95": 138000187
+        },
+        "peak_process_bytes": {
+          "p50": 3748249600,
+          "p95": 3748438016
+        }
+      },
+      "available_ram_start": 15514464256,
+      "free_disk_start": 94516776960
+    }
+  },
+  "psutil": "7.2.2",
+  "github_revision": "c2c00a76158d184874d78ea392ebe5c7969ac1af",
+  "ending_sha256": {
+    "engine.py": "46046972123b309a7fb89fb36cb86111189222fb5e72324f07d62aa9f194cf41",
+    "operations.py": "6f33a911402687d261dae8291389e5f3466838095147cd3f2bcb66b557660149",
+    "research.py": "86ddc29e5774954a7c78db71656880c5e8dedf9154530ff3f54d7208cd740e19",
+    "ledger.py": "99836d073078b0f8c9da40e55fe439c49349bb84cf80ab61b82fa18e5717065e",
+    "storage.py": "c69376b662b5f4721f1f98e7412481ad8bc4ae22b8dae169be2f9faf48b43ea1",
+    "media.py": "73b5f582522e941358f5e23953ecb4783905d2de0faa7ffd0032e64334e81888",
+    "sample.py": "e1fb4c82eef4e745e311ed00d0bb47bce7f689061f1eaf71affbf96f76dd3b1f",
+    "mcp-contracts.json": "99dbb8fef343fa07d3a7e40ebdedf01b2d9cfe777dfc4568bde7bd4c72a7553c"
+  }
+}
