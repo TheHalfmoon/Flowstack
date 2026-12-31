@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "One synthetic FHIR record. Which identifier was masked? Try the MedScale example and follow the change yourself. Use fabricated data only.",
+    "id": "b2ce0528-6894-5834-979a-27b435660a2d"
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "url": "https://medscale.si/community/",
+      "source": "https://medscale.si/community/"
+    }
+  ]
+}

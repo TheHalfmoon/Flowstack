@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "What happened to that field after export? In a synthetic FHIR exercise, check the disclosure table for omitted fields. MedScale v0.1.0 is for research only.",
+    "id": "24aae148-0e50-5a78-b8bb-53596900cd8f"
+  },
+  "sources": [
+    {
+      "id": "S05",
+      "url": "https://medscale.si/product/interoperability/",
+      "source": "https://medscale.si/product/interoperability/"
+    }
+  ]
+}

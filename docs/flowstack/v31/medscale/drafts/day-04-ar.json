@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "الإدراج في الفهرس وسجل التشغيل والتحقق السريري أمور مختلفة. افحص الدليل في بطاقة أحد نماذج ميدسكيل. للاستخدام البحثي فقط.",
+    "id": "e0315612-aef3-5633-b465-38bbca53fbba"
+  },
+  "sources": [
+    {
+      "id": "S11",
+      "url": "https://medscale.si/models/",
+      "source": "https://medscale.si/models/"
+    }
+  ]
+}

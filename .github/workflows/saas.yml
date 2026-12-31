@@ -1,0 +1,115 @@
+name: Hosted customer qualification
+on:
+  pull_request:
+    paths:
+      - "saas/**"
+      - "deploy/**"
+      - "*.py"
+      - "docs/flowstack/v3/**"
+      - "docs/flowstack/v31/**"
+      - "tools/verify_codex.sh"
+      - "tools/economics*.py"
+      - "tests/test_economics*.py"
+      - ".github/workflows/saas.yml"
+
+permissions:
+  contents: read
+concurrency:
+  group: hosted-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  staging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - "127.0.0.1:5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      DJANGO_SETTINGS_MODULE: saas.test_settings
+      FLOW_TEST_POSTGRES: "1"
+      PGUSER: postgres
+      PGDATABASE: postgres
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - name: Install application and test dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r saas/requirements.txt
+          python -m pip install "mcp==1.30.0" "httpx==0.28.1" "playwright==1.56.0"
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Verify schema and release records
+        run: |
+          python -m django check
+          python -m django makemigrations saas --check --dry-run
+          python -m django migrate --noinput
+          python -m unittest deploy.test_stage
+          python -m unittest discover -s tests -p 'test_economics*.py'
+          python docs/flowstack/v3/dashboard/sync.py
+          python docs/flowstack/v31/dashboard/sync.py
+      - name: Exercise HTTP, real database contention, browser and SDK
+        env:
+          FLOW_TEST_BROWSER: "1"
+          FLOW_TEST_MCP_SDK: "1"
+        run: python -m django test saas --verbosity=2 --testrunner=saas.qualification.HostedRunner
+      - name: Restore a PostgreSQL dump and replay later deletions
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export FLOW_CI_JOURNAL="$(mktemp "$RUNNER_TEMP/fs-ci.XXXXXXXX")"
+          export PGDATABASE=fs_ci_source
+          docker exec "$POSTGRES_CONTAINER" createdb -U postgres "$PGDATABASE"
+          docker exec "$POSTGRES_CONTAINER" createdb -U postgres fs_ci_restored
+          python -m django migrate --noinput
+          python -m tools.verify_restore seed
+          docker exec "$POSTGRES_CONTAINER" pg_dump -U postgres -Fc "$PGDATABASE" |
+            docker exec -i "$POSTGRES_CONTAINER" pg_restore -U postgres -d fs_ci_restored --exit-on-error --single-transaction
+          python -m tools.verify_restore retire
+          PGDATABASE=fs_ci_restored python -m tools.verify_restore check
+      - name: Build a disposable image and check runtime imports
+        run: |
+          docker build --file deploy/Dockerfile --tag flowstack:verify .
+          docker run --rm --network none --entrypoint python -e FLOW_ORIGIN=https://testserver flowstack:verify -c '
+          import os, secrets, django
+          os.environ["FLOW_SECRET"] = secrets.token_urlsafe(64)
+          django.setup()
+          from django.core.management import call_command
+          from django.test import Client
+          call_command("check")
+          call_command("collectstatic", interactive=False, verbosity=0)
+          for locale in ("en", "ar"):
+              res = Client().get("/demo/medscale/", {"lang":locale}, secure=True)
+              assert res.status_code == 200 and b"MedScale" in res.content, res.status_code
+          '
+  codex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - run: |
+          python -m pip install --only-binary=:all: -r saas/requirements.txt httpx==0.28.1
+      - name: Exercise pinned Codex against the service over loopback
+        run: bash tools/verify_codex.sh

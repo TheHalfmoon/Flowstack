@@ -1,8 +1,20 @@
-# Flowstack V2
+# Flowstack
+
+**V3.1 · Commercial launch on hold**
+
+[Open the product evidence](docs/flowstack/v31/qualification.md) · [MedScale report](docs/flowstack/v31/medscale/README.md) · [العربية](docs/flowstack/v31/medscale/report.ar.md) · [Offline demo](docs/flowstack/v31/MedScale.html) · [Screenshots](docs/flowstack/v31/verified-ui/) · [83 components](docs/flowstack/v31/components.csv) · [20 journeys](docs/flowstack/v31/acceptance.csv) · [Activation checklist](docs/flowstack/v31/activation.md)
+
+English and Arabic marketing research for teams. The primary product is a hosted workspace with dated comparisons, controlled monitoring and OAuth access for assistants. This engineering branch is on release hold. There is no public signup or live checkout.
+
+[Commercial plan](docs/flowstack/Master-Plan-V3.md) · [Qualification](docs/flowstack/v3/qualification.md) · [Staging](docs/flowstack/v3/deployment.md) · [Customer journeys](docs/flowstack/v3/acceptance.csv) · [Economics](docs/flowstack/v3/economics/README.md)
+
+Use the isolated [test instructions](docs/flowstack/v3/qualification.md) to exercise the hosted application. Public reads include licensed publication headlines, company suggestions and article attention. The hosted Market Explorer distinguishes editorial frequency from measured performance. See the [provider register](docs/flowstack/v31/providers.csv) and [current cost scenarios](docs/flowstack/v31/economics.md). Access to live commercial social and advertising feeds has separate data rights gates.
+
+## Flowstack V2 local edition
 
 [Engineering status](STATUS.md) · [Continuation](CONTINUATION.md) · [Evidence index](docs/evidence/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Flowstack is a local marketing research workspace for one operator. It stores observations in SQLite and explains recommendations with dated source records. English and Arabic share the same operations. The core has no subscription requirement. This is an unsigned engineering build. A release decision for each target accompanies the archive. Hosted equivalence, real spike accuracy and automatic speech quality remain open.
+The local edition is a marketing research workspace for one operator. It stores observations in SQLite and explains recommendations with dated source records. English and Arabic share the same operations. The core has no subscription requirement. This is an unsigned engineering build. A release decision for each target accompanies the archive. Hosted equivalence, real spike accuracy and automatic speech quality remain open.
 
 ## Start
 

@@ -1,0 +1,8 @@
+{% extends "allauth/layouts/base.html" %}
+{% load words %}
+{% block head_title %}{% t "Check your inbox" "تحقق من بريدك الإلكتروني" %}{% endblock %}
+{% block content %}
+<h1>{% t "Check your inbox" "تحقق من بريدك الإلكتروني" %}</h1>
+<p>{% t "Follow the link in your email to confirm your address. Check your spam folder if it has not arrived." "افتح الرابط في الرسالة لتأكيد بريدك الإلكتروني. تحقّق من مجلد البريد غير المرغوب فيه إذا لم تصلك الرسالة." %}</p>
+<a href="{% url 'account_login' %}">{% t "Sign in" "تسجيل الدخول" %}</a>
+{% endblock %}

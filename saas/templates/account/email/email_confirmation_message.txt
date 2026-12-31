@@ -1,0 +1,5 @@
+{% load words %}{% t "Confirm email" "تأكيد البريد الإلكتروني" %} · Flowstack
+
+{% autoescape off %}{{ activate_url }}{% endautoescape %}
+
+{% t "If you did not make this request, you can ignore this message." "يمكنك تجاهل هذه الرسالة إذا لم تطلبها." %}

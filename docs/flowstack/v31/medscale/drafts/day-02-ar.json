@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "ما الذي يبقى على جهازك؟ افتح معاينة الخصوصية في ميدسكيل وقارن المدخل المصطنع بالنتيجة بعد الإخفاء قبل تجربة مسار البحث.",
+    "id": "b0e0e76d-7af2-588f-9f93-67467f6447a3"
+  },
+  "sources": [
+    {
+      "id": "S10",
+      "url": "https://medscale.si/privacy/",
+      "source": "https://medscale.si/privacy/"
+    }
+  ]
+}

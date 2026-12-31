@@ -1,0 +1,47 @@
+{% extends "saas/base.html" %}
+{% block title %}{% if request.LANGUAGE_CODE == "ar" %}اتصالات المساعدين{% else %}Assistant connections{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap section stack"><div class="actions">
+<a href="/app/">{% if request.LANGUAGE_CODE == "ar" %}مساحات العمل{% else %}Workspaces{% endif %}</a>
+<span class="badge">MCP</span></div>
+<section class="card stack">
+{% with language=request.LANGUAGE_CODE %}
+{% if application %}
+<h1>{% if language == "ar" %}السماح بالوصول إلى{% else %}Grant access to{% endif %} <bdi>{{ application.name|default:application.client_id }}</bdi>?</h1>
+<p>{% if language == "ar" %}تأكد من هوية التطبيق قبل مشاركة بياناتك. يمكنه قراءة معلومات مساحة العمل المختارة{% if write %} وتعديل بياناتها{% endif %}. تُحتسب العمليات ضمن حصة خطتك. يمكنك إلغاء الوصول في أي وقت.{% else %}Confirm the app’s identity before sharing data. It can read intelligence{% if write %} and change data{% endif %} in the selected workspace. Tool calls count against your plan. You can revoke access at any time.{% endif %}</p>
+<p><bdi>{{ application.client_id }}</bdi> · <bdi>{{ resource }}</bdi></p>
+<form action="/oauth/authorize/" method="post">
+  {% csrf_token %}
+  <input type="hidden" name="nonce" value="{{ nonce }}">
+  {% if memberships %}
+  <label for="workspace">{% if language == "ar" %}مساحة العمل{% else %}Workspace{% endif %}</label>
+  <select id="workspace" name="workspace" required>
+    <option value="">{% if language == "ar" %}اختر مساحة عمل{% else %}Choose a workspace{% endif %}</option>
+    {% for membership in memberships %}<option value="{{ membership.workspace_id }}">{{ membership.workspace.name }}</option>{% endfor %}
+  </select>
+  <button type="submit" name="decision" value="allow">{% if language == "ar" %}السماح{% else %}Allow{% endif %}</button>
+  {% else %}
+  <p>{% if language == "ar" %}أنشئ مساحة عمل أولاً.{% else %}Create a workspace first.{% endif %}</p>
+  {% endif %}
+  <button type="submit" name="decision" value="deny" formnovalidate>{% if language == "ar" %}رفض{% else %}Deny{% endif %}</button>
+</form>
+{% else %}
+<h1>{% if language == "ar" %}اتصالات المساعدين{% else %}Assistant connections{% endif %}</h1>
+<p>{% if language == "ar" %}أضف هذا العنوان في إعدادات MCP للمساعد المسجل ثم سجل الدخول واختر مساحة عمل.{% else %}Add this URL in the registered assistant’s MCP settings, then sign in and select a workspace.{% endif %}</p>
+<p dir="ltr"><code dir="ltr">{{ resource }}</code></p>
+{% for item in connections %}
+<article>
+  <h2><bdi>{{ item.application.name|default:item.application.client_id }}</bdi> · <bdi>{{ item.membership.workspace.name }}</bdi></h2>
+  <p>{{ item.created_at|date:"SHORT_DATETIME_FORMAT" }} · {% if language == "ar" %}قراءة{% if "write" in item.scope %} وتعديل{% endif %}{% else %}Read{% if "write" in item.scope %} and write{% endif %}{% endif %}</p>
+  <form action="/connections/" method="post">
+    {% csrf_token %}
+    <button name="connection" value="{{ item.pk }}">{% if language == "ar" %}إلغاء الوصول{% else %}Revoke access{% endif %}</button>
+  </form>
+</article>
+{% empty %}
+<p>{% if language == "ar" %}لا توجد اتصالات بعد.{% else %}No assistants connected yet.{% endif %}</p>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</section></div>
+{% endblock %}

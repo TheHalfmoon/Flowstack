@@ -1,0 +1,6 @@
+{% extends "saas/base.html" %}{% load words static %}
+{% block title %}MedScale · {% t "Market research" "دراسة السوق" %} · Flowstack{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'saas/insights.css' %}">{% endblock %}
+{% block content %}
+{% include "saas/edition.html" %}
+{% endblock %}

@@ -1,6 +1,21 @@
 # Continue engineering
 
-Read [current status](STATUS.md), [83 findings](docs/evidence/matrix/current.csv), [execution details](docs/evidence/continuous.md) and [external dependencies](docs/evidence/external.md). The active product source is [0e4deb4f2](https://github.com/TheHalfmoon/Flowstack/tree/0e4deb4f2000032ceadadd405293f66a7ae6b158). Documentation and qualification instrumentation follow that implementation. No local checkout or operator data is required to resume.
+Use the head of [PR #6](https://github.com/TheHalfmoon/Flowstack/pull/6) and its current checks. Read [V3.1 evidence](docs/flowstack/v31/qualification.md), [open dependencies](docs/flowstack/v31/activation.md), [component register](docs/flowstack/v31/components.csv) and [journeys](docs/flowstack/v31/acceptance.csv) first. Preserve #2 → #3 → #4 → #5 → #6. Recheck integration and independent approval on each exact head. Existing holds remain.
+
+The account service uses IDNA before assigning a trial. Special-use .invalid domains are only available to isolated tests. Run the full hosted workflow for the concurrent trial case and two-session access checks in both languages. Inspect the current macOS 15 and 26 jobs separately. An installed macOS 26 pass on ad1f9b32 does not qualify a later revision.
+
+## Earlier V3 record
+
+Resume from work/saas at the top of the existing dependency chain. The [commercial test revision](https://github.com/TheHalfmoon/Flowstack/tree/e6ebdf5f6524c0a8d96c595b9e822d8d2701f277) and [assessment](docs/flowstack/v3/qualification.md) describe engineering evidence. Run the [hosted job](.github/workflows/saas.yml) through the pull request, avoiding duplicate submissions. Check the actual revision and runner results before integrating main ← engineering/support ← engineering/capacity ← engineering/research ← work/continuous ← work/saas. No external services should be enabled by checkout or by the test suite.
+
+1. Compare the new test output to the [customer journey register](docs/flowstack/v3/acceptance.csv) and [local component register](docs/evidence/matrix/current.csv). Update each only for observed behavior. Regenerate the [interactive board](docs/flowstack/v3/dashboard/index.html) with python -B docs/flowstack/v3/dashboard/sync.py --write after reviewing the CSV.
+2. Inspect the strict runner result, then the separate PostgreSQL restore exercise in the same job. A skipped required method fails hosted qualification. Confirm that the source database and the restored database were distinct. Prioritize the [product findings](docs/flowstack/v3/qualification.md), PostgreSQL races, real browser widths and a restored backup on an isolated host. Check Mailpit, inactive account transitions, operator permissions, external consent expiry, task age and duplicate delivery under worker loss.
+3. Use the [sandbox protocol](docs/flowstack/v3/sandbox.md) with test-only secrets supplied privately to an authorized environment. Keep enterprise terms and annual pricing provisional. Require dated commercial rights for social and advertising data and real licensed evaluation cohorts before enabling a source.
+4. Qualify each named assistant over private TLS with a registered callback and actual revocation. Keep the [release hold](STATUS.md) until measured gates pass and public launch is separately approved.
+
+## Earlier local engineering record
+
+Read [current status](STATUS.md), [83 findings](docs/evidence/matrix/current.csv), [execution details](docs/evidence/continuous.md) and [external dependencies](docs/evidence/external.md). The prior V2 evidence source is [0e4deb4f2](https://github.com/TheHalfmoon/Flowstack/tree/0e4deb4f2000032ceadadd405293f66a7ae6b158). Documentation and qualification instrumentation follow that implementation. No local checkout or operator data is required to resume.
 
 1. Inspect [PR 2](https://github.com/TheHalfmoon/Flowstack/pull/2), [PR 3](https://github.com/TheHalfmoon/Flowstack/pull/3), [PR 4](https://github.com/TheHalfmoon/Flowstack/pull/4) and the successor from work/continuous. Use the head and merge SHA of each run. Await successful required checks and reviews before integrating in order. Revalidate after each base change. Preserve history without force pushes.
 2. Inspect the hosted platform, acceptance, historical replay and two distinct scale experiments already requested. Preserve the small aggregate results and hashes before the one-day artifacts expire. Never interpret historical or uncompiled cases as performance of the current native implementation. Avoid duplicate dispatches.

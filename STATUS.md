@@ -1,5 +1,21 @@
 # Engineering status
 
+**V3.1 · HOLD** · [Verification by revision](docs/flowstack/v31/qualification.md) · [20 journeys](docs/flowstack/v31/acceptance.csv) · [Interactive review](docs/flowstack/v31/dashboard/index.html) · [Native performance](docs/flowstack/v31/native/README.md)
+
+At ad1f9b32 the [hosted checks](https://github.com/TheHalfmoon/Flowstack/actions/runs/52869113128) passed all 123 Django tests, 19 staging and economics tests, the container, restore and Codex. The [installed macOS 26 app](https://github.com/TheHalfmoon/Flowstack/actions/runs/52869113132/job/163669793621) passed its bilingual WebKit journey. Windows, Linux and the desktop acceptance profile passed. The subsequent domain, trial and team tests must pass on the current [PR head](https://github.com/TheHalfmoon/Flowstack/pull/6/checks). Keep named-client, provider, desktop and customer evidence tied to exact revisions. The business has no approved seller or live billing here. The 20 commercial journeys still require 11 reviews and nine external unlocks.
+
+## Archived V3 checkpoint
+
+**V3 commercial release HOLD.** [Tested source](https://github.com/TheHalfmoon/Flowstack/tree/e6ebdf5f6524c0a8d96c595b9e822d8d2701f277) · [20 journeys](docs/flowstack/v3/acceptance.csv) · [Bilingual dashboard](docs/flowstack/v3/dashboard/index.html) · [Commercial evidence and independent review](docs/flowstack/v3/qualification.md).
+
+Hosted marketing intelligence is the primary product. The service now includes bilingual public pages, verified accounts, shared workspaces, a card-free trial, sandbox subscription adapters, scoped tools, public attention monitoring, controlled reports and restricted administration. Local and self-hosted products are complementary. No production activation.
+
+The isolated Django run passed 76 checks including two official Python MCP SDK sessions. English and Arabic customer journeys exercised the Stripe SDK with a synthetic HTTP transport through checkout, entitlement changes, cancellation and export. The Paddle page requires a pending transaction, matching owner and sandbox configuration. A separate in-memory SQLite recovery exercise replayed a post-backup account and workspace deletion twice. PostgreSQL restoration and signed provider callbacks from an official sandbox remain unverified. Three checks require hosted infrastructure, covering a browser and two PostgreSQL races. The service applied 57 migrations on an empty in-memory database with no model drift. The two commercial gateways are disabled by default. No verified merchant or licensed commercial social and advertising feed is available. Provider-side billing, real device and browser testing, deployed client connections, remote builds and recovery remain open. See the [staging guide](docs/flowstack/v3/deployment.md) and [eligibility analysis](docs/flowstack/v3/economics/payments.md).
+
+The 2026-12-30 Actions incident left earlier runs waiting for runners. Check GitHub for changes since this record. Do not infer a passing hosted run from a completed local test or merge the stack before required reviews and checks pass.
+
+## Preserved V2 record
+
 **Release HOLD.** [Current component review](docs/evidence/matrix/current.md) · [CSV](docs/evidence/matrix/current.csv) · [Execution record](docs/evidence/continuous.md) · [External dependencies](docs/evidence/external.md)
 
 The implementation on work/continuous was independently checked at [0e4deb4f2](https://github.com/TheHalfmoon/Flowstack/tree/0e4deb4f2000032ceadadd405293f66a7ae6b158). The recorded run passed 145 memory-only checks, including 81 operations compared across three in-process interfaces. The 83-row review retains 15 historical results separately, credits 25 additional narrow local criteria and records 29 partial and 14 absent product capabilities. Historical checks and test-only services do not constitute present-day product qualification.

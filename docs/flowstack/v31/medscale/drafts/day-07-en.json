@@ -1,0 +1,18 @@
+{
+  "schema": "flowstack/postral-draft/1",
+  "approval": "pending",
+  "draft": {
+    "op": "draft",
+    "brand": "medscale",
+    "account": "threads",
+    "body": "Which step in the synthetic FHIR example needs a clearer explanation? Share only the step and what you expected. Keep patient information, private logs and credentials out of the discussion.",
+    "id": "5dcba78c-0965-5af1-baaf-6559efbba13b"
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "url": "https://medscale.si/community/",
+      "source": "https://medscale.si/community/"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{% extends "saas/base.html" %}{% load words %}
+{% block title %}{% t "Check your draft" "تحقق من المسودة" %}{% endblock %}
+{% block content %}
+<section class="wrap stack">
+<h1>{% t "We couldn’t save that change" "تعذّر حفظ التغيير" %}</h1>
+<p>{% t "Check the account label, disclosure and future UTC time. If preferences changed, review the latest version before confirming." "تحقق من اسم الحساب والإفصاح واختيار موعد مستقبلي بتوقيت غرينتش. إذا تغيرت التفضيلات، راجع أحدث نسخة قبل الموافقة." %}</p>
+<a href="/app/{{ w.pk }}/review/">{% t "Return to draft review" "عودة إلى مراجعة المسودات" %}</a>
+</section>
+{% endblock %}

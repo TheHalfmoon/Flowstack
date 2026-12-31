@@ -1,0 +1,19 @@
+{% extends "allauth/layouts/base.html" %}
+{% load words %}
+{% block head_title %}{% t "Confirm email" "تأكيد البريد الإلكتروني" %}{% endblock %}
+{% block content %}
+<h1>{% t "Confirm email" "تأكيد البريد الإلكتروني" %}</h1>
+{% if confirmation and can_confirm %}
+<p><bdi dir="ltr">{{ confirmation.email_address.email }}</bdi></p>
+<form method="post" action="{% url 'account_confirm_email' confirmation.key %}">
+  {% csrf_token %}{{ redirect_field }}
+  {% include "saas/identity.html" %}
+  <button type="submit">{% t "Confirm email" "تأكيد البريد الإلكتروني" %}</button>
+</form>
+{% elif confirmation %}
+<p>{% t "A different account already uses this address." "هذا البريد مسجّل لحساب آخر." %}</p>
+{% else %}
+<p>{% t "This confirmation link has expired or is invalid." "انتهت صلاحية رابط التأكيد أو أنه غير صالح." %}</p>
+<a href="{% url 'account_email' %}">{% t "Request a new link" "طلب رابط جديد" %}</a>
+{% endif %}
+{% endblock %}

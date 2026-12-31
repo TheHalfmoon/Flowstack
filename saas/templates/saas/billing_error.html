@@ -1,0 +1,7 @@
+{% extends "saas/base.html" %}{% load words %}
+{% block content %}<section class="wrap section stack"><h1>{% t "Billing update paused" "توقف تحديث الفوترة" %}</h1>
+<p>{% if code == 409 %}{% t "Check the pending transaction, renewal state and plan limits on members and monitors before retrying." "راجع العملية المعلقة وحالة التجديد وحدود الأعضاء والمصادر قبل المحاولة." %}
+{% elif code == 503 %}{% t "This payment sandbox is not configured." "لم تُهيأ بيئة اختبار الدفع." %}
+{% elif code == 502 %}{% t "The provider did not confirm a result. Check its status before retrying." "لم يؤكد المزود نتيجة العملية. تحقق من حالتها أولاً." %}
+{% else %}{% t "Check the plan and billing interval." "تحقق من الباقة وفترة الفوترة." %}{% endif %}</p>
+<a href="{% if workspace %}/app/{{ workspace }}/#billing{% else %}/app/{% endif %}">{% t "Return to billing" "العودة إلى الفوترة" %}</a></section>{% endblock %}

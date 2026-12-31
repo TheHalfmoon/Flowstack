@@ -1,0 +1,13 @@
+{% load words %}
+{{ form.non_field_errors }}
+{% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+{% for field in form.visible_fields %}
+  <p>
+    <label for="{{ field.id_for_label }}">{{ field|account_label }}</label>
+    {% account_input field %}
+    {% if field.name == "password1" %}
+      <small id="{{ field.id_for_label }}_helptext">{% t "Use at least eight characters. Avoid personal details, common passwords and all-numeric values." "استخدم ثمانية أحرف على الأقل وتجنّب المعلومات الشخصية وكلمات المرور الشائعة والأرقام وحدها." %}</small>
+    {% endif %}
+  </p>
+  {{ field.errors }}
+{% endfor %}

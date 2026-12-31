@@ -1,0 +1,133 @@
+{% extends "saas/base.html" %}{% load words %}
+{% block title %}{{ title }} · Flowstack{% endblock %}
+{% block head %}
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="en" href="{{ root }}?lang=en">
+  <link rel="alternate" hreflang="ar" href="{{ root }}?lang=ar">
+  <meta property="og:site_name" content="Flowstack">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="{% if slug == 'home' %}hero{% else %}intro{% endif %}">
+    <div class="stack">
+      <div class="eyebrow"><span class="signal" aria-hidden="true"></span>{% if ar %}نسخة بحثية تجريبية{% else %}Research preview{% endif %}</div>
+      <h1>{{ title }}</h1>
+      <p class="lead">{{ description }}</p>
+      {% if slug == 'home' or slug == 'competitors' %}
+        <form action="/app/" method="get" class="domain">
+          <label for="company">{% if ar %}نطاق شركة عام{% else %}Public company domain{% endif %}</label>
+          <div class="entry">
+            <input name="domain" id="company" dir="ltr" required maxlength="253" placeholder="example.com" autocapitalize="none" spellcheck="false" aria-describedby="domain-note">
+            <button>{% if ar %}افتح مساحة العمل{% else %}Open workspace{% endif %}</button>
+          </div>
+          <small id="domain-note">{% if ar %}يتطلب الدخول. لا تُدخل معلومات سرّية في الرابط.{% else %}Sign-in required. Keep private information out of the URL.{% endif %}</small>
+        </form>
+        <a href="/demo/medscale/">{% if ar %}استكشف دراسة ميدسكيل من ٢٥ مصدراً{% else %}Explore the MedScale report with 25 sources{% endif %} ↗</a>
+      {% elif slug == "product" or slug == "docs" %}
+        <div class="actions"><a class="button" href="/app/">{% if ar %}افتح مساحة العمل{% else %}Open workspace{% endif %}</a>
+        <a href="/pricing/">{% if ar %}راجع الخطط{% else %}Review plans{% endif %}</a></div>
+      {% endif %}
+    </div>
+    {% if slug == "home" %}{% include "saas/site_chart.html" %}{% endif %}
+  </div>
+
+  {% if slug == "home" %}
+    <section class="steps">
+      <h2>{% if ar %}من اسم الشركة إلى قرار المتابعة{% else %}From a company name to a watchlist{% endif %}</h2>
+      <ol class="grid">
+        <li>{% if ar %}ابحث عن شركات تشترك معك في القطاع باستخدام ويكي بيانات.{% else %}Find companies that share an industry in Wikidata.{% endif %}</li>
+        <li>{% if ar %}تأكد من تطابق المنتج والسوق واللغة مع سؤالك.{% else %}Check that product, market and language match your question.{% endif %}</li>
+        <li>{% if ar %}راجع تغيّر الاهتمام يوميًا وتحقق من السبب عبر مصادر مستقلة.{% else %}Review daily changes in attention and check possible causes independently.{% endif %}</li>
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if slug == "pricing" %}
+    <div class="grid plans">
+      {% for name,amount,watches,seats in plans %}
+        <article class="card stack">
+          <h2>{{ name }}</h2>
+          <div class="price"><bdi>${{ amount }}</bdi> {% if ar %}دولار أمريكي شهريًا{% else %}USD / month{% endif %}</div>
+          <dl>
+            <div class="between"><dt>{% if ar %}متابعات{% else %}Watches{% endif %}</dt><dd>{{ watches }}</dd></div>
+            {% with limits=name|plan_limits %}
+            <div class="between"><dt>{% if ar %}عمليات البحث المباشر شهريًا{% else %}Monthly lookups{% endif %}</dt><dd>{{ limits.lookups }}</dd></div>
+            <div class="between"><dt>{% if ar %}طلبات البحث يوميًا{% else %}Daily research requests{% endif %}</dt><dd>{{ limits.research }}</dd></div>
+            {% endwith %}
+            <div class="between"><dt>{% if ar %}مقاعد{% else %}Seats{% endif %}</dt><dd>{{ seats }}</dd></div>
+          </dl>
+          <a class="button" href="/accounts/signup/">{% if ar %}جرّب مجانًا لثلاثة أيام{% else %}Try free for 3 days{% endif %}</a>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="notice between">
+      <strong>{% if ar %}للمؤسسات · تسعير مخصص{% else %}Enterprise · Custom pricing{% endif %}</strong>
+      <a href="/enterprise/">{% if ar %}احفظ استفسارًا{% else %}Leave an inquiry{% endif %}</a>
+    </div>
+    <p class="muted">{% if ar %}المتابعات للموضوعات العامة المتاحة. لا تشمل الخطط المقترحة مصادر اجتماعية أو إعلانية مؤكّدة.{% else %}Watches cover available public topics. No social or ad feed is guaranteed in these proposals.{% endif %}</p>
+  {% endif %}
+
+  {% if slug == "contact" or slug == "enterprise" %}
+    <form method="post" action="/inquiry/" class="card stack inquiry">
+      {% csrf_token %}
+      <input type="hidden" name="kind" value="{{ slug }}">
+      <label>{% if ar %}البريد الإلكتروني{% else %}Email address{% endif %}
+        <input type="email" autocomplete="email" name="email" dir="ltr" required maxlength="254"></label>
+      <label>{% if ar %}نطاق الشركة (اختياري){% else %}Company domain (optional){% endif %}
+        <input type="text" dir="ltr" autocomplete="off" name="domain" maxlength="253" placeholder="example.com"></label>
+      <label>{% if ar %}رسالتك{% else %}Your message{% endif %}
+        <textarea rows="6" name="message" dir="auto" maxlength="1000" required aria-describedby="privacy-note"></textarea></label>
+      <small id="privacy-note">{% if ar %}لا تذكر كلمات مرور أو بيانات حساسة. راجع{% else %}Leave out passwords and sensitive data. Read the{% endif %}
+        <a href="/privacy/">{% if ar %}مسودة الخصوصية{% else %}privacy draft{% endif %}</a>.</small>
+      <button>{% if ar %}حفظ الطلب{% else %}Save request{% endif %}</button>
+    </form>
+  {% endif %}
+
+  {% if copy %}
+    <div class="{% if slug == 'help' %}questions{% else %}grid readings{% endif %}">
+      {% for heading,text in copy %}
+        {% if slug == "help" %}<details><summary>{{ heading }}</summary><p>{{ text }}</p></details>
+        {% else %}<article><h2>{{ heading }}</h2><p>{{ text }}</p></article>{% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if slug == "cookies" %}
+    <form method="post" action="/preferences/" class="actions">
+      {% csrf_token %}
+      <button name="optional" value="no">{% if ar %}الأساسية فقط{% else %}Essential only{% endif %}</button>
+      <button name="optional" value="yes" class="secondary">{% if ar %}السماح بالاختيارية{% else %}Allow optional cookies{% endif %}</button>
+    </form>
+  {% elif slug == "delete-account" %}
+    <a class="button" href="/app/">{% if ar %}إدارة الحساب{% else %}Manage account{% endif %}</a>
+  {% elif slug == "compare-volume" %}
+    <a href="https://tryvolume.app/pricing">{% if ar %}مصدر أسعار Volume{% else %}Volume pricing source{% endif %}</a>
+  {% elif slug == "research" %}
+    <div class="actions"><a href="{{ evidence }}">{% if ar %}منهج الدراسة ونتائج الاختبار{% else %}Study method and full results{% endif %}</a></div>
+    <section class="hero">
+      <div class="stack"><h2>{% if ar %}مثال من ديسمبر 2026{% else %}A December 2026 example{% endif %}</h2>
+        <p>{% if ar %}تعرض الأرقام مشاهدات المقالات وليست عدد الأشخاص. سجّلت مقالة جوجل العربية 426 مشاهدة في 29 ديسمبر، بحسب قراءة 30 ديسمبر. تختلف المقالات واللغات، فلا تقارن العلامتين بهذين الرقمين.{% else %}These counts measure pageviews. One reader can return. The Arabic Google article recorded 426 views on December 29, retrieved December 30. Different languages and topics make these a poor basis for comparing brands.{% endif %}</p>
+        <a href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia.org/all-access/user/%D8%AC%D9%88%D8%AC%D9%84/daily/20261223/20261229">{% if ar %}المصدر العربي من ويكيميديا{% else %}Wikimedia Arabic series{% endif %}</a>
+      </div>
+      {% include "saas/site_chart.html" %}
+    </section>
+  {% endif %}
+
+  {% if related %}
+    <section class="related">
+      <h2>{% if ar %}استكشف المزيد{% else %}Explore further{% endif %}</h2>
+      <div class="grid">
+        {% for key,label,teaser in related %}
+          <a class="card stack" href="/{{ key }}/">
+            <h3 class="between">{{ label }} <span aria-hidden="true">{% if ar %}←{% else %}→{% endif %}</span></h3>
+            <p>{{ teaser }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "allauth/layouts/base.html" %}
+{% load words %}
+{% block head_title %}{% t "Sign out of Flowstack?" "هل تريد تسجيل الخروج من فلوستاك؟" %}{% endblock %}
+{% block content %}
+<h1>{% t "Sign out of Flowstack?" "هل تريد تسجيل الخروج من فلوستاك؟" %}</h1>
+<form method="post">
+  {% csrf_token %}{{ redirect_field }}
+  {% include "saas/identity.html" %}
+  <button type="submit">{% t "Sign out" "تسجيل الخروج" %}</button>
+</form>
+{% endblock %}

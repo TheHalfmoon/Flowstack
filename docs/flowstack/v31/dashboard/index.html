@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flowstack · Customer journey review · مراجعة رحلة العميل</title>
+<style>
+:root{--ink:#15342e;--forest:#124739;--mint:#c0f39b;--paper:#f5f7f2;--rule:#cedad2;--muted:#4c655e;font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{overflow-wrap:anywhere}
+.wrap{width:min(1160px,92%);margin:auto}
+header,.row,.controls,.hero,.legend,.evidence,.labels,.steps{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,.row,.hero{justify-content:space-between}
+header{padding-block:1.35rem}
+.brand{display:flex;align-items:center;gap:.45rem;font-size:1.4rem;font-weight:750;letter-spacing:-.05em}
+button,input,select{font:inherit;background:white;color:var(--ink);border:1px solid #83998f;border-radius:.55rem;min-height:2.7rem;padding:.55rem .8rem;max-width:100%}
+button,summary,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{color:white;background:var(--forest)}
+a{color:var(--forest);text-underline-offset:.22em}
+:focus-visible{outline:3px solid #a33f13;outline-offset:3px}
+.hero{padding:clamp(1.4rem,4vw,3rem);border-radius:1.35rem;background:var(--ink);color:white;gap:2rem}
+.hero>div:first-child{flex:2 1 26rem}
+h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.07;letter-spacing:-.047em;margin-block:.7rem 1rem;text-wrap:balance}
+.hero p{color:#d3e8dc;max-width:67ch}
+.hero .flag{font-size:.85rem;letter-spacing:.05em;color:#ffddb4;font-weight:700}
+.metric{border-inline-start:1px solid #628175;padding-inline-start:2rem;flex:1 1 13rem}
+.metric strong{display:block;color:var(--mint);font-size:3.75rem;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.metric small{display:block;font-size:.9rem;color:#d8ece3;margin-block-start:.5rem}
+.steps{margin-block:2rem 1rem;gap:.6rem}
+.steps span{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:.65rem;font-weight:600}
+.steps b{font-size:.85rem;padding-inline:.45rem;background:#829d8c25;border-radius:.25rem}
+.controls{padding-block:1rem;align-items:end;border-block:1px solid var(--rule)}
+label{font-size:.88rem;color:var(--muted);font-weight:650;flex:1 1 11rem;min-width:0}
+label:first-child{flex:2 1 15rem}
+label :is(input,select){display:block;width:100%;margin-block-start:.36rem;font-size:1rem;font-weight:400}
+#reset{font-size:.94rem}
+.row{margin-block:1.45rem .85rem}
+.row h2{font-size:1.2rem}
+.legend{gap:.55rem}
+.legend button{font-size:.85rem;min-height:2.3rem}
+details{border:1px solid var(--rule);border-radius:.8rem;background:white;margin-block:.58rem}
+details[open]{border-color:#819a8a}
+summary{display:grid;grid-template-columns:3.8rem minmax(0,1fr) minmax(10rem,.45fr) minmax(9rem,.39fr) 1.6rem;align-items:center;gap:1rem;padding:1rem 1.3rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover strong{text-decoration:underline;text-underline-offset:.24rem}
+summary::after{content:"+";font-size:1.45rem;text-align:center}
+details[open] summary::after{content:"−"}
+.code{font:600 .82rem ui-monospace,monospace;color:var(--muted)}
+.pill{display:inline-block;justify-self:start;border-radius:.42rem;font-size:.84rem;font-weight:650;padding:.28rem .59rem;background:#e8f1eb;color:#294e3d}
+.blocked,.fixture{background:#ffe9d7;color:#843613}
+.pending,.partial{background:#eeeef8;color:#443f72}
+.panel{margin-inline:1.3rem;padding:1.1rem 0 1.45rem;border-block-start:1px solid var(--rule)}
+.evidence{align-items:flex-start;gap:1rem 2rem}
+.evidence>div{flex:1 1 18rem}
+h3{font-size:.88rem;color:var(--muted);margin-block-end:.32rem}
+.labels{margin-block-start:1.2rem;font-size:.9rem;color:var(--muted);gap:.55rem 1.2rem}
+.sources a{font: .85rem ui-monospace,monospace}
+.note{font-size:.92rem;color:var(--muted);margin-block:1rem}
+footer{padding-block:1rem 3rem}
+[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+[dir=rtl] h1{letter-spacing:normal;line-height:1.38}
+[dir=rtl] .brand{font-family:system-ui,sans-serif}
+@media(max-width:50rem){
+  summary{grid-template-columns:1fr 1fr 1.6rem;gap:.6rem;padding:1rem}
+  summary .code{grid-column:1/3}
+  summary strong{grid-column:1/4}
+  summary::after{grid-column:3;grid-row:1}
+  summary .pill{font-size:.8rem}
+  .metric{padding-inline-start:1rem}
+}
+@media(max-width:33rem){
+  .steps span{flex-basis:40%;font-size:.9rem}
+  label{flex-basis:100%}
+  .legend{gap:.35rem}
+  .pill{padding:.22rem .36rem}
+}
+@media print{
+  .controls,.steps,header .actions,.legend,#csv{display:none}
+  details{break-inside:avoid}
+  body,.hero,.hero p,.metric strong,.metric small,.hero .flag{background:white;color:black}
+}
+
+.controls input,.locale input {min-height:0;inline-size:1.15rem;block-size:1.15rem;accent-color:var(--forest);cursor:pointer}
+.locale,.pick {display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;border:1px solid #9aada1;border-radius:.55rem;padding:.52rem .72rem;background:white}
+.locale:has(:checked),.pick:has(:checked) {background:#d8efcb;color:var(--ink);border-color:var(--forest)}
+.languages {display:flex;gap:.5rem;flex-wrap:wrap}
+.languages .locale {white-space:nowrap;flex:0 0 auto}
+body:has(#english:checked) .arabic,body:has(#arabic:checked) .english {display:none}
+.controls fieldset {display:flex;gap:.5rem;flex-wrap:wrap;padding:.5rem 0;border:0;width:100%;min-width:0;margin:0}
+.controls legend {font-weight:650}
+.controls .pick {flex:0 1 auto;font-weight:500}
+.controls{gap:.4rem}
+.controls label:first-child {flex:0 1 auto}
+.list{counter-reset:items;display:flex;flex-direction:column}
+.list details{counter-increment:items;order:2}
+.list .info{order:1;font-size:1.16rem;margin:1rem 0}
+.list .info b::after{content:counter(items);padding-inline:.5rem}
+.board:has(input[value="blocked"]:checked) details[data-gate="pending"] {display:none}
+@media print{.languages,.controls{display:none}}
+.board:has(input[name="phase"][value="discover"]:checked) details:not([data-phase="discover"]){display:none}
+.board:has(input[name="phase"][value="account"]:checked) details:not([data-phase="account"]){display:none}
+.board:has(input[name="phase"][value="research"]:checked) details:not([data-phase="research"]){display:none}
+.board:has(input[name="phase"][value="team"]:checked) details:not([data-phase="team"]){display:none}
+.board:has(input[name="phase"][value="billing"]:checked) details:not([data-phase="billing"]){display:none}
+.board:has(input[name="technical"][value="render"]:checked) details:not([data-technical="render"]){display:none}
+.board:has(input[name="technical"][value="sample"]:checked) details:not([data-technical="sample"]){display:none}
+.board:has(input[name="technical"][value="tested"]:checked) details:not([data-technical="tested"]){display:none}
+.board:has(input[name="technical"][value="partial"]:checked) details:not([data-technical="partial"]){display:none}
+.board:has(input[name="technical"][value="fixture"]:checked) details:not([data-technical="fixture"]){display:none}
+</style></head><body>
+<header class="wrap"><div class="brand" dir="ltr">
+<svg aria-hidden="true" viewBox="0 0 36 36" width="33" height="33" fill="currentColor"><path d="M3 8 15 2h18l-12 6H3zm0 4h18l12-6v7l-12 6H3zm0 11h10l9-4v7l-9 5H3z"/></svg>Flowstack</div>
+<div class="languages">
+<label class="locale"><input id="english" type="radio" name="lang" checked>English</label>
+<label class="locale" lang="ar"><input id="arabic" type="radio" name="lang">العربية</label>
+</div></header>
+<main class="wrap"><section class="board english" lang="en" dir="ltr">
+<div class="hero"><div>
+<p class="flag">V3.1  /  RELEASE ON HOLD  ·  30 DEC 2026</p>
+<h1>Customer journey review</h1>
+<p>Django and the official Python MCP client ran in memory. Public reads covered article attention and company suggestions. Commercial social access, official sandbox checkout and named AI clients remain unverified.</p>
+</div><div class="metric"><strong dir="ltr">0 / 20</strong>
+<p>Journeys commercially qualified</p>
+<small>9 blocked · 11 pending review</small></div></div>
+<form class="controls">
+<fieldset><legend>Journey phase</legend><label class="pick"><input type="radio" name="phase" value="all" checked>All</label><label class="pick"><input type="radio" name="phase" value="discover">Discovery</label><label class="pick"><input type="radio" name="phase" value="account">Account</label><label class="pick"><input type="radio" name="phase" value="research">Research</label><label class="pick"><input type="radio" name="phase" value="team">Team and AI</label><label class="pick"><input type="radio" name="phase" value="billing">Billing and exit</label></fieldset>
+<fieldset><legend>Technical evidence</legend><label class="pick"><input type="radio" name="technical" value="all" checked>All</label><label class="pick"><input type="radio" name="technical" value="render">Page rendered</label><label class="pick"><input type="radio" name="technical" value="sample">Public sample</label><label class="pick"><input type="radio" name="technical" value="tested">Isolated test</label><label class="pick"><input type="radio" name="technical" value="partial">Partial</label><label class="pick"><input type="radio" name="technical" value="fixture">Offline fixture</label></fieldset>
+<label class="pick"><input type="checkbox" name="gate" value="blocked">Show blockers only</label>
+<button type="reset">Reset filters</button>
+<a href="../acceptance.csv">Bilingual CSV</a>
+</form>
+<p class="note">Open a journey to see sources and the next check. Language labels describe the sample or page tested. Neither language has completed full customer acceptance. Reset filters if no rows match.</p>
+<div class="list"><details data-phase="discover" data-technical="render" data-gate="pending">
+<summary><bdi class="code">J01</bdi><strong>Discover Flowstack</strong>
+<span class="pill render">Page rendered</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>The English and Arabic homepages include a domain form, a dated chart and sign-in links.</p></div>
+<div><h3>Next acceptance check</h3><p>Verify keyboard order, metadata and TLS navigation on phones, tablets and desktops.</p></div></div>
+<div class="labels"><span>English · Page rendered</span>
+<span>Arabic · Page rendered</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/public.py">saas/public.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/templates/saas/base.html">saas/templates/saas/base.html</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_site.py">saas/test_site.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="discover" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J02</bdi><strong>Understand the product</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Both languages served the MedScale report sections with separate observations, interpretations and proposals. Pricing is provisional.</p></div>
+<div><h3>Next acceptance check</h3><p>Ask new users to distinguish available feeds from proposed features and explain their plan limits.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/showcase.py">saas/showcase.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/medscale/README.md">docs/flowstack/v31/medscale/README.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="discover" data-technical="sample" data-gate="pending">
+<summary><bdi class="code">J03</bdi><strong>Explore available intelligence</strong>
+<span class="pill sample">Public sample</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Daily Wikimedia counts are available for both languages. The separate MedScale edition links to 25 public sources.</p></div>
+<div><h3>Next acceptance check</h3><p>Verify source opening, dates, attribution and stale or missing labels in each browser layout.</p></div></div>
+<div class="labels"><span>English · Public sample</span>
+<span>Arabic · Public sample</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/providers.py">saas/providers.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/showcase.py">saas/showcase.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/medscale/sources.csv">docs/flowstack/v31/medscale/sources.csv</a></div></div></details><details data-phase="discover" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J04</bdi><strong>Enter a company domain</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>In both HTTP journeys the entered domain survived registration, inbox verification and workspace setup. Two-language HTTP checks covered IDNA normalization, rejection before trial allocation and one controlled read after consent. No public request was made.</p></div>
+<div><h3>Next acceptance check</h3><p>Test internationalized domains, invalid input and deliberate consent before domain disclosure to Wikidata.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/views.py">saas/views.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_providers.py">saas/test_providers.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/providers.py">saas/providers.py</a></div></div></details><details data-phase="account" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J05</bdi><strong>Register and verify email</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Both languages used allauth confirmation links in a memory inbox. Recovery and logout have separate tests.</p></div>
+<div><h3>Next acceptance check</h3><p>Complete private inbox delivery, MFA, revoked sessions and account recovery with actual browsers in each language.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/settings.py">saas/settings.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/adapter.py">saas/adapter.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a></div></div></details><details data-phase="account" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J06</bdi><strong>Start a three-day trial</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>The HTTP journeys created a card-free trial lasting up to three days. A separate service test rejected a repeat trial. The required PostgreSQL case races two claims and checks UTC day and month changes plus expiration without invoicing. Check this revision’s run for the result.</p></div>
+<div><h3>Next acceptance check</h3><p>Verify a simultaneous claim, real expiry and usage reset on PostgreSQL with no recurring invoice.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_core.py">saas/test_core.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_concurrency.py">saas/test_concurrency.py</a></div></div></details><details data-phase="account" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J07</bdi><strong>Create a workspace</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>The bilingual test created an owner workspace. An unrelated account could not open it or export its records. The required browser case uses two sessions per language, checks isolation before invitation and requests both the dashboard and explorer again after removal. See the current hosted run.</p></div>
+<div><h3>Next acceptance check</h3><p>Switch between two organizations in separate browsers and verify immediate isolation after role changes.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_core.py">saas/test_core.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="research" data-technical="sample" data-gate="pending">
+<summary><bdi class="code">J08</bdi><strong>Discover possible competitors</strong>
+<span class="pill sample">Public sample</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Two public domains each returned eight Wikidata suggestions. MedScale’s manually sourced alternatives are a separate exercise.</p></div>
+<div><h3>Next acceptance check</h3><p>Measure precision on independently labeled Arabic and English companies and verify that only a confirmed selection adds a watch.</p></div></div>
+<div class="labels"><span>English · Unverified</span>
+<span>Arabic · Unverified</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/providers.py">saas/providers.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/jobs.py">saas/jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v3/providers.md">docs/flowstack/v3/providers.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/medscale/README.md">docs/flowstack/v31/medscale/README.md</a></div></div></details><details data-phase="research" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J09</bdi><strong>Monitor competitors automatically</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>The controlled worker read two open publication feeds. An immediate repeat was skipped. Tests also cover failed scans, consent withdrawal and expiring records.</p></div>
+<div><h3>Next acceptance check</h3><p>Exercise multi-day schedules, concurrent leases, restart recovery, backoff and permitted retention on PostgreSQL.</p></div></div>
+<div class="labels"><span>English · Public sample</span>
+<span>Arabic · Public sample</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/jobs.py">saas/jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/tracking.py">saas/tracking.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_channels.py">saas/test_channels.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_jobs.py">saas/test_jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_concurrency.py">saas/test_concurrency.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_source_approval.py">saas/test_source_approval.py</a></div></div></details><details data-phase="research" data-technical="sample" data-gate="blocked">
+<summary><bdi class="code">J10</bdi><strong>Research live marketing content</strong>
+<span class="pill sample">Public sample</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Creative Commons and Wikimedia Diff yielded 20 dated headlines with references. Both language views were tested. Ten social and ad readers use offline contracts only.</p></div>
+<div><h3>Next acceptance check</h3><p>Obtain platform approvals and verify live retrieval, commercial display, freshness, geography, revocation and downstream deletion.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/channels.py">saas/channels.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/social.py">saas/social.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_social.py">saas/test_social.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/providers.md">docs/flowstack/v31/providers.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="research" data-technical="partial" data-gate="blocked">
+<summary><bdi class="code">J11</bdi><strong>Analyze advertisements</strong>
+<span class="pill partial">Partial</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Both language tests found four imported ad records and a five-day observation span. The span cannot establish continuous delivery.</p></div>
+<div><h3>Next acceptance check</h3><p>Check EU Ad Library presence and owned Google Ads impressions against authorized records, including a missed scan.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/market.py">saas/market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/social.py">saas/social.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_comparison.py">saas/test_comparison.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="research" data-technical="partial" data-gate="blocked">
+<summary><bdi class="code">J12</bdi><strong>Discover viral formats</strong>
+<span class="pill partial">Partial</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Both language filters returned two outliers from 30 controlled videos. Weekly format counts measure publication frequency. No live popularity result is established.</p></div>
+<div><h3>Next acceptance check</h3><p>Compare equal-age posts in licensed cohorts against independent labels and publish false-positive and abstention counts by language.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/market.py">saas/market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/engine.py">engine.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/evidence/attention-results.md">docs/evidence/attention-results.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/templates/saas/findings.html">saas/templates/saas/findings.html</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="research" data-technical="tested" data-gate="blocked">
+<summary><bdi class="code">J13</bdi><strong>Generate a creative brief</strong>
+<span class="pill tested">Isolated test</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Creative tools ran on controlled evidence. Tests downloaded seven MedScale drafts in each language and verified pending approval. Nothing was published.</p></div>
+<div><h3>Next acceptance check</h3><p>Trace generated recommendations to approved campaign evidence, review claims and wording independently and import pending drafts into a disposable Postral profile.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/showcase.py">saas/showcase.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/creative.py">creative.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/postral.py">postral.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_draft_review.py">saas/test_draft_review.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_graphic.py">saas/test_graphic.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="team" data-technical="tested" data-gate="blocked">
+<summary><bdi class="code">J14</bdi><strong>Connect an AI assistant</strong>
+<span class="pill tested">Isolated test</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Python SDK checked 75 hosted successes and eight refusals. Codex 0.180.0 exercised read scope, workspace separation, plan denial, reinstatement and revocation on loopback at 7351d74f.</p></div>
+<div><h3>Next acceptance check</h3><p>For each named client verify exact callback, workspace consent, denied writes, revocation and bilingual results over approved HTTPS.</p></div></div>
+<div class="labels"><span>English · Unverified</span>
+<span>Arabic · Unverified</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/remote.py">saas/remote.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_client_sdk.py">saas/test_client_sdk.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_remote.py">saas/test_remote.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v3/client.md">docs/flowstack/v3/client.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_codex.py">saas/test_codex.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/tools/verify_codex.sh">tools/verify_codex.sh</a></div></div></details><details data-phase="team" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J15</bdi><strong>Receive automated reports</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>English and Arabic daily reports reached memory inboxes. A separate digest cited open feed items. External delivery remains disabled.</p></div>
+<div><h3>Next acceptance check</h3><p>Run a scheduled private inbox delivery, check retries and unsubscribe, and verify no restricted source data leaves the workspace.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/jobs.py">saas/jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_jobs.py">saas/test_jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_slack.py">saas/test_slack.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_reportfollow.py">saas/test_reportfollow.py</a></div></div></details><details data-phase="team" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J16</bdi><strong>Invite a teammate</strong>
+<span class="pill tested">Isolated test</span><span class="pill pending">Review pending</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>A second test identity accepted an invitation in both languages. Owner-only export stayed restricted. Separate role tests covered transfer and removal. The required browser case uses two sessions per language, checks isolation before invitation and requests both the dashboard and explorer again after removal. See the current hosted run.</p></div>
+<div><h3>Next acceptance check</h3><p>Verify two independent browser sessions, simultaneous last-seat claims and permission loss immediately after removal.</p></div></div>
+<div class="labels"><span>English · Isolated test</span>
+<span>Arabic · Isolated test</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_core.py">saas/test_core.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_concurrency.py">saas/test_concurrency.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="billing" data-technical="fixture" data-gate="blocked">
+<summary><bdi class="code">J17</bdi><strong>Manage a subscription</strong>
+<span class="pill fixture">Offline fixture</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>The Stripe SDK used synthetic HTTP responses. Paddle checkout checked ownership and transaction binding. Refund tests used controlled gateway responses.</p></div>
+<div><h3>Next acceptance check</h3><p>Confirm merchant and product eligibility. Complete official sandbox checkout and reconcile a real signed test callback, invoice and entitlements.</p></div></div>
+<div class="labels"><span>English · Unverified</span>
+<span>Arabic · Unverified</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/billing.py">saas/billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/checkout_fixture.py">saas/checkout_fixture.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_billing.py">saas/test_billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_refunds.py">saas/test_refunds.py</a></div></div></details><details data-phase="billing" data-technical="fixture" data-gate="blocked">
+<summary><bdi class="code">J18</bdi><strong>Upgrade or downgrade</strong>
+<span class="pill fixture">Offline fixture</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Controlled bilingual changes exercised Pro, annual Scale and monthly Pro. Tests also cover downgrades when usage exceeds the smaller plan.</p></div>
+<div><h3>Next acceptance check</h3><p>Verify sandbox proration, renewal, failed payment recovery, refunds and concurrent event ordering against provider statements.</p></div></div>
+<div class="labels"><span>English · Unverified</span>
+<span>Arabic · Unverified</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_billing.py">saas/test_billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_money_concurrency.py">saas/test_money_concurrency.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a></div></div></details><details data-phase="billing" data-technical="fixture" data-gate="blocked">
+<summary><bdi class="code">J19</bdi><strong>Manage payment methods</strong>
+<span class="pill fixture">Offline fixture</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>The portal redirect used a controlled SDK response. No provider-hosted payment method was viewed or changed.</p></div>
+<div><h3>Next acceptance check</h3><p>Update a provider test method as the owner. Deny a second user and verify the return flow, receipt and invoice history.</p></div></div>
+<div class="labels"><span>English · Unverified</span>
+<span>Arabic · Unverified</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/billing.py">saas/billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/checkout_fixture.py">saas/checkout_fixture.py</a></div></div></details><details data-phase="billing" data-technical="partial" data-gate="blocked">
+<summary><bdi class="code">J20</bdi><strong>Cancel, export and delete</strong>
+<span class="pill partial">Partial</span><span class="pill blocked">Blocked</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>Current evidence</h3><p>Cancellation used signed fixtures. Both languages exercised export and reauthentication before deletion. Journal replay used isolated storage. Refund tests cover duplicate events and uncertain outcomes. PostgreSQL restore and erasure replay passed at ad1f9b32.</p></div>
+<div><h3>Next acceptance check</h3><p>Verify official sandbox cancellation and refund balances. Restore PostgreSQL offline, replay later deletions and confirm expired sessions, suppressed delivery and unaffected tenants.</p></div></div>
+<div class="labels"><span>English · Unverified</span>
+<span>Arabic · Unverified</span></div>
+<div class="labels sources"><strong>Sources</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/rights.py">saas/rights.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_rights.py">saas/test_rights.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_refunds.py">saas/test_refunds.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/management/commands/reconcile_erasures.py">saas/management/commands/reconcile_erasures.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/tools/verify_restore.py">tools/verify_restore.py</a></div></div></details>
+<h2 class="info">Matching journeys<b></b></h2></div>
+<footer><div class="labels">
+<a href="https://github.com/TheHalfmoon/Flowstack/tree/783621d9fe4f58ad41125456bfb4ddea369b440b">Reviewed revision · <bdi>783621d9fe4f</bdi></a>
+<a href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/evidence/matrix/current.csv">Separate V2 matrix · 83 components</a>
+</div></footer></section><section class="board arabic" lang="ar" dir="rtl">
+<div class="hero"><div>
+<p class="flag">الإصدار ٣٫١  /  الإطلاق معلّق  ·  30 ديسمبر 2026</p>
+<h1>مراجعة رحلة العميل</h1>
+<p>اختُبر التطبيق وعميل بايثون الرسمي في الذاكرة. شملت القراءات العامة الاهتمام بالمقالات واقتراحات الشركات. لم نتحقق بعد من المصادر الاجتماعية التجارية والدفع التجريبي الرسمي والاتصال بتطبيق مساعد محدّد.</p>
+</div><div class="metric"><strong dir="ltr">0 / 20</strong>
+<p>رحلات معتمدة تجاريًا</p>
+<small>9 متوقّفة · 11 بانتظار المراجعة</small></div></div>
+<form class="controls">
+<fieldset><legend>مرحلة الرحلة</legend><label class="pick"><input type="radio" name="phase" value="all" checked>الكل</label><label class="pick"><input type="radio" name="phase" value="discover">التعرّف</label><label class="pick"><input type="radio" name="phase" value="account">الحساب</label><label class="pick"><input type="radio" name="phase" value="research">البحث</label><label class="pick"><input type="radio" name="phase" value="team">الفريق والمساعد</label><label class="pick"><input type="radio" name="phase" value="billing">الفوترة والمغادرة</label></fieldset>
+<fieldset><legend>الدليل التقني</legend><label class="pick"><input type="radio" name="technical" value="all" checked>الكل</label><label class="pick"><input type="radio" name="technical" value="render">عُرضت الصفحة</label><label class="pick"><input type="radio" name="technical" value="sample">عينة عامة</label><label class="pick"><input type="radio" name="technical" value="tested">اختبار معزول</label><label class="pick"><input type="radio" name="technical" value="partial">جزئي</label><label class="pick"><input type="radio" name="technical" value="fixture">محاكاة محلية</label></fieldset>
+<label class="pick"><input type="checkbox" name="gate" value="blocked">اعرض المتوقّف فقط</label>
+<button type="reset">إعادة ضبط المرشحات</button>
+<a href="../acceptance.csv">ملف البيانات باللغتين</a>
+</form>
+<p class="note">افتح الرحلة لعرض الأدلة والفحص التالي. يصف تقييم اللغة العينة أو الصفحة المختبرة. لم تُعتمد الرحلة الكاملة بأي من اللغتين. أعد ضبط المرشحات إن غابت النتائج.</p>
+<div class="list"><details data-phase="discover" data-technical="render" data-gate="pending">
+<summary><bdi class="code">J01</bdi><strong>اكتشاف Flowstack</strong>
+<span class="pill render">عُرضت الصفحة</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>تعرض الصفحة الرئيسية باللغتين نموذج النطاق ومخططًا مؤرّخًا وروابط الدخول.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>تحقّق من ترتيب لوحة المفاتيح والبيانات الوصفية والتنقل الآمن على الهواتف والأجهزة اللوحية والحواسيب.</p></div></div>
+<div class="labels"><span>الإنجليزية · عُرضت الصفحة</span>
+<span>العربية · عُرضت الصفحة</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/public.py">saas/public.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/templates/saas/base.html">saas/templates/saas/base.html</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_site.py">saas/test_site.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="discover" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J02</bdi><strong>فهم المنتج</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>عُرضت أقسام تقرير MedScale باللغتين مع فصل المشاهدات عن التفسيرات والمقترحات. الأسعار أولية.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>اختبر قدرة مستخدمين جدد على تمييز المصادر المتاحة من المزايا المقترحة وفهم حدود الخطط.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/showcase.py">saas/showcase.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/medscale/README.md">docs/flowstack/v31/medscale/README.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="discover" data-technical="sample" data-gate="pending">
+<summary><bdi class="code">J03</bdi><strong>استكشاف البيانات المتاحة</strong>
+<span class="pill sample">عينة عامة</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>تتوفر قراءات ويكيميديا اليومية للغتين. ويستند تقرير MedScale المنفصل إلى 25 مصدرًا عامًا.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>تحقق من فتح المصادر والتواريخ والنسبة ووضوح حالات نقص البيانات وتقادمها في كل تخطيط.</p></div></div>
+<div class="labels"><span>الإنجليزية · عينة عامة</span>
+<span>العربية · عينة عامة</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/providers.py">saas/providers.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/showcase.py">saas/showcase.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/medscale/sources.csv">docs/flowstack/v31/medscale/sources.csv</a></div></div></details><details data-phase="discover" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J04</bdi><strong>إدخال نطاق الشركة</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>في مساري الاختبار باللغتين بقي النطاق المُدخل بعد التسجيل وتأكيد البريد وإعداد مساحة العمل. اختُبرت النطاقات الدولية ورفض الإدخال قبل بدء التجربة وطلب واحد محاكى بعد الموافقة باللغتين دون اتصال خارجي.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>اختبر النطاقات الدولية والمدخلات الخاطئة والموافقة الصريحة قبل مشاركة النطاق مع ويكي بيانات.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/views.py">saas/views.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_providers.py">saas/test_providers.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/providers.py">saas/providers.py</a></div></div></details><details data-phase="account" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J05</bdi><strong>إنشاء حساب وتأكيد البريد</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>استُخدمت روابط التأكيد في صندوق بريد داخل الذاكرة باللغتين. توجد اختبارات منفصلة للاسترداد والخروج.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>أكمل التحقق عبر صندوق بريد خاص واختبر المصادقة المتعددة وسحب الجلسات واسترداد الحساب في متصفحات فعلية باللغتين.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/settings.py">saas/settings.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/adapter.py">saas/adapter.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a></div></div></details><details data-phase="account" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J06</bdi><strong>بدء تجربة لثلاثة أيام</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>بدأت التجربة دون بطاقة لمدة تصل إلى ثلاثة أيام باللغتين. رفض اختبار مستقل تكرار التجربة. يشمل اختبار قاعدة البيانات مطالبتين متزامنتين وتجدد الحدود مع تغير اليوم والشهر بالتوقيت العالمي وانتهاء التجربة دون فاتورة. راجع نتيجة تشغيل هذه النسخة.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>تحقّق من الطلبات المتزامنة وانتهاء التجربة وإعادة ضبط الاستخدام على PostgreSQL دون فاتورة متكررة.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_core.py">saas/test_core.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_concurrency.py">saas/test_concurrency.py</a></div></div></details><details data-phase="account" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J07</bdi><strong>إنشاء مساحة عمل</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>أنشأ الاختبار باللغتين مساحة للمالك. مُنع حساب غير مرتبط من فتحها أو تصدير سجلاتها. يستخدم اختبار المتصفح جلستين في كل لغة ويتحقق من العزل قبل الدعوة ويعيد طلب لوحة التحكم والمستكشف بعد إزالة العضو. راجع نتيجة الاختبار لهذه النسخة.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>تنقل بين مؤسستين في متصفحين مستقلين وتحقق من العزل الفوري بعد تغيّر الصلاحيات.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_core.py">saas/test_core.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="research" data-technical="sample" data-gate="pending">
+<summary><bdi class="code">J08</bdi><strong>اكتشاف منافسين محتملين</strong>
+<span class="pill sample">عينة عامة</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>أعاد نطاقان عامان ثمانية اقتراحات لكل منهما عبر ويكي بيانات. دُرست بدائل MedScale يدويًا بصورة منفصلة.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>قِس الدقة على شركات عربية وإنجليزية مصنّفة باستقلالية وتحقّق من أن المتابعة تتطلب تأكيد الاختيار.</p></div></div>
+<div class="labels"><span>الإنجليزية · غير متحقق</span>
+<span>العربية · غير متحقق</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/providers.py">saas/providers.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/jobs.py">saas/jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v3/providers.md">docs/flowstack/v3/providers.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/medscale/README.md">docs/flowstack/v31/medscale/README.md</a></div></div></details><details data-phase="research" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J09</bdi><strong>متابعة المنافسين تلقائيًا</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>قرأ العامل في بيئة مضبوطة مصدرين مفتوحين وتجاوز التكرار الفوري. تشمل الاختبارات فشل الرصد وسحب الموافقة وانتهاء صلاحية السجلات.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>اختبر الجدولة لعدة أيام والحجوزات المتزامنة والتعافي بعد إعادة التشغيل وتأجيل المحاولات ومدد الاحتفاظ المسموحة على PostgreSQL.</p></div></div>
+<div class="labels"><span>الإنجليزية · عينة عامة</span>
+<span>العربية · عينة عامة</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/jobs.py">saas/jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/tracking.py">saas/tracking.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_channels.py">saas/test_channels.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_jobs.py">saas/test_jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_concurrency.py">saas/test_concurrency.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_source_approval.py">saas/test_source_approval.py</a></div></div></details><details data-phase="research" data-technical="sample" data-gate="blocked">
+<summary><bdi class="code">J10</bdi><strong>بحث المحتوى التسويقي المباشر</strong>
+<span class="pill sample">عينة عامة</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>وفّر مصدرا المشاع الإبداعي وويكيميديا ديف 20 عنوانًا مؤرّخًا مع مراجع. اختُبر العرض باللغتين. اختُبرت آليات القراءة الاجتماعية والإعلانية العشر محليًا فقط.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>احصل على موافقات المنصات وتحقق من الجمع المباشر والعرض التجاري والحداثة والتغطية الجغرافية وسحب التفويض والحذف من الأنظمة التابعة.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/channels.py">saas/channels.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/social.py">saas/social.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_social.py">saas/test_social.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/providers.md">docs/flowstack/v31/providers.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="research" data-technical="partial" data-gate="blocked">
+<summary><bdi class="code">J11</bdi><strong>تحليل الإعلانات</strong>
+<span class="pill partial">جزئي</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>وجد الاختبار باللغتين أربعة سجلات إعلانية مستوردة وفاصل رصد قدره خمسة أيام. لا يثبت هذا الفاصل استمرار عرض الإعلان.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>قارن وجود الإعلانات في مكتبة الاتحاد الأوروبي ومشاهدات حساب إعلانات جوجل المملوك بسجلات مصرّح بها، واختبر أثر فقدان رصد.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/market.py">saas/market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/social.py">saas/social.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_comparison.py">saas/test_comparison.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="research" data-technical="partial" data-gate="blocked">
+<summary><bdi class="code">J12</bdi><strong>اكتشاف الصيغ الرائجة</strong>
+<span class="pill partial">جزئي</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>أظهر مرشّح اللغتين حالتين متفوّقتين بين 30 فيديو اختباريًا. تقيس أعداد الصيغ الأسبوعية تكرار النشر. لم تُثبت شعبية مباشرة.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>قارن منشورات متقاربة العمر في عينات مرخّصة بتصنيفات مستقلة وانشر أعداد الإنذارات الخاطئة وحالات الامتناع عن التقييم لكل لغة.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/market.py">saas/market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/engine.py">engine.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/evidence/attention-results.md">docs/evidence/attention-results.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/templates/saas/findings.html">saas/templates/saas/findings.html</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="research" data-technical="tested" data-gate="blocked">
+<summary><bdi class="code">J13</bdi><strong>إعداد موجز إبداعي</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>عالجت أدوات الإبداع أدلة اختبارية. تحققت الاختبارات من تنزيل سبع مسودات لكل لغة وبقائها بانتظار الموافقة. لم يُنشر شيء.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>اربط التوصيات بأدلة حملات معتمدة وراجع الادعاءات والصياغة باستقلالية واستورد المسودات المعلقة في ملف بوسترال اختباري.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/showcase.py">saas/showcase.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_market.py">saas/test_market.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/creative.py">creative.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/postral.py">postral.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_draft_review.py">saas/test_draft_review.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_graphic.py">saas/test_graphic.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v31/verified-ui/README.md">docs/flowstack/v31/verified-ui/README.md</a></div></div></details><details data-phase="team" data-technical="tested" data-gate="blocked">
+<summary><bdi class="code">J14</bdi><strong>ربط مساعد ذكي</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>اختبرت حزمة بايثون 75 عملية وثماني حالات رفض. اختبر كودكس القراءة وعزل المساحات ورفض الوصول واستعادته وإلغاء التفويض محلياً في النسخة 7351d74f.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>تحقّق لكل تطبيق محدّد من رابط العودة وموافقة المساحة ورفض الكتابة وإلغاء الوصول والنتائج باللغتين عبر اتصال آمن معتمد.</p></div></div>
+<div class="labels"><span>الإنجليزية · غير متحقق</span>
+<span>العربية · غير متحقق</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/remote.py">saas/remote.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_client_sdk.py">saas/test_client_sdk.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_remote.py">saas/test_remote.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/flowstack/v3/client.md">docs/flowstack/v3/client.md</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_codex.py">saas/test_codex.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/tools/verify_codex.sh">tools/verify_codex.sh</a></div></div></details><details data-phase="team" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J15</bdi><strong>استلام تقارير آلية</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>وصلت التقارير اليومية باللغتين إلى صناديق في الذاكرة. أشار موجز مستقل إلى مواد من المصادر المفتوحة. الإرسال الخارجي معطّل.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>اختبر التسليم المجدول لصندوق خاص وإعادة المحاولة وإلغاء الاشتراك وتأكد من بقاء البيانات المقيّدة داخل المساحة.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/jobs.py">saas/jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_jobs.py">saas/test_jobs.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_slack.py">saas/test_slack.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_reportfollow.py">saas/test_reportfollow.py</a></div></div></details><details data-phase="team" data-technical="tested" data-gate="pending">
+<summary><bdi class="code">J16</bdi><strong>دعوة عضو للفريق</strong>
+<span class="pill tested">اختبار معزول</span><span class="pill pending">بانتظار المراجعة</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>قبلت هوية اختبار ثانية دعوة باللغتين وبقي تصدير المالك محميًا. شملت اختبارات الأدوار نقل الملكية والإزالة. يستخدم اختبار المتصفح جلستين في كل لغة ويتحقق من العزل قبل الدعوة ويعيد طلب لوحة التحكم والمستكشف بعد إزالة العضو. راجع نتيجة الاختبار لهذه النسخة.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>اختبر جلستين مستقلتين وطلب المقعد الأخير بالتزامن وفقدان الصلاحيات فور إزالة العضو.</p></div></div>
+<div class="labels"><span>الإنجليزية · اختبار معزول</span>
+<span>العربية · اختبار معزول</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_core.py">saas/test_core.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_concurrency.py">saas/test_concurrency.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_browser.py">saas/test_browser.py</a></div></div></details><details data-phase="billing" data-technical="fixture" data-gate="blocked">
+<summary><bdi class="code">J17</bdi><strong>إدارة الاشتراك</strong>
+<span class="pill fixture">محاكاة محلية</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>استخدمت حزمة سترايب استجابات مصطنعة. تحققت صفحة بادل من الملكية وربط المعاملة. استُخدمت ردود مضبوطة لاختبار الاسترداد المالي.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>أكّد أهلية التاجر والمنتج. أكمل الدفع في البيئة التجريبية الرسمية وطابق إشعار الاختبار الموقّع مع الفاتورة والاستحقاقات.</p></div></div>
+<div class="labels"><span>الإنجليزية · غير متحقق</span>
+<span>العربية · غير متحقق</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/billing.py">saas/billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/checkout_fixture.py">saas/checkout_fixture.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_billing.py">saas/test_billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_refunds.py">saas/test_refunds.py</a></div></div></details><details data-phase="billing" data-technical="fixture" data-gate="blocked">
+<summary><bdi class="code">J18</bdi><strong>ترقية الخطة أو تخفيضها</strong>
+<span class="pill fixture">محاكاة محلية</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>اختُبرت تغييرات بين برو وسكيل السنوية وبرو الشهرية باللغتين في بيئة مضبوطة، وشملت تجاوز الاستخدام لحدود الخطة الأصغر.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>طابق التسوية النسبية والتجديد والتعافي من فشل الدفع والاسترداد وترتيب الأحداث المتزامنة مع كشوف البيئة التجريبية للمزوّد.</p></div></div>
+<div class="labels"><span>الإنجليزية · غير متحقق</span>
+<span>العربية · غير متحقق</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/services.py">saas/services.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_billing.py">saas/test_billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_money_concurrency.py">saas/test_money_concurrency.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a></div></div></details><details data-phase="billing" data-technical="fixture" data-gate="blocked">
+<summary><bdi class="code">J19</bdi><strong>إدارة طرق الدفع</strong>
+<span class="pill fixture">محاكاة محلية</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>اختُبر التحويل إلى البوابة بردّ مضبوط. لم تُعرض أو تُغيّر وسيلة دفع لدى المزوّد.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>حدّث وسيلة دفع تجريبية بصلاحية المالك، وامنع مستخدمًا آخر وتحقق من العودة والإيصال وسجل الفواتير.</p></div></div>
+<div class="labels"><span>الإنجليزية · غير متحقق</span>
+<span>العربية · غير متحقق</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/billing.py">saas/billing.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/checkout_fixture.py">saas/checkout_fixture.py</a></div></div></details><details data-phase="billing" data-technical="partial" data-gate="blocked">
+<summary><bdi class="code">J20</bdi><strong>الإلغاء والتصدير والحذف</strong>
+<span class="pill partial">جزئي</span><span class="pill blocked">متوقّف</span></summary>
+<div class="panel"><div class="evidence">
+<div><h3>الأدلة الحالية</h3><p>استُخدمت أحداث موقّعة مصطنعة للإلغاء. اختُبر التصدير وإعادة التحقق قبل الحذف باللغتين. اختُبرت استعادة سجل الحذف في بيئة معزولة، والاستردادات مع التكرار وغموض النتيجة. نجح اختبار استعادة قاعدة البيانات وإعادة تنفيذ طلبات الحذف في النسخة ad1f9b32.</p></div>
+<div><h3>الفحص التالي للاعتماد</h3><p>تحقق من الإلغاء وأرصدة الاسترداد في البيئة التجريبية الرسمية. استعد قاعدة PostgreSQL دون اتصال وأعد تطبيق عمليات الحذف اللاحقة وتأكد من إبطال الجلسات وتعليق التسليم وسلامة المستأجرين الآخرين.</p></div></div>
+<div class="labels"><span>الإنجليزية · غير متحقق</span>
+<span>العربية · غير متحقق</span></div>
+<div class="labels sources"><strong>المصادر</strong><a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/rights.py">saas/rights.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_rights.py">saas/test_rights.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_journey.py">saas/test_journey.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/test_refunds.py">saas/test_refunds.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/saas/management/commands/reconcile_erasures.py">saas/management/commands/reconcile_erasures.py</a> <a dir="ltr" href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/tools/verify_restore.py">tools/verify_restore.py</a></div></div></details>
+<h2 class="info">الرحلات المطابقة<b></b></h2></div>
+<footer><div class="labels">
+<a href="https://github.com/TheHalfmoon/Flowstack/tree/783621d9fe4f58ad41125456bfb4ddea369b440b">الإصدار المراجَع · <bdi>783621d9fe4f</bdi></a>
+<a href="https://github.com/TheHalfmoon/Flowstack/blob/783621d9fe4f58ad41125456bfb4ddea369b440b/docs/evidence/matrix/current.csv">مصفوفة الإصدار الثاني · 83 مكوّنًا</a>
+</div></footer></section></main>
+</body></html>

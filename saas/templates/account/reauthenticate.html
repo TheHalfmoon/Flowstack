@@ -1,0 +1,10 @@
+{% extends "account/base_reauthenticate.html" %}
+{% load words %}
+{% block reauthenticate_content %}
+<p>{% t "Enter your password to continue." "أدخل كلمة المرور للمتابعة." %}</p>
+<form method="post" action="{% url 'account_reauthenticate' %}">
+  {% csrf_token %}{{ redirect_field }}
+  {% include "saas/identity.html" %}
+  <button type="submit">{% t "Confirm" "تأكيد" %}</button>
+</form>
+{% endblock %}
