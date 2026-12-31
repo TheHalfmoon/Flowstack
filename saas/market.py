@@ -1,5 +1,6 @@
 """Workspace library of permitted observations, grouped by the evidence behind each claim."""
-from collections import Counter
+from collections import Counter, defaultdict
+from statistics import median
 from datetime import datetime
 import uuid
 from django.contrib.auth.decorators import login_required
@@ -28,7 +29,8 @@ def compiled(ws):
                    outlier=x["outlier"], samples=x["prior_days"], cohort=x["peers"],
                    visual=x.get("visual"), offer=x.get("offer"), signals=x["signals"],
                    span=distance if x["kind"] == "ad" and x["first_id"] != x["id"] else None,
-                   active=x.get("active"), first=x["first_id"], creator=x.get("attribution_source"),
+                   active=x.get("active"), first_seen=x["first_seen"], last_seen=x["last_seen"],
+                   first=x["first_id"], creator=x.get("attribution_source"),
                    creator_type=x.get("attribution"))
     seen = set()
     for x in tracking.active(ws):
@@ -38,6 +40,37 @@ def compiled(ws):
         seen.add(key)
         yield dict(x.data, ref=x.ref, restricted=x.monitor.provider != "news", span=None,
                    family=channels.headline_style(x.data["title"]), signals=[])
+
+
+def summarize(rows):
+    """Show descriptive comparisons only within the same account, format and medium."""
+    groups, voices = defaultdict(list), defaultdict(list)
+    for row in rows:
+        # Only the ledger produces age-matched baselines. Never pool likes, impressions or raw views.
+        if row.get("lift") is not None and row.get("samples", 0) >= 3 and row.get("title"):
+            key = (row["provider"], row["account"], row["kind"], row["format"], row["family"])
+            groups[key].append(row)
+        for signal in row["signals"]:
+            phrase = " ".join(signal["text"].casefold().split())
+            key = (signal["label"], phrase)
+            if phrase and all(old[0]["ref"] != row["ref"] for old in voices[key]):
+                voices[key].append((row, signal["text"]))
+    rankings = []
+    for (provider, account, kind, fmt, family), items in groups.items():
+        days = {e["published_at"][:10] for e in items if e.get("published_at")}
+        if len(days)<3:
+            continue
+        ordered = sorted(items, key=lambda e: (e["lift"], e["ref"]))
+        rankings.append(dict(provider=provider, account=account, kind=kind, format=fmt,
+                             family=family, n=len(items), days=len(days),
+                             ratio=median(e["lift"] for e in items),
+                             low=ordered[0], high=ordered[-1]))
+    rankings.sort(key=lambda x: (-x["ratio"], -x["days"], x["low"]["ref"]))
+    repeats = [dict(label=key[0], text=items[0][1], count=len(items),
+                    examples=sorted([pair[0] for pair in items], key=lambda e:e["ref"])[:3])
+               for key,items in voices.items() if len(items)>1]
+    repeats.sort(key=lambda x: (-x["count"], x["text"]))
+    return dict(openings=rankings[:10], repeats=repeats[:10])
 
 
 def research(ws, tab, query, order):
@@ -74,6 +107,7 @@ def research(ws, tab, query, order):
     emerging = [(k,n,windows[1][k]) for k,n in windows[0].most_common()
                 if k and n>=2 and n> windows[1][k] and sum(windows[1].values())>=3]
     return dict(results=rows, motifs=motifs, emerging=emerging, total=len(entries),
+                **(summarize(rows) if tab in ("hooks", "questions") else {}),
                 channels=len({(e["provider"],e["account"]) for e in rows}),
                 measured=sum(e.get("lift") is not None for e in rows),
                 navigation=[(name,sum(bool(test(e)) for e in matches)) for name,test in categories.items()])

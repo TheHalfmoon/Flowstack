@@ -63,3 +63,19 @@ class MarketTests(TestCase):
                 self.assertEqual(data.json()["approval"],"pending")
         self.assertEqual(self.client.get("/demo/medscale/draft/ar/8/").status_code,404)
         self.assertEqual(self.client.get("/demo/medscale/unknown/").status_code,404)
+
+    def test_opening_and_feedback_evidence(self):
+        ingest(self.u, self.w.pk, dataset()["observations"], 7)
+        for lang in ("ar","en"):
+            result = self.client.get(self.path, {"tab":"hooks", "lang":lang})
+            self.assertContains(result, "الافتتاحيات" if lang=="ar" else "Which openings")
+            ranks = result.context["openings"]
+            self.assertEqual({group["account"] for group in ranks},{"north","south"})
+            for group in ranks:
+                self.assertGreaterEqual(group["days"], 3)
+                self.assertLessEqual(group["low"]["lift"], group["ratio"])
+                self.assertGreaterEqual(group["high"]["lift"], group["ratio"])
+            feedback = self.client.get(self.path, {"tab":"questions", "lang":lang})
+            self.assertEqual([p["count"] for p in feedback.context["repeats"]], [6,6])
+            self.assertContains(feedback, "الآراء المتكررة" if lang=="ar" else "Repeated feedback")
+        self.assertFalse(self.client.get(self.path, {"tab":"hooks","q":"Two mugs"}).context["openings"])
