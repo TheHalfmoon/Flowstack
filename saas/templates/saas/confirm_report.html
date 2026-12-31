@@ -1,0 +1,10 @@
+{% extends "saas/base.html" %}{% load words %}
+{% block title %}{% t "Confirm updates" "تأكيد المتابعة" %} · MedScale{% endblock %}
+{% block content %}
+<section class="wrap stack">
+<h1>{% t "Confirm MedScale updates" "تأكيد متابعة ميدسكيل" %}</h1>
+<p>{% t "Receive each new edition for one year in the private test inbox. Unsubscribe from the report at any time." "سيصلك كل إصدار جديد لمدة عام في صندوق الاختبار الخاص. يمكنك إلغاء المتابعة من التقرير في أي وقت." %}</p>
+<form method="post">{% csrf_token %}<button name="confirm" value="yes">{% t "Confirm subscription" "تأكيد المتابعة" %}</button></form>
+<a href="/demo/medscale/#updates">{% t "Return to the report" "العودة إلى التقرير" %}</a>
+</section>
+{% endblock %}

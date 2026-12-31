@@ -188,3 +188,16 @@ class Switch(m.Model):
 from .operations_log import OperatorAction, ServiceCost
 from .commerce import BillingAccount, BillingEvent, Invoice, Refund
 from .connections import Connection, PendingConsent
+
+
+class ReportFollow(m.Model):
+    """Consent for the public MedScale report only, independent of workspace alerts."""
+    user = m.OneToOneField(User, on_delete=m.CASCADE)
+    language = m.CharField(max_length=2)
+    address = m.CharField(max_length=64)
+    nonce = m.UUIDField(default=uuid.uuid4)
+    requested = m.DateTimeField()
+    expires = m.DateTimeField()
+    confirmed = m.DateTimeField(null=True)
+    revoked = m.DateTimeField(null=True)
+    notified_through = m.DateTimeField(null=True)
