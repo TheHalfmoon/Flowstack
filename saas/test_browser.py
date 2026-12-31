@@ -99,6 +99,68 @@ class BrowserTests(StaticLiveServerTestCase):
                     page.close()
             browser.close()
 
+    def test_two_sessions_and_membership_removal(self):
+        from django.conf import settings
+        from django.test import Client
+        from playwright.sync_api import sync_playwright, expect
+        from .test_core import identity
+        from .models import Membership
+        from .services import start
+
+        root = self.live_server_url
+        for lang, width in (("en", 1280), ("ar", 390)):
+            owner, guest = identity("team"+lang), identity("analyst"+lang)
+            shared = start(owner, "Shared", "shared.invalid")
+            private = start(guest, "Private", "private.invalid")
+            path = root+f"/app/{shared.pk}/"
+            other = root+f"/app/{private.pk}/"
+            key = settings.SESSION_COOKIE_NAME
+            cookies = []
+            for user in (owner, guest):
+                client = Client()
+                client.force_login(user)
+                cookies.append(client.cookies[key].value)
+
+            with sync_playwright() as driver:
+                browser = driver.chromium.launch()
+                def session(token):
+                    page = browser.new_page(viewport={"width":width, "height":880})
+                    page.route("**/*", lambda route: route.continue_() if
+                               route.request.url.startswith(root+"/") else route.abort())
+                    page.context.add_cookies([{"name":key, "value":token, "url":root+"/"}])
+                    self.assertEqual(page.goto(root+"/app/?lang="+lang).status, 200)
+                    expect(page.locator("html")).to_have_attribute("dir", "rtl" if lang=="ar" else "ltr")
+                    return page
+
+                first, second = map(session, cookies)
+                self.assertEqual(first.goto(other).status, 403)
+                self.assertEqual(second.goto(path).status, 403)
+                self.assertEqual(first.goto(path).status, 200)
+                invite = first.locator('#team form:has(input[value=invite])')
+                invite.locator('input[name=email]').fill(guest.email)
+                invite.locator('select[name=role]').select_option("analyst")
+                invite.locator("button").click()
+                expect(first.locator('#team input[value=revoke]')).to_have_count(1)
+                second.goto(root+"/app/")
+                second.locator('form:has(input[value=accept]) button').click()
+                expect(second).to_have_url(path)
+                expect(second.locator('a[href="market/"]')).to_be_visible()
+                expect(second.locator('#billing')).to_have_count(0)
+                self.assertEqual(second.goto(path+"market/").status, 200)
+                first.reload()
+                entry = first.locator('#team details:has(input[value=member])')
+                entry.locator("summary").click()
+                entry.locator('select[name=role]').select_option("remove")
+                entry.locator("button").click()
+                expect(first).to_have_url(root+"/app/")
+                self.assertEqual(second.reload().status, 403)
+                self.assertEqual(second.goto(path).status, 403)
+                self.assertEqual(second.goto(other).status, 200)
+                self.assertEqual(first.goto(path).status, 200)
+                expect(first.locator('#team input[value=member]')).to_have_count(0)
+                browser.close()
+            self.assertFalse(Membership.objects.filter(workspace=shared, user=guest).exists())
+
     def test_controlled_review(self):
         from datetime import timedelta
         from xml.etree import ElementTree

@@ -126,18 +126,27 @@ def fetch(provider, target):
         raise ProviderError("Invalid provider response") from None
 
 
-def _domain(value):
+def company_domain(value):
+    """Validate locally before allocating a trial. No DNS or provider lookup."""
+    import idna
+
     if not _plain(value, 253):
         raise ProviderError("Invalid company domain")
     try:
-        name = value.encode("idna").decode("ascii").lower().removeprefix("www.")
+        name = idna.encode(value, uts46=True, std3_rules=True).decode("ascii").lower()
     except UnicodeError:
         raise ProviderError("Invalid company domain") from None
     parts = name.split(".")
-    if (len(name) > 253 or len(parts) < 2
-            or not re.fullmatch(r"[a-z]{2,63}|xn--[a-z0-9-]{1,59}", parts[-1])
-            or parts[-1] in {"localhost", "invalid", "example", "local", "internal", "test", "onion"}
-            or not all(re.fullmatch("[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", part) for part in parts)):
+    if (len(name) > 253 or len(parts) < 2 or
+            not re.fullmatch(r"[a-z]{2,63}|xn--[a-z0-9-]{1,59}", parts[-1])):
+        raise ProviderError("Invalid company domain")
+    return name
+
+
+def _domain(value):
+    name = company_domain(value).removeprefix("www.")
+    if "." not in name or name.split(".")[-1] in {
+            "localhost", "invalid", "example", "local", "internal", "test", "onion"}:
         raise ProviderError("Invalid company domain")
     return name
 

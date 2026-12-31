@@ -112,6 +112,42 @@ class JourneyTests(TestCase):
     def test_arabic(self):
         self.trial("ar")
 
+    @override_settings(FLOW_PUBLIC_DATA=True)
+    def test_domain_before_trial_and_explicit_discovery(self):
+        from .models import Trial
+        for lang, company, canonical in (
+            ("en", "Faß.DE", "xn--fa-hia.de"),
+            ("ar", "مثال.السعودية", "xn--mgbh0fb.xn--mgberp4a5d4ar"),
+        ):
+            user = identity("intake"+lang)
+            self.client.force_login(user)
+            self.client.get("/app/?lang="+lang)
+            warning = "أدخل نطاق الشركة" if lang == "ar" else "Enter a company domain"
+            with patch("saas.providers._read", return_value={"results":{"bindings":[]}}) as read:
+                bad = self.client.get("/app/", {"domain":"a." + "a"*248 + ".co.org"})
+                self.assertContains(bad, warning)
+                self.assertFalse(bad.context["domain"])
+                fields = dict(task="start", name="Example", kind="team")
+                for name in ("-first.com", "site_.org", "a"*64+".org", "xn--a.org",
+                             "site..org", "127.0.0.1", "https://example.org", "x.example/path"):
+                    reply = self.client.post("/app/", dict(fields, domain=name), follow=True)
+                    self.assertContains(reply, warning)
+                self.assertFalse(Trial.objects.filter(user=user).exists())
+                self.assertFalse(Workspace.objects.filter(owner=user).exists())
+                reply = self.client.post("/app/", dict(fields, domain=company))
+                ws = Workspace.objects.get(owner=user)
+                self.assertEqual((ws.domain, ws.state), (canonical, "trial"))
+                self.assertContains(self.client.get(reply.url), canonical)
+                query = dict(task="peers", key="first")
+                self.assertEqual(self.client.post(reply.url, query).status_code, 403)
+                read.assert_not_called()
+                self.assertFalse(Receipt.objects.filter(workspace=ws).exists())
+                self.assertEqual(self.client.post(reply.url, dict(query, consent="yes")).status_code, 200)
+                read.assert_called_once()
+                self.assertIn(canonical, read.call_args.args[1])
+                self.assertEqual(Receipt.objects.filter(workspace=ws, settled=True).count(), 1)
+            self.client.logout()
+
     def test_recovery_and_logout(self):
         user = identity("password")
         user.set_password(secrets.token_urlsafe(24))

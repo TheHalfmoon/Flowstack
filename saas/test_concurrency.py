@@ -29,6 +29,45 @@ class ConcurrencyTests(TransactionTestCase):
         with ThreadPoolExecutor(max_workers=2) as pool:
             self.assertEqual(sorted(pool.map(worker, range(2))), ["allowed", "limited"])
 
+    def test_one_trial_at_a_time_and_period_boundaries(self):
+        from datetime import datetime, timedelta, timezone
+        from django.utils.timezone import now
+        from .commerce import Invoice, BillingAccount
+        from .models import Trial, Workspace
+        from .services import usage
+
+        actor = identity("newowner")
+        barrier = Barrier(2)
+        def claim(n):
+            try:
+                barrier.wait(timeout=10)
+                return start(actor, "Company "+str(n), "example.invalid").state
+            finally:
+                connections.close_all()
+
+        before = now()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(claim, (1, 2))), ["expired", "trial"])
+        active = Workspace.objects.get(owner=actor, state="trial")
+        self.assertEqual(Trial.objects.filter(user=actor).count(), 1)
+        self.assertTrue(before+timedelta(days=3) <= active.until <= now()+timedelta(days=3))
+        execute(actor, active.pk, "research", {}, "first", "api")
+        # Use a stored receipt at a fixed UTC boundary, independent of runner date.
+        stamp = datetime(2026, 1, 30, 23, 59, 59, tzinfo=timezone.utc)
+        event = Receipt.objects.get(workspace=active, settled=True)
+        self.assertEqual(set(event.meters), {"research", "api"})
+        Receipt.objects.filter(pk=event.pk).update(reserved=stamp)
+        for seconds, expected in ((0, (1, 1)), (1, (0, 1)), (86401, (0, 0))):
+            tally = usage(active, stamp+timedelta(seconds=seconds))
+            self.assertEqual((tally["research"], tally["api"]), expected)
+        active.until = now()-timedelta(seconds=1)
+        active.save(update_fields=["until"])
+        with self.assertRaisesMessage(Limit, "service_expired"):
+            execute(actor, active.pk, "research", {}, "expired", "api")
+        self.assertFalse(Receipt.objects.filter(workspace=active, key="expired").exists())
+        self.assertFalse(BillingAccount.objects.exists())
+        self.assertFalse(Invoice.objects.exists())
+
     def test_last_seat(self):
         self.race(lambda n: invite(self.user, self.ws.pk, str(n)+"@"+"example.invalid", "analyst"))
         self.assertEqual(Invitation.objects.count(), 1)

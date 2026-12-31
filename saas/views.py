@@ -73,6 +73,9 @@ def failure(request, exc):
     if isinstance(exc, svc.Limit):
         msg = say(request, "This allowance has ended. Check usage and billing.",
                   "انتهى الحد المتاح. راجع الاستخدام والفوترة.")
+    elif str(exc) == "Invalid company domain":
+        msg = say(request, "Enter a company domain such as example.com, without a link or path.",
+                  "أدخل نطاق الشركة مثل example.com دون رابط أو مسار.")
     elif str(exc) == "ownership":
         msg = say(request, "Transfer or delete owned workspaces first.", "انقل ملكية مساحاتك أو احذفها أولاً.")
     elif str(exc) in ("cancel_first", "missing_journal"):
@@ -89,7 +92,12 @@ def failure(request, exc):
 @require_http_methods(["GET", "POST"])
 def home(request):
     if "domain" in request.GET:
-        request.session["business"] = request.GET["domain"][:253]
+        value = request.GET["domain"].strip()
+        if len(value) > 253:
+            request.session.pop("business", None)
+            failure(request, ValueError("Invalid company domain"))
+        else:
+            request.session["business"] = value
     if not request.user.is_authenticated:
         return redirect("/accounts/signup/?next=/app/")
     user, data = request.user, request.POST

@@ -104,8 +104,9 @@ def start(user, name, domain, kind="personal", parent=None):
     authorize(user.is_active)
     from .adapter import registration_open
     authorize(registration_open())
-    if not (name.strip() and len(name) <= 100 and len(domain) <= 253 and
-            re.fullmatch(r"[\w-]+(?:\.[\w-]+)+", domain) and
+    from .providers import company_domain
+    domain = company_domain(domain)
+    if not (name.strip() and len(name) <= 100 and
             kind in ("personal", "team", "agency", "client")):
         raise ValueError("invalid_workspace")
     if parent:
@@ -114,7 +115,7 @@ def start(user, name, domain, kind="personal", parent=None):
         organization = Organization.objects.create(name=name.strip())
     trial = Trial.objects.get_or_create(user=user)[1]
     ws = Workspace.objects.create(organization=organization, owner=user, name=name.strip(),
-        domain=domain.lower(), kind=kind, state="trial" if trial else "expired",
+        domain=domain, kind=kind, state="trial" if trial else "expired",
         until=now() + timedelta(days=3 if trial else 0))
     Membership.objects.create(workspace=ws, user=user, role="owner")
     audit(ws, user, "created")
