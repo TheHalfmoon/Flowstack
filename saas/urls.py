@@ -1,4 +1,5 @@
 from django.urls import include, path
+from . import graphic
 from . import remote, billing, public, views, console, refunds, market, showcase
 
 urlpatterns = [
@@ -6,6 +7,7 @@ urlpatterns = [
     path("demo/medscale/<slug:topic>/", showcase.report),
     path("demo/medscale/draft/<slug:lang>/<int:day>/", showcase.export),
     path("operations/", console.console),
+    path("app/<uuid:wid>/graphic/", graphic.download),
     path("app/<uuid:workspace_id>/refund/", refunds.request_refund),
     path("operations/refunds/<uuid:refund_id>/", refunds.review),
     path("app/", views.home),

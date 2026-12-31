@@ -180,6 +180,15 @@
 </div>
 <div class="card stack"><h3>{% t "Workspace data" "بيانات المساحة" %}</h3><form method="post">{% csrf_token %}<input type="hidden" name="task" value="portable">
 <button class="button secondary">{% t "Export shared data" "تصدير البيانات المشتركة" %}</button></form>
+{% if active and not capacity and caps.images %}
+<form class="stack" method="post" action="graphic/">{% csrf_token %}
+<input type="hidden" name="key" value="graphic.{{ key }}">
+<h3>{% t "Content mix" "توزيع المحتوى" %}</h3>
+<p>{% t "Download a bilingual SVG chart of your latest observation per item. Only first-party uploads tagged owned or source qualify." "نزّل رسماً باللغتين بصيغة SVG يستند إلى أحدث رصد لكل عنصر. يقتصر الرسم على البيانات المرفوعة التي تملكها وتحمل وسم owned أو source." %}</p>
+<small>{% t "One image credit per chart. Provisional monthly limit" "يستهلك كل رسم وحدة واحدة. الحد الشهري المبدئي" %} · {{ caps.images }}</small>
+<label><input type="checkbox" name="rights" value="yes" required> {% t "I own these observations and can reuse their counts in this graphic." "أملك هذه المشاهدات ويحق لي استخدام أعدادها في هذا الرسم." %}</label>
+<button>{% t "Download evidence chart" "تنزيل رسم الأدلة" %}</button>
+</form>{% endif %}
 <details><summary>{% t "Delete this workspace" "حذف المساحة" %}</summary>
 <p>{% t "Settle billing first. All members will lose access permanently." "سوِّ الفواتير أولاً. سيفقد جميع الأعضاء الوصول نهائياً." %}</p>
 <form method="post" action="delete/">{% csrf_token %}<label>{% t "Enter the workspace name to confirm" "أدخل اسم المساحة للتأكيد" %}<input name="confirm" required></label>
