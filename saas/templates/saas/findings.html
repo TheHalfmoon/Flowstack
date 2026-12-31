@@ -1,9 +1,10 @@
 {% load words %}
 {% if tab == "hooks" %}
-<section class="stack"><h2>{% t "Which openings beat the usual result?" "أي الافتتاحيات تجاوزت الأداء المعتاد؟" %}</h2>
-<p>{% t "Median views relative to each post’s baseline. Each group covers one platform, account, medium and format across at least three publication dates. The examples show both extremes. This comparison cannot prove that the opening caused a change." "وسيط نسبة المشاهدات إلى خط أساس كل منشور. نجمع المحتوى المتشابه للحساب نفسه على المنصة نفسها عبر ثلاثة تواريخ نشر على الأقل. نعرض أدنى وأعلى مثال. لا يثبت الفرق أن الافتتاحية هي السبب." %}</p>
+<section class="stack"><h2>{% t "Opening performance against baseline" "أداء الافتتاحيات مقارنة بخط الأساس" %}</h2>
+<p>{% t "Median views relative to each post’s baseline. Each group covers one platform, account, brand, age, medium and format version across at least three publication dates. The examples show both extremes. This comparison cannot prove that the opening caused a change." "وسيط نسبة المشاهدات إلى خط أساس كل منشور. نقارن منشورات للعلامة والحساب والمنصة نفسها، تتطابق في العمر ونوع الوسائط وإصدار التنسيق عبر ثلاثة تواريخ نشر على الأقل. نعرض أدنى وأعلى مثال. لا يثبت الفرق أن الافتتاحية هي السبب." %}</p>
 {% for group in openings %}
-<details class="card"><summary><bdi>{{ group.account }} · {{ group.provider }}</bdi> · {{ group.format|label }} · {{ group.family|label }} · <bdi>{{ group.ratio|floatformat:2 }}×</bdi></summary>
+<details class="card"><summary><bdi>{{ group.brand }} · {{ group.account }} · {{ group.provider }}</bdi> · {{ group.kind|label }} · {{ group.format|label }} · {{ group.family|label }} · <bdi>{{ group.ratio|floatformat:"-5" }}×</bdi> · {% if group.ratio > 1 %}{% t "Above baseline" "أعلى من خط الأساس" %}{% elif group.ratio < 1 %}{% t "Below baseline" "أقل من خط الأساس" %}{% else %}{% t "At baseline" "عند خط الأساس" %}{% endif %}</summary>
+<p>{% t "Days since publication" "الأيام منذ النشر" %} · {{ group.age }} {% if group.brand_id %} · <bdi>{{ group.brand_id }}</bdi>{% endif %}{% if group.media %} · <bdi>{{ group.media }}</bdi>{% endif %}{% if group.format_id %} · <bdi>{{ group.format_id }} / {{ group.version }}</bdi>{% endif %}</p>
 <p>{{ group.n }} {% t "posts over" "منشوراً في" %} {{ group.days }} {% t "publication dates" "تواريخ نشر" %}</p>
 <p>{% t "Highest" "الأعلى" %} · <a href="{{ group.high.url }}" rel="noreferrer"><bdi>{{ group.high.title }}</bdi></a> · <bdi>{{ group.high.published_at|slice:":10" }} · {{ group.high.lift|floatformat:2 }}×</bdi></p>
 <p>{% t "Lowest" "الأدنى" %} · <a href="{{ group.low.url }}" rel="noreferrer"><bdi>{{ group.low.title }}</bdi></a> · <bdi>{{ group.low.published_at|slice:":10" }} · {{ group.low.lift|floatformat:2 }}×</bdi></p>

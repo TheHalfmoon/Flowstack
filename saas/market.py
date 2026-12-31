@@ -23,7 +23,9 @@ def compiled(ws):
         # A span between two observations does not prove uninterrupted ad delivery.
         distance = (datetime.fromisoformat(x["last_seen"]) - datetime.fromisoformat(x["first_seen"])).days
         yield dict(kind=x["kind"], title=x["hook"], provider=x["platform"], account=x["account"],
-                   brand=x["brand"], topic=x.get("topic"), format=x["format"], published_at=day, observed_at=x["observed_at"],
+                   brand=x["brand"], brand_id=x.get("brand_id"), topic=x.get("topic"), format=x["format"],
+                   format_id=x.get("format_id"), version=x.get("format_version"), age=x.get("age_day"),
+                   media_type=x.get("media_type"), published_at=day, observed_at=x["observed_at"],
                    url=x["url"], source=x["source"], ref=x["id"], family=x["family"],
                    metric="views", value=x["views"], baseline=x["baseline"], lift=x["lift"],
                    outlier=x["outlier"], samples=x["prior_days"], cohort=x["peers"],
@@ -48,7 +50,9 @@ def summarize(rows):
     for row in rows:
         # Only the ledger produces age-matched baselines. Never pool likes, impressions or raw views.
         if row.get("lift") is not None and row.get("samples", 0) >= 3 and row.get("title"):
-            key = (row["provider"], row["account"], row["kind"], row["format"], row["family"])
+            key = tuple(row.get(field) for field in (
+                "provider", "account", "brand", "brand_id", "kind", "media_type", "format",
+                "format_id", "version", "age", "family"))
             groups[key].append(row)
         for signal in row["signals"]:
             phrase = " ".join(signal["text"].casefold().split())
@@ -57,13 +61,15 @@ def summarize(rows):
                 seen.add((key, row["ref"]))
                 voices[key].append((row, signal["text"]))
     rankings = []
-    for (provider, account, kind, fmt, family), items in groups.items():
+    for key, items in groups.items():
+        provider, account, brand, brand_id, kind, media, fmt, fmt_id, version, age, family = key
         days = {e["published_at"][:10] for e in items if e.get("published_at")}
         if len(days)<3:
             continue
         ordered = sorted(items, key=lambda e: (e["lift"], e["ref"]))
         rankings.append(dict(provider=provider, account=account, kind=kind, format=fmt,
-                             family=family, n=len(items), days=len(days),
+                             brand=brand, brand_id=brand_id, media=media, format_id=fmt_id,
+                             version=version, age=age, family=family, n=len(items), days=len(days),
                              ratio=median(e["lift"] for e in items),
                              low=ordered[0], high=ordered[-1]))
     rankings.sort(key=lambda x: (-x["ratio"], -x["days"], x["low"]["ref"]))
