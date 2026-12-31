@@ -79,3 +79,12 @@ class MarketTests(TestCase):
             self.assertEqual([p["count"] for p in feedback.context["repeats"]], [6,6])
             self.assertContains(feedback, "الآراء المتكررة" if lang=="ar" else "Repeated feedback")
         self.assertFalse(self.client.get(self.path, {"tab":"hooks","q":"Two mugs"}).context["openings"])
+
+    def test_creator_requires_attribution(self):
+        rows = dataset()["observations"][:3]
+        for row, status in zip(rows,("official","partner","uncertain")):
+            row.update(attribution=status, attribution_source=row["source"])
+        ingest(self.u, self.w.pk, rows, 7)
+        for lang in ("ar", "en"):
+            result = self.client.get(self.path, {"tab":"creators","lang":lang})
+            self.assertEqual({x["creator_type"] for x in result.context["page"]},{"official","partner"})

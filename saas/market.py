@@ -30,7 +30,7 @@ def compiled(ws):
                    visual=x.get("visual"), offer=x.get("offer"), signals=x["signals"],
                    span=distance if x["kind"] == "ad" and x["first_id"] != x["id"] else None,
                    active=x.get("active"), first_seen=x["first_seen"], last_seen=x["last_seen"],
-                   first=x["first_id"], creator=x.get("attribution_source"),
+                   first=x["first_id"], creator=x.get("attribution_source") if x.get("attribution") in ("official", "partner") else None,
                    creator_type=x.get("attribution"))
     seen = set()
     for x in tracking.active(ws):
@@ -44,7 +44,7 @@ def compiled(ws):
 
 def summarize(rows):
     """Show descriptive comparisons only within the same account, format and medium."""
-    groups, voices = defaultdict(list), defaultdict(list)
+    groups, voices, seen = defaultdict(list), defaultdict(list), set()
     for row in rows:
         # Only the ledger produces age-matched baselines. Never pool likes, impressions or raw views.
         if row.get("lift") is not None and row.get("samples", 0) >= 3 and row.get("title"):
@@ -53,7 +53,8 @@ def summarize(rows):
         for signal in row["signals"]:
             phrase = " ".join(signal["text"].casefold().split())
             key = (signal["label"], phrase)
-            if phrase and all(old[0]["ref"] != row["ref"] for old in voices[key]):
+            if phrase and (key, row["ref"]) not in seen:
+                seen.add((key, row["ref"]))
                 voices[key].append((row, signal["text"]))
     rankings = []
     for (provider, account, kind, fmt, family), items in groups.items():

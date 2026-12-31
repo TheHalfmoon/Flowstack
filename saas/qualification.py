@@ -4,6 +4,8 @@ from django.db import connection
 from django.test.runner import DiscoverRunner
 
 REQUIRED = {
+    "saas.test_concurrency.ConcurrencyTests.test_expired_lease_two_workers",
+    "saas.test_browser.BrowserTests.test_controlled_review",
     "saas.test_client_sdk.OfficialClientTest.test_catalog_over_streamable_http",
     "saas.test_client_sdk.OfficialClientTest.test_read_scope_over_streamable_http",
     "saas.test_concurrency.ConcurrencyTests.test_last_research_unit",

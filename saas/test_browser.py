@@ -98,3 +98,61 @@ class BrowserTests(StaticLiveServerTestCase):
                     check_layout()
                     page.close()
             browser.close()
+
+    def test_controlled_review(self):
+        from datetime import timedelta
+        from xml.etree import ElementTree
+        from django.conf import settings
+        from django.utils.timezone import now
+        from playwright.sync_api import sync_playwright, expect
+        from .test_core import identity, row
+        from .services import start, ingest
+        from .models import DraftReview, Receipt
+
+        root = self.live_server_url
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch()
+            for lang, width in (("en",1440), ("ar",390)):
+                actor = identity("reviewer"+lang)
+                ws = start(actor, "Research", "review.invalid")
+                ingest(actor, ws.pk, [row()], 7)
+                self.client.force_login(actor)
+                session = settings.SESSION_COOKIE_NAME
+                page = browser.new_page(viewport={"width":width, "height":880})
+                page.route("**/*", lambda r: r.continue_() if
+                           r.request.url.startswith(root+"/") else r.abort())
+                page.context.add_cookies([{"name":session,"value":self.client.cookies[session].value,"url":root+"/"}])
+                self.assertEqual(page.goto(f"{root}/app/{ws.pk}/?lang={lang}").status, 200)
+                chart = page.locator('form[action="graphic/"]')
+                chart.locator("input[name=rights]").check()
+                with page.expect_download() as file:
+                    chart.locator("button").click()
+                svg = ElementTree.parse(file.value.path()).getroot()
+                self.assertTrue(svg.tag.endswith("}svg"))
+                self.assertEqual(Receipt.objects.filter(workspace=ws,operation="evidence_svg",settled=True).count(),1)
+                page.locator('a[href="review/"]').click()
+                expect(page.locator("html")).to_have_attribute("dir","rtl" if lang=="ar" else "ltr")
+                page.locator('input[name=account]').fill("internal")
+                for key, option in (("audience","private"),("disclosure","none"),("synthetic","no")):
+                    page.locator(f'select[name={key}]').select_option(option)
+                page.locator('button[value=settings]').click()
+                page.locator('textarea[name=caption]').fill("Review · مراجعة")
+                page.locator('input[name=due]').fill((now()+timedelta(days=2)).strftime("%Y-%m-%dT%H:%M"))
+                page.locator('button[value=schedule]').click()
+                page.locator("input[name=confirm]").check()
+                page.locator('button[value=approve]').click()
+                expect(page.locator('button[value=approve]')).to_have_count(0)
+                item = DraftReview.objects.get(workspace=ws)
+                self.assertEqual(item.approved_revision, 1)
+                page.locator("details:has(select[name=disclosure]) summary").click()
+                page.locator('select[name=disclosure]').select_option("own")
+                page.locator('button[value=settings]').click()
+                expect(page.locator('button[value=approve]')).to_be_visible()
+                page.locator('button[value=cancel]').click()
+                expect(page.locator('button[value=cancel]')).to_have_count(0)
+                item.refresh_from_db()
+                self.assertIsNone(item.approved_revision)
+                self.assertIsNotNone(item.canceled_at)
+                page.close()
+                self.client.logout()
+            browser.close()
