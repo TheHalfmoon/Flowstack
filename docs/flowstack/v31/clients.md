@@ -41,6 +41,12 @@ The Django test signs a verified fixture user into a consent form with two works
 
 The [app-server protocol](https://developers.openai.com/codex/app-server/) starts an ephemeral thread. The [status request](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/app-server-protocol/schema/typescript/v2/ListMcpServerStatusParams.ts) must return 61 read tools, omitting write and local operations. A [direct tool call](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/app-server-protocol/schema/typescript/v2/McpServerToolCallParams.ts) must return evidence from the chosen workspace only. Subsequent calls check a past-due workspace during grace (RPC error `-32029`), restored research access, then HTTP 401 after revocation. The server records method, status and RPC code in test memory to distinguish denials from client-side errors. Only two successful calls may settle.
 
+## Recorded named-client run
+
+[Codex 0.180.0 on Ubuntu 24.04 x64](https://github.com/TheHalfmoon/Flowstack/actions/runs/52867401576/job/163664010878) passed the live HTTP test once with no skipped checks at 7351d74f88e981fcb6a1312bf5a092246dd2a238. The CLI warned that temporary PATH aliases were unavailable. The app-server process still ran, enumerated 61 read tools and settled two successful research calls against the selected workspace. An intervening entitlement failure returned -32029 and a post-revocation call returned 401. The test driver performed consent and token exchange. The client used that test bearer in an isolated namespace. This demonstrates client transport and server enforcement. Interactive account linking and a public HTTPS service remain untested.
+
+The [separate SDK job](https://github.com/TheHalfmoon/Flowstack/actions/runs/52867401576/job/163664010327) exercised both scopes over HTTP with PostgreSQL. Eight deliberate refusals remain.
+
 ## Evidence boundary
 
 Registry reconciliation passed against `956454e`. The driver passed a synthetic stdio parsing check and its TOML and shell syntax were checked. These checks do not establish client compatibility. Count Codex 0.180.0 as exercised only when `CodexTest.test_codex_streamable_http` passes without a skip on the exact revision under review. Preserve its job URL, revision, runner, version and outcome. A skipped test, a protocol schema review or a Python SDK result alone cannot qualify a named client.

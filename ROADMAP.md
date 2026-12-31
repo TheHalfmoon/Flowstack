@@ -1,5 +1,9 @@
 # Release gates
 
+Use the [V3.1 commercial register](docs/flowstack/v31/acceptance.csv) and [provider activation conditions](docs/flowstack/v31/activation.md). Keep the service private and checkout disabled. Passing implementation tests cannot authorize deployment, external delivery, social publishing or commercial collection.
+
+## Original V3 gates
+
 The [V3 hosted plan](docs/flowstack/Master-Plan-V3.md) is primary. The [commercial matrix](docs/flowstack/v3/acceptance.csv) tracks each customer journey independently. The next release review requires a complete bilingual run with authorization to use fresh commercial social and advertising data, verified vendor sandbox payment and cancellation, tested notification and client connections, safe backup restoration and full-cost evidence. Keep the subscription adapters in sandbox mode and deployment private. No live service or charging decision is encoded here.
 
 ## Complementary desktop gates

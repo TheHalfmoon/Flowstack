@@ -1,5 +1,11 @@
 # Engineering status
 
+**V3.1 · HOLD** · [Verification by revision](docs/flowstack/v31/qualification.md) · [20 journeys](docs/flowstack/v31/acceptance.csv) · [Interactive review](docs/flowstack/v31/dashboard/index.html) · [Native performance](docs/flowstack/v31/native/README.md)
+
+PostgreSQL, container, Codex and responsive web checks ran on 7351d74f. Keep named-client, provider, desktop and customer evidence tied to exact revisions. The business has no approved seller or live billing here. The 20 commercial journeys still require 11 reviews and nine external unlocks.
+
+## Archived V3 checkpoint
+
 **V3 commercial release HOLD.** [Tested source](https://github.com/TheHalfmoon/Flowstack/tree/e6ebdf5f6524c0a8d96c595b9e822d8d2701f277) · [20 journeys](docs/flowstack/v3/acceptance.csv) · [Bilingual dashboard](docs/flowstack/v3/dashboard/index.html) · [Commercial evidence and independent review](docs/flowstack/v3/qualification.md).
 
 Hosted marketing intelligence is the primary product. The service now includes bilingual public pages, verified accounts, shared workspaces, a card-free trial, sandbox subscription adapters, scoped tools, public attention monitoring, controlled reports and restricted administration. Local and self-hosted products are complementary. No production activation.

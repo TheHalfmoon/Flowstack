@@ -1,5 +1,9 @@
 # Continue engineering
 
+Use the head of [PR #6](https://github.com/TheHalfmoon/Flowstack/pull/6) and its current checks. Read [V3.1 evidence](docs/flowstack/v31/qualification.md), [open dependencies](docs/flowstack/v31/activation.md), [component register](docs/flowstack/v31/components.csv) and [journeys](docs/flowstack/v31/acceptance.csv) first. Preserve #2 → #3 → #4 → #5 → #6. Recheck integration and independent approval on each exact head. Existing holds remain.
+
+## Earlier V3 record
+
 Resume from work/saas at the top of the existing dependency chain. The [commercial test revision](https://github.com/TheHalfmoon/Flowstack/tree/e6ebdf5f6524c0a8d96c595b9e822d8d2701f277) and [assessment](docs/flowstack/v3/qualification.md) describe engineering evidence. Run the [hosted job](.github/workflows/saas.yml) through the pull request, avoiding duplicate submissions. Check the actual revision and runner results before integrating main ← engineering/support ← engineering/capacity ← engineering/research ← work/continuous ← work/saas. No external services should be enabled by checkout or by the test suite.
 
 1. Compare the new test output to the [customer journey register](docs/flowstack/v3/acceptance.csv) and [local component register](docs/evidence/matrix/current.csv). Update each only for observed behavior. Regenerate the [interactive board](docs/flowstack/v3/dashboard/index.html) with python -B docs/flowstack/v3/dashboard/sync.py --write after reviewing the CSV.
