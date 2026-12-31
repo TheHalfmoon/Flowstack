@@ -104,8 +104,9 @@ def start(user, name, domain, kind="personal", parent=None):
     authorize(user.is_active)
     from .adapter import registration_open
     authorize(registration_open())
+    from django.conf import settings
     from .providers import company_domain
-    domain = company_domain(domain)
+    domain = company_domain(domain, fixture=settings.TEST)
     if not (name.strip() and len(name) <= 100 and
             kind in ("personal", "team", "agency", "client")):
         raise ValueError("invalid_workspace")

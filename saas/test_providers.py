@@ -53,6 +53,17 @@ class ProviderTests(TestCase):
         self.assertIn("ar.wikipedia.org/wiki/%", row["url"])
         self.assertIn("ar.wikipedia.org/all-access/user/%", get.call_args.args[1])
 
+    def test_domain_matching_boundaries(self):
+        self.assertEqual(p._domain("WWW.COM"), "www.com")
+        self.assertEqual(p._domain("www.site.sa"), "site.sa")
+        self.assertEqual(p._domain("کتاب\u200cها.ir"), "xn--mgbacg1m8wy53l.ir")
+        for bad in ("a\u200cb.com", "some.invalid", "abc.test", "site.local", "x.onion"):
+            with self.assertRaises(p.ProviderError):
+                p.company_domain(bad)
+            with self.assertRaises(p.ProviderError):
+                p.discover(bad)
+        self.http.assert_not_called()
+
     def test_disallowed_before_read(self):
         for name in ("youtube", "meta_ads", "other"):
             with self.assertRaises(p.ProviderError):

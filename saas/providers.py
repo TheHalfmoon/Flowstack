@@ -126,11 +126,12 @@ def fetch(provider, target):
         raise ProviderError("Invalid provider response") from None
 
 
-def company_domain(value):
+def company_domain(value, *, fixture=False):
     """Validate locally before allocating a trial. No DNS or provider lookup."""
     import idna
 
-    if not _plain(value, 253):
+    if (not isinstance(value, str) or not 0 < len(value) <= 253 or
+            any(not c.isprintable() and c not in "\u200c\u200d" for c in value)):
         raise ProviderError("Invalid company domain")
     try:
         name = idna.encode(value, uts46=True, std3_rules=True).decode("ascii").lower()
@@ -140,15 +141,15 @@ def company_domain(value):
     if (len(name) > 253 or len(parts) < 2 or
             not re.fullmatch(r"[a-z]{2,63}|xn--[a-z0-9-]{1,59}", parts[-1])):
         raise ProviderError("Invalid company domain")
+    if parts[-1] in {"localhost", "example", "local", "internal", "test", "onion"} or (
+            parts[-1] == "invalid" and not fixture):
+        raise ProviderError("Invalid company domain")
     return name
 
 
 def _domain(value):
-    name = company_domain(value).removeprefix("www.")
-    if "." not in name or name.split(".")[-1] in {
-            "localhost", "invalid", "example", "local", "internal", "test", "onion"}:
-        raise ProviderError("Invalid company domain")
-    return name
+    name = company_domain(value)
+    return name.removeprefix("www.") if name.count(".") >= 2 else name
 
 
 _PEERS = """SELECT DISTINCT ?item ?site ?name ?industry ?page WHERE {

@@ -112,7 +112,7 @@ class JourneyTests(TestCase):
     def test_arabic(self):
         self.trial("ar")
 
-    @override_settings(FLOW_PUBLIC_DATA=True)
+    @override_settings(FLOW_PUBLIC_DATA=True, TEST=False)
     def test_domain_before_trial_and_explicit_discovery(self):
         from .models import Trial
         for lang, company, canonical in (
@@ -129,7 +129,8 @@ class JourneyTests(TestCase):
                 self.assertFalse(bad.context["domain"])
                 fields = dict(task="start", name="Example", kind="team")
                 for name in ("-first.com", "site_.org", "a"*64+".org", "xn--a.org",
-                             "site..org", "127.0.0.1", "https://example.org", "x.example/path"):
+                             "site..org", "127.0.0.1", "https://example.org", "x.example/path",
+                             "my.invalid", "site.local", "abc.test"):
                     reply = self.client.post("/app/", dict(fields, domain=name), follow=True)
                     self.assertContains(reply, warning)
                 self.assertFalse(Trial.objects.filter(user=user).exists())
