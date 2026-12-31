@@ -9,7 +9,7 @@ from django.db import transaction
 from django.utils.timezone import now
 
 from .models import (BillingAccount, BillingEvent, Delivery, Inquiry, Invitation,
-                     Invoice, Membership, Organization, Refund, Workspace)
+                     Invoice, Membership, Organization, Refund, Workspace, ReportFollow)
 from .services import audit, authorize, member, verified
 
 
@@ -19,6 +19,8 @@ def personal(user):
         joined=user.date_joined,
         memberships=list(Membership.objects.filter(user=user).values(
             "workspace_id", "role", "digest", "alerts", "language", "private")),
+        report_updates=list(ReportFollow.objects.filter(user=user).values(
+            "language", "requested", "confirmed", "expires", "revoked", "notified_through")),
         history=list(Delivery.objects.filter(recipient__user=user).values(
             "workspace_id", "kind", "state", "created", "sent")))
 
@@ -124,6 +126,7 @@ def reconcile(lines):
     from django.contrib.sessions.models import Session
     Monitor.objects.update(paused=True, lease=None, lease_end=None)
     Membership.objects.update(alerts=False, digest="off")
+    ReportFollow.objects.filter(revoked__isnull=True).update(revoked=now())
     PendingConsent.objects.all().delete()
     Connection.objects.all().delete()
     Session.objects.all().delete()

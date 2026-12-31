@@ -1,9 +1,11 @@
 from django.urls import include, path
-from . import remote, billing, public, views, console, refunds, market, showcase
+from . import remote, billing, public, views, console, refunds, market, showcase, reportfollow
 
 urlpatterns = [
-    path("demo/medscale/", showcase.report),
-    path("demo/medscale/<slug:topic>/", showcase.report),
+    path("demo/medscale/", reportfollow.report),
+    path("demo/medscale/updates/", reportfollow.preference),
+    path("demo/medscale/confirm/<uuid:nonce>/", reportfollow.confirm),
+    path("demo/medscale/<slug:topic>/", reportfollow.report),
     path("demo/medscale/draft/<slug:lang>/<int:day>/", showcase.export),
     path("operations/", console.console),
     path("app/<uuid:workspace_id>/refund/", refunds.request_refund),

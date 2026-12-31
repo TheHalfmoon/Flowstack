@@ -35,4 +35,16 @@
 </section>{% endfor %}
 {% if current and current.id != "calendar" %}<div class="actions"><a href="/demo/medscale/calendar/">{% t "View seven-day calendar" "عرض تقويم الأيام السبعة" %} ↗</a></div>{% endif %}
 <p class="muted">{% t "This edition contains public evidence and proposed tests. Engagement, customer adoption and advertising performance remain unverified." "يجمع التقرير أدلة عامة وتجارب مقترحة. لم نتحقق من التفاعل أو تبنّي العملاء أو أداء الإعلانات." %}</p>
-</div></div></div>
+{% if not offline %}<section id="updates" class="brief stack" aria-labelledby="follow-heading">
+<h2 id="follow-heading">{% t "MedScale report updates" "تحديثات تقرير ميدسكيل" %}</h2>
+{% if follow == "active" %}<p>{% t "You’re following this report for one year from confirmation." "أنت تتابع هذا التقرير لمدة عام من تاريخ التأكيد." %}</p>
+{% elif follow == "pending" and mail_ready %}<p>{% t "Check the private test inbox. Confirm within 24 hours to start receiving updates." "راجع صندوق الاختبار الخاص وأكّد طلبك خلال ٢٤ ساعة لتصلك التحديثات." %}</p>{% endif %}
+{% if not mail_ready %}<p>{% t "Email updates are currently unavailable." "التحديثات البريدية غير متاحة حالياً." %}</p>
+{% elif not eligible %}<a href="/accounts/login/?next=/demo/medscale/">{% t "Sign in with a verified account to follow" "سجّل الدخول بحساب موثّق للمتابعة" %}</a>
+{% elif follow == "off" %}<form method="post" action="/demo/medscale/updates/" class="stack">{% csrf_token %}
+<label><input type="checkbox" required name="agree" value="yes"> {% t "Send me new MedScale editions for one year. I can unsubscribe anytime." "أرسلوا إليّ إصدارات ميدسكيل الجديدة لمدة عام. يمكنني إلغاء المتابعة متى شئت." %}</label>
+<small>{% t "Private test inbox only. Confirm the request there to subscribe." "صندوق اختبار خاص فقط. أكّد الطلب هناك لإتمام المتابعة." %}</small>
+<button name="action" value="follow">{% t "Send confirmation" "إرسال التأكيد" %}</button></form>{% endif %}
+{% if can_revoke %}<form method="post" action="/demo/medscale/updates/">{% csrf_token %}
+<button name="action" value="stop">{% t "Unsubscribe" "إلغاء المتابعة" %}</button></form>{% endif %}
+</section>{% endif %}</div></div></div>
