@@ -1,4 +1,5 @@
 from django.urls import include, path
+from .review import calendar
 from . import remote, billing, public, views, console, refunds, market, showcase
 
 urlpatterns = [
@@ -24,6 +25,7 @@ urlpatterns = [
     path("billing/paddle/pay", billing.paddle_page),
     path("billing/hooks/<str:provider>/", billing.webhook),
     path("", public.page),
+    path("app/<uuid:wid>/review/", calendar),
     *remote.urlpatterns,
     *[path(slug + "/", public.page, {"slug": slug}) for slug in public.paths],
 ]

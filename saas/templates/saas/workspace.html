@@ -16,6 +16,7 @@
 <div class="actions"><a class="button" href="market/">{% t "Market explorer" "مستكشف السوق" %} ↗</a>
 <a href="market/?tab=ads">{% t "Ad library" "مكتبة الإعلانات" %}</a><a href="market/?tab=hooks">{% t "Hook library" "مكتبة الافتتاحيات" %}</a>
 <a href="market/?tab=creators">{% t "Creators" "صنّاع المحتوى" %}</a></div>
+{% if active and "write" in perms %}<a href="review/">{% t "Draft review" "مراجعة المسودات" %}</a>{% endif %}
 <div class="allowance">
 <details>
 <summary>{% t "Plan usage" "استهلاك الباقة" %}
