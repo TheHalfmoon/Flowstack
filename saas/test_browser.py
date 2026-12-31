@@ -110,18 +110,20 @@ class BrowserTests(StaticLiveServerTestCase):
         from .models import DraftReview, Receipt
 
         root = self.live_server_url
-        with sync_playwright() as driver:
-            browser = driver.chromium.launch()
-            for lang, width in (("en",1440), ("ar",390)):
-                actor = identity("reviewer"+lang)
-                ws = start(actor, "Research", "review.invalid")
-                ingest(actor, ws.pk, [row()], 7)
-                self.client.force_login(actor)
-                session = settings.SESSION_COOKIE_NAME
+        # Keep ORM and the Django session outside Playwright's running event loop.
+        for lang, width in (("en",1440), ("ar",390)):
+            actor = identity("reviewer"+lang)
+            ws = start(actor, "Research", "review.invalid")
+            ingest(actor, ws.pk, [row()], 7)
+            self.client.force_login(actor)
+            session = settings.SESSION_COOKIE_NAME
+            value = self.client.cookies[session].value
+            with sync_playwright() as driver:
+                browser = driver.chromium.launch()
                 page = browser.new_page(viewport={"width":width, "height":880})
                 page.route("**/*", lambda r: r.continue_() if
                            r.request.url.startswith(root+"/") else r.abort())
-                page.context.add_cookies([{"name":session,"value":self.client.cookies[session].value,"url":root+"/"}])
+                page.context.add_cookies([{"name":session,"value":value,"url":root+"/"}])
                 self.assertEqual(page.goto(f"{root}/app/{ws.pk}/?lang={lang}").status, 200)
                 chart = page.locator('form[action="graphic/"]')
                 chart.locator("input[name=rights]").check()
@@ -129,7 +131,6 @@ class BrowserTests(StaticLiveServerTestCase):
                     chart.locator("button").click()
                 svg = ElementTree.parse(file.value.path()).getroot()
                 self.assertTrue(svg.tag.endswith("}svg"))
-                self.assertEqual(Receipt.objects.filter(workspace=ws,operation="evidence_svg",settled=True).count(),1)
                 page.locator('a[href="review/"]').click()
                 expect(page.locator("html")).to_have_attribute("dir","rtl" if lang=="ar" else "ltr")
                 page.locator('input[name=account]').fill("internal")
@@ -142,17 +143,19 @@ class BrowserTests(StaticLiveServerTestCase):
                 page.locator("input[name=confirm]").check()
                 page.locator('button[value=approve]').click()
                 expect(page.locator('button[value=approve]')).to_have_count(0)
-                item = DraftReview.objects.get(workspace=ws)
-                self.assertEqual(item.approved_revision, 1)
+                badge = "تمت المراجعة الداخلية" if lang=="ar" else "Reviewed internally"
+                expect(page.locator("article .badge")).to_contain_text(badge+" · 1")
                 page.locator("details:has(select[name=disclosure]) summary").click()
                 page.locator('select[name=disclosure]').select_option("own")
                 page.locator('button[value=settings]').click()
                 expect(page.locator('button[value=approve]')).to_be_visible()
                 page.locator('button[value=cancel]').click()
                 expect(page.locator('button[value=cancel]')).to_have_count(0)
-                item.refresh_from_db()
-                self.assertIsNone(item.approved_revision)
-                self.assertIsNotNone(item.canceled_at)
+                expect(page.locator("article .badge")).to_have_text("ملغاة" if lang=="ar" else "Canceled")
                 page.close()
-                self.client.logout()
-            browser.close()
+                browser.close()
+            self.assertEqual(Receipt.objects.filter(workspace=ws,operation="evidence_svg",settled=True).count(),1)
+            item = DraftReview.objects.get(workspace=ws)
+            self.assertIsNone(item.approved_revision)
+            self.assertIsNotNone(item.canceled_at)
+            self.client.logout()
