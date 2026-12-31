@@ -281,7 +281,7 @@ def workspace(request, wid):
     ctx.update(review=review, capacity=capacity)
     ctx.update(ar=request.LANGUAGE_CODE == "ar", w=ws, p=p, active=active,
         owner=user.pk == ws.owner_id, perms=perms, enabled=jobs.enabled(), caps=caps,
-        usage=[(k, spent[k], caps[k]) for k in ("lookups", "research", "api", "mcp", "reports", "exports")],
+        usage=[(k, spent[k], caps[k]) for k in ("lookups", "research", "api", "mcp", "reports", "exports", "images")],
         key=uuid.uuid4().hex, roles=list(svc.ROLES)[1:],
         deliveries=Delivery.objects.filter(recipient=p).order_by("-created")[:10])
     if user.pk == ws.owner_id:

@@ -8,6 +8,7 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.utils.timezone import now
 
+from .review_models import PublishingPreference
 from .models import (BillingAccount, BillingEvent, Delivery, Inquiry, Invitation,
                      Invoice, Membership, Organization, Refund, Workspace, ReportFollow)
 from .services import audit, authorize, member, verified
@@ -32,6 +33,10 @@ def portable(user, wid):
     return dict(workspace=str(ws.pk), name=ws.name, domain=ws.domain, plan=ws.plan,
         state=ws.state, until=ws.until, created=ws.created, revision=ws.revision,
         brands=ws.brand_data,
+        publishing_preferences=PublishingPreference.objects.filter(workspace=ws).values(
+            "account", "audience", "disclosure", "synthetic", "revision").first(),
+        draft_reviews=list(ws.draftreview_set.values(
+            "id", "caption", "due", "approved_revision", "approved_at", "canceled_at")),
         events=list(ws.observation_set.filter(expires__gt=now()).values(
             "event", "ref", "acquired", "expires", "seq")),
         targets=list(ws.monitor_set.values("provider", "target", "interval", "last_success")),

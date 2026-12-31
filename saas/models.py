@@ -29,6 +29,9 @@ class Workspace(m.Model):
         return self.name
 
 
+from .review_models import DraftReview, PublishingPreference
+
+
 class Trial(m.Model):
     user = m.OneToOneField(User, on_delete=m.CASCADE)
     started = m.DateTimeField(default=now)

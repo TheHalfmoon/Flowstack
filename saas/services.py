@@ -24,12 +24,13 @@ ROLES = {
     "viewer": "view preferences",
     "client": "preferences",
 }
+# The provisional final allowance counts rendered SVGs per UTC month.
 LIMITS = {
-    "starter": (5, 250, 1, 100, 500, 250, 31, 5, 30, 1000),
-    "pro": (20, 1000, 3, 500, 3000, 1500, 124, 20, 90, 5000),
-    "scale": (60, 3000, 10, 1500, 12000, 5000, 372, 60, 180, 10000),
+    "starter": (5, 250, 1, 100, 500, 250, 31, 5, 30, 1000, 5),
+    "pro": (20, 1000, 3, 500, 3000, 1500, 124, 20, 90, 5000, 20),
+    "scale": (60, 3000, 10, 1500, 12000, 5000, 372, 60, 180, 10000, 60),
 }
-METERS = "watches lookups seats research api mcp reports exports days storage".split()
+METERS = "watches lookups seats research api mcp reports exports days storage images".split()
 READ = set(("research post format hook compare audience companies creators briefing changes "
             "leaders patterns snapshot openers sprint get_evidence diagnose competitors ideas meta_ads "
             "profiles saved market index explore research_ads history timeline discover_competitors "

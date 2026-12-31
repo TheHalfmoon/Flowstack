@@ -26,6 +26,7 @@ def label(value):
     return {
         "owner": "المالك", "administrator": "المشرف", "manager": "المدير",
         "analyst": "المحلل", "editor": "المحرر", "client": "العميل", "viewer": "المشاهد",
+        "images": "الرسوم البيانية",
         "lookups": "البحث المباشر", "research": "الأبحاث", "reports": "التقارير", "exports": "التصدير",
         "trial": "تجريبي", "active": "نشط", "canceling": "قيد الإلغاء", "canceled": "ملغي",
         "expired": "منتهي", "past_due": "دفع متأخر", "unpaid": "غير مدفوع", "paid": "مدفوع",

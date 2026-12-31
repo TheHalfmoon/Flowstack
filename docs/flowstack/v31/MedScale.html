@@ -121,6 +121,20 @@ pre { overflow-x: auto; max-width: 100% }
 .questions { max-inline-size: 47rem }
 .questions details { border-block-start: 1px solid var(--line); padding-block: .6rem }
 .questions p { margin-block-end: .7rem }
+.allowance .meters meter {
+  appearance: none;
+  height: .55rem;
+  margin-block: .5rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #46665e;
+}
+.allowance meter::-webkit-meter-bar { background: #46665e; border: 0; border-radius: .5rem }
+.allowance meter::-webkit-meter-optimum-value { background: var(--lime); border-radius: .5rem }
+.allowance meter::-moz-meter-bar { background: var(--lime); border-radius: .5rem }
+@media (forced-colors: active) {
+  .allowance .meters meter { appearance: auto }
+}
 .plans .card:nth-child(2) { background: #e8f5db; border-color: var(--brand) }
 .plans .button { margin-block-start: auto }
 .price bdi { font-size: 2.25rem; letter-spacing: -.04em; font-weight: 700 }

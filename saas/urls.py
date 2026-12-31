@@ -1,7 +1,11 @@
+from .review import calendar
+from . import graphic
 from django.urls import include, path
 from . import remote, billing, public, views, console, refunds, market, showcase, reportfollow
 
 urlpatterns = [
+    path("app/<uuid:wid>/review/", calendar),
+    path("app/<uuid:wid>/graphic/", graphic.download),
     path("demo/medscale/", reportfollow.report),
     path("demo/medscale/updates/", reportfollow.preference),
     path("demo/medscale/confirm/<uuid:nonce>/", reportfollow.confirm),

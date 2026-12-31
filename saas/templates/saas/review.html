@@ -1,0 +1,83 @@
+{% extends "saas/base.html" %}{% load static words %}
+{% block title %}{% t "Draft review" "مراجعة المسودات" %} · {{ w.name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'saas/work.css' %}">{% endblock %}
+{% block content %}
+<div class="wrap desk">
+<header class="stack">
+<a href="/app/{{ w.pk }}/">{{ w.name }}</a>
+<h1>{% t "Draft review" "مراجعة المسودات" %}</h1>
+<p class="notice">{% t "Internal planning only. This calendar cannot connect to TikTok, schedule posts or publish. No reminder is sent." "للتخطيط الداخلي فقط. لا يمكن ربط حساب تيك توك أو جدولة منشورات أو نشرها هنا. لن يُرسل أي تذكير." %}</p>
+</header>
+<div class="pair">
+<section class="card stack">
+<h2>{% t "Publishing preferences" "تفضيلات النشر" %}</h2>
+{% if policy %}
+<p class="badge">{% t "Saved version" "النسخة المحفوظة" %} {{ policy.revision }}</p>
+<strong><bdi>{{ policy.account }}</bdi> · {% if policy.audience == "private" %}{% t "Only me" "أنا فقط" %}{% elif policy.audience == "friends" %}{% t "Friends" "الأصدقاء" %}{% else %}{% t "Public" "الجميع" %}{% endif %}</strong>
+<p>{% if policy.disclosure == "own" %}{% t "Own brand promotion" "ترويج لعلامتي التجارية" %}{% elif policy.disclosure == "paid" %}{% t "Paid partnership" "شراكة مدفوعة" %}{% elif policy.disclosure == "both" %}{% t "Own brand and paid partnership" "ترويج لعلامتي وشراكة مدفوعة" %}{% else %}{% t "No promotion" "لا يوجد ترويج" %}{% endif %}
+· {% if policy.synthetic %}{% t "AI-generated" "مُولّد بالذكاء الاصطناعي" %}{% else %}{% t "No AI generation declared" "لم يُصرّح باستخدام توليد آلي" %}{% endif %}</p>
+{% endif %}
+{% if manage %}
+<details{% if not policy %} open{% endif %}><summary>{% t "Edit preferences" "تعديل التفضيلات" %}</summary>
+<form class="stack" method="post">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ policy.revision|default:0|stringformat:'d' }}">
+<label>{% t "Account label only" "اسم الحساب فقط" %}<input required dir="auto" name="account" maxlength="79" value="{{ policy.account|default:'' }}"></label>
+<label>{% t "Intended audience" "الجمهور المقصود" %}<select name="audience" required>
+<option value="">{% t "Choose audience" "اختر الجمهور" %}</option>
+<option value="private"{% if policy.audience == "private" %} selected{% endif %}>{% t "Only me" "أنا فقط" %}</option>
+<option value="friends"{% if policy.audience == "friends" %} selected{% endif %}>{% t "Friends" "الأصدقاء" %}</option>
+<option value="public"{% if policy.audience == "public" %} selected{% endif %}>{% t "Public" "الجميع" %}</option>
+</select></label>
+<label>{% t "Commercial disclosure" "الإفصاح التجاري" %}<select name="disclosure" required>
+<option value="">{% t "Choose disclosure" "اختر الإفصاح" %}</option>
+<option value="none"{% if policy.disclosure == "none" %} selected{% endif %}>{% t "No promotion" "لا يوجد ترويج" %}</option>
+<option value="own"{% if policy.disclosure == "own" %} selected{% endif %}>{% t "Own brand" "علامتي التجارية" %}</option>
+<option value="paid"{% if policy.disclosure == "paid" %} selected{% endif %}>{% t "Paid partnership" "شراكة مدفوعة" %}</option>
+<option value="both"{% if policy.disclosure == "both" %} selected{% endif %}>{% t "Both" "كلاهما" %}</option>
+</select></label>
+<label>{% t "AI-generated content" "محتوى مولّد بالذكاء الاصطناعي" %}<select name="synthetic" required>
+<option value="">{% t "Select" "اختر" %}</option>
+<option value="yes"{% if policy.synthetic %} selected{% endif %}>{% t "Yes" "نعم" %}</option>
+<option value="no"{% if policy and not policy.synthetic %} selected{% endif %}>{% t "No" "لا" %}</option>
+</select></label>
+<small>{% t "Any change clears all draft approvals. Review each draft again under the new settings." "أي تغيير يلغي جميع الموافقات. راجع كل مسودة مجددًا وفق التفضيلات الجديدة." %}</small>
+<button name="action" value="settings">{% t "Save preferences" "حفظ التفضيلات" %}</button></form>
+</details>
+{% endif %}
+</section>
+<section class="card stack">
+<h2>{% t "Plan an internal review" "تحديد موعد مراجعة داخلية" %}</h2>
+{% if policy %}
+<form class="stack" method="post">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ policy.revision|stringformat:'d' }}">
+<label>{% t "Caption draft" "مسودة النص" %}<textarea required name="caption" maxlength="2000" dir="auto"></textarea></label>
+<label>{% t "Review time in UTC" "موعد المراجعة بتوقيت غرينتش" %}<input type="datetime-local" name="due" required dir="ltr"></label>
+<button name="action" value="schedule">{% t "Add review" "إضافة مراجعة" %}</button>
+</form>
+{% else %}<p>{% t "The owner, administrator or manager must set preferences first." "يجب على المالك أو المشرف أو المدير حفظ التفضيلات أولًا." %}</p>{% endif %}
+</section>
+</div>
+<section class="card stack">
+<h2>{% t "Review calendar" "تقويم المراجعة" %}</h2>
+{% for item in page %}
+<article class="entry stack">
+<div class="actions"><bdi dir="ltr">{{ item.due|date:"Y-m-d H:i" }} UTC</bdi>
+<span class="badge">{% if item.canceled_at %}{% t "Canceled" "ملغاة" %}{% elif item.approved_revision == policy.revision %}{% t "Reviewed internally" "تمت المراجعة الداخلية" %} · {{ item.approved_revision }}{% elif item.due <= at %}{% t "Review due" "حان موعد المراجعة" %}{% else %}{% t "Awaiting review" "بانتظار المراجعة" %}{% endif %}</span></div>
+<p dir="auto">{{ item.caption|linebreaksbr }}</p>
+{% if not item.canceled_at %}
+<form class="actions" method="post">{% csrf_token %}
+<input type="hidden" name="item" value="{{ item.pk }}"><input type="hidden" name="revision" value="{{ policy.revision|stringformat:'d' }}">
+{% if manage and not item.approved_revision %}
+<label><input required type="checkbox" name="confirm" value="yes"> {% t "I reviewed the caption and saved disclosures for version" "راجعت النص والإفصاحات المحفوظة للنسخة" %} {{ policy.revision }}</label>
+<button name="action" value="approve">{% t "Approve internally" "اعتماد داخلي" %}</button>
+{% endif %}
+<button class="secondary" formnovalidate name="action" value="cancel">{% t "Cancel review" "إلغاء المراجعة" %}</button>
+</form>
+{% endif %}
+</article>
+{% empty %}<p>{% t "Your first review will appear here." "ستظهر مراجعتك الأولى هنا." %}</p>{% endfor %}
+<div class="actions">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">{% t "Previous" "السابق" %}</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}">{% t "Next" "التالي" %}</a>{% endif %}</div>
+</section>
+</div>
+{% endblock %}
