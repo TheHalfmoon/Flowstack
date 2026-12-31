@@ -2,7 +2,7 @@
 
 **V3.1 · HOLD** · [Verification by revision](docs/flowstack/v31/qualification.md) · [20 journeys](docs/flowstack/v31/acceptance.csv) · [Interactive review](docs/flowstack/v31/dashboard/index.html) · [Native performance](docs/flowstack/v31/native/README.md)
 
-PostgreSQL, container, Codex and responsive web checks ran on 7351d74f. Keep named-client, provider, desktop and customer evidence tied to exact revisions. The business has no approved seller or live billing here. The 20 commercial journeys still require 11 reviews and nine external unlocks.
+At ad1f9b32 the [hosted checks](https://github.com/TheHalfmoon/Flowstack/actions/runs/52869113128) passed all 123 Django tests, 19 staging and economics tests, the container, restore and Codex. The [installed macOS 26 app](https://github.com/TheHalfmoon/Flowstack/actions/runs/52869113132/job/163669793621) passed its bilingual WebKit journey. Windows, Linux and the desktop acceptance profile passed. The subsequent domain, trial and team tests must pass on the current [PR head](https://github.com/TheHalfmoon/Flowstack/pull/6/checks). Keep named-client, provider, desktop and customer evidence tied to exact revisions. The business has no approved seller or live billing here. The 20 commercial journeys still require 11 reviews and nine external unlocks.
 
 ## Archived V3 checkpoint
 
